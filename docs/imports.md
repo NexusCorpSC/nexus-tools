@@ -198,6 +198,12 @@ npm run import:outposts -- stanton-outposts.nexus.json --match-existing --dry-ru
   corps y est rattaché : la fiche garde son nom, son parent, sa description et
   sa provenance, reçoit nos plans à côté des siens (identifiants en `gf-`) et
   notre position si elle n'en a pas. Le lien est noté dans `gameFiles`.
+- Faute de lieu de ce nom sur le corps, l'import cherche dans tout le système
+  et parmi les lieux sans parent. Le lieu trouvé reçoit nos plans ; avec
+  `--move-to-game-body`, il passe sous le corps que donne le jeu (et reçoit
+  notre position), sinon il reste où il est et l'essai à blanc signale l'écart.
+- Un fichier est l'ensemble complet du système : un lot partiel détacherait les
+  lieux rattachés et supprimerait les fiches créées qui n'y sont pas.
 - Un nom porté par plusieurs lieux n'est ni rattaché ni créé : l'essai à blanc
   le signale, à régler à la main (fusion, renommage ou alias dans l'export).
 - Un avant-poste que le jeu ne nomme pas (`named: false`) et que rien ne

@@ -12,6 +12,9 @@
  *   --no-previews    n'envoie pas les aperçus (plus rapide, plans sans image)
  *   --match-existing rattache les plans aux lieux qui existent déjà sur le
  *                    même corps (même nom), au lieu d'en créer de nouveaux
+ *   --move-to-game-body
+ *                    avec --match-existing : un lieu trouvé ailleurs dans le
+ *                    système est rangé sous le corps que donne le jeu
  *
  * Le fichier vient de l'export hors ligne (`export_nexus.py`, sur le poste
  * qui lit le `Data.p4k`) : un corps, ses secteurs, ses groupes et ses
@@ -40,6 +43,11 @@
  *     `gameFiles` : le prochain import le retrouve sans rechercher le nom.
  *   - Nos plans y suivent la même règle : remplacés tant que personne n'y a
  *     touché, gardés sinon. Les plans que le lieu avait déjà restent.
+ *   - Faute de lieu de ce nom sur le corps, on cherche dans tout le système
+ *     (et parmi les lieux sans parent) : un catalogue a pu ranger le lieu sous
+ *     le système ou sous un autre corps. Le lieu trouvé reçoit nos plans ; avec
+ *     --move-to-game-body, il passe aussi sous le corps du jeu, sinon il reste
+ *     où il est, sans notre position, et le rapport signale l'écart.
  *   - Un homonyme ambigu n'est ni rattaché ni créé : le rapport le signale.
  *   - Un avant-poste sans nom officiel (`named: false`) qui ne correspond à
  *     rien n'est pas créé : un nom de gabarit n'aide personne.
@@ -73,13 +81,14 @@ type Options = {
   filter?: string;
   uploadPreviews: boolean;
   matchExisting: boolean;
+  moveToGameBody: boolean;
 };
 
 function parseArgs(argv: string[]): Options {
   const fail = (message: string): never => {
     console.error(message);
     console.error(
-      "Usage : npm run import:outposts -- <fichier.nexus.json> [--dry-run] [--offline [--previews DIR]] [--filter TEXTE] [--no-previews] [--match-existing]",
+      "Usage : npm run import:outposts -- <fichier.nexus.json> [--dry-run] [--offline [--previews DIR]] [--filter TEXTE] [--no-previews] [--match-existing [--move-to-game-body]]",
     );
     process.exit(1);
   };
@@ -90,6 +99,7 @@ function parseArgs(argv: string[]): Options {
     offline: false,
     uploadPreviews: true,
     matchExisting: false,
+    moveToGameBody: false,
   };
   for (let i = 0; i < argv.length; i++) {
     const arg = argv[i];
@@ -100,11 +110,15 @@ function parseArgs(argv: string[]): Options {
     else if (arg === "--filter") options.filter = next().toLowerCase();
     else if (arg === "--no-previews") options.uploadPreviews = false;
     else if (arg === "--match-existing") options.matchExisting = true;
+    else if (arg === "--move-to-game-body") options.moveToGameBody = true;
     else if (arg.startsWith("--")) fail(`Option inconnue : ${arg}`);
     else if (!file) file = arg;
     else fail(`Argument en trop : ${arg}`);
   }
   if (!file) fail("Il manque le fichier à importer");
+  if (options.moveToGameBody && !options.matchExisting) {
+    fail("--move-to-game-body ne sert qu'avec --match-existing");
+  }
   if (options.previews && !options.offline) {
     fail("--previews ne sert qu'avec --offline");
   }
@@ -391,6 +405,7 @@ async function runOnline(data: ExportFile, options: Options): Promise<number> {
   let linkedAgain = 0;
   let skippedUnnamed = 0;
   let unlinked = 0;
+  const moved: string[] = [];
 
   try {
     const byId = new Map(data.places.map((place) => [place.id, place]));
@@ -439,6 +454,7 @@ async function runOnline(data: ExportFile, options: Options): Promise<number> {
     // Les lieux du catalogue qu'un avant-poste du fichier peut désigner, par
     // corps puis par nom.
     const candidates = new Map<string, Map<string, Place[]>>();
+    const systemWide = new Map<string, Place[]>();
     if (options.matchExisting) {
       const found = await collection
         .find({
@@ -455,20 +471,46 @@ async function runOnline(data: ExportFile, options: Options): Promise<number> {
         byName.set(key, [...(byName.get(key) ?? []), place]);
         candidates.set(place.bodySlug!, byName);
       }
+
+      // Le reste du système, et les lieux sans parent : là où un catalogue a
+      // pu ranger un avant-poste faute de connaître son corps.
+      const elsewhere = await collection
+        .find({
+          $or: [
+            { ancestorSlugs: data.body },
+            // `null` couvre aussi le champ absent.
+            { parentSlug: { $in: [null as unknown as string, ""] } },
+          ],
+          bodySlug: { $nin: [...bodies.keys()] },
+          privacy: { $exists: false },
+          "source.name": { $ne: "game-files" },
+          type: { $nin: NOT_AN_OUTPOST as Place["type"][] },
+          slug: { $ne: data.body },
+        })
+        .project<Place>({ _id: 0 })
+        .toArray();
+      for (const place of found.concat(elsewhere)) {
+        const key = nameKey(place.name);
+        systemWide.set(key, [...(systemWide.get(key) ?? []), place]);
+      }
     }
     // Un lieu du catalogue ne reçoit les plans que d'un seul avant-poste.
     const claimed = new Set(linked.map((place) => place.slug));
 
     /** Le lieu du catalogue que désigne `place`, ou pourquoi il n'y en a pas. */
     function match(place: ExportPlace): Place | string | null {
-      const byName = candidates.get(bodyOf.get(place.id)!);
-      if (!byName) return null;
-      const hits = new Map<string, Place>();
-      for (const name of [place.name, ...(place.aliases ?? [])]) {
-        for (const hit of byName.get(nameKey(name)) ?? []) {
-          hits.set(hit.slug, hit);
+      const lookup = (byName: Map<string, Place[]> | undefined) => {
+        const hits = new Map<string, Place>();
+        for (const name of [place.name, ...(place.aliases ?? [])]) {
+          for (const hit of byName?.get(nameKey(name)) ?? []) {
+            hits.set(hit.slug, hit);
+          }
         }
-      }
+        return hits;
+      };
+      let hits = lookup(candidates.get(bodyOf.get(place.id)!));
+      // Rien sur le corps : peut-être ailleurs dans le système.
+      if (hits.size === 0) hits = lookup(systemWide);
       if (hits.size === 0) return null;
       if (hits.size > 1) {
         return `plusieurs lieux portent ce nom (${[...hits.keys()].join(", ")})`;
@@ -681,8 +723,27 @@ async function runOnline(data: ExportFile, options: Options): Promise<number> {
 
     /** Nos plans, et notre position faute de mieux, sur un lieu existant. */
     async function attach(place: ExportPlace, target: Place, bodySlug: string) {
+      // Rangé ailleurs que là où le jeu le place : sous le système, sous un
+      // autre corps, ou sans parent.
+      const misplaced = target.bodySlug !== bodySlug;
+      const move = misplaced && options.moveToGameBody;
+      if (misplaced) {
+        const parent = target.bodySlug ?? target.parentSlug;
+        const where = parent ? `sur ${parent}` : "sans parent";
+        if (move)
+          moved.push(
+            `${target.slug} : ${parent ?? "sans parent"} → ${bodySlug}`,
+          );
+        else
+          report.warnings.push(
+            `${place.name} : ${where} dans Nexus, sur ${bodySlug} dans le jeu (--move-to-game-body pour le ranger)`,
+          );
+      }
+      // Notre position est relative au corps du jeu : sans cette fiche à sa
+      // place, elle serait fausse.
       const setPosition =
         place.position &&
+        (!misplaced || move) &&
         (!target.position || target.position.source === "game-files");
       if (target.position && !setPosition) report.positionsKept += 1;
 
@@ -696,6 +757,14 @@ async function runOnline(data: ExportFile, options: Options): Promise<number> {
         return;
       }
 
+      if (move) {
+        // Les champs dérivés (corps, chemin, ancêtres) suivent au recalcul de
+        // fin d'import.
+        await collection.updateOne(
+          { slug: target.slug },
+          { $set: { parentSlug: bodySlug } },
+        );
+      }
       if (setPosition) {
         await collection.updateOne(
           { slug: target.slug },
@@ -830,6 +899,10 @@ async function runOnline(data: ExportFile, options: Options): Promise<number> {
       for (const line of attached) console.log(`  ${line}`);
       console.log(`Nouvelles fiches (${createdNames.length}) :`);
       for (const name of createdNames) console.log(`  ${name}`);
+      if (moved.length) {
+        console.log(`Rangés sous le corps du jeu (${moved.length}) :`);
+        for (const line of moved) console.log(`  ${line}`);
+      }
       console.log(
         `Déjà rattachés : ${linkedAgain}. Sans nom officiel ni correspondance, pas créés : ${skippedUnnamed}. Détachés : ${unlinked}.`,
       );
