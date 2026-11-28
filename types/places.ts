@@ -89,6 +89,18 @@ export type PlaceSource = {
   plansHash?: string;
 };
 
+/** Le lien entre un lieu existant et un relevé de `import:outposts`. */
+export type GameFilesLink = {
+  /** L'identifiant du lieu dans le fichier d'export. */
+  id: string;
+  /** Le build du jeu d'où viennent les plans. */
+  build: string;
+  /** Les plans du lieu qui viennent de l'import. */
+  planIds: string[];
+  /** Leur empreinte telle que l'import les a écrits. */
+  plansHash: string;
+};
+
 export const PLACE_SORTS = ["name", "children", "plans"] as const;
 
 export type PlaceSort = (typeof PLACE_SORTS)[number];
@@ -730,6 +742,14 @@ export type Place = {
 
   plans?: StoredPlacePlan[];
   source?: PlaceSource;
+  /**
+   * Des plans tirés des fichiers du jeu, posés par `import:outposts
+   * --match-existing` sur un lieu qui existait déjà (venu d'une autre source
+   * ou saisi à la main). Le lieu reste ce qu'il était ; seuls ces plans-là
+   * appartiennent à l'import, qui les remplace tant que leur empreinte n'a pas
+   * bougé et laisse les autres plans du lieu tranquilles.
+   */
+  gameFiles?: GameFilesLink;
   /** Où le lieu se trouve en jeu, pour le NPS. Relevé par les joueurs. */
   position?: PlacePosition;
   /** Pour une planète ou une lune : de quoi s'y repérer. Posé par import. */
