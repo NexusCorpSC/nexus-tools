@@ -10,6 +10,8 @@
  *   --filter TEXTE   ne traite que les lieux dont le nom contient TEXTE
  *                    (ne supprime alors rien)
  *   --no-previews    n'envoie pas les aperçus (plus rapide, plans sans image)
+ *   --match-existing rattache les plans aux lieux qui existent déjà sur le
+ *                    même corps (même nom), au lieu d'en créer de nouveaux
  *
  * Le fichier vient de l'export hors ligne (`export_nexus.py`, sur le poste
  * qui lit le `Data.p4k`) : un corps, ses secteurs, ses groupes et ses
@@ -29,6 +31,21 @@
  *   - Un lieu importé que le jeu n'a plus est supprimé. Ce qu'il contenait et
  *     qui avait été créé à la main remonte à son parent.
  *
+ * Avec --match-existing (Stanton, Pyro : leurs avant-postes sont déjà au
+ * catalogue, venus des missions ou saisis à la main) :
+ *   - Un avant-poste du fichier dont le nom (ou un alias) désigne un seul lieu
+ *     du même corps est rattaché à ce lieu. Son nom, son type, son parent, sa
+ *     description et sa provenance ne bougent pas ; il reçoit nos plans, à côté
+ *     des siens, et notre position s'il n'en a pas. Le lien est noté dans
+ *     `gameFiles` : le prochain import le retrouve sans rechercher le nom.
+ *   - Nos plans y suivent la même règle : remplacés tant que personne n'y a
+ *     touché, gardés sinon. Les plans que le lieu avait déjà restent.
+ *   - Un homonyme ambigu n'est ni rattaché ni créé : le rapport le signale.
+ *   - Un avant-poste sans nom officiel (`named: false`) qui ne correspond à
+ *     rien n'est pas créé : un nom de gabarit n'aide personne.
+ *   - Un lieu rattaché que le fichier n'a plus perd nos plans (s'ils sont
+ *     intacts) et le lien, jamais la fiche.
+ *
  * Après un import qui a remplacé ou supprimé des plans, les anciens aperçus
  * restent dans le blob storage : `npm run clean:blobs -- --apply` les retire.
  *
@@ -40,6 +57,7 @@ import { mkdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import type {
   DrawnPlacePlan,
+  GameFilesLink,
   Place,
   PlacePlan,
   StoredPlacePlan,
@@ -54,13 +72,14 @@ type Options = {
   previews?: string;
   filter?: string;
   uploadPreviews: boolean;
+  matchExisting: boolean;
 };
 
 function parseArgs(argv: string[]): Options {
   const fail = (message: string): never => {
     console.error(message);
     console.error(
-      "Usage : npm run import:outposts -- <fichier.nexus.json> [--dry-run] [--offline [--previews DIR]] [--filter TEXTE] [--no-previews]",
+      "Usage : npm run import:outposts -- <fichier.nexus.json> [--dry-run] [--offline [--previews DIR]] [--filter TEXTE] [--no-previews] [--match-existing]",
     );
     process.exit(1);
   };
@@ -70,6 +89,7 @@ function parseArgs(argv: string[]): Options {
     dryRun: false,
     offline: false,
     uploadPreviews: true,
+    matchExisting: false,
   };
   for (let i = 0; i < argv.length; i++) {
     const arg = argv[i];
@@ -79,6 +99,7 @@ function parseArgs(argv: string[]): Options {
     else if (arg === "--previews") options.previews = next();
     else if (arg === "--filter") options.filter = next().toLowerCase();
     else if (arg === "--no-previews") options.uploadPreviews = false;
+    else if (arg === "--match-existing") options.matchExisting = true;
     else if (arg.startsWith("--")) fail(`Option inconnue : ${arg}`);
     else if (!file) file = arg;
     else fail(`Argument en trop : ${arg}`);
@@ -101,6 +122,15 @@ type ExportPlace = {
   template?: string;
   position?: { x: number; y: number; z: number };
   plans?: unknown[];
+  /**
+   * Le corps du lieu quand le fichier en couvre plusieurs (un système) : seul
+   * un lieu sans parent le porte, ses enfants en héritent. Sinon `body`.
+   */
+  body?: string;
+  /** Faux pour un avant-poste que le jeu ne nomme pas (nom de gabarit). */
+  named?: boolean;
+  /** D'autres noms sous lesquels le catalogue peut le connaître. */
+  aliases?: string[];
 };
 
 type ExportFile = {
@@ -137,6 +167,11 @@ function readExport(raw: string): ExportFile {
     if (place.parent !== null && !seen.has(place.parent)) {
       throw new Error(
         `${place.name} : son parent ${place.parent} n'apparaît pas avant lui`,
+      );
+    }
+    if (place.body !== undefined && place.parent !== null) {
+      throw new Error(
+        `${place.name} : seul un lieu sans parent porte son corps`,
       );
     }
     seen.add(place.id);
@@ -260,7 +295,7 @@ async function runOffline(data: ExportFile, options: Options): Promise<number> {
         type: place.type,
         source: { name: "game-files", id: place.id },
         position: place.position
-          ? { body: data.body, ...place.position }
+          ? { body: place.body ?? data.body, ...place.position }
           : undefined,
       });
     } catch (error) {
@@ -321,10 +356,23 @@ async function runOffline(data: ExportFile, options: Options): Promise<number> {
 
 // ─── En ligne ─────────────────────────────────────────────────────────────────
 
+/** Un nom tel qu'on le compare : sans casse, accents, espaces ni ponctuation. */
+function nameKey(name: string): string {
+  return name
+    .normalize("NFD")
+    .replace(/[̀-ͯ]/g, "")
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "");
+}
+
+/** Les types qu'un avant-poste du fichier ne peut pas désigner. */
+const NOT_AN_OUTPOST = ["star", "planet", "moon", "shop"];
+
 async function runOnline(data: ExportFile, options: Options): Promise<number> {
   const { default: db } = await import("@/lib/db");
   const places = await import("@/lib/places");
   const { uploadPlanPreview } = await import("@/lib/plan-preview");
+  const { MAX_PLACE_PLANS } = await import("@/types/places");
   const collection = db.db().collection<Place>("gameLocations");
 
   const report: Report = {
@@ -337,15 +385,36 @@ async function runOnline(data: ExportFile, options: Options): Promise<number> {
     failed: 0,
     warnings: [],
   };
+  // Ce que --match-existing ajoute au rapport.
+  const attached: string[] = [];
+  const createdNames: string[] = [];
+  let linkedAgain = 0;
+  let skippedUnnamed = 0;
+  let unlinked = 0;
 
   try {
-    const body = await places.getPlaceBySlug(data.body);
-    if (!body)
-      throw new Error(
-        `Le corps « ${data.body} » n'existe pas dans le catalogue`,
-      );
-
     const byId = new Map(data.places.map((place) => [place.id, place]));
+
+    // Le corps de chaque lieu : celui qu'il porte, celui de son parent, ou
+    // celui du fichier.
+    const bodyOf = new Map<string, string>();
+    for (const place of data.places) {
+      bodyOf.set(
+        place.id,
+        place.parent ? bodyOf.get(place.parent)! : (place.body ?? data.body),
+      );
+    }
+    const bodies = new Map<string, Place>();
+    for (const slug of new Set([data.body, ...bodyOf.values()])) {
+      const body = await places.getPlaceBySlug(slug);
+      if (!body)
+        throw new Error(`Le corps « ${slug} » n'existe pas dans le catalogue`);
+      if (slug !== data.body && !body.ancestorSlugs?.includes(data.body)) {
+        throw new Error(`« ${slug} » n'est pas sous « ${data.body} »`);
+      }
+      bodies.set(slug, body);
+    }
+
     const slugById = new Map<string, string>();
 
     // Les lieux déjà importés de ce fichier, pour les retrouver sans requête
@@ -358,18 +427,105 @@ async function runOnline(data: ExportFile, options: Options): Promise<number> {
       previous.map((place) => [place.source!.id, place]),
     );
 
+    // Les lieux existants auxquels un import précédent a rattaché ses plans.
+    const linked = await collection
+      .find({ "gameFiles.id": { $exists: true }, ancestorSlugs: data.body })
+      .project<Place>({ _id: 0 })
+      .toArray();
+    const linkedById = new Map(
+      linked.map((place) => [place.gameFiles!.id, place]),
+    );
+
+    // Les lieux du catalogue qu'un avant-poste du fichier peut désigner, par
+    // corps puis par nom.
+    const candidates = new Map<string, Map<string, Place[]>>();
+    if (options.matchExisting) {
+      const found = await collection
+        .find({
+          bodySlug: { $in: [...bodies.keys()] },
+          privacy: { $exists: false },
+          "source.name": { $ne: "game-files" },
+          type: { $nin: NOT_AN_OUTPOST as Place["type"][] },
+        })
+        .project<Place>({ _id: 0 })
+        .toArray();
+      for (const place of found) {
+        const byName = candidates.get(place.bodySlug!) ?? new Map();
+        const key = nameKey(place.name);
+        byName.set(key, [...(byName.get(key) ?? []), place]);
+        candidates.set(place.bodySlug!, byName);
+      }
+    }
+    // Un lieu du catalogue ne reçoit les plans que d'un seul avant-poste.
+    const claimed = new Set(linked.map((place) => place.slug));
+
+    /** Le lieu du catalogue que désigne `place`, ou pourquoi il n'y en a pas. */
+    function match(place: ExportPlace): Place | string | null {
+      const byName = candidates.get(bodyOf.get(place.id)!);
+      if (!byName) return null;
+      const hits = new Map<string, Place>();
+      for (const name of [place.name, ...(place.aliases ?? [])]) {
+        for (const hit of byName.get(nameKey(name)) ?? []) {
+          hits.set(hit.slug, hit);
+        }
+      }
+      if (hits.size === 0) return null;
+      if (hits.size > 1) {
+        return `plusieurs lieux portent ce nom (${[...hits.keys()].join(", ")})`;
+      }
+      const [hit] = hits.values();
+      if (claimed.has(hit.slug)) {
+        return `${hit.slug} a déjà reçu les plans d'un autre avant-poste`;
+      }
+      return hit;
+    }
+
     for (const place of data.places) {
       const wanted =
         !options.filter || place.name.toLowerCase().includes(options.filter);
       const existing = previousById.get(place.id);
+      const link = existing ? undefined : linkedById.get(place.id);
+      const bodySlug = bodyOf.get(place.id)!;
+      const body = bodies.get(bodySlug)!;
       if (!wanted) {
         // Hors filtre : on ne le touche pas, mais ses enfants doivent savoir
         // où se ranger.
-        if (existing) slugById.set(place.id, existing.slug);
+        const known = existing ?? link;
+        if (known) slugById.set(place.id, known.slug);
         continue;
       }
 
-      const parentSlug = place.parent ? slugById.get(place.parent) : data.body;
+      let target = link;
+      if (!existing && !target && options.matchExisting) {
+        const found = match(place);
+        if (typeof found === "string") {
+          // Un homonyme existe : créer une fiche ferait un doublon de plus.
+          report.warnings.push(`${place.name} : pas rattaché, ${found}`);
+          continue;
+        }
+        if (found) target = found;
+      }
+
+      if (target) {
+        claimed.add(target.slug);
+        slugById.set(place.id, target.slug);
+        if (link) linkedAgain += 1;
+        else attached.push(`${place.name} → ${target.slug}`);
+        try {
+          await attach(place, target, bodySlug);
+        } catch (error) {
+          report.failed += 1;
+          console.error(`✗ ${place.name} : ${(error as Error).message}`);
+        }
+        continue;
+      }
+
+      if (options.matchExisting && place.named === false && !existing) {
+        skippedUnnamed += 1;
+        continue;
+      }
+
+      const parentSlug = place.parent ? slugById.get(place.parent) : bodySlug;
       if (!parentSlug) {
         report.failed += 1;
         console.error(`✗ ${place.name} : parent ${place.parent} introuvable`);
@@ -382,8 +538,10 @@ async function runOnline(data: ExportFile, options: Options): Promise<number> {
       if (keepPosition) report.positionsKept += 1;
       const position =
         place.position && !keepPosition
-          ? { body: data.body, ...place.position }
+          ? { body: bodySlug, ...place.position }
           : undefined;
+
+      if (!existing && options.matchExisting) createdNames.push(place.name);
 
       if (options.dryRun) {
         if (existing) report.updated += 1;
@@ -439,19 +597,28 @@ async function runOnline(data: ExportFile, options: Options): Promise<number> {
       }
     }
 
-    async function writePlans(place: ExportPlace, saved: Place) {
-      const current = saved.plans ?? [];
-      const untouched =
-        current.filter(isOwned).length === 0 ||
-        plansHash(current) === saved.source?.plansHash;
-      if (!untouched) {
-        report.plansKept += 1;
-        return;
-      }
-
-      const next: StoredPlacePlan[] = [];
+    /** Les plans du fichier, normalisés et avec leur aperçu. */
+    async function buildPlans(
+      place: ExportPlace,
+      slug: string,
+      name: string,
+      idPrefix = "",
+    ): Promise<PlacePlan[]> {
+      const out: PlacePlan[] = [];
       for (const raw of place.plans ?? []) {
-        const plan = places.normalizePlacePlan(raw, saved.slug);
+        // Sur un lieu qui a déjà ses plans, les nôtres portent une marque
+        // pour ne jamais prendre l'identifiant d'un plan dessiné à la main.
+        const rawId = String(
+          (raw as { id?: unknown } | null)?.id ?? out.length,
+        );
+        const prefixed =
+          idPrefix &&
+          raw &&
+          typeof raw === "object" &&
+          !rawId.startsWith(idPrefix)
+            ? { ...(raw as object), id: `${idPrefix}${rawId}` }
+            : raw;
+        const plan = places.normalizePlacePlan(prefixed, slug);
         if (!plan || plan.kind !== "drawn") {
           report.warnings.push(`${place.name} : un plan illisible, ignoré`);
           continue;
@@ -463,11 +630,7 @@ async function runOnline(data: ExportFile, options: Options): Promise<number> {
           );
         if (options.uploadPreviews) {
           try {
-            const preview = await uploadPlanPreview(
-              plan,
-              saved.slug,
-              saved.name,
-            );
+            const preview = await uploadPlanPreview(plan, slug, name);
             if (preview) plan.preview = preview;
           } catch (error) {
             // Comme dans l'éditeur : un rendu raté coûte l'aperçu, pas le relevé.
@@ -476,8 +639,26 @@ async function runOnline(data: ExportFile, options: Options): Promise<number> {
             );
           }
         }
-        next.push(plan);
+        out.push(plan);
       }
+      return out;
+    }
+
+    async function writePlans(place: ExportPlace, saved: Place) {
+      const current = saved.plans ?? [];
+      const untouched =
+        current.filter(isOwned).length === 0 ||
+        plansHash(current) === saved.source?.plansHash;
+      if (!untouched) {
+        report.plansKept += 1;
+        return;
+      }
+
+      const next: StoredPlacePlan[] = await buildPlans(
+        place,
+        saved.slug,
+        saved.name,
+      );
       // Les emprunts qu'on aurait posés à la main restent.
       next.push(...current.filter((plan) => !isOwned(plan)));
 
@@ -488,6 +669,82 @@ async function runOnline(data: ExportFile, options: Options): Promise<number> {
         { $set: { "source.plansHash": plansHash(updated.plans ?? []) } },
       );
       report.plansWritten += next.filter(isOwned).length;
+    }
+
+    /** Les plans d'un lieu qui viennent de l'import, d'après son lien. */
+    function oursIn(target: Place): PlacePlan[] {
+      const ids = new Set(target.gameFiles?.planIds ?? []);
+      return (target.plans ?? []).filter(
+        (plan): plan is PlacePlan => isOwned(plan) && ids.has(plan.id),
+      );
+    }
+
+    /** Nos plans, et notre position faute de mieux, sur un lieu existant. */
+    async function attach(place: ExportPlace, target: Place, bodySlug: string) {
+      const setPosition =
+        place.position &&
+        (!target.position || target.position.source === "game-files");
+      if (target.position && !setPosition) report.positionsKept += 1;
+
+      const ours = oursIn(target);
+      const untouched =
+        ours.length === 0 || plansHash(ours) === target.gameFiles?.plansHash;
+
+      if (options.dryRun) {
+        if (untouched) report.plansWritten += place.plans?.length ?? 0;
+        else report.plansKept += 1;
+        return;
+      }
+
+      if (setPosition) {
+        await collection.updateOne(
+          { slug: target.slug },
+          {
+            $set: {
+              position: {
+                body: bodySlug,
+                ...place.position!,
+                source: "game-files",
+              },
+            },
+          },
+        );
+      }
+      if (!untouched) {
+        report.plansKept += 1;
+        return;
+      }
+
+      const others = (target.plans ?? []).filter(
+        (plan) => !ours.includes(plan as PlacePlan),
+      );
+      let fresh = await buildPlans(place, target.slug, target.name, "gf-");
+      const room = Math.max(0, MAX_PLACE_PLANS - others.length);
+      if (fresh.length > room) {
+        report.warnings.push(
+          `${place.name} : ${fresh.length - room} plan(s) sans place (${others.length} plan(s) déjà sur ${target.slug})`,
+        );
+        fresh = fresh.slice(0, room);
+      }
+      const updated = await places.savePlacePlans(target.slug, [
+        ...others,
+        ...fresh,
+      ]);
+      const freshIds = new Set(fresh.map((plan) => plan.id));
+      const saved = (updated.plans ?? []).filter(
+        (plan): plan is PlacePlan => isOwned(plan) && freshIds.has(plan.id),
+      );
+      const gameFiles: GameFilesLink = {
+        id: place.id,
+        build: data.build,
+        planIds: saved.map((plan) => plan.id),
+        plansHash: plansHash(saved),
+      };
+      await collection.updateOne(
+        { slug: target.slug },
+        { $set: { gameFiles } },
+      );
+      report.plansWritten += saved.length;
     }
 
     // Ce que le jeu n'a plus. Seulement sur un import complet : avec un
@@ -529,11 +786,56 @@ async function runOnline(data: ExportFile, options: Options): Promise<number> {
           );
         }
       }
+
+      // Un lieu rattaché que le fichier n'a plus garde sa fiche ; il perd nos
+      // plans s'ils sont intacts, et le lien.
+      for (const target of linked) {
+        if (byId.has(target.gameFiles!.id)) continue;
+        unlinked += 1;
+        if (options.dryRun) continue;
+        try {
+          const ours = oursIn(target);
+          if (ours.length && plansHash(ours) === target.gameFiles!.plansHash) {
+            await places.savePlacePlans(
+              target.slug,
+              (target.plans ?? []).filter(
+                (plan) => !ours.includes(plan as PlacePlan),
+              ),
+            );
+          }
+          await collection.updateOne(
+            { slug: target.slug },
+            {
+              $unset: {
+                gameFiles: "",
+                // Notre position partirait avec le lieu du jeu ; un relevé reste.
+                ...(target.position?.source === "game-files"
+                  ? { position: "" }
+                  : {}),
+              },
+            },
+          );
+        } catch (error) {
+          report.failed += 1;
+          console.error(
+            `✗ détachement de ${target.name} : ${(error as Error).message}`,
+          );
+        }
+      }
     }
 
     for (const warning of report.warnings) console.warn(`! ${warning}`);
+    if (options.matchExisting) {
+      console.log(`\nRattachés à un lieu existant (${attached.length}) :`);
+      for (const line of attached) console.log(`  ${line}`);
+      console.log(`Nouvelles fiches (${createdNames.length}) :`);
+      for (const name of createdNames) console.log(`  ${name}`);
+      console.log(
+        `Déjà rattachés : ${linkedAgain}. Sans nom officiel ni correspondance, pas créés : ${skippedUnnamed}. Détachés : ${unlinked}.`,
+      );
+    }
     console.log(
-      `\n${options.dryRun ? "Essai à blanc, rien écrit. " : ""}${report.created} créé(s), ${report.updated} mis à jour, ${report.deleted} supprimé(s), ${report.failed} en erreur.`,
+      `\n${options.dryRun ? "Essai à blanc, rien écrit. " : ""}${report.created} créé(s), ${report.updated + attached.length + linkedAgain} mis à jour, ${report.deleted} supprimé(s), ${report.failed} en erreur.`,
     );
     console.log(
       `Plans : ${report.plansWritten} écrit(s), ${report.plansKept} lieu(x) aux plans retouchés à la main gardés. Positions de joueurs gardées : ${report.positionsKept}.`,
@@ -542,7 +844,7 @@ async function runOnline(data: ExportFile, options: Options): Promise<number> {
     if (!options.dryRun) {
       const changed = await places.recomputeAllPlaces();
       console.log(`Champs dérivés recalculés : ${changed} lieu(x) mis à jour.`);
-      if (report.deleted > 0 || report.updated > 0) {
+      if (report.deleted > 0 || report.updated > 0 || attached.length > 0) {
         console.log(
           "Les anciens aperçus restent dans le blob storage : npm run clean:blobs -- --apply",
         );

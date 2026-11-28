@@ -185,3 +185,22 @@ npm run clean:blobs -- --apply                                                  
   `source.plansHash`) ; un plan modifié à la main est gardé.
 - **Un lieu importé que le jeu n'a plus est supprimé**, au besoin avec un plan
   retouché. Les lieux créés à la main qu'il contenait remontent à son parent.
+
+Pour Stanton et Pyro, dont les avant-postes sont déjà au catalogue (missions,
+saisie à la main), l'import se lance avec `--match-existing`, sur un fichier
+dont le `body` est le système et où chaque avant-poste porte son corps :
+
+```bash
+npm run import:outposts -- stanton-outposts.nexus.json --match-existing --dry-run
+```
+
+- Un avant-poste dont le nom (ou un alias) désigne **un seul** lieu du même
+  corps y est rattaché : la fiche garde son nom, son parent, sa description et
+  sa provenance, reçoit nos plans à côté des siens (identifiants en `gf-`) et
+  notre position si elle n'en a pas. Le lien est noté dans `gameFiles`.
+- Un nom porté par plusieurs lieux n'est ni rattaché ni créé : l'essai à blanc
+  le signale, à régler à la main (fusion, renommage ou alias dans l'export).
+- Un avant-poste que le jeu ne nomme pas (`named: false`) et que rien ne
+  désigne n'est pas créé.
+- Un lieu rattaché que le fichier n'a plus garde sa fiche et perd nos plans
+  intacts, notre position et le lien.
