@@ -823,7 +823,15 @@ async function ensureTimeline(database: Db) {
     );
 }
 
+/** Les compteurs de la limite de débit de better-auth : un par clé. */
+async function ensureRateLimits(database: Db) {
+  await database
+    .collection("rateLimits")
+    .createIndex({ key: 1 }, { name: "rateLimits_key" });
+}
+
 const STEPS: [string, (database: Db) => Promise<void>][] = [
+  ["rateLimits", ensureRateLimits],
   ["squads", ensureSquads],
   ["raids", ensureRaids],
   ["notes", ensureNotes],

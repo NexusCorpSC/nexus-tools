@@ -139,6 +139,18 @@ export const auth = betterAuth({
   // Le `/token` de `jwt()` rendrait un JWT pour la session du navigateur :
   // rien ne s'en sert, et les jetons d'accès passent par `/oauth2/token`.
   disabledPaths: ["/token"],
+  // La limite de débit de better-auth compte en mémoire par défaut : chaque
+  // instance de fonction a alors son propre compteur, et la limite ne tient
+  // plus dès que le trafic se répartit. En base, elle vaut pour tout le site.
+  // Les règles propres aux codes par e-mail (3 par minute) viennent du plugin.
+  rateLimit: {
+    storage: "database",
+    customRules: {
+      // L'inscription d'un client OAuth est ouverte sans authentification.
+      "/oauth2/register": { window: 60, max: 10 },
+      "/desktop/exchange": { window: 60, max: 10 },
+    },
+  },
   hooks: {
     before: createAuthMiddleware(async (ctx) => {
       if (ctx.path !== "/oauth2/register") return;

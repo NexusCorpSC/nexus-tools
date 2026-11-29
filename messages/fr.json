@@ -5433,5 +5433,13 @@
       "target": "la cible",
       "exit": "où couper"
     }
+  },
+  "DesktopConnect": {
+    "title": "Connecter Nexus App",
+    "body": "Nexus App demande à se connecter à votre compte {name}.",
+    "warning": "Ne continuez que si vous venez de lancer la connexion depuis l'application.",
+    "confirm": "Connecter l'application",
+    "invalidTitle": "Lien invalide",
+    "invalidBody": "Relancez la connexion depuis l'application Nexus App."
   }
 }

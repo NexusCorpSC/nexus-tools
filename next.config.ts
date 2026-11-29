@@ -1,7 +1,33 @@
 import type { NextConfig } from "next";
 import createNextIntlPlugin from "next-intl/plugin";
 
+/**
+ * En-têtes de sécurité, sur toutes les réponses. Les pages du site ne sont
+ * jamais affichées dans le cadre d'un autre site (les vues MCP Apps sont des
+ * ressources servies par `/mcp`, pas des pages) : `frame-ancestors 'none'`
+ * ferme la porte au détournement de clic. Le micro reste permis au site
+ * lui-même, pour la voix de Nexus Chat.
+ */
+const SECURITY_HEADERS = [
+  { key: "X-Content-Type-Options", value: "nosniff" },
+  { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+  { key: "X-Frame-Options", value: "DENY" },
+  {
+    key: "Content-Security-Policy",
+    value: "frame-ancestors 'none'; base-uri 'self'; object-src 'none'",
+  },
+  {
+    key: "Permissions-Policy",
+    value:
+      "camera=(), geolocation=(), payment=(), usb=(), microphone=(self), browsing-topics=()",
+  },
+];
+
 const nextConfig: NextConfig = {
+  poweredByHeader: false,
+  async headers() {
+    return [{ source: "/:path*", headers: SECURITY_HEADERS }];
+  },
   // Le rastériseur des aperçus de plans côté serveur (`lib/plan-preview.ts`)
   // est un module natif : il se charge tel quel, sans passer par le bundler.
   serverExternalPackages: ["@resvg/resvg-js"],
@@ -25,12 +51,6 @@ const nextConfig: NextConfig = {
       {
         protocol: "https",
         hostname: "gwgsmex5adyadzri.public.blob.vercel-storage.com",
-        search: "",
-        port: "",
-      },
-      {
-        protocol: "https",
-        hostname: "picsum.photos",
         search: "",
         port: "",
       },
