@@ -1,5 +1,6 @@
 "use server";
 
+import { assertText } from "@/lib/action-args";
 import { auth } from "@/lib/auth";
 import { headers } from "next/headers";
 import { placeOrder } from "@/lib/shop-orders";
@@ -22,8 +23,9 @@ export async function placeOrderAction(
   formData: FormData,
 ): Promise<{ error?: string }> {
   const session = await getAuthSession();
+  assertText(shopId, 200);
 
-  const message = (formData.get("message") as string | null)?.trim() ?? "";
+  const message = String(formData.get("message") ?? "").trim();
   if (!message) {
     return { error: "MESSAGE_REQUIRED" };
   }

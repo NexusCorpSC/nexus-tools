@@ -49,6 +49,7 @@ export async function generateMetadata({
   return {
     title: blueprint.name,
     description,
+    alternates: { canonical: `/crafting/blueprints/${blueprint.slug}` },
     openGraph: {
       title: `${blueprint.name} — Blueprints Nexus Tools`,
       description,

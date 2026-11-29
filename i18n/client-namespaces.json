@@ -1,0 +1,170 @@
+{
+  "shell": [
+    "Chat",
+    "Footer",
+    "HomePage",
+    "Invitations",
+    "LocaleSwitcher",
+    "Notes",
+    "Places",
+    "Requests",
+    "Timeline",
+    "TopBar"
+  ],
+  "sections": {
+    "(auth)": [
+      "ConnectedApps",
+      "PlannedSession",
+      "Profile"
+    ],
+    "(moderation)": [
+      "Contributions",
+      "OrgEvents",
+      "Places",
+      "Reports"
+    ],
+    "admin": [
+      "Chat",
+      "Contributions",
+      "Items",
+      "Places",
+      "Reports"
+    ],
+    "chat": [
+      "Chat"
+    ],
+    "contributions": [
+      "Contributions",
+      "OrgEvents",
+      "Places"
+    ],
+    "crafting": [
+      "Contributions",
+      "Crafting",
+      "OrgEvents"
+    ],
+    "demandes": [
+      "Inventory",
+      "Items",
+      "Parcels",
+      "Reports",
+      "Requests"
+    ],
+    "e": [
+      "OrgEvents",
+      "Share"
+    ],
+    "events": [
+      "OrgEvents",
+      "Places",
+      "Share"
+    ],
+    "industry": [
+      "AaronHalo",
+      "Cargo",
+      "Industry",
+      "Inventory",
+      "Items",
+      "Parcels",
+      "Radar",
+      "Refining"
+    ],
+    "inventory": [
+      "Inventory",
+      "Items",
+      "Parcels"
+    ],
+    "items": [
+      "Contributions",
+      "Items",
+      "OrgEvents",
+      "Places",
+      "Reports"
+    ],
+    "lieux": [
+      "Contributions",
+      "Markers",
+      "OrgEvents",
+      "Places",
+      "PlanetMap",
+      "PrivatePlaces",
+      "Reports",
+      "Share"
+    ],
+    "lore": [
+      "Reports"
+    ],
+    "marqueurs": [
+      "Markers",
+      "Places",
+      "Share"
+    ],
+    "missions": [
+      "Contributions",
+      "Missions",
+      "Places"
+    ],
+    "notes": [
+      "Notes"
+    ],
+    "orgs": [
+      "Contributions",
+      "Inventory",
+      "Items",
+      "NewOrganization",
+      "OrgEvents",
+      "Organizations",
+      "Parcels",
+      "Places",
+      "PlannedSession",
+      "Reports",
+      "Share"
+    ],
+    "reps": [
+      "Reputations"
+    ],
+    "saut-quantique": [
+      "QuantumRoute"
+    ],
+    "shopping": [
+      "Cart",
+      "Inventory",
+      "Items",
+      "Orders",
+      "Parcels",
+      "PlannedSession",
+      "Profile",
+      "Reports",
+      "Shopping",
+      "ShoppingItem",
+      "ShoppingNewItem"
+    ],
+    "shops": [
+      "Inventory",
+      "Items",
+      "Orders",
+      "Parcels",
+      "Reports",
+      "ShopBo",
+      "ShopCreate",
+      "ShopManagement",
+      "ShopOrders",
+      "ShoppingNewItem"
+    ],
+    "squads": [
+      "Places",
+      "Plans",
+      "Squads"
+    ],
+    "starmap": [
+      "Markers",
+      "Places",
+      "StarMap"
+    ],
+    "timeline": [
+      "Contributions",
+      "Places",
+      "Timeline"
+    ]
+  }
+}

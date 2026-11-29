@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getTranslations } from "next-intl/server";
-import { getStarSystem } from "@/lib/lore";
+import { getStarSystemCached } from "@/lib/lore-cache";
 import { SectionTitle } from "@/app/items/[slug]/sections";
 import {
   ArticleCard,
@@ -16,12 +16,13 @@ type Props = { params: Promise<{ code: string }> };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { code } = await params;
-  const system = await getStarSystem(decodeURIComponent(code));
+  const system = await getStarSystemCached(decodeURIComponent(code));
   if (!system) return { title: "Lore" };
   const description = system.description?.slice(0, 160);
   return {
     title: `${system.name} — Lore`,
     description,
+    alternates: { canonical: systemPath(system.code) },
     openGraph: {
       title: `${system.name} — Nexus Tools`,
       description,
@@ -33,7 +34,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function StarSystemPage({ params }: Props) {
   const t = await getTranslations("Lore");
   const { code } = await params;
-  const system = await getStarSystem(decodeURIComponent(code));
+  const system = await getStarSystemCached(decodeURIComponent(code));
   if (!system) notFound();
 
   const status =

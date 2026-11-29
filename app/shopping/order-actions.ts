@@ -1,5 +1,11 @@
 "use server";
 
+import {
+  assertNumber,
+  assertOptionalText,
+  assertRecord,
+  assertText,
+} from "@/lib/action-args";
 import { ObjectId } from "bson";
 import { headers } from "next/headers";
 import { revalidatePath } from "next/cache";
@@ -65,9 +71,19 @@ export async function placeDirectOrderAction(input: {
   note?: string;
 }): Promise<{ error?: DirectOrderError | "PICKUP_REQUIRED" }> {
   const session = await requireSession();
+  assertRecord(input);
+  assertText(input.listingId, 200);
+  assertNumber(input.quantity);
+  assertOptionalText(input.proposedPickup, 2000);
+  assertOptionalText(input.note, 10_000);
   const result = await orderListingNow(
     { id: new ObjectId(session.user.id), name: displayName(session.user) },
-    input,
+    {
+      listingId: input.listingId,
+      quantity: input.quantity,
+      proposedPickup: input.proposedPickup ?? undefined,
+      note: input.note ?? undefined,
+    },
   );
   if (result.error || !result.orderId) return { error: result.error };
 
@@ -83,6 +99,8 @@ export async function postOrderMessageAction(
   body: string,
 ): Promise<{ error?: "NOT_ALLOWED" | "MESSAGE_REQUIRED" }> {
   const session = await requireSession();
+  assertText(orderId, 200);
+  assertText(body, 50_000);
   const text = body.trim().slice(0, MAX_MESSAGE);
   if (!text) return { error: "MESSAGE_REQUIRED" };
 
@@ -104,6 +122,11 @@ export async function orderTransitionAction(
   payload: { message?: string; quote?: number } = {},
 ): Promise<{ error?: TransitionError }> {
   const session = await requireSession();
+  assertText(orderId, 200);
+  assertText(action, 50);
+  assertRecord(payload);
+  assertOptionalText(payload.message, 50_000);
+  if (payload.quote !== undefined) assertNumber(payload.quote);
   const order = await getOrderById(orderId);
   if (!order) return { error: "NOT_ALLOWED" };
   const role = await roleOn(order, session.user.id, as);

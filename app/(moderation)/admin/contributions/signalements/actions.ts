@@ -1,5 +1,6 @@
 "use server";
 
+import { assertText } from "@/lib/action-args";
 import { headers } from "next/headers";
 import { revalidatePath } from "next/cache";
 import { ObjectId } from "mongodb";
@@ -18,14 +19,14 @@ import { ITEMS_EDIT_PERMISSION } from "@/types/items";
 import type { ReportErrorCode } from "@/types/reports";
 
 export type ResolveActionResult =
-  | { ok: true }
-  | { ok: false; error: ReportErrorCode; detail?: string };
+  { ok: true } | { ok: false; error: ReportErrorCode; detail?: string };
 
 /** Tranche un dossier. Les pages de la cible sont relues : un masquage tombe. */
 export async function resolveReportAction(
   id: string,
   input: unknown,
 ): Promise<ResolveActionResult> {
+  assertText(id, 200);
   const session = await auth.api.getSession({ headers: await headers() });
   if (
     !session?.user ||

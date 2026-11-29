@@ -375,7 +375,10 @@
         "pistol": "Pistol",
         "rifle": "Rifle",
         "smg": "SMG",
-        "sniper": "Sniper"
+        "sniper": "Sniper",
+        "missionitems": "Mission items",
+        "miningmodule": "Mining module",
+        "orepod": "Ore pod"
       },
       "home": "Home",
       "title": "Blueprints",
@@ -5434,5 +5437,13 @@
       "target": "the target",
       "exit": "where to cut"
     }
+  },
+  "DesktopConnect": {
+    "title": "Connect Nexus App",
+    "body": "Nexus App is asking to sign in to your account {name}.",
+    "warning": "Only continue if you just started the sign-in from the app.",
+    "confirm": "Connect the app",
+    "invalidTitle": "Invalid link",
+    "invalidBody": "Start the sign-in again from the Nexus App application."
   }
 }

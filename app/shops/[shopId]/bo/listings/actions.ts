@@ -4,6 +4,11 @@ import { ObjectId } from "bson";
 import { headers } from "next/headers";
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
+import {
+  assertOptionalText,
+  assertRecord,
+  assertText,
+} from "@/lib/action-args";
 import db from "@/lib/db";
 import { auth } from "@/lib/auth";
 import {
@@ -29,7 +34,8 @@ function listings() {
 }
 
 /** L'annonce, si celui qui agit vend pour son magasin. */
-async function requireListingSeller(itemId: string) {
+async function requireListingSeller(itemId: unknown) {
+  assertText(itemId, 200);
   const session = await auth.api.getSession({ headers: await headers() });
   if (!session?.user?.id) throw new Error("NOT_AUTHENTICATED");
   const listing = await listings().findOne({ id: itemId });
@@ -67,6 +73,10 @@ export async function updateListingAction(
   },
 ): Promise<{ error?: ListingUpdateError }> {
   const { listing, userId } = await requireListingSeller(itemId);
+  assertRecord(input);
+  assertText(input.name, 5000);
+  assertText(input.description, 50_000);
+  assertOptionalText(input.locationId);
 
   const name = input.name.trim().slice(0, MAX_NAME);
   if (!name) return { error: "NAME_REQUIRED" };
@@ -94,7 +104,7 @@ export async function updateListingAction(
   }
 
   await listings().updateOne(
-    { id: itemId },
+    { id: listing.id },
     { $set: set, ...(Object.keys(unset).length > 0 && { $unset: unset }) },
   );
   revalidateListing(listing);
@@ -108,8 +118,8 @@ export async function setListingHiddenAction(
 ): Promise<void> {
   const { listing } = await requireListingSeller(itemId);
   await listings().updateOne(
-    { id: itemId },
-    hidden ? { $set: { hidden: true } } : { $unset: { hidden: "" } },
+    { id: listing.id },
+    hidden === true ? { $set: { hidden: true } } : { $unset: { hidden: "" } },
   );
   revalidateListing(listing);
 }
@@ -122,8 +132,8 @@ export async function deleteListingAction(
   itemId: string,
 ): Promise<{ error?: "OPEN_ORDERS" }> {
   const { listing } = await requireListingSeller(itemId);
-  if (await isListingInOpenOrder(itemId)) return { error: "OPEN_ORDERS" };
-  await listings().deleteOne({ id: itemId });
+  if (await isListingInOpenOrder(listing.id)) return { error: "OPEN_ORDERS" };
+  await listings().deleteOne({ id: listing.id });
   revalidateListing(listing);
   redirect(`/shops/${listing.shopId}/bo/listings`);
 }
@@ -134,6 +144,7 @@ export async function searchLotsAction(
   query: string,
 ): Promise<LotSummary[]> {
   const { userId } = await requireListingSeller(itemId);
+  assertText(query);
   return searchOwnLots(userId, query.slice(0, 100));
 }
 
@@ -142,6 +153,7 @@ export async function linkLotAction(
   lotId: string,
 ): Promise<{ error?: StockError }> {
   const { listing, userId, byName } = await requireListingSeller(itemId);
+  assertText(lotId, 200);
   const result = await linkLot(listing, lotId, { userId, byName });
   if (!result.error) revalidateListing(listing);
   return result;

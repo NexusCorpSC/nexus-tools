@@ -1,5 +1,6 @@
 "use server";
 
+import { assertTexts } from "@/lib/action-args";
 import { getFaction } from "@/lib/reputations";
 import db from "@/lib/db";
 import { ObjectId } from "bson";
@@ -12,6 +13,7 @@ export async function setPlayerReputation(
   careerName: string,
   levelName: string,
 ) {
+  assertTexts(factionName, careerName, levelName);
   const session = await auth.api.getSession({
     headers: await headers(),
   });
@@ -59,6 +61,7 @@ export async function setPlayerReputationStandingAction(
   factionName: string,
   standing: string,
 ) {
+  assertTexts(factionName, standing);
   const session = await auth.api.getSession({
     headers: await headers(),
   });

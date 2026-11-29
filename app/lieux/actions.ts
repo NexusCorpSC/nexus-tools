@@ -1,5 +1,6 @@
 "use server";
 
+import { assertText, assertTextList, assertTexts } from "@/lib/action-args";
 import { revalidatePath } from "next/cache";
 import { requirePermission } from "@/lib/permissions";
 import {
@@ -16,8 +17,7 @@ import {
 import { PLACES_EDIT_PERMISSION } from "@/types/places";
 
 export type PlaceActionResult =
-  | { ok: true; slug: string }
-  | { ok: false; error: string };
+  { ok: true; slug: string } | { ok: false; error: string };
 
 function revalidatePlace(slug?: string) {
   revalidatePath("/lieux");
@@ -53,6 +53,7 @@ export async function updatePlaceAction(
   currentSlug: string,
   input: PlaceInput,
 ): Promise<PlaceActionResult> {
+  assertText(currentSlug);
   await requirePermission(PLACES_EDIT_PERMISSION);
 
   try {
@@ -71,6 +72,7 @@ export async function updatePlaceAction(
 export async function deletePlaceAction(
   slug: string,
 ): Promise<PlaceActionResult> {
+  assertText(slug);
   await requirePermission(PLACES_EDIT_PERMISSION);
 
   try {
@@ -94,6 +96,7 @@ export async function savePlacePlansAction(
   slug: string,
   plans: unknown,
 ): Promise<PlaceActionResult> {
+  assertText(slug);
   await requirePermission(PLACES_EDIT_PERMISSION);
 
   try {
@@ -118,6 +121,8 @@ export async function sharePlanAction(
   sourcePlanId: string,
   targetSlugs: string[],
 ): Promise<({ ok: true } & SharePlanReport) | { ok: false; error: string }> {
+  assertTexts(sourceSlug, sourcePlanId);
+  assertTextList(targetSlugs);
   await requirePermission(PLACES_EDIT_PERMISSION);
 
   try {
@@ -142,6 +147,7 @@ export async function removeBorrowedPlanAction(
   slug: string,
   planId: string,
 ): Promise<PlaceActionResult> {
+  assertTexts(slug, planId);
   await requirePermission(PLACES_EDIT_PERMISSION);
 
   try {
@@ -162,6 +168,8 @@ export async function setPlacesImageAction(
   slugs: string[],
   imageUrl: string,
 ): Promise<{ ok: true; updated: string[] } | { ok: false; error: string }> {
+  assertTextList(slugs);
+  assertText(imageUrl, 2000);
   await requirePermission(PLACES_EDIT_PERMISSION);
 
   try {

@@ -1,5 +1,6 @@
 "use server";
 
+import { assertText } from "@/lib/action-args";
 import { headers } from "next/headers";
 import { revalidatePath } from "next/cache";
 import { ObjectId } from "mongodb";
@@ -14,8 +15,7 @@ import { CONTRIBUTIONS_REVIEW_PERMISSION } from "@/types/contributions";
 import type { ContributorErrorCode } from "@/types/gamification";
 
 export type ContributorActionResult =
-  | { ok: true }
-  | { ok: false; error: ContributorErrorCode };
+  { ok: true } | { ok: false; error: ContributorErrorCode };
 
 /**
  * Règle un contributeur depuis sa fiche : niveau et points pour un admin,
@@ -25,6 +25,7 @@ export async function updateContributorAction(
   id: string,
   input: unknown,
 ): Promise<ContributorActionResult> {
+  assertText(id, 200);
   const session = await auth.api.getSession({ headers: await headers() });
   if (
     !session?.user ||

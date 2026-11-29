@@ -1,5 +1,6 @@
 "use server";
 
+import { ActionArgumentError, assertNumber, assertRecord, assertText, assertTexts } from "@/lib/action-args";
 import {
   addBlueprintToUser,
   removeBlueprintFromUser,
@@ -41,6 +42,7 @@ export type InventoryComponentMatch = {
 };
 
 export async function addBlueprintAction(blueprintId: string, slug: string) {
+  assertTexts(blueprintId, slug);
   const session = await auth.api.getSession({
     headers: await headers(),
   });
@@ -52,6 +54,7 @@ export async function addBlueprintAction(blueprintId: string, slug: string) {
 }
 
 export async function removeBlueprintAction(blueprintId: string, slug: string) {
+  assertTexts(blueprintId, slug);
   const session = await auth.api.getSession({
     headers: await headers(),
   });
@@ -64,6 +67,7 @@ export async function removeBlueprintAction(blueprintId: string, slug: string) {
 
 export async function deleteBlueprintAction(blueprintId: string) {
   await requireAdmin();
+  assertText(blueprintId, 200);
   await deleteBlueprint(blueprintId);
   revalidatePath("/crafting/blueprints");
   redirect("/crafting/blueprints");
@@ -89,6 +93,7 @@ export async function updateBlueprintAction(
   },
 ) {
   await requireAdmin();
+  assertTexts(blueprintId, oldSlug);
   await updateBlueprint(blueprintId, data);
   revalidatePath(`/crafting/blueprints/${oldSlug}`);
   revalidatePath(`/crafting/blueprints/${data.slug}`);
@@ -240,6 +245,21 @@ export async function craftFromInventory(
 ): Promise<{ ok: boolean; error?: string }> {
   const session = await auth.api.getSession({ headers: await headers() });
   if (!session?.user) return { ok: false, error: "Unauthorized" };
+
+  if (!Array.isArray(entries) || entries.length > 1000) {
+    throw new ActionArgumentError();
+  }
+  for (const entry of entries) {
+    assertRecord(entry);
+    assertText(entry.itemId, 100);
+    assertNumber(entry.quantity);
+  }
+  if (output !== undefined && output !== null) {
+    assertRecord(output);
+    assertText(output.locationId, 200);
+    assertText(output.name, 500);
+    if (output.quantity !== undefined) assertNumber(output.quantity);
+  }
 
   const userId = session.user.id;
   const collection = db.db().collection("inventoryItems");

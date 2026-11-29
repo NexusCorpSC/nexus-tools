@@ -3,8 +3,7 @@ import localFont from "next/font/local";
 import "./globals.css";
 import Footer from "@/components/footer";
 import Topbar from "@/components/topbar";
-import { getMessages } from "next-intl/server";
-import { NextIntlClientProvider } from "next-intl";
+import { ClientMessages } from "@/i18n/client-messages";
 import { Toaster } from "@/components/ui/sonner";
 import { Analytics } from "@vercel/analytics/next";
 
@@ -74,14 +73,12 @@ export default async function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const messages = await getMessages();
-
   return (
     <html lang="fr">
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
-        <NextIntlClientProvider messages={messages}>
+        <ClientMessages>
           <Topbar />
           <div className="relative min-h-dvh bg-nexus">
             <div className="pointer-events-none absolute inset-0 overflow-hidden">
@@ -93,7 +90,7 @@ export default async function RootLayout({
           </div>
           <Footer />
           <Toaster />
-        </NextIntlClientProvider>
+        </ClientMessages>
         <Analytics />
       </body>
     </html>

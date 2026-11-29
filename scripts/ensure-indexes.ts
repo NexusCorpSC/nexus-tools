@@ -823,7 +823,20 @@ async function ensureTimeline(database: Db) {
     );
 }
 
+/**
+ * Les compteurs de la limite de débit de better-auth : un par clé. C'est
+ * l'index que l'adaptateur crée lui-même au démarrage, même nom et unique ;
+ * un autre index sur la même clé l'empêcherait de le poser, et deux premières
+ * requêtes simultanées compteraient alors chacune de leur côté.
+ */
+async function ensureRateLimits(database: Db) {
+  await database
+    .collection("rateLimits")
+    .createIndex({ key: 1 }, { name: "rateLimits_key_uidx", unique: true });
+}
+
 const STEPS: [string, (database: Db) => Promise<void>][] = [
+  ["rateLimits", ensureRateLimits],
   ["squads", ensureSquads],
   ["raids", ensureRaids],
   ["notes", ensureNotes],

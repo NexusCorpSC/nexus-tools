@@ -1,5 +1,12 @@
 "use server";
 
+import {
+  ActionArgumentError,
+  assertNumber,
+  assertOptionalText,
+  assertRecord,
+  assertText,
+} from "@/lib/action-args";
 import { ObjectId } from "bson";
 import { headers } from "next/headers";
 import { revalidatePath } from "next/cache";
@@ -30,6 +37,8 @@ export async function addToCartAction(
   quantity: number,
 ): Promise<{ error?: CartError; count?: number }> {
   const session = await requireSession();
+  assertText(listingId, 200);
+  assertNumber(quantity);
   const result = await addListingToCart(
     new ObjectId(session.user.id),
     listingId,
@@ -45,6 +54,7 @@ export async function updateCartQuantityAction(
   quantity: number,
 ): Promise<{ error?: CartError }> {
   const session = await requireSession();
+  assertText(listingId, 200);
   if (!Number.isInteger(quantity) || quantity < 1) {
     return { error: "INVALID_QUANTITY" };
   }
@@ -55,6 +65,7 @@ export async function updateCartQuantityAction(
 
 export async function removeFromCartAction(listingId: string): Promise<void> {
   const session = await requireSession();
+  assertText(listingId, 200);
   await removeFromCart(new ObjectId(session.user.id), [listingId]);
   revalidateCart();
 }
@@ -68,12 +79,27 @@ export async function checkoutCartAction(input: {
   shops: { shopId: string; proposedPickup?: string; note?: string }[];
 }): Promise<{ error?: CheckoutError; shopId?: string }> {
   const session = await requireSession();
+  assertRecord(input);
+  if (!Array.isArray(input.shops) || input.shops.length > 200) {
+    throw new ActionArgumentError();
+  }
+  const shops = input.shops.map((entry: unknown) => {
+    assertRecord(entry);
+    assertText(entry.shopId, 200);
+    assertOptionalText(entry.proposedPickup, 2000);
+    assertOptionalText(entry.note, 10_000);
+    return {
+      shopId: entry.shopId,
+      proposedPickup: entry.proposedPickup ?? undefined,
+      note: entry.note ?? undefined,
+    };
+  });
   const result = await checkoutCart(
     {
       id: new ObjectId(session.user.id),
       name: session.user.name || session.user.email || "?",
     },
-    input.shops,
+    shops,
   );
   if (result.error || !result.checkoutId) {
     return { error: result.error, shopId: result.shopId };

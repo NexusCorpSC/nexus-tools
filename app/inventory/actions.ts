@@ -1,5 +1,6 @@
 "use server";
 
+import { ActionArgumentError, assertNumber, assertRecord, assertText } from "@/lib/action-args";
 import { auth } from "@/lib/auth";
 import { headers } from "next/headers";
 import db from "@/lib/db";
@@ -25,12 +26,30 @@ export type PackageOp =
   | { type: "delete" }
   | { type: "move"; locationId: string };
 
+/** Des lots et des quantités, rien d'autre. */
+function assertPackageEntries(
+  entries: unknown,
+): asserts entries is PackageEntry[] {
+  if (!Array.isArray(entries) || entries.length > 1000) {
+    throw new ActionArgumentError();
+  }
+  for (const entry of entries) {
+    assertRecord(entry);
+    assertText(entry.itemId, 100);
+    assertNumber(entry.quantity);
+  }
+}
+
 export async function packageOperate(
   entries: PackageEntry[],
   op: PackageOp
 ): Promise<{ ok: boolean; error?: string }> {
   const session = await auth.api.getSession({ headers: await headers() });
   if (!session?.user) return { ok: false, error: "Unauthorized" };
+  assertPackageEntries(entries);
+  assertRecord(op);
+  if (op.type === "move") assertText(op.locationId, 200);
+  else if (op.type !== "delete") throw new ActionArgumentError();
 
   const userId = session.user.id;
   const collection = db.db().collection("inventoryItems");
@@ -126,6 +145,7 @@ async function parcelAction<T>(
 
 /** Seals the reader's package into a parcel: see `createParcel`. */
 export async function sendParcel(entries: PackageEntry[]) {
+  assertPackageEntries(entries);
   return parcelAction(async (user) => ({
     parcel: await createParcel(user, entries),
   }));
@@ -133,6 +153,7 @@ export async function sendParcel(entries: PackageEntry[]) {
 
 /** What a code holds, before accepting it: see `previewParcel`. */
 export async function lookupParcel(code: string) {
+  assertText(code, 100);
   return parcelAction(async (user) => ({
     parcel: await previewParcel(user.id, code),
   }));
@@ -144,13 +165,16 @@ export async function receiveParcel(
   locationId: string,
   orgVisible: boolean,
 ) {
+  assertText(code, 100);
+  assertText(locationId, 200);
   return parcelAction((user) =>
-    acceptParcel(user, code, { locationId, orgVisible }),
+    acceptParcel(user, code, { locationId, orgVisible: orgVisible === true }),
   );
 }
 
 /** Takes back a parcel the reader sent: see `cancelParcel`. */
 export async function withdrawParcel(code: string) {
+  assertText(code, 100);
   return parcelAction(async (user) => ({
     parcel: await cancelParcel(user.id, code),
   }));

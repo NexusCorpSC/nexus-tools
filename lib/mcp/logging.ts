@@ -60,11 +60,17 @@ export function logMcpEvent(event: {
 }) {
   if (event.type !== "ERROR") return;
   const error = event.error;
-  console.error(
-    JSON.stringify({
-      mcpError: error instanceof Error ? error.message : String(error),
-      context: event.context,
-      severity: event.severity,
-    }),
-  );
+  const message = error instanceof Error ? error.message : String(error);
+  const line = JSON.stringify({
+    mcpError: message,
+    context: event.context,
+    severity: event.severity,
+  });
+  // Le refus des écoutes (`maxSubscriptions: 0` dans `app/mcp/route.ts`) est
+  // voulu : ce n'est pas une erreur à surveiller, et il noyait les vraies.
+  if (/subscriptions?\/listen/i.test(`${message} ${event.context ?? ""}`)) {
+    console.info(line);
+    return;
+  }
+  console.error(line);
 }

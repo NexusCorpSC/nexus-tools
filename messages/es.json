@@ -372,7 +372,10 @@
         "pistol": "Pistola",
         "rifle": "Fusil",
         "smg": "SMG",
-        "sniper": "Francotirador"
+        "sniper": "Francotirador",
+        "missionitems": "Objetos de misión",
+        "miningmodule": "Módulo de minería",
+        "orepod": "Contenedor de mineral"
       },
       "home": "Inicio",
       "title": "Planos",
@@ -5395,5 +5398,13 @@
       "target": "el objetivo",
       "exit": "dónde cortar"
     }
+  },
+  "DesktopConnect": {
+    "title": "Conectar Nexus App",
+    "body": "Nexus App solicita conectarse a tu cuenta {name}.",
+    "warning": "Continúa solo si acabas de iniciar la conexión desde la aplicación.",
+    "confirm": "Conectar la aplicación",
+    "invalidTitle": "Enlace no válido",
+    "invalidBody": "Vuelve a iniciar la conexión desde la aplicación Nexus App."
   }
 }

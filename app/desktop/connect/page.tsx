@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
+import { getTranslations } from "next-intl/server";
 import { auth } from "@/lib/auth";
-import { isPkceValue, issueDesktopCode } from "@/lib/desktop-auth";
+import { confirmDesktopConnectAction } from "./actions";
+import { parseDesktopConnectParams } from "./params";
 
 export const metadata: Metadata = {
   title: "Connexion de Nexus App",
@@ -10,24 +12,27 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false },
 };
 
-/** Ce que l'application renvoie tel quel pour reconnaître sa demande. */
-const STATE_PATTERN = /^[A-Za-z0-9_-]{16,128}$/;
-
-function parsePort(value: string | undefined): number | null {
-  if (!value || !/^\d{1,5}$/.test(value)) return null;
-  const port = Number(value);
-  return port >= 1024 && port <= 65535 ? port : null;
-}
-
 function first(value: string | string[] | undefined): string | undefined {
   return Array.isArray(value) ? value[0] : value;
+}
+
+function Card({ children }: { children: React.ReactNode }) {
+  return (
+    <div className="flex min-h-screen items-center justify-center px-4 py-12">
+      <div className="w-full max-w-sm rounded-2xl border border-[#9ED0FF]/20 bg-[#0B3A5A]/70 p-8 text-center shadow-xl shadow-black/20 backdrop-blur-sm">
+        {children}
+      </div>
+    </div>
+  );
 }
 
 /**
  * Point d'entrée de la connexion de Nexus App (voir `lib/desktop-auth.ts`).
  *
- * Connecté, l'utilisateur est aussitôt renvoyé vers l'application ; sinon, il
- * passe par la page de connexion, qui le ramène ici.
+ * Connecté, l'utilisateur confirme qu'il veut ouvrir son compte à
+ * l'application, puis il est renvoyé vers elle ; sinon, il passe d'abord par
+ * la page de connexion, qui le ramène ici. Le code n'est émis qu'au clic :
+ * un programme local qui ouvrirait cette page en douce n'obtient rien.
  *
  * La redirection ne va jamais qu'à la boucle locale : un lien vers cette page
  * ne peut envoyer le code nulle part ailleurs que sur la machine de celui qui
@@ -38,23 +43,22 @@ export default async function DesktopConnectPage({
 }: {
   searchParams: Promise<{ [_: string]: string | string[] | undefined }>;
 }) {
-  const params = await searchParams;
-  const port = parsePort(first(params.port));
-  const state = first(params.state);
-  const challenge = first(params.challenge);
+  const t = await getTranslations("DesktopConnect");
+  const query = await searchParams;
+  const params = parseDesktopConnectParams({
+    port: first(query.port),
+    state: first(query.state),
+    challenge: first(query.challenge),
+  });
 
-  if (!port || !state || !STATE_PATTERN.test(state) || !isPkceValue(challenge)) {
+  if (!params) {
     return (
-      <div className="flex min-h-screen items-center justify-center px-4 py-12">
-        <div className="w-full max-w-sm rounded-2xl border border-[#9ED0FF]/20 bg-[#0B3A5A]/70 p-8 text-center shadow-xl shadow-black/20 backdrop-blur-sm">
-          <h1 className="mb-4 text-2xl font-bold text-[#CCE7FF]">
-            Lien invalide
-          </h1>
-          <p className="text-sm text-[#9ED0FF]/80">
-            Relancez la connexion depuis l&apos;application Nexus App.
-          </p>
-        </div>
-      </div>
+      <Card>
+        <h1 className="mb-4 text-2xl font-bold text-[#CCE7FF]">
+          {t("invalidTitle")}
+        </h1>
+        <p className="text-sm text-[#9ED0FF]/80">{t("invalidBody")}</p>
+      </Card>
     );
   }
 
@@ -62,20 +66,31 @@ export default async function DesktopConnectPage({
 
   if (!session?.user) {
     const back = `/desktop/connect?${new URLSearchParams({
-      port: String(port),
-      state,
-      challenge,
+      port: String(params.port),
+      state: params.state,
+      challenge: params.challenge,
     })}`;
     redirect(`/login?callbackUrl=${encodeURIComponent(back)}`);
   }
 
-  const code = await issueDesktopCode(
-    await auth.$context,
-    session.user.id,
-    challenge,
-  );
-
-  redirect(
-    `http://127.0.0.1:${port}/callback?${new URLSearchParams({ code, state })}`,
+  return (
+    <Card>
+      <h1 className="mb-4 text-2xl font-bold text-[#CCE7FF]">{t("title")}</h1>
+      <p className="mb-2 text-sm text-[#9ED0FF]/80">
+        {t("body", { name: session.user.name || session.user.email })}
+      </p>
+      <p className="mb-6 text-xs text-[#9ED0FF]/60">{t("warning")}</p>
+      <form action={confirmDesktopConnectAction}>
+        <input type="hidden" name="port" value={params.port} />
+        <input type="hidden" name="state" value={params.state} />
+        <input type="hidden" name="challenge" value={params.challenge} />
+        <button
+          type="submit"
+          className="h-10 w-full rounded-md bg-[#2C7BE5] px-4 text-sm font-medium text-white hover:bg-[#2C7BE5]/85"
+        >
+          {t("confirm")}
+        </button>
+      </form>
+    </Card>
   );
 }
