@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "npm run mcp:views && next build",
+    "build": "npm run mcp:views && npm run i18n:client && next build",
     "start": "next start",
     "lint": "eslint .",
     "postinstall": "node scripts/copy-draco.mjs && node scripts/copy-plan-font.mjs",
@@ -24,6 +24,7 @@
     "import:outposts": "tsx --conditions=react-server --env-file-if-exists=.env.local scripts/import-outposts.ts",
     "mcp:smoke": "tsx scripts/mcp-smoke.ts",
     "mcp:smoke:seed": "tsx --env-file-if-exists=.env.local scripts/mcp-smoke-seed.ts",
+    "i18n:client": "tsx scripts/i18n-client-namespaces.ts",
     "mcp:views": "vite build --config mcp-views/vite.config.ts"
   },
   "dependencies": {
