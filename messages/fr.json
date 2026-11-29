@@ -372,7 +372,10 @@
         "pistol": "Pistolet",
         "rifle": "Fusil",
         "smg": "SMG",
-        "sniper": "Sniper"
+        "sniper": "Sniper",
+        "missionitems": "Objets de mission",
+        "miningmodule": "Module de minage",
+        "orepod": "Conteneur de minerai"
       },
       "home": "Accueil",
       "title": "Plans",

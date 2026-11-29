@@ -375,7 +375,10 @@
         "pistol": "Pistol",
         "rifle": "Rifle",
         "smg": "SMG",
-        "sniper": "Sniper"
+        "sniper": "Sniper",
+        "missionitems": "Mission items",
+        "miningmodule": "Mining module",
+        "orepod": "Ore pod"
       },
       "home": "Home",
       "title": "Blueprints",

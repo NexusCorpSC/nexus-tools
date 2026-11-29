@@ -38,6 +38,8 @@ export type LoreArticleSummary = {
 };
 
 const EXCERPT_LENGTH = 280;
+/** Assez pour 280 caractères lisibles une fois les liens Markdown retirés. */
+const EXCERPT_SOURCE_LENGTH = 2000;
 
 /** Le texte sans la syntaxe des liens Markdown : « [Nyx](…) » → « Nyx ». */
 export function plainText(markdown: string): string {
@@ -62,7 +64,9 @@ const SUMMARY_PROJECTION = {
   title: 1,
   type: 1,
   categories: 1,
-  body: 1,
+  // Le résumé n'affiche que le début du texte : inutile de ramener des
+  // articles entiers pour chaque carte de la liste.
+  body: { $substrCP: ["$body", 0, EXCERPT_SOURCE_LENGTH] },
   rsiUrl: 1,
   thumbnailUrl: 1,
 } as const;

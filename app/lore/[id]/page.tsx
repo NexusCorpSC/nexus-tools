@@ -4,7 +4,8 @@ import { notFound } from "next/navigation";
 import { getTranslations } from "next-intl/server";
 import { ArrowTopRightOnSquareIcon } from "@heroicons/react/24/outline";
 import { MarkdownContent } from "@/components/markdown-content";
-import { excerpt, getLoreArticle, rewriteLoreLinks } from "@/lib/lore";
+import { excerpt, rewriteLoreLinks } from "@/lib/lore";
+import { getLoreArticleCached } from "@/lib/lore-cache";
 import { LoreShell, LoreThumbnail, lorePath, systemPath } from "../components";
 import { SectionTitle } from "@/app/items/[slug]/sections";
 
@@ -12,7 +13,7 @@ type Props = { params: Promise<{ id: string }> };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { id } = await params;
-  const article = await getLoreArticle(id);
+  const article = await getLoreArticleCached(id);
   if (!article) return { title: "Lore" };
   const description = excerpt(article.body, 160);
   return {
@@ -32,7 +33,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function LoreArticlePage({ params }: Props) {
   const t = await getTranslations("Lore");
   const { id } = await params;
-  const article = await getLoreArticle(id);
+  const article = await getLoreArticleCached(id);
   if (!article) notFound();
 
   const body = rewriteLoreLinks(

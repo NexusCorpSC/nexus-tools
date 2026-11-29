@@ -4,7 +4,11 @@ import { notFound } from "next/navigation";
 import { getTranslations } from "next-intl/server";
 import { MagnifyingGlassIcon } from "@heroicons/react/24/outline";
 import { RememberListUrl } from "@/components/remember-list-url";
-import { browseLore, listLoreCategories, listStarSystems } from "@/lib/lore";
+import {
+  browseLorePage,
+  listLoreCategoriesCached,
+  listStarSystemsCached,
+} from "@/lib/lore-cache";
 import { ArticleCard, LoreShell, systemPath } from "./components";
 
 type Search = { q?: string; category?: string; page?: string };
@@ -71,9 +75,9 @@ export default async function LorePage({
   const category = search.category || undefined;
   const browsing = !query && !category;
   const [page, categories, systems] = await Promise.all([
-    browseLore({ query, category, page: pageNumber(search) }),
-    listLoreCategories(),
-    browsing ? listStarSystems() : Promise.resolve([]),
+    browseLorePage({ query, category, page: pageNumber(search) }),
+    listLoreCategoriesCached(),
+    browsing ? listStarSystemsCached() : Promise.resolve([]),
   ]);
   const pages = Math.max(1, Math.ceil(page.total / page.pageSize));
   // Une page au-delà de la dernière n'existe pas : sans cette borne, un robot
