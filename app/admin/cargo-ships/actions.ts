@@ -1,5 +1,6 @@
 "use server";
 
+import { assertText } from "@/lib/action-args";
 import Ajv from "ajv";
 import { revalidatePath } from "next/cache";
 import { requireAdmin } from "@/lib/permissions";
@@ -78,6 +79,7 @@ export async function editCargoShip(formData: FormData) {
 }
 
 export async function removeCargoShip(id: string) {
+  assertText(id, 200);
   await requireAdmin();
 
   await deleteCargoShip(id);

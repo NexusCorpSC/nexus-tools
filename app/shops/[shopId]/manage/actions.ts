@@ -1,5 +1,6 @@
 "use server";
 
+import { assertText } from "@/lib/action-args";
 import db from "@/lib/db";
 import { ShopDbModel } from "@/lib/shop-items";
 import { auth } from "@/lib/auth";
@@ -15,7 +16,13 @@ import {
   type UserMatch,
 } from "@/lib/shops";
 
-async function assertIsSeller(shopId: string): Promise<void> {
+/**
+ * Le magasin, si celui qui agit en est vendeur. Les écritures qui suivent
+ * visent l'identifiant du magasin trouvé ici, jamais l'argument reçu : un
+ * argument forgé ne peut donc pas viser un autre magasin que celui contrôlé.
+ */
+async function requireSellerShop(shopId: unknown) {
+  assertText(shopId, 200);
   const session = await auth.api.getSession({ headers: await headers() });
   if (!session?.user) throw new Error("Not authenticated");
 
@@ -25,6 +32,7 @@ async function assertIsSeller(shopId: string): Promise<void> {
     .findOne({ id: shopId, sellers: new ObjectId(session.user.id) });
 
   if (!shop) throw new Error("Not authorized");
+  return { shop, userId: session.user.id };
 }
 
 export async function addSeller(
@@ -32,14 +40,12 @@ export async function addSeller(
   userId: string,
 ): Promise<{ success: boolean; message?: string }> {
   try {
-    await assertIsSeller(shopId);
+    const { shop } = await requireSellerShop(shopId);
 
-    let userObjectId: ObjectId;
-    try {
-      userObjectId = new ObjectId(userId);
-    } catch {
+    if (typeof userId !== "string" || !ObjectId.isValid(userId)) {
       return { success: false, message: "invalidUserId" };
     }
+    const userObjectId = new ObjectId(userId);
 
     const user = await db
       .db()
@@ -50,14 +56,6 @@ export async function addSeller(
       return { success: false, message: "userNotFound" };
     }
 
-    // Check if already a seller
-    const shop = await db
-      .db()
-      .collection<ShopDbModel>("shops")
-      .findOne({ id: shopId });
-
-    if (!shop) return { success: false, message: "shopNotFound" };
-
     if (shop.sellers?.some((s) => s.equals(userObjectId))) {
       return { success: false, message: "alreadySeller" };
     }
@@ -65,9 +63,9 @@ export async function addSeller(
     await db
       .db()
       .collection<ShopDbModel>("shops")
-      .updateOne({ id: shopId }, { $push: { sellers: userObjectId } });
+      .updateOne({ id: shop.id }, { $addToSet: { sellers: userObjectId } });
 
-    revalidatePath(`/shops/${shopId}/bo/sellers`);
+    revalidatePath(`/shops/${shop.id}/bo/sellers`);
     return { success: true };
   } catch (e) {
     console.error(e);
@@ -81,29 +79,29 @@ export async function updateShopInfo(
   formData: FormData,
 ): Promise<{ success: boolean; message?: string }> {
   try {
-    await assertIsSeller(shopId);
+    const { shop } = await requireSellerShop(shopId);
 
     const name = cleanShopName(String(formData.get("name") ?? ""));
     const description = String(formData.get("description") ?? "").trim();
-    const invalid = await checkShopFields(name, description, shopId);
+    const invalid = await checkShopFields(name, description, shop.id);
     if (invalid) return { success: false, message: invalid };
 
     const logo = checkLogo(formData.get("logo"));
     if (logo === "invalid") return { success: false, message: "LOGO_INVALID" };
 
     const set: Partial<ShopDbModel> = { name, description };
-    if (logo) set.logo = await uploadShopLogo(shopId, logo);
+    if (logo) set.logo = await uploadShopLogo(shop.id, logo);
     const removeLogo = formData.get("removeLogo") === "1" && !logo;
 
     await db
       .db()
       .collection<ShopDbModel>("shops")
       .updateOne(
-        { id: shopId },
+        { id: shop.id },
         { $set: set, ...(removeLogo && { $unset: { logo: "" } }) },
       );
 
-    revalidatePath(`/shops/${shopId}`, "layout");
+    revalidatePath(`/shops/${shop.id}`, "layout");
     revalidatePath("/shopping");
     return { success: true };
   } catch (e) {
@@ -117,12 +115,9 @@ export async function searchSellerCandidates(
   shopId: string,
   query: string,
 ): Promise<UserMatch[]> {
-  await assertIsSeller(shopId);
-  const shop = await db
-    .db()
-    .collection<ShopDbModel>("shops")
-    .findOne({ id: shopId }, { projection: { sellers: 1 } });
-  return searchUsersByName(query.slice(0, 60), shop?.sellers ?? []);
+  const { shop } = await requireSellerShop(shopId);
+  assertText(query);
+  return searchUsersByName(query.slice(0, 60), shop.sellers ?? []);
 }
 
 export async function removeSeller(
@@ -130,37 +125,31 @@ export async function removeSeller(
   sellerId: string,
 ): Promise<{ success: boolean; message?: string }> {
   try {
-    const session = await auth.api.getSession({ headers: await headers() });
-    if (!session?.user) return { success: false, message: "notAuthenticated" };
+    const { shop, userId } = await requireSellerShop(shopId);
 
-    await assertIsSeller(shopId);
-
-    // Cannot remove yourself
-    if (sellerId === session.user.id) {
-      return { success: false, message: "cannotRemoveSelf" };
-    }
-    if (!ObjectId.isValid(sellerId)) {
+    if (typeof sellerId !== "string" || !ObjectId.isValid(sellerId)) {
       return { success: false, message: "invalidUserId" };
+    }
+    // Cannot remove yourself
+    if (sellerId === userId) {
+      return { success: false, message: "cannotRemoveSelf" };
     }
 
     const sellerObjectId = new ObjectId(sellerId);
     // Le propriétaire reste vendeur de son magasin.
-    const owned = await db
-      .db()
-      .collection<ShopDbModel>("shops")
-      .countDocuments({ id: shopId, ownerId: sellerObjectId });
-    if (owned > 0) return { success: false, message: "cannotRemoveOwner" };
+    if (shop.ownerId?.equals(sellerObjectId)) {
+      return { success: false, message: "cannotRemoveOwner" };
+    }
 
     await db
       .db()
       .collection<ShopDbModel>("shops")
-      .updateOne({ id: shopId }, { $pull: { sellers: sellerObjectId } });
+      .updateOne({ id: shop.id }, { $pull: { sellers: sellerObjectId } });
 
-    revalidatePath(`/shops/${shopId}/bo/sellers`);
+    revalidatePath(`/shops/${shop.id}/bo/sellers`);
     return { success: true };
   } catch (e) {
     console.error(e);
     return { success: false, message: "error" };
   }
 }
-

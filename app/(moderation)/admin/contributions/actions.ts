@@ -1,5 +1,12 @@
 "use server";
 
+import {
+  assertOptionalText,
+  assertRecord,
+  assertText,
+  assertTextList,
+  assertTexts,
+} from "@/lib/action-args";
 import { headers } from "next/headers";
 import { revalidatePath } from "next/cache";
 import { ObjectId } from "mongodb";
@@ -206,6 +213,12 @@ async function forEachId(
   return { done: done.length, skipped, failed };
 }
 
+/** Les versions lues par le relecteur : un texte par identifiant. */
+function assertVersions(versions: unknown): asserts versions is ReviewVersions {
+  assertRecord(versions);
+  for (const value of Object.values(versions)) assertOptionalText(value, 100);
+}
+
 /**
  * `versions` porte l'`updatedAt` de chaque contribution telle que le relecteur
  * l'a vue : une contribution reprise entre-temps est comptée comme déjà
@@ -216,6 +229,8 @@ export async function publishContributionsAction(
   versions: ReviewVersions = {},
   scope: ReviewScope = "moderation",
 ): Promise<ReviewActionResult> {
+  assertTextList(ids);
+  assertVersions(versions);
   const by = await reviewer(scope);
   return forEachId(ids, (id) => publishContribution(id, by, versions[id]), {
     by,
@@ -230,6 +245,10 @@ export async function rejectContributionsAction(
   versions: ReviewVersions = {},
   scope: ReviewScope = "moderation",
 ): Promise<ReviewActionResult> {
+  assertTextList(ids);
+  assertText(reason, 100);
+  assertOptionalText(message, 10_000);
+  assertVersions(versions);
   const by = await reviewer(scope);
   // « Expirée » ne se choisit pas : c'est le délai qui la donne.
   if (!(REVIEWER_REJECT_REASONS as readonly string[]).includes(reason)) {
@@ -258,6 +277,9 @@ export async function requestChangesAction(
   versions: ReviewVersions = {},
   scope: ReviewScope = "moderation",
 ): Promise<ReviewActionResult> {
+  assertTextList(ids);
+  assertText(message, 10_000);
+  assertVersions(versions);
   const by = await reviewer(scope);
   if (!message.trim()) throw new Error("Message required");
   return forEachId(
@@ -274,8 +296,7 @@ export async function requestChangesAction(
 }
 
 export type MoveProposedPlaceResult =
-  | { ok: true }
-  | { ok: false; error: ContributionErrorCode; detail?: string };
+  { ok: true } | { ok: false; error: ContributionErrorCode; detail?: string };
 
 /**
  * Range un lieu proposé sous un autre parent, sans le décider : il reste en
@@ -287,6 +308,8 @@ export async function moveProposedPlaceAction(
   version?: string,
   scope: ReviewScope = "moderation",
 ): Promise<MoveProposedPlaceResult> {
+  assertTexts(id, parentSlug);
+  assertOptionalText(version, 100);
   const by = await reviewer(scope);
   try {
     const before = await getContribution(id);
@@ -333,6 +356,7 @@ export async function revertContributionAction(
   id: string,
   force = false,
 ): Promise<RevertActionResult> {
+  assertText(id, 100);
   const by = await moderator();
   try {
     const reverted = await revertContribution(id, by, force);

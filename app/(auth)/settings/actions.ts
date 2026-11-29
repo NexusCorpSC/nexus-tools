@@ -1,5 +1,6 @@
 "use server";
 
+import { assertText } from "@/lib/action-args";
 import { headers } from "next/headers";
 import { revalidatePath } from "next/cache";
 import { ObjectId } from "mongodb";
@@ -11,7 +12,10 @@ import db from "@/lib/db";
 export async function setLeaderboardHiddenAction(hidden: boolean) {
   const session = await auth.api.getSession({ headers: await headers() });
   if (!session?.user) throw new Error("Unauthorized");
-  await setLeaderboardVisibility(new ObjectId(session.user.id), hidden);
+  await setLeaderboardVisibility(
+    new ObjectId(session.user.id),
+    hidden === true,
+  );
   revalidatePath("/classement");
   revalidatePath("/contributions");
 }
@@ -26,6 +30,7 @@ export async function revokeConnectedAppAction(consentId: string) {
   const requestHeaders = await headers();
   const session = await auth.api.getSession({ headers: requestHeaders });
   if (!session?.user) throw new Error("Unauthorized");
+  assertText(consentId, 200);
 
   const consent = await auth.api.getOAuthConsent({
     query: { id: consentId },
@@ -37,7 +42,8 @@ export async function revokeConnectedAppAction(consentId: string) {
   });
 
   const userIds: (string | ObjectId)[] = [session.user.id];
-  if (ObjectId.isValid(session.user.id)) userIds.push(new ObjectId(session.user.id));
+  if (ObjectId.isValid(session.user.id))
+    userIds.push(new ObjectId(session.user.id));
   await db
     .db()
     .collection("oauthRefreshTokens")

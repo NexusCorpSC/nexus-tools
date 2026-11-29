@@ -18,8 +18,7 @@ import {
  * n'arrive pas jusqu'au navigateur en production.
  */
 export type RefiningActionResult<T = object> =
-  | ({ ok: true } & T)
-  | { ok: false; error: string };
+  ({ ok: true } & T) | { ok: false; error: string };
 
 async function currentUserId() {
   const session = await auth.api.getSession({ headers: await headers() });
@@ -56,6 +55,7 @@ export async function editRefiningJob(
 ): Promise<RefiningActionResult> {
   const userId = await currentUserId();
   if (!userId) return { ok: false, error: "unauthorized" };
+  if (typeof jobId !== "string") return { ok: false, error: "invalid" };
 
   const checked = checkJobInput(input);
   if (!checked.ok) return { ok: false, error: "invalid" };
@@ -74,6 +74,7 @@ export async function removeRefiningJob(
 ): Promise<RefiningActionResult> {
   const userId = await currentUserId();
   if (!userId) return { ok: false, error: "unauthorized" };
+  if (typeof jobId !== "string") return { ok: false, error: "invalid" };
 
   try {
     await deleteRefiningJob(userId, jobId);
@@ -90,6 +91,7 @@ export async function collectJob(
 ): Promise<RefiningActionResult<{ created: number; merged: number }>> {
   const userId = await currentUserId();
   if (!userId) return { ok: false, error: "unauthorized" };
+  if (typeof jobId !== "string") return { ok: false, error: "invalid" };
 
   const checked = checkCollectInput(input);
   if (!checked.ok) return { ok: false, error: "invalid" };

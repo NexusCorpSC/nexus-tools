@@ -1,5 +1,6 @@
 "use server";
 
+import { assertOptionalText, assertText } from "@/lib/action-args";
 import db from "@/lib/db";
 import { randomUUID } from "node:crypto";
 import { put } from "@vercel/blob";
@@ -143,6 +144,8 @@ export async function incrementShopItemStock(
   if (!session || !session.user) {
     throw new Error("User not authenticated");
   }
+  assertText(itemId, 200);
+  assertOptionalText(note, 2000);
 
   const item = await db
     .db()
@@ -158,14 +161,14 @@ export async function incrementShopItemStock(
   }
 
   const result = await changeManualStock(item, stockModification, {
-    note,
+    note: note ?? undefined,
     byName: session.user.name || session.user.email || "?",
   });
   if (result.error) return result;
 
-  revalidatePath(`/shopping/i/${itemId}`);
+  revalidatePath(`/shopping/i/${item.id}`);
   revalidatePath(`/shops/${item.shopId}/bo/listings`);
-  revalidatePath(`/shops/${item.shopId}/bo/listings/${itemId}`);
+  revalidatePath(`/shops/${item.shopId}/bo/listings/${item.id}`);
   revalidatePath(`/shops/${item.shopId}`);
   revalidatePath("/shopping");
   return {};

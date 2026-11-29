@@ -1,5 +1,6 @@
 "use server";
 
+import { assertText } from "@/lib/action-args";
 import { revalidatePath } from "next/cache";
 import { requirePermission } from "@/lib/permissions";
 import {
@@ -11,8 +12,7 @@ import {
 import { ITEMS_EDIT_PERMISSION } from "@/types/items";
 
 export type ItemActionResult =
-  | { ok: true; slug: string }
-  | { ok: false; error: string };
+  { ok: true; slug: string } | { ok: false; error: string };
 
 function revalidateItem(slug?: string) {
   revalidatePath("/items");
@@ -46,6 +46,7 @@ export async function updateItemAction(
   currentSlug: string,
   input: ItemInput,
 ): Promise<ItemActionResult> {
+  assertText(currentSlug);
   await requirePermission(ITEMS_EDIT_PERMISSION);
 
   try {
@@ -62,6 +63,7 @@ export async function updateItemAction(
 export async function deleteItemAction(
   slug: string,
 ): Promise<ItemActionResult> {
+  assertText(slug);
   await requirePermission(ITEMS_EDIT_PERMISSION);
 
   try {

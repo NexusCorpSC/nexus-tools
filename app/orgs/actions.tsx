@@ -1,5 +1,11 @@
 "use server";
 
+import {
+  ActionArgumentError,
+  assertOptionalText,
+  assertText,
+  assertTexts,
+} from "@/lib/action-args";
 import db from "@/lib/db";
 import { JoinRequest, Organization } from "@/app/orgs/page";
 import { revalidatePath } from "next/cache";
@@ -60,6 +66,7 @@ export async function handleRemoveMember(formData: FormData) {
 }
 
 export async function generateJoinCode(orgId: string): Promise<string> {
+  assertText(orgId, 200);
   const session = await auth.api.getSession({
     headers: await headers(),
   });
@@ -87,7 +94,7 @@ export async function generateJoinCode(orgId: string): Promise<string> {
   await db
     .db()
     .collection<Organization>("organizations")
-    .updateOne({ _id: orgId }, { $set: { joinCode: code } });
+    .updateOne({ _id: org._id }, { $set: { joinCode: code } });
 
   return code;
 }
@@ -96,6 +103,7 @@ export async function requestToJoin(
   orgId: string,
   code: string,
 ): Promise<void> {
+  assertTexts(orgId, code);
   const session = await auth.api.getSession({
     headers: await headers(),
   });
@@ -141,6 +149,11 @@ export async function handleJoinRequest(
   action: "accept" | "reject" | "block",
   role?: string,
 ): Promise<void> {
+  assertText(orgId, 200);
+  assertOptionalText(role, 100);
+  if (typeof requestId !== "string" || !ObjectId.isValid(requestId)) {
+    throw new ActionArgumentError();
+  }
   const session = await auth.api.getSession({
     headers: await headers(),
   });
@@ -167,7 +180,10 @@ export async function handleJoinRequest(
     .collection<JoinRequest>("joinRequests")
     .findOne({ _id: new ObjectId(requestId) });
 
-  if (!request) throw new Error("Request not found");
+  // Une demande ne se traite que depuis l'organisation qu'elle vise.
+  if (!request || request.orgId !== org._id) {
+    throw new Error("Request not found");
+  }
 
   if (action === "reject") {
     await db
@@ -188,7 +204,7 @@ export async function handleJoinRequest(
       .db()
       .collection<Organization>("organizations")
       .updateOne(
-        { _id: orgId },
+        { _id: org._id },
         {
           $push: {
             members: {
