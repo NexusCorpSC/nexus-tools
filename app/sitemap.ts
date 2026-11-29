@@ -106,11 +106,6 @@ function staticPages(): MetadataRoute.Sitemap {
       priority: 0.5,
     },
     {
-      url: "https://tools.services.nexus/notes",
-      changeFrequency: "monthly",
-      priority: 0.5,
-    },
-    {
       url: "https://tools.services.nexus/squads",
       changeFrequency: "monthly",
       priority: 0.5,

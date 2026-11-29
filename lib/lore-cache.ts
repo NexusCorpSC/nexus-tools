@@ -60,18 +60,52 @@ export const listStarSystemsCached = unstable_cache(
 /** La forme d'un identifiant, d'un slug ou d'un code de système. */
 const KEY_PATTERN = /^[\p{L}\p{N} ._'-]{1,120}$/u;
 
-const articleCached = unstable_cache(getLoreArticle, ["lore-article"], options);
-const systemCached = unstable_cache(getStarSystem, ["lore-system"], options);
+/**
+ * Une absence n'entre pas en cache : n'importe quelle adresse y laisserait
+ * une entrée, et un article importé après coup resterait introuvable une
+ * heure. La lecture lève donc `MISSING`, que le cache ne retient pas.
+ */
+const MISSING = new Error("LORE_MISSING");
+
+function found<Args extends unknown[], T>(
+  read: (...args: Args) => Promise<T | null>,
+) {
+  return async (...args: Args): Promise<T> => {
+    const value = await read(...args);
+    if (value === null) throw MISSING;
+    return value;
+  };
+}
+
+async function orNull<T>(reading: Promise<T>): Promise<T | null> {
+  try {
+    return await reading;
+  } catch (error) {
+    if (error === MISSING) return null;
+    throw error;
+  }
+}
+
+const articleCached = unstable_cache(
+  found(getLoreArticle),
+  ["lore-article"],
+  options,
+);
+const systemCached = unstable_cache(
+  found(getStarSystem),
+  ["lore-system"],
+  options,
+);
 
 /** Un article ; une clé qui n'a pas la forme attendue n'entre pas en cache. */
 export function getLoreArticleCached(idOrSlug: string) {
   return KEY_PATTERN.test(idOrSlug)
-    ? articleCached(idOrSlug)
+    ? orNull(articleCached(idOrSlug))
     : getLoreArticle(idOrSlug);
 }
 
 export function getStarSystemCached(codeOrName: string) {
   return KEY_PATTERN.test(codeOrName)
-    ? systemCached(codeOrName)
+    ? orNull(systemCached(codeOrName))
     : getStarSystem(codeOrName);
 }

@@ -21,15 +21,19 @@ const options: MongoClientOptions = {
   // jusqu'à 100 par défaut : sous une rafale (un robot qui parcourt le lore),
   // les instances se multiplient et, ensemble, dépassent ce que le cluster
   // accepte — les connexions refusées ferment la topologie et les pages
-  // répondent 500. Dix connexions suffisent à une instance, qui sert ses
-  // requêtes en concurrence sur le même pool.
-  maxPoolSize: 10,
-  // Une connexion inutilisée est rendue au bout d'une minute, au lieu de
-  // rester ouverte tant que l'instance vit.
-  maxIdleTimeMS: 60_000,
-  // Échouer vite plutôt que d'empiler des requêtes pendant 30 s.
+  // répondent 500. Vingt connexions suffisent à une instance, qui sert ses
+  // requêtes en concurrence sur le même pool (une fiche en lance une dizaine
+  // à la fois, et le flux d'évènements en garde une).
+  maxPoolSize: 20,
+  // Une connexion inutilisée est rendue au bout de cinq secondes. Court
+  // exprès : `attachDatabasePool` garde l'instance éveillée (et facturée)
+  // pendant ce délai après chaque lecture.
+  maxIdleTimeMS: 5_000,
+  // Sans serveur joignable, échouer vite plutôt que d'empiler des requêtes.
   serverSelectionTimeoutMS: 10_000,
-  waitQueueTimeoutMS: 10_000,
+  // Pool plein : mieux vaut servir en retard que répondre 500. La borne
+  // n'est là que pour ne pas attendre sans fin.
+  waitQueueTimeoutMS: 30_000,
 };
 
 let db: MongoClient;

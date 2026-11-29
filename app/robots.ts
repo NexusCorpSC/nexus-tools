@@ -5,9 +5,17 @@ import type { MetadataRoute } from "next";
  * formulaires de contribution, les API, et les recherches, dont les
  * combinaisons de paramètres sont sans fin. Les fiches et les listes, elles,
  * restent ouvertes : c'est par elles que le site est trouvé.
+ *
+ * Un chemin de `robots.txt` vaut pour tout ce qui commence par lui. Là où une
+ * fiche pourrait porter un nom qui commence pareil (`/items/compare-…`,
+ * `/…/edit-…`), `exact` n'écarte que la page elle-même.
  */
+function exact(path: string): string[] {
+  return [`${path}$`, `${path}?`, `${path}/`];
+}
+
 const PRIVATE_PATHS = [
-  "/admin/",
+  "/admin",
   "/api/",
   "/mcp",
   "/auth/",
@@ -23,24 +31,22 @@ const PRIVATE_PATHS = [
   "/marqueurs",
   "/demandes",
   "/e/",
-  "/lieux/prives",
-  "/lieux/proposer",
-  "/items/proposer",
-  "/items/compare",
-  "/timeline/nouveau",
+  ...exact("/lieux/prives"),
+  ...exact("/lieux/proposer"),
+  ...exact("/items/proposer"),
+  ...exact("/items/compare"),
+  ...exact("/timeline/nouveau"),
   "/shopping/cart",
   "/shopping/my-orders",
   "/shopping/sell",
-  "/shops/new",
   "/shops/*/bo",
-  "/shops/*/manage",
-  "/orgs/new",
   "/orgs/*/join/",
   "/squads/plans/",
-  "/*/contribuer",
-  "/*/modifier",
-  "/*/edit",
-  "/*/manage",
+  ...exact("/*/new"),
+  ...exact("/*/contribuer"),
+  ...exact("/*/modifier"),
+  ...exact("/*/edit"),
+  ...exact("/*/manage"),
   "/*?*q=",
 ];
 

@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { getTranslations } from "next-intl/server";
 import { MagnifyingGlassIcon } from "@heroicons/react/24/outline";
 import { RememberListUrl } from "@/components/remember-list-url";
+import { LORE_MAX_PAGE } from "@/lib/lore";
 import {
   browseLorePage,
   listLoreCategoriesCached,
@@ -41,6 +42,8 @@ export async function generateMetadata({
       "La Galactapedia et la starmap de RSI : l'histoire, les peuples, les sociétés et les systèmes de Star Citizen.",
     // Les pages d'une catégorie sont des listes à part entière ; les
     // résultats d'une recherche ne le sont pas, et renvoient à la liste.
+    // `robots.txt` écarte déjà les recherches ; le `noindex` vaut pour les
+    // robots qui n'en lisent pas les motifs.
     alternates: {
       canonical: searching
         ? "/lore"
@@ -74,9 +77,17 @@ export default async function LorePage({
   const query = search.q?.trim().slice(0, 100) || undefined;
   const category = search.category || undefined;
   const browsing = !query && !category;
-  const [page, categories, systems] = await Promise.all([
-    browseLorePage({ query, category, page: pageNumber(search) }),
-    listLoreCategoriesCached(),
+  const number = pageNumber(search);
+  // Rien à lire au-delà de la borne, ni pour une catégorie qui n'existe pas :
+  // l'adresse en accepte n'importe laquelle, et chacune ferait une page vide
+  // de plus à indexer, lue en base à chaque passage.
+  if (number > LORE_MAX_PAGE) notFound();
+  const categories = await listLoreCategoriesCached();
+  if (category && !categories.some((entry) => entry.name === category)) {
+    notFound();
+  }
+  const [page, systems] = await Promise.all([
+    browseLorePage({ query, category, page: number }),
     browsing ? listStarSystemsCached() : Promise.resolve([]),
   ]);
   const pages = Math.max(1, Math.ceil(page.total / page.pageSize));

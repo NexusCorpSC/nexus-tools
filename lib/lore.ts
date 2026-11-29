@@ -21,7 +21,7 @@ const starmap = () => db.db().collection<StarmapEntry>("starmap");
 const LIVE = { removedAt: { $exists: false } } as const;
 
 /** Au-delà, `skip` fait relire toute la collection pour une page vide. */
-const LORE_MAX_PAGE = 500;
+export const LORE_MAX_PAGE = 500;
 
 /** Un texte cherché tel quel : la recherche est publique. */
 const escapeRegex = (text: string) =>
