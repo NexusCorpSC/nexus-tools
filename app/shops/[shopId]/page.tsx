@@ -49,6 +49,7 @@ export async function generateMetadata({
   return {
     title: shop.name,
     description,
+    alternates: { canonical: `/shops/${shop.id}` },
     openGraph: {
       title: `${shop.name} — Marketplace Nexus Tools`,
       description,

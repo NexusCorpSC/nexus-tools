@@ -22,6 +22,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title: `${system.name} — Lore`,
     description,
+    alternates: { canonical: systemPath(system.code) },
     openGraph: {
       title: `${system.name} — Nexus Tools`,
       description,

@@ -74,6 +74,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title: mission.title,
     description: mission.description,
+    alternates: {
+      canonical: `/missions/${mission.replacedBy ?? missionId}`,
+    },
   };
 }
 

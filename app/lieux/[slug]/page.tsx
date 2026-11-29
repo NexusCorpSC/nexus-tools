@@ -66,6 +66,9 @@ export async function generateMetadata({
   return {
     title: place.name,
     description,
+    // Les onglets et filtres de la fiche passent par l'URL : la fiche nue
+    // est la seule adresse à indexer.
+    alternates: { canonical: `/lieux/${place.slug}` },
     openGraph: {
       title: `${place.name} — Nexus Tools`,
       description,

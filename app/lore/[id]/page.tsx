@@ -18,6 +18,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title: `${article.title} — Lore`,
     description,
+    // L'article répond aussi par son slug : une seule adresse fait foi.
+    alternates: { canonical: `/lore/${article.wikiId}` },
     openGraph: {
       title: `${article.title} — Nexus Tools`,
       description,

@@ -53,6 +53,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title: `${event.name} — Évènements officiels`,
     description: event.summary,
+    alternates: { canonical: timelinePath(event.slug) },
     openGraph: {
       title: `${event.name} — Nexus Tools`,
       description: event.summary,

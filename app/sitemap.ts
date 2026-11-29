@@ -1,150 +1,160 @@
 import type { MetadataRoute } from "next";
+import { listSitemapEntries } from "@/lib/sitemap";
 
-export default function sitemap(): MetadataRoute.Sitemap {
+const BASE_URL = "https://tools.services.nexus";
+
+// Les fiches viennent de la base, en cache un jour (`lib/sitemap.ts`) : le
+// sitemap se calcule à la demande, pas au build, qui n'a pas à joindre la base.
+export const dynamic = "force-dynamic";
+
+/** Les pages fixes du site : les outils et les listes. */
+function staticPages(): MetadataRoute.Sitemap {
   return [
     {
       url: "https://tools.services.nexus/",
-      lastModified: new Date(),
       changeFrequency: "yearly",
       priority: 1,
     },
     {
       url: "https://tools.services.nexus/about",
-      lastModified: new Date(),
       changeFrequency: "monthly",
       priority: 0.8,
     },
     {
       url: "https://tools.services.nexus/cgu",
-      lastModified: new Date(),
       changeFrequency: "yearly",
       priority: 0.3,
     },
     {
       url: "https://tools.services.nexus/privacy",
-      lastModified: new Date(),
       changeFrequency: "yearly",
       priority: 0.3,
     },
     {
       url: "https://tools.services.nexus/developers",
-      lastModified: new Date(),
       changeFrequency: "monthly",
       priority: 0.5,
     },
     {
       url: "https://tools.services.nexus/missions",
-      lastModified: new Date(),
       changeFrequency: "monthly",
       priority: 0.5,
     },
     {
       url: "https://tools.services.nexus/shopping",
-      lastModified: new Date(),
       changeFrequency: "daily",
       priority: 0.5,
     },
     {
       url: "https://tools.services.nexus/crafting",
-      lastModified: new Date(),
       changeFrequency: "monthly",
       priority: 0.5,
     },
     {
       url: "https://tools.services.nexus/crafting/blueprints",
-      lastModified: new Date(),
       changeFrequency: "monthly",
       priority: 0.5,
     },
     {
       url: "https://tools.services.nexus/items",
-      lastModified: new Date(),
       changeFrequency: "weekly",
       priority: 0.6,
     },
     {
       url: "https://tools.services.nexus/lieux",
-      lastModified: new Date(),
       changeFrequency: "weekly",
       priority: 0.6,
     },
     {
       url: "https://tools.services.nexus/lore",
-      lastModified: new Date(),
-      changeFrequency: "monthly",
-      priority: 0.5,
-    },
-    {
-      url: "https://tools.services.nexus/inventory",
-      lastModified: new Date(),
       changeFrequency: "monthly",
       priority: 0.5,
     },
     {
       url: "https://tools.services.nexus/industry",
-      lastModified: new Date(),
       changeFrequency: "monthly",
       priority: 0.5,
     },
     {
       url: "https://tools.services.nexus/industry/refine",
-      lastModified: new Date(),
       changeFrequency: "monthly",
       priority: 0.5,
     },
     {
       url: "https://tools.services.nexus/industry/cargo",
-      lastModified: new Date(),
       changeFrequency: "monthly",
       priority: 0.5,
     },
     {
       url: "https://tools.services.nexus/industry/radar",
-      lastModified: new Date(),
       changeFrequency: "monthly",
       priority: 0.5,
     },
     {
       url: "https://tools.services.nexus/industry/aaron-halo",
-      lastModified: new Date(),
       changeFrequency: "monthly",
       priority: 0.5,
     },
     {
       url: "https://tools.services.nexus/saut-quantique",
-      lastModified: new Date(),
       changeFrequency: "monthly",
       priority: 0.5,
     },
     {
       url: "https://tools.services.nexus/reps",
-      lastModified: new Date(),
       changeFrequency: "monthly",
       priority: 0.5,
     },
     {
       url: "https://tools.services.nexus/notes",
-      lastModified: new Date(),
       changeFrequency: "monthly",
       priority: 0.5,
     },
     {
       url: "https://tools.services.nexus/squads",
-      lastModified: new Date(),
       changeFrequency: "monthly",
       priority: 0.5,
     },
     {
       url: "https://tools.services.nexus/orgs",
-      lastModified: new Date(),
       changeFrequency: "monthly",
       priority: 0.5,
     },
     {
       url: "https://tools.services.nexus/events",
-      lastModified: new Date(),
       changeFrequency: "daily",
       priority: 0.5,
     },
+    {
+      url: "https://tools.services.nexus/timeline",
+      changeFrequency: "weekly",
+      priority: 0.6,
+    },
+    {
+      url: "https://tools.services.nexus/starmap",
+      changeFrequency: "monthly",
+      priority: 0.5,
+    },
+    {
+      url: "https://tools.services.nexus/missions/factions",
+      changeFrequency: "monthly",
+      priority: 0.5,
+    },
+    {
+      url: "https://tools.services.nexus/classement",
+      changeFrequency: "weekly",
+      priority: 0.3,
+    },
+  ];
+}
+
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  const entries = await listSitemapEntries();
+  return [
+    ...staticPages(),
+    ...entries.map((entry) => ({
+      url: `${BASE_URL}${entry.path}`,
+      ...(entry.lastModified && { lastModified: entry.lastModified }),
+    })),
   ];
 }

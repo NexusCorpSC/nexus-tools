@@ -1,23 +1,55 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { notFound } from "next/navigation";
 import { getTranslations } from "next-intl/server";
 import { MagnifyingGlassIcon } from "@heroicons/react/24/outline";
 import { RememberListUrl } from "@/components/remember-list-url";
 import { browseLore, listLoreCategories, listStarSystems } from "@/lib/lore";
 import { ArticleCard, LoreShell, systemPath } from "./components";
 
-export const metadata: Metadata = {
-  title: "Lore",
-  description:
-    "La Galactapedia et la starmap de RSI : l'histoire, les peuples, les sociétés et les systèmes de Star Citizen.",
-  openGraph: {
-    title: "Lore — Nexus Tools",
-    description: "La Galactapedia et la starmap de Star Citizen.",
-    url: "https://tools.services.nexus/lore",
-  },
-};
-
 type Search = { q?: string; category?: string; page?: string };
+
+/** Un paramètre répété arrive en tableau : on n'en garde que le premier. */
+function one(value: unknown): string | undefined {
+  const first = Array.isArray(value) ? value[0] : value;
+  return typeof first === "string" ? first : undefined;
+}
+
+function readSearch(raw: Record<string, unknown>): Search {
+  return { q: one(raw.q), category: one(raw.category), page: one(raw.page) };
+}
+
+function pageNumber(search: Search): number {
+  const page = Number(search.page ?? 1);
+  return Number.isInteger(page) && page >= 1 ? page : 1;
+}
+
+export async function generateMetadata({
+  searchParams,
+}: {
+  searchParams: Promise<Record<string, unknown>>;
+}): Promise<Metadata> {
+  const search = readSearch(await searchParams);
+  const searching = Boolean(search.q?.trim());
+  return {
+    title: "Lore",
+    description:
+      "La Galactapedia et la starmap de RSI : l'histoire, les peuples, les sociétés et les systèmes de Star Citizen.",
+    // Les pages d'une catégorie sont des listes à part entière ; les
+    // résultats d'une recherche ne le sont pas, et renvoient à la liste.
+    alternates: {
+      canonical: searching
+        ? "/lore"
+        : href({ category: search.category }, pageNumber(search)),
+    },
+    ...(searching && { robots: { index: false, follow: true } }),
+    openGraph: {
+      title: "Lore — Nexus Tools",
+      description: "La Galactapedia et la starmap de Star Citizen.",
+      url: "https://tools.services.nexus/lore",
+    },
+  };
+}
 
 function href(search: Search, page: number): string {
   const params = new URLSearchParams();
@@ -31,19 +63,22 @@ function href(search: Search, page: number): string {
 export default async function LorePage({
   searchParams,
 }: {
-  searchParams: Promise<Search>;
+  searchParams: Promise<Record<string, unknown>>;
 }) {
   const t = await getTranslations("Lore");
-  const search = await searchParams;
-  const query = search.q?.trim() || undefined;
+  const search = readSearch(await searchParams);
+  const query = search.q?.trim().slice(0, 100) || undefined;
   const category = search.category || undefined;
   const browsing = !query && !category;
   const [page, categories, systems] = await Promise.all([
-    browseLore({ query, category, page: Number(search.page ?? 1) }),
+    browseLore({ query, category, page: pageNumber(search) }),
     listLoreCategories(),
     browsing ? listStarSystems() : Promise.resolve([]),
   ]);
   const pages = Math.max(1, Math.ceil(page.total / page.pageSize));
+  // Une page au-delà de la dernière n'existe pas : sans cette borne, un robot
+  // peut numéroter les pages sans fin, chacune coûtant une lecture en base.
+  if (page.page > pages) notFound();
 
   return (
     <LoreShell>

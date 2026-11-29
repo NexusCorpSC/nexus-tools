@@ -34,6 +34,7 @@ export async function generateMetadata({
   return {
     title: item.name,
     description,
+    alternates: { canonical: `/items/${item.slug}` },
     openGraph: {
       title: `${item.name} — Objets Nexus Tools`,
       description,

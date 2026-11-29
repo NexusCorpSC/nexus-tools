@@ -20,6 +20,9 @@ const starmap = () => db.db().collection<StarmapEntry>("starmap");
 
 const LIVE = { removedAt: { $exists: false } } as const;
 
+/** Au-delà, `skip` fait relire toute la collection pour une page vide. */
+const LORE_MAX_PAGE = 500;
+
 /** Un texte cherché tel quel : la recherche est publique. */
 const escapeRegex = (text: string) =>
   text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
@@ -153,7 +156,7 @@ export async function browseLore({
   pageSize: number;
 }> {
   const pageSize = LORE_PAGE_SIZE;
-  const current = Math.max(1, Math.floor(page) || 1);
+  const current = Math.min(Math.max(1, Math.floor(page) || 1), LORE_MAX_PAGE);
   const skip = (current - 1) * pageSize;
   const scope: Filter<LoreArticle> = {
     ...LIVE,
