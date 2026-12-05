@@ -18,6 +18,8 @@ import {
   setOrderMeeting,
   type DirectOrderError,
   getOrderById,
+  orderAuthorName,
+  parseMeetingAt,
   type OrderAction,
   type OrderRole,
   type ShopOrder,
@@ -33,8 +35,8 @@ async function requireSession() {
   return session;
 }
 
-function displayName(user: { name?: string | null; email?: string | null }) {
-  return user.name || user.email || "?";
+function displayName(user: { name?: string | null }) {
+  return orderAuthorName(user);
 }
 
 /** Le rôle de l'utilisateur sur la commande, ou rien s'il n'y a pas accès. */
@@ -169,14 +171,12 @@ export async function setOrderMeetingAction(
   const role = await roleOn(order, session.user.id, "seller");
   if (role !== "seller") return { error: "NOT_ALLOWED" };
 
-  let at: string | undefined;
-  if (meeting.at) {
-    const time = Date.parse(meeting.at);
-    if (!Number.isFinite(time)) return { error: "INVALID_DATE" };
-    at = new Date(time).toISOString();
-  }
+  const at = parseMeetingAt(meeting.at);
+  if (at === null) return { error: "INVALID_DATE" };
   const spot = meeting.spot?.trim().slice(0, MAX_MEETING_SPOT) || undefined;
-  if (!(await setOrderMeeting(orderId, { at, spot }))) {
+  if (
+    !(await setOrderMeeting(orderId, displayName(session.user), { at, spot }))
+  ) {
     return { error: "CLOSED" };
   }
   revalidateOrder(order);

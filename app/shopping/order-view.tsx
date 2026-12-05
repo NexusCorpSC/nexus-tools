@@ -150,6 +150,29 @@ export async function OrderView({
           <ol className="space-y-3" aria-label={t("thread")}>
             {order.timeline.map((entry) => {
               const mine = entry.role === role;
+              if (entry.kind === "meeting") {
+                const name = entry.authorName || t(`roles.${entry.role}`);
+                const set = entry.meeting?.at || entry.meeting?.spot;
+                return (
+                  <li
+                    key={entry.id}
+                    className={cn("text-center text-xs", MUTED)}
+                  >
+                    {set
+                      ? t("meeting.changed", { name })
+                      : t("meeting.cleared", { name })}
+                    {entry.meeting?.at && (
+                      <>
+                        {" : "}
+                        <span className="text-[#C9E4FF]">
+                          <LocalDateTime iso={entry.meeting.at} />
+                        </span>
+                      </>
+                    )}
+                    {entry.meeting?.spot && ` · ${entry.meeting.spot}`}
+                  </li>
+                );
+              }
               if (entry.kind === "status") {
                 return (
                   <li
@@ -215,7 +238,11 @@ export async function OrderView({
         </div>
 
         <aside className="order-first space-y-3 lg:order-2">
-          {(order.pickup || order.meeting || (open && role === "seller")) && (
+          {(order.pickup ||
+            order.meeting ||
+            showHandles ||
+            (!handles.own && open) ||
+            (open && role === "seller")) && (
             <section
               aria-labelledby="meeting-title"
               className={cn(GLASS_CARD, "space-y-3 p-4 text-sm")}
@@ -272,6 +299,9 @@ export async function OrderView({
                       {handles.others.map((handle) => (
                         <CopyHandle key={handle} handle={handle} />
                       ))}
+                      <p className={cn("text-[11px]", MUTED)}>
+                        {t("meeting.unverified")}
+                      </p>
                     </>
                   ) : (
                     <p className={cn("text-xs", MUTED)}>

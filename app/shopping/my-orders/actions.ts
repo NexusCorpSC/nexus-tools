@@ -3,7 +3,7 @@
 import { assertText } from "@/lib/action-args";
 import { auth } from "@/lib/auth";
 import { headers } from "next/headers";
-import { placeOrder } from "@/lib/shop-orders";
+import { orderAuthorName, placeOrder } from "@/lib/shop-orders";
 import { getShop } from "@/lib/shop-items";
 import { ObjectId } from "bson";
 import { revalidatePath } from "next/cache";
@@ -36,7 +36,7 @@ export async function placeOrderAction(
   const orderId = await placeOrder(
     shopId,
     new ObjectId(session.user.id),
-    session.user.name ?? session.user.email ?? "Unknown",
+    orderAuthorName(session.user),
     message,
   );
 

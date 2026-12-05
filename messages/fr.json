@@ -3759,11 +3759,14 @@
         "buyer": "Le vendeur n'a pas renseigné son pseudo RSI : demandez-le dans le fil.",
         "seller": "L'acheteur n'a pas renseigné son pseudo RSI : demandez-le dans le fil."
       },
+      "changed": "{name} a fixé le rendez-vous",
+      "cleared": "{name} a retiré le rendez-vous",
+      "unverified": "Pseudo déclaré par le joueur, non vérifié : confirmez-le en jeu.",
       "ownHandleMissing": "Votre pseudo RSI n'est pas renseigné.",
       "profileLink": "Le renseigner sur le profil",
       "errors": {
         "NOT_ALLOWED": "Seul le magasin fixe le rendez-vous.",
-        "INVALID_DATE": "Date invalide.",
+        "INVALID_DATE": "Date invalide : choisissez une heure entre hier et les 90 prochains jours.",
         "CLOSED": "La commande est close."
       }
     },

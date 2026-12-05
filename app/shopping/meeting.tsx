@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useTransition } from "react";
+import { useState, useSyncExternalStore, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import { useLocale, useTranslations } from "next-intl";
 import { CheckIcon, CopyIcon } from "lucide-react";
@@ -8,21 +8,35 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { setOrderMeetingAction } from "@/app/shopping/order-actions";
 
-/** Une date dans le fuseau et la langue du navigateur de celui qui la lit. */
-export function LocalDateTime({ iso }: { iso: string }) {
+const noSubscribe = () => () => {};
+
+/**
+ * Une date dans le fuseau et la langue du navigateur de celui qui la lit.
+ * Le serveur ne connaît pas ce fuseau : il écrit l'heure UTC, marquée comme
+ * telle, que le navigateur remplace aussitôt par l'heure locale.
+ */
+export function LocalDateTime({
+  iso,
+  weekday = true,
+}: {
+  iso: string;
+  weekday?: boolean;
+}) {
   const locale = useLocale();
+  const inBrowser = useSyncExternalStore(
+    noSubscribe,
+    () => true,
+    () => false,
+  );
   const text = new Intl.DateTimeFormat(locale, {
-    weekday: "short",
+    ...(weekday && { weekday: "short" }),
     day: "numeric",
     month: "short",
     hour: "2-digit",
     minute: "2-digit",
+    ...(!inBrowser && { timeZone: "UTC", timeZoneName: "short" }),
   }).format(new Date(iso));
-  return (
-    <time dateTime={iso} suppressHydrationWarning>
-      {text}
-    </time>
-  );
+  return <time dateTime={iso}>{text}</time>;
 }
 
 /** Un pseudo à recopier en jeu, avec son bouton de copie. */
