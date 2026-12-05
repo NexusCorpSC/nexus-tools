@@ -15,6 +15,7 @@ import { MAX_ORDER_MESSAGE, orderListingNow } from "@/lib/marketplace-purchase";
 import { isUserSellerOfShop } from "@/lib/shop-items";
 import {
   addOrderMessage,
+  setOrderMeeting,
   type DirectOrderError,
   getOrderById,
   type OrderAction,
@@ -145,4 +146,39 @@ export async function orderTransitionAction(
     }
   }
   return result;
+}
+
+/** La précision du lieu de rendez-vous, comme « hangar 03 ». */
+const MAX_MEETING_SPOT = 120;
+
+/**
+ * Le rendez-vous de remise, que seul le magasin fixe ou change : une heure
+ * (ISO) et une précision du lieu, chacune facultative.
+ */
+export async function setOrderMeetingAction(
+  orderId: string,
+  meeting: { at?: string; spot?: string },
+): Promise<{ error?: "NOT_ALLOWED" | "INVALID_DATE" | "CLOSED" }> {
+  const session = await requireSession();
+  assertText(orderId, 200);
+  assertRecord(meeting);
+  assertOptionalText(meeting.at, 100);
+  assertOptionalText(meeting.spot, 1000);
+  const order = await getOrderById(orderId);
+  if (!order) return { error: "NOT_ALLOWED" };
+  const role = await roleOn(order, session.user.id, "seller");
+  if (role !== "seller") return { error: "NOT_ALLOWED" };
+
+  let at: string | undefined;
+  if (meeting.at) {
+    const time = Date.parse(meeting.at);
+    if (!Number.isFinite(time)) return { error: "INVALID_DATE" };
+    at = new Date(time).toISOString();
+  }
+  const spot = meeting.spot?.trim().slice(0, MAX_MEETING_SPOT) || undefined;
+  if (!(await setOrderMeeting(orderId, { at, spot }))) {
+    return { error: "CLOSED" };
+  }
+  revalidateOrder(order);
+  return {};
 }

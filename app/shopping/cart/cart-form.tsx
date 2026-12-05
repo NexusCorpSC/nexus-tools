@@ -1,7 +1,6 @@
 "use client";
 
 import { useState, useTransition } from "react";
-import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useFormatter, useTranslations } from "next-intl";
@@ -14,7 +13,8 @@ import {
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import type { CartGroup } from "@/lib/cart";
-import { MUTED } from "@/app/shopping/ui";
+import { ListingVisual, MUTED, Tag } from "@/app/shopping/ui";
+import { listingFamily } from "@/lib/listing-categories";
 import { cn } from "@/lib/utils";
 import {
   checkoutCartAction,
@@ -29,7 +29,30 @@ const RADIO =
 const STEP =
   "flex size-10 items-center justify-center hover:bg-[#9ED0FF]/10 disabled:opacity-40";
 
-type Pickup = { other: boolean; proposed: string };
+/**
+ * Le lieu de remise choisi pour un magasin : celui d'une de ses lignes (par
+ * l'annonce), un autre lieu proposé, ou rien encore quand les lignes sont à
+ * des lieux différents.
+ */
+type Pickup = { choice: string | "other" | null; proposed: string };
+
+/** Les lieux distincts des lignes d'un magasin, avec une annonce de chacun. */
+function lineLocations(group: CartGroup) {
+  const seen = new Map<
+    string,
+    { listingId: string; name: string; system?: string; lineName: string }
+  >();
+  for (const line of group.lines) {
+    if (!line.location || seen.has(line.location.id)) continue;
+    seen.set(line.location.id, {
+      listingId: line.listingId,
+      name: line.location.name,
+      system: line.location.system,
+      lineName: line.name,
+    });
+  }
+  return [...seen.values()];
+}
 
 /**
  * Le panier groupé par magasin : quantités, lieu de remise et message pour
@@ -44,8 +67,19 @@ export function CartForm({ groups }: { groups: CartGroup[] }) {
   const [pickups, setPickups] = useState<Record<string, Pickup>>({});
   const [notes, setNotes] = useState<Record<string, string>>({});
 
-  const pickupOf = (group: CartGroup): Pickup =>
-    pickups[group.shopId] ?? { other: !group.location, proposed: "" };
+  const pickupOf = (group: CartGroup): Pickup => {
+    if (pickups[group.shopId]) return pickups[group.shopId];
+    const places = lineLocations(group);
+    return {
+      choice:
+        places.length === 0
+          ? "other"
+          : places.length === 1
+            ? places[0].listingId
+            : null,
+      proposed: "",
+    };
+  };
   const setPickup = (shopId: string, pickup: Pickup) =>
     setPickups((current) => ({ ...current, [shopId]: pickup }));
 
@@ -53,9 +87,12 @@ export function CartForm({ groups }: { groups: CartGroup[] }) {
   const blocked = groups.some((group) =>
     group.lines.some((line) => line.problem),
   );
-  const missingPickup = groups.some((group) => {
+  const missingPickup = groups.find((group) => {
     const pickup = pickupOf(group);
-    return pickup.other && !pickup.proposed.trim();
+    return (
+      pickup.choice === null ||
+      (pickup.choice === "other" && !pickup.proposed.trim())
+    );
   });
 
   function run(task: () => Promise<unknown>) {
@@ -74,7 +111,12 @@ export function CartForm({ groups }: { groups: CartGroup[] }) {
           const pickup = pickupOf(group);
           return {
             shopId: group.shopId,
-            proposedPickup: pickup.other ? pickup.proposed : undefined,
+            proposedPickup:
+              pickup.choice === "other" ? pickup.proposed : undefined,
+            pickupListingId:
+              pickup.choice && pickup.choice !== "other"
+                ? pickup.choice
+                : undefined,
             note: notes[group.shopId],
           };
         }),
@@ -108,11 +150,18 @@ export function CartForm({ groups }: { groups: CartGroup[] }) {
                     {group.shopName}
                   </Link>
                 </h2>
-                {groups.length > 1 && (
-                  <span className={cn("text-xs", MUTED)}>
-                    {t("orderOf", { n: index + 1, total: groups.length })}
-                  </span>
-                )}
+                <span className={cn("flex items-center gap-2 text-xs", MUTED)}>
+                  {groups.length > 1 &&
+                    t("orderOf", { n: index + 1, total: groups.length })}
+                  {pickup.choice === null ||
+                  (pickup.choice === "other" && !pickup.proposed.trim()) ? (
+                    <Tag tone="warn">{t("pickupToChoose")}</Tag>
+                  ) : group.lines.some((line) => line.problem) ? (
+                    <Tag tone="bad">{t("lineToFix")}</Tag>
+                  ) : (
+                    <Tag tone="ok">{t("readyToValidate")}</Tag>
+                  )}
+                </span>
               </div>
 
               <ul className="divide-y divide-[#9ED0FF]/10 border-t border-[#9ED0FF]/10">
@@ -121,12 +170,12 @@ export function CartForm({ groups }: { groups: CartGroup[] }) {
                     key={line.listingId}
                     className="flex flex-wrap items-center gap-x-4 gap-y-3 py-3"
                   >
-                    <Image
-                      alt=""
-                      src={line.image || "/item_empty.png"}
+                    <ListingVisual
+                      image={line.image}
+                      family={listingFamily({ category: line.category })}
                       width={56}
                       height={56}
-                      className="size-14 shrink-0 rounded-lg object-cover"
+                      className="size-14 shrink-0 rounded-lg"
                     />
                     <div className="min-w-0 flex-[1_1_200px]">
                       <Link
@@ -209,68 +258,73 @@ export function CartForm({ groups }: { groups: CartGroup[] }) {
               </ul>
 
               <div className="flex flex-wrap gap-4 border-t border-[#9ED0FF]/10 pt-4">
-                <fieldset className="min-w-0 flex-[1_1_300px] space-y-2">
+                <fieldset
+                  id={`pickup-${group.shopId}`}
+                  className="min-w-0 flex-[1_1_300px] scroll-mt-24 space-y-2"
+                >
                   <legend className="mb-2 text-sm font-semibold">
                     {t("pickup")}
                   </legend>
-                  {group.location ? (
-                    <>
-                      <label
-                        className={cn(
-                          RADIO,
-                          !pickup.other
-                            ? "border-[#CCE7FF] bg-[#CCE7FF]/6"
-                            : "border-[#9ED0FF]/20",
-                        )}
-                      >
-                        <input
-                          type="radio"
-                          name={`pickup-${group.shopId}`}
-                          className="mt-1"
-                          checked={!pickup.other}
-                          onChange={() =>
-                            setPickup(group.shopId, { ...pickup, other: false })
-                          }
-                        />
-                        <span>
-                          <span className="block">
-                            {group.location.name}
-                            {group.location.system && (
-                              <span className={MUTED}>
-                                {" "}
-                                · {group.location.system}
-                              </span>
-                            )}
-                          </span>
-                          <span className={cn("text-xs", MUTED)}>
-                            {t("pickupListing")}
-                          </span>
+                  {lineLocations(group).map((place) => (
+                    <label
+                      key={place.listingId}
+                      className={cn(
+                        RADIO,
+                        pickup.choice === place.listingId
+                          ? "border-[#CCE7FF] bg-[#CCE7FF]/6"
+                          : "border-[#9ED0FF]/20",
+                      )}
+                    >
+                      <input
+                        type="radio"
+                        name={`pickup-${group.shopId}`}
+                        className="mt-1"
+                        checked={pickup.choice === place.listingId}
+                        onChange={() =>
+                          setPickup(group.shopId, {
+                            ...pickup,
+                            choice: place.listingId,
+                          })
+                        }
+                      />
+                      <span>
+                        <span className="block">
+                          {place.name}
+                          {place.system && (
+                            <span className={MUTED}> · {place.system}</span>
+                          )}
                         </span>
-                      </label>
-                      <label
-                        className={cn(
-                          RADIO,
-                          pickup.other
-                            ? "border-[#CCE7FF] bg-[#CCE7FF]/6"
-                            : "border-[#9ED0FF]/20",
-                        )}
-                      >
-                        <input
-                          type="radio"
-                          name={`pickup-${group.shopId}`}
-                          className="mt-1"
-                          checked={pickup.other}
-                          onChange={() =>
-                            setPickup(group.shopId, { ...pickup, other: true })
-                          }
-                        />
-                        <span>{t("pickupOther")}</span>
-                      </label>
-                    </>
-                  ) : (
+                        <span className={cn("text-xs", MUTED)}>
+                          {group.location
+                            ? t("pickupListing")
+                            : t("pickupOfLine", { name: place.lineName })}
+                        </span>
+                      </span>
+                    </label>
+                  ))}
+                  {lineLocations(group).length === 0 && (
                     <p className={cn("text-xs", MUTED)}>{t("pickupNone")}</p>
                   )}
-                  {pickup.other && (
+                  <label
+                    className={cn(
+                      RADIO,
+                      pickup.choice === "other"
+                        ? "border-[#CCE7FF] bg-[#CCE7FF]/6"
+                        : "border-[#9ED0FF]/20",
+                    )}
+                  >
+                    <input
+                      type="radio"
+                      name={`pickup-${group.shopId}`}
+                      className="mt-1"
+                      checked={pickup.choice === "other"}
+                      onChange={() =>
+                        setPickup(group.shopId, { ...pickup, choice: "other" })
+                      }
+                    />
+                    <span>{t("pickupOther")}</span>
+                  </label>
+                  {pickup.choice === "other" && (
                     <Input
                       value={pickup.proposed}
                       onChange={(event) =>
@@ -339,16 +393,34 @@ export function CartForm({ groups }: { groups: CartGroup[] }) {
         </p>
         {blocked && <p className="text-sm text-amber-200">{t("blocked")}</p>}
         {error && <p className="text-sm text-red-300">{error}</p>}
-        <Button
-          type="button"
-          className="h-12 w-full"
-          disabled={isPending || blocked || missingPickup}
-          onClick={checkout}
-        >
-          {isPending
-            ? t("validating")
-            : t("validate", { count: groups.length })}
-        </Button>
+        {missingPickup && !blocked ? (
+          // Le bouton dit ce qui manque et y mène, au lieu d'être grisé.
+          <Button
+            type="button"
+            variant="outline"
+            className="h-auto min-h-12 w-full py-2 whitespace-normal"
+            onClick={() => {
+              const target = document.getElementById(
+                `pickup-${missingPickup.shopId}`,
+              );
+              target?.scrollIntoView({ behavior: "smooth", block: "center" });
+              target?.querySelector("input")?.focus({ preventScroll: true });
+            }}
+          >
+            {t("choosePickupOf", { shop: missingPickup.shopName })}
+          </Button>
+        ) : (
+          <Button
+            type="button"
+            className="h-12 w-full"
+            disabled={isPending || blocked}
+            onClick={checkout}
+          >
+            {isPending
+              ? t("validating")
+              : t("validate", { count: groups.length })}
+          </Button>
+        )}
         <p className={cn("text-xs", MUTED)}>{t("paymentNote")}</p>
       </aside>
     </div>

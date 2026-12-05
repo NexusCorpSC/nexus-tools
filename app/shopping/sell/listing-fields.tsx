@@ -15,10 +15,23 @@ import type { Location } from "@/types/inventory";
  * choisir un objet reprend son nom (modifiable) et, côté serveur, son image,
  * sa catégorie, son fabricant et sa taille.
  */
-export function CatalogueFields() {
+export function CatalogueFields({
+  onChange,
+}: {
+  /** Prévenu à chaque changement, pour un aperçu. */
+  onChange?: (value: { name: string; item: ItemSummary | null }) => void;
+} = {}) {
   const t = useTranslations("ShoppingNewItem");
-  const [name, setName] = useState("");
-  const [picked, setPicked] = useState<ItemSummary | null>(null);
+  const [name, setNameState] = useState("");
+  const [picked, setPickedState] = useState<ItemSummary | null>(null);
+  const setName = (value: string) => {
+    setNameState(value);
+    onChange?.({ name: value, item: picked });
+  };
+  const setPicked = (item: ItemSummary | null, nextName = name) => {
+    setPickedState(item);
+    onChange?.({ name: nextName, item });
+  };
   const [search, setSearch] = useState("");
   const { results, isLoading } = useItemSearch({
     query: search,
@@ -71,9 +84,10 @@ export function CatalogueFields() {
                       type="button"
                       className="flex w-full flex-col items-start px-3 py-2 text-left text-sm hover:bg-[#0B3A5A]"
                       onClick={() => {
-                        setPicked(item);
+                        const nextName = name.trim() ? name : item.name;
+                        setNameState(nextName);
+                        setPicked(item, nextName);
                         setSearch("");
-                        if (!name.trim()) setName(item.name);
                       }}
                     >
                       <span className="text-[#CCE7FF]">{item.name}</span>
@@ -119,9 +133,21 @@ export function CatalogueFields() {
 }
 
 /** Le lieu où l'objet sera remis, parmi les lieux de l'inventaire. */
-export function PickupField({ initial }: { initial?: Location } = {}) {
+export function PickupField({
+  initial,
+  onChange,
+}: {
+  initial?: Location;
+  onChange?: (location: Location | null) => void;
+} = {}) {
   const t = useTranslations("ShoppingNewItem");
-  const [location, setLocation] = useState<Location | null>(initial ?? null);
+  const [location, setLocationState] = useState<Location | null>(
+    initial ?? null,
+  );
+  const setLocation = (value: Location | null) => {
+    setLocationState(value);
+    onChange?.(value);
+  };
 
   return (
     <div className="space-y-2">

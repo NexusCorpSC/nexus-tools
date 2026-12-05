@@ -1470,7 +1470,32 @@
       "soldOut": "Agotado",
       "onQuote": "Bajo presupuesto"
     },
-    "openShop": "Abrir una tienda"
+    "openShop": "Abrir una tienda",
+    "heroPill": "Marketplace · pago en el juego en la entrega",
+    "heroTitle": "Lo que los jugadores venden en el Verso",
+    "families": {
+      "shipWeapon": "Arma de nave",
+      "fpsWeapon": "Arma personal",
+      "weaponGear": "Accesorio de arma",
+      "armor": "Armadura",
+      "shipComponent": "Componente",
+      "ship": "Nave",
+      "vehicle": "Vehículo",
+      "resource": "Recurso",
+      "consumable": "Consumible",
+      "electronics": "Electrónica",
+      "service": "Servicio",
+      "other": "Objeto"
+    },
+    "trust": {
+      "delay": "~{value} {unit, select, minute {min} hour {h} other {d}}",
+      "deliveredLabel": "entregas",
+      "responseLabel": "primera respuesta",
+      "rateLabel": "confirmados y entregados",
+      "delivered": "{count, plural, =0 {ninguna entrega} one {# entrega} other {# entregas}}",
+      "respondsIn": "responde en {delay}",
+      "title": "Cifras sacadas de los pedidos de la tienda, sin reseñas."
+    }
   },
   "ShoppingItem": {
     "notFound": "Objeto no encontrado",
@@ -1541,7 +1566,11 @@
     "manageListing": "Gestionar el anuncio",
     "stockSummary": "Stock: {stock}, {reserved} reservado(s).",
     "hiddenByModeration": "Este anuncio está ocultado por la moderación tras unas denuncias: solo sus vendedores lo ven.",
-    "hiddenBySeller": "Este anuncio está retirado de la venta: solo sus vendedores lo ven. Vuelve a ponerlo a la venta desde el back-office."
+    "hiddenBySeller": "Este anuncio está retirado de la venta: solo sus vendedores lo ven. Vuelve a ponerlo a la venta desde el back-office.",
+    "system": "Sistema",
+    "pickupHere": "Lugar de entrega, donde está el stock",
+    "askShopShort": "¿Otra cantidad o una pregunta?",
+    "seeShop": "Ver la tienda"
   },
   "ShoppingNewItem": {
     "title": "Venta",
@@ -1580,7 +1609,29 @@
     "pickupHelp": "Donde el comprador recoge el objeto. Permite filtrar los anuncios por sistema.",
     "itemImageOptional": "Opcional si el anuncio está vinculado a un objeto del catálogo.",
     "itemStock": "Cantidad en stock",
-    "itemStockHelp": "Las unidades que vendes. Podrás corregirlas, o vincular el anuncio a un lote de tu inventario, desde el back-office."
+    "itemStockHelp": "Las unidades que vendes. Podrás corregirlas, o vincular el anuncio a un lote de tu inventario, desde el back-office.",
+    "steps": {
+      "what": "Lo que vendes",
+      "stock": "De dónde viene el stock",
+      "price": "Precio y entrega"
+    },
+    "typeHelp": {
+      "OBJECT": "Un objeto, una nave, un recurso: compra directa posible.",
+      "SERVICE": "Un servicio con presupuesto: escolta, montaje, transporte…"
+    },
+    "stockSource": {
+      "manual": "Indico la cantidad",
+      "lot": "Un lote de mi inventario"
+    },
+    "stockSourceHelp": {
+      "manual": "La corriges desde el back-office.",
+      "lot": "Cantidad y lugar siguen al lote; baja con la entrega."
+    },
+    "stockLotExplain": "Un anuncio vinculado a un lote se crea desde el inventario: selecciona el lote y luego el botón etiqueta «Poner en venta».",
+    "stockLotLink": "Abrir el inventario",
+    "serviceNoStock": "Un servicio no tiene stock: sigue visible y se vende con presupuesto.",
+    "preview": "Vista previa en el marketplace",
+    "previewName": "Nombre de tu anuncio"
   },
   "ShopDetails": {
     "backOffice": "Back-Office",
@@ -1594,7 +1645,16 @@
     "next": "Siguiente",
     "pageInfo": "Página {page} de {totalPages}",
     "noItems": "Esta tienda aún no tiene anuncios.",
-    "hiddenByModeration": "Esta tienda está ocultada por la moderación tras unas denuncias: solo sus vendedores la ven."
+    "hiddenByModeration": "Esta tienda está ocultada por la moderación tras unas denuncias: solo sus vendedores la ven.",
+    "tabs": {
+      "items": "Anuncios",
+      "services": "Servicios",
+      "about": "Acerca de"
+    },
+    "tabsLabel": "Secciones de la tienda",
+    "kpiListings": "anuncios en venta",
+    "askQuote": "Pedir presupuesto",
+    "noServices": "Esta tienda aún no ofrece servicios."
   },
   "ShopOrders": {
     "formTitle": "Hacer un pedido libre",
@@ -1784,7 +1844,13 @@
       "hint": "Tus amigos la ven junto a tu apodo. En automático, o si dejas la organización elegida, cada uno ve la primera organización que tenéis en común.",
       "saved": "Organización mostrada actualizada.",
       "error": "No se ha podido guardar. Inténtalo de nuevo."
-    }
+    },
+    "rsiHandle": "Handle de RSI",
+    "rsiHandlePlaceholder": "Tu nombre en el juego",
+    "rsiHandleSave": "Guardar",
+    "rsiHandleSaved": "Handle de RSI guardado",
+    "rsiHandleInvalid": "De 3 a 32 caracteres: letras, cifras, _ y -.",
+    "rsiHandleHelp": "Se muestra a la otra parte de un pedido confirmado, para añadiros como contacto en el juego."
   },
   "Organizations": {
     "home": "Inicio",
@@ -3604,7 +3670,8 @@
     "confirm": {
       "refuse": "Confirmar el rechazo",
       "cancel": "Confirmar la cancelación",
-      "decline": "Confirmar"
+      "decline": "Confirmar",
+      "deliver": "¿Confirmar la entrega?"
     },
     "errors": {
       "NOT_ALLOWED": "Esta acción ya no es posible: el pedido probablemente cambió, recarga la página.",
@@ -3631,6 +3698,58 @@
       "DELIVERED": "{name} entregó el pedido",
       "REFUSED": "{name} rechazó el pedido",
       "CANCELLED": "{name} canceló el pedido"
+    },
+    "number": "N.º {number}",
+    "nextStep": "Siguiente paso:",
+    "meeting": {
+      "title": "Cita",
+      "noTime": "Hora por acordar",
+      "set": "Fijar la cita",
+      "edit": "Cambiar la cita",
+      "when": "Fecha y hora (tu zona horaria)",
+      "spot": "Lugar exacto",
+      "spotPlaceholder": "Hangar 03, plataforma B…",
+      "save": "Guardar",
+      "cancel": "Cancelar",
+      "copyHandle": "Copiar {handle}",
+      "copied": "Copiado",
+      "addContact": {
+        "buyer": "Añade al vendedor como contacto en el juego:",
+        "seller": "Añade al comprador como contacto en el juego:"
+      },
+      "noHandle": {
+        "buyer": "El vendedor no ha indicado su handle de RSI: pídelo en el hilo.",
+        "seller": "El comprador no ha indicado su handle de RSI: pídelo en el hilo."
+      },
+      "ownHandleMissing": "Tu handle de RSI no está indicado.",
+      "profileLink": "Indicarlo en el perfil",
+      "errors": {
+        "NOT_ALLOWED": "Solo la tienda fija la cita.",
+        "INVALID_DATE": "Fecha no válida.",
+        "CLOSED": "El pedido está cerrado."
+      }
+    },
+    "next": {
+      "buyer": {
+        "PENDING": "La tienda debe confirmar el pedido",
+        "QUOTED": "Acepta o rechaza el presupuesto",
+        "CONFIRMED": "La tienda prepara el pedido",
+        "ACCEPTED": "La tienda prepara el pedido",
+        "READY": "Reúnete con el vendedor en la cita",
+        "DELIVERED": "Pedido entregado",
+        "REFUSED": "Pedido cerrado",
+        "CANCELLED": "Pedido cerrado"
+      },
+      "seller": {
+        "PENDING": "Confírmalo o recházalo",
+        "QUOTED": "El comprador debe responder al presupuesto",
+        "CONFIRMED": "Prepara el pedido y márcalo listo",
+        "ACCEPTED": "Prepara el pedido y márcalo listo",
+        "READY": "Entrega el pedido en la cita",
+        "DELIVERED": "Pedido entregado",
+        "REFUSED": "Pedido cerrado",
+        "CANCELLED": "Pedido cerrado"
+      }
     }
   },
   "Cart": {
@@ -3675,7 +3794,12 @@
     "doneNotFound": "No se encuentra este carrito validado.",
     "itemsCount": "{count, plural, one {# artículo} other {# artículos}}",
     "pickupProposed": "Lugar propuesto: {name}",
-    "followOrders": "Seguir mis pedidos"
+    "followOrders": "Seguir mis pedidos",
+    "pickupOfLine": "Lugar de {name}",
+    "choosePickupOf": "Elegir el lugar de entrega de {shop}",
+    "pickupToChoose": "Lugar por elegir",
+    "lineToFix": "Línea por corregir",
+    "readyToValidate": "Lista"
   },
   "ShopCreate": {
     "title": "Abrir una tienda",
@@ -3727,7 +3851,8 @@
         "toHandle": "por atender",
         "ready": "listos para entregar",
         "delivered": "entregados este mes",
-        "revenue": "aUEC entregados este mes"
+        "revenue": "aUEC entregados este mes",
+        "vsPrevious": "{delta} vs el mes pasado"
       },
       "columns": {
         "pending": "Solicitados",

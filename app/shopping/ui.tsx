@@ -1,7 +1,36 @@
 import type { ReactNode } from "react";
 import Image from "next/image";
+import Link from "next/link";
+import {
+  Box,
+  CircuitBoard,
+  Cpu,
+  Crosshair,
+  Gem,
+  Pill,
+  Rocket,
+  Shield,
+  Target,
+  Truck,
+  Wrench,
+  Zap,
+  type LucideIcon,
+} from "lucide-react";
+import { MapPinIcon } from "@heroicons/react/24/outline";
 import { cn } from "@/lib/utils";
 import type { OrderStatus } from "@/lib/shop-orders";
+import type { ListingFamily } from "@/lib/listing-categories";
+
+/**
+ * La page de la marketplace posée sur le fond nuit, comme l'accueil : les
+ * sections portent leurs propres cartes, sans grand panneau autour.
+ */
+export const PAGE_SHELL =
+  "relative mx-auto w-full max-w-7xl space-y-8 px-4 py-6 sm:px-6 lg:px-8";
+
+/** Une carte de verre, la brique des sections. */
+export const GLASS_CARD =
+  "rounded-2xl border border-[#9ED0FF]/15 bg-[#0B3A5A]/60 shadow-xl shadow-black/20 backdrop-blur-sm";
 
 /** Le conteneur sombre commun à toutes les pages de la marketplace. */
 export const PAGE_PANEL =
@@ -133,5 +162,211 @@ export function ShopLogo({
     >
       {initials}
     </span>
+  );
+}
+
+/** L'icône de chaque famille d'annonces, sur les visuels et les tuiles. */
+export const FAMILY_ICON: Record<ListingFamily, LucideIcon> = {
+  shipWeapon: Crosshair,
+  fpsWeapon: Target,
+  weaponGear: Zap,
+  armor: Shield,
+  shipComponent: Cpu,
+  ship: Rocket,
+  vehicle: Truck,
+  resource: Gem,
+  consumable: Pill,
+  electronics: CircuitBoard,
+  service: Wrench,
+  other: Box,
+};
+
+/** Le halo et la grille du visuel de remplacement. */
+const VISUAL_BG =
+  "relative isolate overflow-hidden bg-[radial-gradient(110%_80%_at_30%_15%,rgba(158,208,255,0.22),transparent_60%),linear-gradient(150deg,#0e4569,#061e30)] after:absolute after:inset-0 after:-z-10 after:bg-[linear-gradient(rgba(158,208,255,0.07)_1px,transparent_1px),linear-gradient(90deg,rgba(158,208,255,0.07)_1px,transparent_1px)] after:bg-size-[22px_22px] after:mask-[radial-gradient(circle_at_50%_60%,#000,transparent_75%)]";
+
+/**
+ * Le visuel d'une annonce : sa photo, ou à défaut l'icône de sa famille sur
+ * la grille du site, avec la catégorie en capitales.
+ */
+export function ListingVisual({
+  image,
+  family,
+  caption,
+  className,
+  width = 400,
+  height = 250,
+  iconClassName,
+}: {
+  image?: string | null;
+  family: ListingFamily;
+  /** Écrit en bas à gauche du visuel de remplacement. */
+  caption?: string;
+  className?: string;
+  width?: number;
+  height?: number;
+  iconClassName?: string;
+}) {
+  if (image) {
+    return (
+      <Image
+        alt=""
+        src={image}
+        width={width}
+        height={height}
+        className={cn("object-cover", className)}
+      />
+    );
+  }
+  const Icon = FAMILY_ICON[family];
+  return (
+    <div aria-hidden="true" className={cn(VISUAL_BG, className)}>
+      <Icon
+        strokeWidth={1.4}
+        className={cn(
+          "absolute inset-0 m-auto size-[38%] text-[#CCE7FF]/75",
+          iconClassName,
+        )}
+      />
+      {caption && (
+        <span className="absolute bottom-2 left-2.5 right-2.5 truncate font-mono text-[10.5px] font-semibold tracking-wider text-[#9ED0FF]/70 uppercase">
+          {caption}
+        </span>
+      )}
+    </div>
+  );
+}
+
+/** La pastille à point lumineux posée au-dessus des titres, comme l'accueil. */
+export function PagePill({ children }: { children: ReactNode }) {
+  return (
+    <span className="inline-flex w-fit items-center gap-2 rounded-full border border-[#9ED0FF]/30 bg-[#9ED0FF]/10 px-3.5 py-1 text-xs font-medium text-[#9ED0FF] backdrop-blur-sm">
+      <span className="relative flex size-2">
+        <span className="absolute inline-flex size-full rounded-full bg-[#9ED0FF] opacity-75 motion-safe:animate-ping" />
+        <span className="relative inline-flex size-2 rounded-full bg-[#9ED0FF]" />
+      </span>
+      {children}
+    </span>
+  );
+}
+
+/** La tuile carrée bordée qui porte une icône au trait. */
+export function IconTile({
+  icon: Icon,
+  className,
+}: {
+  icon: LucideIcon;
+  className?: string;
+}) {
+  return (
+    <span
+      aria-hidden="true"
+      className={cn(
+        "grid size-9 shrink-0 place-items-center rounded-lg border border-[#9ED0FF]/25 bg-[#9ED0FF]/8 text-[#9ED0FF]",
+        className,
+      )}
+    >
+      <Icon className="size-[18px]" strokeWidth={1.6} />
+    </span>
+  );
+}
+
+/** Une annonce dans une grille : visuel, nom, lieu, prix, magasin. */
+export function ListingCard({
+  href,
+  name,
+  image,
+  family,
+  caption,
+  details,
+  location,
+  price,
+  tag,
+  shop,
+}: {
+  href: string;
+  name: string;
+  image?: string | null;
+  family: ListingFamily;
+  caption?: string;
+  details?: string;
+  location?: string;
+  price: string;
+  tag: { tone: keyof typeof TAG_TONE; label: string };
+  shop?: { href: string; name: string; logo?: string };
+}) {
+  return (
+    <article className="group relative flex flex-col overflow-hidden rounded-2xl border border-[#9ED0FF]/15 bg-[#0B3A5A]/60 transition-colors hover:border-[#9ED0FF]/45">
+      <ListingVisual
+        image={image}
+        family={family}
+        caption={caption}
+        className="aspect-16/10 w-full"
+      />
+      <div className="flex flex-1 flex-col gap-1.5 p-3">
+        <h3 className="font-semibold text-[#C9E4FF]">
+          <Link href={href} className="after:absolute after:inset-0">
+            {name}
+          </Link>
+        </h3>
+        {details && <p className={cn("text-xs", MUTED)}>{details}</p>}
+        {location && (
+          <p className={cn("flex items-center gap-1 text-xs", MUTED)}>
+            <MapPinIcon aria-hidden="true" className="size-3.5 shrink-0" />
+            <span className="truncate">{location}</span>
+          </p>
+        )}
+        <div className="mt-auto flex items-center justify-between gap-2 pt-1.5">
+          <span className="font-mono font-semibold text-[#CCE7FF]">
+            {price}
+          </span>
+          <Tag tone={tag.tone}>{tag.label}</Tag>
+        </div>
+      </div>
+      {shop && (
+        <Link
+          href={shop.href}
+          className={cn(
+            "relative z-10 flex items-center gap-2 border-t border-[#9ED0FF]/15 px-3 py-2 text-xs transition-colors hover:text-[#CCE7FF]",
+            MUTED,
+          )}
+        >
+          <ShopLogo
+            name={shop.name}
+            logo={shop.logo}
+            className="size-5 rounded text-[9px]"
+          />
+          <span className="truncate">{shop.name}</span>
+        </Link>
+      )}
+    </article>
+  );
+}
+
+/** Un magasin dans une liste : logo, nom et une ligne de chiffres. */
+export function ShopCard({
+  href,
+  name,
+  logo,
+  meta,
+}: {
+  href: string;
+  name: string;
+  logo?: string;
+  meta: string;
+}) {
+  return (
+    <Link
+      href={href}
+      className="flex items-center gap-3 rounded-2xl border border-[#9ED0FF]/15 bg-[#0B3A5A]/60 px-3.5 py-3 transition-colors hover:border-[#9ED0FF]/45"
+    >
+      <ShopLogo name={name} logo={logo} className="size-10" />
+      <span className="min-w-0">
+        <span className="block truncate font-semibold text-[#C9E4FF]">
+          {name}
+        </span>
+        <span className={cn("block truncate text-xs", MUTED)}>{meta}</span>
+      </span>
+    </Link>
   );
 }

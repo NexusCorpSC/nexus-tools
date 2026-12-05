@@ -26,7 +26,7 @@ const validateShopItem = ajv.compile({
     shopId: { type: "string" },
     name: { type: "string", maxLength: 500 },
     description: { type: "string", maxLength: 5000 },
-    price: { type: "integer" },
+    price: { type: "integer", minimum: 0, maximum: 1_000_000_000 },
     type: { type: "string", enum: ["OBJECT", "SERVICE"] },
   },
 });

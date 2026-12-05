@@ -22,6 +22,7 @@ import { redirect } from "next/navigation";
 import { getMyPresence } from "@/lib/presence";
 import { getMyFriendCode, listFriends } from "@/lib/friends";
 import { getMyDisplayOrg } from "@/lib/display-org";
+import { RsiHandleField } from "@/app/(auth)/profile/rsi-handle-field";
 
 export const metadata: Metadata = {
   title: "Mon profil",
@@ -36,6 +37,7 @@ export type User = {
   name: string;
   email: string;
   defaultShopId?: string;
+  rsiHandle?: string;
 };
 
 export default async function ProfilePage() {
@@ -138,6 +140,8 @@ export default async function ProfilePage() {
                 <CopyButton value={userIdText} label={t("copyUserId")} />
               </div>
             </div>
+
+            <RsiHandleField initial={user.rsiHandle ?? null} />
           </section>
 
           <PresenceCard initial={presence} />

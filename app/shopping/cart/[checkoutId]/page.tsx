@@ -13,7 +13,7 @@ import { ListLink } from "@/components/list-link";
 import {
   MUTED,
   OrderStatusBadge,
-  PAGE_PANEL,
+  PAGE_SHELL,
   ROW_LINK,
 } from "@/app/shopping/ui";
 import { cn } from "@/lib/utils";
@@ -47,7 +47,7 @@ export default async function CheckoutDonePage({
 
   if (orders.length === 0) {
     return (
-      <div className={cn(PAGE_PANEL, "max-w-3xl")}>
+      <div className={cn(PAGE_SHELL, "max-w-3xl")}>
         <p>{t("doneNotFound")}</p>
         <Button asChild variant="outline">
           <Link href="/shopping/my-orders">{t("followOrders")}</Link>
@@ -60,7 +60,7 @@ export default async function CheckoutDonePage({
   const total = orders.reduce((sum, order) => sum + (order.total ?? 0), 0);
 
   return (
-    <div className={cn(PAGE_PANEL, "max-w-3xl")}>
+    <div className={cn(PAGE_SHELL, "max-w-3xl")}>
       <div className="flex items-start gap-4">
         <span className="flex size-12 shrink-0 items-center justify-center rounded-full border border-emerald-300/50">
           <CheckIcon aria-hidden="true" className="size-6 text-emerald-200" />

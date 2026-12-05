@@ -2,6 +2,7 @@ import { getFormatter, getTranslations } from "next-intl/server";
 import { RememberListUrl } from "@/components/remember-list-url";
 import type { Metadata } from "next";
 import {
+  orderReference,
   getOrdersForUser,
   countOrdersForUser,
   type ShopOrder,
@@ -10,7 +11,7 @@ import { getShopNames } from "@/lib/shop-items";
 import {
   MUTED,
   OrderStatusBadge,
-  PAGE_PANEL,
+  PAGE_SHELL,
   ROW_LINK,
 } from "@/app/shopping/ui";
 import { cn } from "@/lib/utils";
@@ -86,6 +87,9 @@ export default async function MyOrdersPage({
       <div className="flex items-center justify-between gap-3">
         <div className="min-w-0">
           <p className="font-semibold text-[#CCE7FF]">
+            <span className="mr-2 font-mono text-xs text-[#9ED0FF]/70">
+              {tOrders("number", { number: orderReference(order) })}
+            </span>
             {shopNames.get(order.shopId) ?? t("shop")}
           </p>
           <p className={cn("mt-1 line-clamp-1 text-sm", MUTED)}>
@@ -111,7 +115,7 @@ export default async function MyOrdersPage({
   );
 
   return (
-    <div className={cn(PAGE_PANEL, "max-w-4xl")}>
+    <div className={cn(PAGE_SHELL, "max-w-4xl")}>
       <Breadcrumb>
         <BreadcrumbList>
           <BreadcrumbItem>

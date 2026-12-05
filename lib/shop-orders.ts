@@ -59,9 +59,21 @@ export type OrderEntry = {
   status?: OrderStatus;
 };
 
+/**
+ * Le rendez-vous de remise, fixé par le magasin : l'heure (ISO, affichée dans
+ * le fuseau de chacun) et la précision du lieu (« hangar 03 »).
+ */
+export type OrderMeeting = {
+  at?: string;
+  spot?: string;
+};
+
 export type ShopOrderDbModel = {
   _id: ObjectId;
   id: string;
+  /** Le numéro court à citer en jeu ; absent sur les commandes d'avant. */
+  number?: number;
+  meeting?: OrderMeeting;
   shopId: string;
   userId: ObjectId;
   userName: string;
@@ -89,6 +101,8 @@ export type ShopOrderDbModel = {
 
 export type ShopOrder = {
   id: string;
+  number?: number;
+  meeting?: OrderMeeting;
   shopId: string;
   userId: string;
   userName: string;
@@ -143,6 +157,8 @@ function legacyTimeline(doc: ShopOrderDbModel): OrderEntry[] {
 export function toShopOrder(doc: ShopOrderDbModel): ShopOrder {
   return {
     id: doc.id,
+    number: doc.number,
+    meeting: doc.meeting,
     shopId: doc.shopId,
     userId: doc.userId.toString(),
     userName: doc.userName,
@@ -161,6 +177,29 @@ export function toShopOrder(doc: ShopOrderDbModel): ShopOrder {
 
 function orders() {
   return db.db().collection<ShopOrderDbModel>("shopOrders");
+}
+
+/** Les numéros commencent à 1001, pour rester courts sans paraître vides. */
+const FIRST_ORDER_NUMBER = 1001;
+
+/** Le prochain numéro de commande, unique et croissant. */
+async function nextOrderNumber(): Promise<number> {
+  const counter = await db
+    .db()
+    .collection<{ _id: string; seq: number }>("counters")
+    .findOneAndUpdate(
+      { _id: "shopOrders" },
+      { $inc: { seq: 1 } },
+      { upsert: true, returnDocument: "after" },
+    );
+  return FIRST_ORDER_NUMBER - 1 + (counter?.seq ?? 1);
+}
+
+/** Ce qu'on cite d'une commande : son numéro, ou un bout de son identifiant. */
+export function orderReference(order: { id: string; number?: number }) {
+  return order.number !== undefined
+    ? String(order.number)
+    : order.id.slice(0, 6).toUpperCase();
 }
 
 function listings() {
@@ -191,9 +230,11 @@ export async function placeOrder(
   const id = randomUUID();
   const now = new Date().toISOString();
 
+  const number = await nextOrderNumber();
   await orders().insertOne({
     _id: new ObjectId(),
     id,
+    number,
     shopId,
     userId,
     userName,
@@ -249,9 +290,11 @@ export async function placeDirectOrder({
   if (note)
     timeline.push(entry("buyer", userName, { kind: "message", body: note }));
 
+  const number = await nextOrderNumber();
   await orders().insertOne({
     _id: new ObjectId(),
     id,
+    number,
     shopId,
     userId,
     userName,
@@ -402,32 +445,75 @@ export async function getClosedOrdersForShop(
   return { orders: docs.map(toShopOrder), total };
 }
 
-/** Les remises du mois en cours : leur nombre et ce qu'elles ont rapporté. */
+type MonthStats = { delivered: number; revenue: number };
+
+/**
+ * Les remises du mois en cours, et celles du mois précédent à la même date
+ * pour comparer à jour égal : leur nombre et ce qu'elles ont rapporté.
+ */
 export async function getShopMonthStats(
   shopId: string,
-): Promise<{ delivered: number; revenue: number }> {
-  const start = new Date();
-  start.setUTCDate(1);
-  start.setUTCHours(0, 0, 0, 0);
-  const [stats] = await orders()
-    .aggregate<{ delivered: number; revenue: number }>([
+): Promise<MonthStats & { previous: MonthStats }> {
+  const now = new Date();
+  const start = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), 1));
+  const previousStart = new Date(
+    Date.UTC(now.getUTCFullYear(), now.getUTCMonth() - 1, 1),
+  );
+  // Le même jour du mois précédent, borné à sa fin (31 → 30, 28…).
+  const previousEnd = new Date(
+    Math.min(
+      Date.UTC(
+        now.getUTCFullYear(),
+        now.getUTCMonth() - 1,
+        now.getUTCDate(),
+        now.getUTCHours(),
+        now.getUTCMinutes(),
+      ),
+      start.getTime(),
+    ),
+  );
+  const rows = await orders()
+    .aggregate<MonthStats & { _id: "current" | "previous" }>([
       {
         $match: {
           shopId,
           status: "DELIVERED",
-          updatedAt: { $gte: start.toISOString() },
+          updatedAt: { $gte: previousStart.toISOString() },
         },
       },
       {
+        $project: {
+          total: { $ifNull: ["$total", 0] },
+          period: {
+            $cond: [
+              { $gte: ["$updatedAt", start.toISOString()] },
+              "current",
+              {
+                $cond: [
+                  { $lt: ["$updatedAt", previousEnd.toISOString()] },
+                  "previous",
+                  null,
+                ],
+              },
+            ],
+          },
+        },
+      },
+      { $match: { period: { $ne: null } } },
+      {
         $group: {
-          _id: null,
+          _id: "$period",
           delivered: { $sum: 1 },
-          revenue: { $sum: { $ifNull: ["$total", 0] } },
+          revenue: { $sum: "$total" },
         },
       },
     ])
     .toArray();
-  return stats ?? { delivered: 0, revenue: 0 };
+  const pick = (period: "current" | "previous"): MonthStats => {
+    const row = rows.find((entry) => entry._id === period);
+    return { delivered: row?.delivered ?? 0, revenue: row?.revenue ?? 0 };
+  };
+  return { ...pick("current"), previous: pick("previous") };
 }
 
 /** Une annonce encore engagée dans une commande en cours ne se supprime pas. */
@@ -444,6 +530,29 @@ export async function isListingInOpenOrder(
 
 export async function countOrdersForUser(userId: ObjectId): Promise<number> {
   return orders().countDocuments({ userId });
+}
+
+/**
+ * Le rendez-vous de remise, fixé ou changé par le magasin tant que la
+ * commande est en cours. Un champ vide l'efface.
+ */
+export async function setOrderMeeting(
+  orderId: string,
+  meeting: OrderMeeting,
+): Promise<boolean> {
+  const set: Record<string, unknown> = {
+    updatedAt: new Date().toISOString(),
+  };
+  const unset: Record<string, ""> = {};
+  if (meeting.at) set["meeting.at"] = meeting.at;
+  else unset["meeting.at"] = "";
+  if (meeting.spot) set["meeting.spot"] = meeting.spot;
+  else unset["meeting.spot"] = "";
+  const result = await orders().updateOne(
+    { id: orderId, status: { $in: OPEN_STATUSES } },
+    { $set: set, ...(Object.keys(unset).length && { $unset: unset }) },
+  );
+  return result.matchedCount > 0;
 }
 
 export async function addOrderMessage(
@@ -559,9 +668,7 @@ export function availableActions(
 }
 
 export type TransitionError =
-  | "NOT_ALLOWED"
-  | "NOT_ENOUGH_STOCK"
-  | "INVALID_QUOTE";
+  "NOT_ALLOWED" | "NOT_ENOUGH_STOCK" | "INVALID_QUOTE";
 
 /**
  * Fait passer une commande à l'état suivant. Le filtre sur l'état de départ

@@ -19,25 +19,38 @@ export function BoardAction({
   const router = useRouter();
   const [error, setError] = useState<string | null>(null);
   const [isPending, startTransition] = useTransition();
+  // La remise sort le stock pour de bon : un second clic la confirme.
+  const [confirming, setConfirming] = useState(false);
+  const needsConfirm = action === "deliver";
 
   return (
     <div className="space-y-1">
       <Button
         type="button"
         size="sm"
-        variant="outline"
+        variant={confirming ? "default" : "outline"}
         className="h-7 px-2.5 text-xs"
         disabled={isPending}
+        onBlur={() => setConfirming(false)}
         onClick={() => {
+          if (needsConfirm && !confirming) {
+            setConfirming(true);
+            return;
+          }
+          setConfirming(false);
           setError(null);
           startTransition(async () => {
-            const result = await orderTransitionAction(orderId, action, "seller");
+            const result = await orderTransitionAction(
+              orderId,
+              action,
+              "seller",
+            );
             if (result.error) setError(t(`errors.${result.error}`));
             else router.refresh();
           });
         }}
       >
-        {t(`actions.${action}`)}
+        {confirming ? t("confirm.deliver") : t(`actions.${action}`)}
       </Button>
       {error && <p className="text-xs text-red-300">{error}</p>}
     </div>
