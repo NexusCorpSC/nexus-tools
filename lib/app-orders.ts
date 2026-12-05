@@ -2,10 +2,20 @@ import "server-only";
 
 import { ObjectId } from "bson";
 import db from "@/lib/db";
-import type { ShopDbModel } from "@/lib/shop-items";
+import { isUserSellerOfShop, type ShopDbModel } from "@/lib/shop-items";
+import { getMeetingHandles } from "@/lib/order-meeting";
 import {
+  availableActions,
+  getOrderById,
   OPEN_STATUSES,
+  orderReference,
+  type OrderAction,
+  type OrderEntry,
   type OrderKind,
+  type OrderLine,
+  type OrderMeeting,
+  type OrderPickup,
+  type OrderRole,
   type OrderStatus,
   type ShopOrder,
   type ShopOrderDbModel,
@@ -20,6 +30,9 @@ const MAX_RECEIVED = 100;
 /** Une commande telle que l'app la liste. */
 export type AppOrder = {
   id: string;
+  /** Le numéro court à citer en jeu (« 1042 »), ou un bout de l'identifiant. */
+  reference: string;
+  meeting?: OrderMeeting;
   shopId: string;
   shopName: string;
   buyerName: string;
@@ -74,6 +87,8 @@ function toAppOrder(
 ): AppOrder {
   return {
     id: order.id,
+    reference: orderReference(order),
+    ...(order.meeting && { meeting: order.meeting }),
     shopId: order.shopId,
     shopName,
     buyerName: order.userName,
@@ -225,5 +240,60 @@ export async function getAppOrders(
     received,
     events,
     now,
+  };
+}
+
+/** Une commande ouverte dans l'app : son fil, ses étapes et ce que je peux faire. */
+export type AppOrderDetail = AppOrder & {
+  role: OrderRole;
+  lines: OrderLine[];
+  pickupPlace?: OrderPickup;
+  timeline: OrderEntry[];
+  /** Les gestes offerts à celui qui regarde, dans l'ordre du site. */
+  actions: OrderAction[];
+  /** Les pseudos RSI de l'autre partie, une fois la commande confirmée. */
+  counterpartHandles: string[];
+  /** Vrai quand le lecteur n'a pas renseigné son propre pseudo. */
+  ownHandleMissing: boolean;
+};
+
+/** Le rôle du lecteur sur une commande, ou rien s'il n'y a pas accès. */
+export async function appOrderRole(
+  order: ShopOrder,
+  userId: ObjectId,
+): Promise<OrderRole | null> {
+  if (order.userId === userId.toString()) return "buyer";
+  if (await isUserSellerOfShop(order.shopId, userId)) return "seller";
+  return null;
+}
+
+/** Une commande du lecteur, vue de son côté, ou `null` s'il n'y a pas accès. */
+export async function getAppOrderDetail(
+  userId: ObjectId,
+  orderId: string,
+): Promise<AppOrderDetail | null> {
+  const order = await getOrderById(orderId);
+  if (!order) return null;
+  const role = await appOrderRole(order, userId);
+  if (!role) return null;
+  const shop = await db
+    .db()
+    .collection<ShopDbModel>("shops")
+    .findOne({ id: order.shopId }, { projection: { _id: 0, name: 1 } });
+  const app = toAppOrder(
+    order,
+    shop?.name ?? "",
+    role === "buyer" ? "placed" : "received",
+  );
+  const handles = await getMeetingHandles(order, role, userId.toString());
+  return {
+    ...app,
+    role,
+    lines: order.lines,
+    ...(order.pickup && { pickupPlace: order.pickup }),
+    timeline: order.timeline,
+    actions: availableActions(order, role),
+    counterpartHandles: handles.others,
+    ownHandleMissing: !handles.own,
   };
 }

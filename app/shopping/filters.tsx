@@ -8,6 +8,9 @@ import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { FILTER_KEYS } from "./filter-keys";
+import { LayoutGrid } from "lucide-react";
+import { FAMILY_ICON, IconTile } from "@/app/shopping/ui";
+import { listingFamily, type ListingFamily } from "@/lib/listing-categories";
 
 const SELECT =
   "h-9 rounded-md border border-[#9ED0FF]/30 bg-[#092F49]/60 px-2 text-sm text-[#C9E4FF]";
@@ -99,45 +102,91 @@ export function ListingSearchBar() {
   );
 }
 
-/** Une puce par catégorie du catalogue, plus les services. */
-export function CategoryChips({ categories }: { categories: string[] }) {
+/**
+ * Une tuile à icône par catégorie en stock, avec son nombre d'annonces, plus
+ * « Tout » et les services. Défile sur mobile, se range en lignes ailleurs.
+ */
+export function CategoryTiles({
+  categories,
+  services,
+  total,
+}: {
+  categories: { category: string; count: number }[];
+  services: number;
+  total: number;
+}) {
   const t = useTranslations("Shopping");
   const { searchParams, apply } = useFilterUrl();
   const category = searchParams.get("category") ?? "";
-  const services = searchParams.get("type") === "SERVICE";
+  const onlyServices = searchParams.get("type") === "SERVICE";
 
-  const chips = [
+  const tiles: {
+    key: string;
+    label: string;
+    count: number;
+    family: ListingFamily | "all";
+    on: boolean;
+    values: Record<string, string>;
+  }[] = [
     {
       key: "all",
       label: t("allCategories"),
-      on: !category && !services,
+      count: total,
+      family: "all",
+      on: !category && !onlyServices,
       values: { category: "", type: "" },
     },
     ...categories.map((entry) => ({
-      key: entry,
-      label: entry,
-      on: category === entry,
-      values: { category: entry, type: "" },
+      key: entry.category,
+      label: entry.category,
+      count: entry.count,
+      family: listingFamily({ category: entry.category }),
+      on: category === entry.category,
+      values: { category: entry.category, type: "" },
     })),
-    {
+  ];
+  if (services > 0 || onlyServices) {
+    tiles.push({
       key: "services",
       label: t("types.SERVICE"),
-      on: services,
+      count: services,
+      family: "service",
+      on: onlyServices,
       values: { category: "", type: "SERVICE" },
-    },
-  ];
+    });
+  }
 
   return (
-    <div className="flex flex-wrap gap-2" aria-label={t("filterCategory")}>
-      {chips.map((chip) => (
+    <div
+      role="group"
+      aria-label={t("filterCategory")}
+      className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1 sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0 sm:pb-0"
+    >
+      {tiles.map((tile) => (
         <button
-          key={chip.key}
+          key={tile.key}
           type="button"
-          aria-pressed={chip.on}
-          className={cn(CHIP, chip.on ? CHIP_ON : CHIP_OFF)}
-          onClick={() => apply(chip.values)}
+          aria-pressed={tile.on}
+          className={cn(
+            "flex shrink-0 items-center gap-2.5 rounded-xl border py-2 pr-4 pl-2 text-left transition-colors",
+            tile.on
+              ? "border-[#CCE7FF]/70 bg-[#CCE7FF]/8"
+              : "border-[#9ED0FF]/15 bg-[#0B3A5A]/55 hover:border-[#9ED0FF]/45",
+          )}
+          onClick={() => apply(tile.values)}
         >
-          {chip.label}
+          <IconTile
+            icon={tile.family === "all" ? LayoutGrid : FAMILY_ICON[tile.family]}
+            className="size-8"
+          />
+          <span>
+            <span className="block text-sm font-semibold text-[#C9E4FF]">
+              {tile.label}
+            </span>
+            <span className="block font-mono text-xs text-[#9ED0FF]/60">
+              {tile.count}
+            </span>
+          </span>
         </button>
       ))}
     </div>

@@ -221,7 +221,7 @@ export async function searchListings(
             localField: "shopId",
             foreignField: "id",
             as: "shop",
-            pipeline: [{ $project: { _id: 0, id: 1, name: 1 } }],
+            pipeline: [{ $project: { _id: 0, id: 1, name: 1, logo: 1 } }],
           },
         },
         { $unwind: "$shop" },
@@ -256,6 +256,50 @@ export async function getListingFacets(): Promise<{
     sizes: sizes
       .filter((value): value is number => typeof value === "number")
       .sort((a, b) => a - b),
+  };
+}
+
+/** Le nombre d'annonces en stock par catégorie, et celui des services. */
+export async function getCategoryCounts(): Promise<{
+  categories: { category: string; count: number }[];
+  services: number;
+  total: number;
+}> {
+  const collection = db.db().collection("shopItems");
+  const onSale = { ...(await publicListingFilter()), ...IN_STOCK };
+  const rows = await collection
+    .aggregate<{ _id: { type?: string; category?: unknown }; count: number }>([
+      { $match: onSale },
+      {
+        $group: {
+          _id: { type: "$type", category: "$category" },
+          count: { $sum: 1 },
+        },
+      },
+    ])
+    .toArray();
+  const byCategory = new Map<string, number>();
+  let services = 0;
+  let total = 0;
+  for (const row of rows) {
+    total += row.count;
+    if (row._id.type === "SERVICE") {
+      services += row.count;
+      continue;
+    }
+    const category = row._id.category;
+    if (typeof category === "string" && category) {
+      byCategory.set(category, (byCategory.get(category) ?? 0) + row.count);
+    }
+  }
+  return {
+    categories: [...byCategory]
+      .map(([category, count]) => ({ category, count }))
+      .sort(
+        (a, b) => b.count - a.count || a.category.localeCompare(b.category),
+      ),
+    services,
+    total,
   };
 }
 
@@ -350,23 +394,30 @@ export async function getShopItem(itemId: string): Promise<ShopItem | null> {
 
 export async function getShopItemsOfShop(
   shopId: string,
-  { offset, limit }: { offset: number; limit: number },
+  {
+    offset,
+    limit,
+    type,
+  }: { offset: number; limit: number; type?: "OBJECT" | "SERVICE" },
 ): Promise<ShopItemDbModel[]> {
   return db
     .db()
     .collection<ShopItemDbModel>("shopItems")
-    .find({ shopId, ...LISTING_ON_SALE })
+    .find({ shopId, ...LISTING_ON_SALE, ...(type && { type }) })
     .sort({ createdAt: -1, id: 1 })
     .skip(offset)
     .limit(limit)
     .toArray();
 }
 
-export async function countShopItems(shopId: string): Promise<number> {
+export async function countShopItems(
+  shopId: string,
+  type?: "OBJECT" | "SERVICE",
+): Promise<number> {
   return db
     .db()
     .collection<ShopItemDbModel>("shopItems")
-    .countDocuments({ shopId, ...LISTING_ON_SALE });
+    .countDocuments({ shopId, ...LISTING_ON_SALE, ...(type && { type }) });
 }
 
 /** Les onglets du tableau des annonces, dans le back-office. */
@@ -377,10 +428,7 @@ const NOT_ON_SALE = {
   $or: [{ hidden: true }, { reportHidden: true }],
 };
 const SOLD_OUT_EXPR = {
-  $and: [
-    { $eq: ["$type", "OBJECT"] },
-    { $lte: [AVAILABLE_STOCK, 0] },
-  ],
+  $and: [{ $eq: ["$type", "OBJECT"] }, { $lte: [AVAILABLE_STOCK, 0] }],
 };
 
 function boStateFilter(state: BoListingState): Record<string, unknown> {
@@ -585,9 +633,12 @@ export async function findPickupLocation(
   if (!locationId || !ObjectId.isValid(locationId)) return null;
   const location = await db
     .db()
-    .collection<{ _id: ObjectId; name: string; system?: string; userId?: string }>(
-      "locations",
-    )
+    .collection<{
+      _id: ObjectId;
+      name: string;
+      system?: string;
+      userId?: string;
+    }>("locations")
     .findOne({
       _id: new ObjectId(locationId),
       $or: [{ userId: { $exists: false } }, { userId }],

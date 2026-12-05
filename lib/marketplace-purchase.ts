@@ -162,6 +162,11 @@ export async function orderListingNow(
 export type CheckoutChoice = {
   shopId: string;
   proposedPickup?: string;
+  /**
+   * Quand les lignes d'un magasin sont à des lieux différents : l'annonce
+   * dont l'acheteur choisit le lieu pour toute la commande.
+   */
+  pickupListingId?: string;
   note?: string;
 };
 
@@ -194,10 +199,12 @@ export async function checkoutCart(
 
   const pickups = new Map<string, OrderPickup>();
   for (const group of groups) {
-    const pickup = pickupFor(
-      group.location,
-      byShop.get(group.shopId)?.proposedPickup,
-    );
+    const choice = byShop.get(group.shopId);
+    const chosen = choice?.pickupListingId
+      ? group.lines.find((line) => line.listingId === choice.pickupListingId)
+          ?.location
+      : undefined;
+    const pickup = pickupFor(chosen ?? group.location, choice?.proposedPickup);
     if (!pickup) return { error: "PICKUP_REQUIRED", shopId: group.shopId };
     pickups.set(group.shopId, pickup);
   }

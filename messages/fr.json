@@ -1470,7 +1470,32 @@
       "soldOut": "Épuisé",
       "onQuote": "Sur devis"
     },
-    "openShop": "Ouvrir un magasin"
+    "openShop": "Ouvrir un magasin",
+    "heroPill": "Marketplace · paiement en jeu à la remise",
+    "heroTitle": "Ce que les joueurs vendent dans le Verse",
+    "families": {
+      "shipWeapon": "Arme de vaisseau",
+      "fpsWeapon": "Arme personnelle",
+      "weaponGear": "Accessoire d'arme",
+      "armor": "Armure",
+      "shipComponent": "Composant",
+      "ship": "Vaisseau",
+      "vehicle": "Véhicule",
+      "resource": "Ressource",
+      "consumable": "Consommable",
+      "electronics": "Électronique",
+      "service": "Service",
+      "other": "Objet"
+    },
+    "trust": {
+      "delay": "~{value} {unit, select, minute {min} hour {h} other {j}}",
+      "deliveredLabel": "remises",
+      "responseLabel": "première réponse",
+      "rateLabel": "confirmées puis remises",
+      "delivered": "{count, plural, =0 {aucune remise} one {# remise} other {# remises}}",
+      "respondsIn": "répond en {delay}",
+      "title": "Chiffres tirés des commandes du magasin, sans avis."
+    }
   },
   "ShoppingItem": {
     "notFound": "Objet non trouvé",
@@ -1541,7 +1566,11 @@
     "manageListing": "Gérer l'annonce",
     "stockSummary": "Stock : {stock}, dont {reserved} réservé{reserved, plural, one {} other {s}}.",
     "hiddenByModeration": "Cette annonce est masquée par la modération après des signalements : seuls ses vendeurs la voient.",
-    "hiddenBySeller": "Cette annonce est retirée de la vente : seuls ses vendeurs la voient. Remettez-la en vente depuis le back-office."
+    "hiddenBySeller": "Cette annonce est retirée de la vente : seuls ses vendeurs la voient. Remettez-la en vente depuis le back-office.",
+    "system": "Système",
+    "pickupHere": "Lieu de remise, là où se trouve le stock",
+    "askShopShort": "Une autre quantité ou une question ?",
+    "seeShop": "Voir la boutique"
   },
   "ShoppingNewItem": {
     "title": "Vente",
@@ -1578,7 +1607,29 @@
     "pickupHelp": "L'endroit où l'acheteur récupère l'objet. Il permet de filtrer les annonces par système.",
     "itemImageOptional": "Facultative si l'annonce est reliée à un objet du catalogue.",
     "itemStock": "Quantité en stock",
-    "itemStockHelp": "Le nombre d'unités à vendre. Vous pourrez le corriger, ou relier l'annonce à un lot de votre inventaire, depuis le back-office."
+    "itemStockHelp": "Le nombre d'unités à vendre. Vous pourrez le corriger, ou relier l'annonce à un lot de votre inventaire, depuis le back-office.",
+    "steps": {
+      "what": "Ce que vous vendez",
+      "stock": "D'où vient le stock",
+      "price": "Prix et remise"
+    },
+    "typeHelp": {
+      "OBJECT": "Un objet, un vaisseau, une ressource : achat direct possible.",
+      "SERVICE": "Une prestation sur devis : escorte, pose, transport…"
+    },
+    "stockSource": {
+      "manual": "Je saisis la quantité",
+      "lot": "Un lot de mon inventaire"
+    },
+    "stockSourceHelp": {
+      "manual": "Vous la corrigez depuis le back-office.",
+      "lot": "Quantité et lieu suivent le lot ; il baisse à la remise."
+    },
+    "stockLotExplain": "Une annonce reliée à un lot se crée depuis l'inventaire : sélectionnez le lot, puis le bouton étiquette « Mettre en vente ».",
+    "stockLotLink": "Ouvrir l'inventaire",
+    "serviceNoStock": "Un service n'a pas de stock : il reste visible et se vend sur devis.",
+    "preview": "Aperçu sur la marketplace",
+    "previewName": "Nom de votre annonce"
   },
   "ShopDetails": {
     "backOffice": "Back-Office",
@@ -1592,7 +1643,16 @@
     "next": "Suivant",
     "pageInfo": "Page {page} sur {totalPages}",
     "noItems": "Cette boutique n'a encore aucune annonce.",
-    "hiddenByModeration": "Ce magasin est masqué par la modération après des signalements : seuls ses vendeurs le voient."
+    "hiddenByModeration": "Ce magasin est masqué par la modération après des signalements : seuls ses vendeurs le voient.",
+    "tabs": {
+      "items": "Annonces",
+      "services": "Services",
+      "about": "À propos"
+    },
+    "tabsLabel": "Sections du magasin",
+    "kpiListings": "annonces en vente",
+    "askQuote": "Demander un devis",
+    "noServices": "Ce magasin ne propose pas de service pour l'instant."
   },
   "ShopOrders": {
     "formTitle": "Passer une commande libre",
@@ -1782,7 +1842,13 @@
       "hint": "Vos amis la voient à côté de votre pseudo. En automatique, ou si vous quittez l'organisation choisie, chacun voit la première organisation que vous avez en commun.",
       "saved": "Organisation affichée mise à jour.",
       "error": "L'enregistrement a échoué. Réessayez."
-    }
+    },
+    "rsiHandle": "Pseudo RSI",
+    "rsiHandlePlaceholder": "Votre nom en jeu",
+    "rsiHandleSave": "Enregistrer",
+    "rsiHandleSaved": "Pseudo RSI enregistré",
+    "rsiHandleInvalid": "De 3 à 32 caractères : lettres, chiffres, _ et -.",
+    "rsiHandleHelp": "Montré à l'autre partie d'une commande confirmée, pour vous ajouter en contact en jeu."
   },
   "Organizations": {
     "home": "Accueil",
@@ -3642,7 +3708,8 @@
     "confirm": {
       "refuse": "Confirmer le refus",
       "cancel": "Confirmer l'annulation",
-      "decline": "Confirmer"
+      "decline": "Confirmer",
+      "deliver": "Confirmer la remise ?"
     },
     "errors": {
       "NOT_ALLOWED": "Cette action n'est plus possible : la commande a sans doute changé, rechargez la page.",
@@ -3669,6 +3736,58 @@
       "DELIVERED": "{name} a remis la commande",
       "REFUSED": "{name} a refusé la commande",
       "CANCELLED": "{name} a annulé la commande"
+    },
+    "number": "N° {number}",
+    "nextStep": "Prochaine étape :",
+    "meeting": {
+      "title": "Rendez-vous",
+      "noTime": "Heure à convenir",
+      "set": "Fixer le rendez-vous",
+      "edit": "Changer le rendez-vous",
+      "when": "Date et heure (votre fuseau)",
+      "spot": "Précision du lieu",
+      "spotPlaceholder": "Hangar 03, quai B…",
+      "save": "Enregistrer",
+      "cancel": "Annuler",
+      "copyHandle": "Copier {handle}",
+      "copied": "Copié",
+      "addContact": {
+        "buyer": "Ajoutez le vendeur en contact en jeu :",
+        "seller": "Ajoutez l'acheteur en contact en jeu :"
+      },
+      "noHandle": {
+        "buyer": "Le vendeur n'a pas renseigné son pseudo RSI : demandez-le dans le fil.",
+        "seller": "L'acheteur n'a pas renseigné son pseudo RSI : demandez-le dans le fil."
+      },
+      "ownHandleMissing": "Votre pseudo RSI n'est pas renseigné.",
+      "profileLink": "Le renseigner sur le profil",
+      "errors": {
+        "NOT_ALLOWED": "Seul le magasin fixe le rendez-vous.",
+        "INVALID_DATE": "Date invalide.",
+        "CLOSED": "La commande est close."
+      }
+    },
+    "next": {
+      "buyer": {
+        "PENDING": "Le magasin doit confirmer la commande",
+        "QUOTED": "Acceptez ou refusez le devis",
+        "CONFIRMED": "Le magasin prépare la commande",
+        "ACCEPTED": "Le magasin prépare la commande",
+        "READY": "Retrouvez le vendeur au rendez-vous",
+        "DELIVERED": "Commande remise",
+        "REFUSED": "Commande close",
+        "CANCELLED": "Commande close"
+      },
+      "seller": {
+        "PENDING": "À vous de confirmer ou de refuser",
+        "QUOTED": "L'acheteur doit répondre au devis",
+        "CONFIRMED": "Préparez la commande, puis marquez-la prête",
+        "ACCEPTED": "Préparez la commande, puis marquez-la prête",
+        "READY": "Remettez la commande au rendez-vous",
+        "DELIVERED": "Commande remise",
+        "REFUSED": "Commande close",
+        "CANCELLED": "Commande close"
+      }
     }
   },
   "Cart": {
@@ -3713,7 +3832,12 @@
     "doneNotFound": "Ce panier validé est introuvable.",
     "itemsCount": "{count, plural, one {# article} other {# articles}}",
     "pickupProposed": "Lieu proposé : {name}",
-    "followOrders": "Suivre mes commandes"
+    "followOrders": "Suivre mes commandes",
+    "pickupOfLine": "Lieu de {name}",
+    "choosePickupOf": "Choisir le lieu de remise de {shop}",
+    "pickupToChoose": "Lieu à choisir",
+    "lineToFix": "Ligne à corriger",
+    "readyToValidate": "Prête à valider"
   },
   "ShopCreate": {
     "title": "Ouvrir un magasin",
@@ -3765,7 +3889,8 @@
         "toHandle": "à traiter",
         "ready": "prêtes à remettre",
         "delivered": "remises ce mois-ci",
-        "revenue": "aUEC remis ce mois-ci"
+        "revenue": "aUEC remis ce mois-ci",
+        "vsPrevious": "{delta} vs le mois dernier"
       },
       "columns": {
         "pending": "Demandées",

@@ -245,15 +245,6 @@ export function BuyBox({
           <Button
             type="button"
             className="w-full"
-            onClick={addToCart}
-            disabled={isPending}
-          >
-            {isPending ? t("adding") : t("addToCart")}
-          </Button>
-          <Button
-            type="button"
-            variant="outline"
-            className="w-full"
             onClick={() => {
               setError(null);
               setDirect(true);
@@ -261,6 +252,15 @@ export function BuyBox({
             disabled={isPending}
           >
             {t("orderNow")}
+          </Button>
+          <Button
+            type="button"
+            variant="outline"
+            className="w-full"
+            onClick={addToCart}
+            disabled={isPending}
+          >
+            {isPending ? t("adding") : t("addToCart")}
           </Button>
           <p className="text-xs text-[#9ED0FF]/70">{t("orderNowHelp")}</p>
         </>

@@ -3,6 +3,7 @@ import Link from "next/link";
 import { getFormatter, getTranslations } from "next-intl/server";
 import { RememberListUrl } from "@/components/remember-list-url";
 import {
+  orderReference,
   getClosedOrdersForShop,
   getOpenOrdersForShop,
   getShopMonthStats,
@@ -11,14 +12,10 @@ import {
   type ShopOrder,
 } from "@/lib/shop-orders";
 import { Button } from "@/components/ui/button";
-import {
-  MUTED,
-  OrderStatusBadge,
-  ROW_LINK,
-  Tag,
-} from "@/app/shopping/ui";
+import { MUTED, OrderStatusBadge, ROW_LINK, Tag } from "@/app/shopping/ui";
 import { cn } from "@/lib/utils";
 import { BoardAction } from "./board-action";
+import { CalendarClock } from "lucide-react";
 
 export const metadata: Metadata = {
   title: "Commandes — Back-office",
@@ -36,11 +33,15 @@ function renderTime() {
 }
 
 /** Les colonnes du tableau, dans l'ordre du cycle. */
-const COLUMNS: { key: string; statuses: OrderStatus[] }[] = [
-  { key: "pending", statuses: ["PENDING"] },
-  { key: "quoted", statuses: ["QUOTED"] },
-  { key: "confirmed", statuses: ["CONFIRMED", "ACCEPTED"] },
-  { key: "ready", statuses: ["READY"] },
+const COLUMNS: { key: string; statuses: OrderStatus[]; tone: string }[] = [
+  { key: "pending", statuses: ["PENDING"], tone: "border-t-amber-300/70" },
+  { key: "quoted", statuses: ["QUOTED"], tone: "border-t-sky-300/70" },
+  {
+    key: "confirmed",
+    statuses: ["CONFIRMED", "ACCEPTED"],
+    tone: "border-t-emerald-300/70",
+  },
+  { key: "ready", statuses: ["READY"], tone: "border-t-violet-300/70" },
 ];
 
 /** Le geste offert sur la carte, quand il ne demande rien d'autre. */
@@ -97,6 +98,9 @@ export default async function BoOrdersPage({
                 >
                   <span className="min-w-0 flex-1">
                     <span className="block font-semibold text-[#CCE7FF]">
+                      <span className="mr-2 font-mono text-xs text-[#9ED0FF]/70">
+                        {tOrders("number", { number: orderReference(order) })}
+                      </span>
                       {order.userName}
                     </span>
                     <span className={cn("block truncate text-sm", MUTED)}>
@@ -155,14 +159,41 @@ export default async function BoOrdersPage({
   ).length;
   const ready = orders.filter((order) => order.status === "READY").length;
 
-  const kpis = [
+  const deliveredDelta = month.delivered - month.previous.delivered;
+  const revenueDelta = month.previous.revenue
+    ? Math.round(
+        ((month.revenue - month.previous.revenue) / month.previous.revenue) *
+          100,
+      )
+    : undefined;
+  const signed = (value: number, suffix = "") =>
+    `${value > 0 ? "+" : value < 0 ? "−" : "±"}${Math.abs(value)}${suffix}`;
+  const kpis: {
+    label: string;
+    value: string;
+    mono?: boolean;
+    delta?: { text: string; up: boolean | null };
+  }[] = [
     { label: t("kpis.toHandle"), value: format.number(toHandle) },
     { label: t("kpis.ready"), value: format.number(ready) },
-    { label: t("kpis.delivered"), value: format.number(month.delivered) },
+    {
+      label: t("kpis.delivered"),
+      value: format.number(month.delivered),
+      delta: {
+        text: t("kpis.vsPrevious", { delta: signed(deliveredDelta) }),
+        up: deliveredDelta === 0 ? null : deliveredDelta > 0,
+      },
+    },
     {
       label: t("kpis.revenue"),
       value: format.number(month.revenue, { notation: "compact" }),
       mono: true,
+      ...(revenueDelta !== undefined && {
+        delta: {
+          text: t("kpis.vsPrevious", { delta: signed(revenueDelta, " %") }),
+          up: revenueDelta === 0 ? null : revenueDelta > 0,
+        },
+      }),
     },
   ];
 
@@ -185,7 +216,7 @@ export default async function BoOrdersPage({
         {kpis.map((kpi) => (
           <div
             key={kpi.label}
-            className="rounded-xl border border-[#9ED0FF]/15 px-3 py-2.5"
+            className="rounded-xl border border-[#9ED0FF]/15 bg-[#0B3A5A]/60 px-3 py-2.5"
           >
             <dd
               className={cn(
@@ -196,6 +227,20 @@ export default async function BoOrdersPage({
               {kpi.value}
             </dd>
             <dt className={cn("text-xs", MUTED)}>{kpi.label}</dt>
+            {kpi.delta && (
+              <dd
+                className={cn(
+                  "mt-0.5 text-xs font-semibold",
+                  kpi.delta.up === null
+                    ? MUTED
+                    : kpi.delta.up
+                      ? "text-emerald-300"
+                      : "text-amber-200",
+                )}
+              >
+                {kpi.delta.text}
+              </dd>
+            )}
           </div>
         ))}
       </dl>
@@ -213,7 +258,10 @@ export default async function BoOrdersPage({
                 <section
                   key={column.key}
                   aria-label={t(`columns.${column.key}`)}
-                  className="flex flex-col gap-2 rounded-xl bg-[#062338]/40 p-2.5"
+                  className={cn(
+                    "flex flex-col gap-2 rounded-xl border-t-2 bg-[#062338]/40 p-2.5",
+                    column.tone,
+                  )}
                 >
                   <h3
                     className={cn(
@@ -239,23 +287,43 @@ export default async function BoOrdersPage({
                       >
                         <Link
                           href={`${base}/${order.id}`}
-                          className="text-sm font-semibold text-[#CCE7FF] hover:underline"
+                          className="flex items-baseline justify-between gap-2 text-sm font-semibold text-[#CCE7FF] hover:underline"
                         >
-                          {order.userName}
+                          <span className="truncate">{order.userName}</span>
+                          <span className="font-mono text-[11px] font-normal text-[#9ED0FF]/70">
+                            {tOrders("number", {
+                              number: orderReference(order),
+                            })}
+                          </span>
                         </Link>
                         <span className="line-clamp-2">
                           {order.kind === "DIRECT"
                             ? order.message
                             : t("customSummary", { message: order.message })}
                         </span>
-                        {order.status === "QUOTED" &&
-                          order.total !== undefined && (
-                            <span className="font-mono text-[#CFE8FF]">
-                              {format.number(order.total)} aUEC
-                            </span>
-                          )}
-                        {order.pickup && order.status !== "QUOTED" && (
-                          <span className={MUTED}>{order.pickup.name}</span>
+                        {order.total !== undefined && (
+                          <span className="font-mono text-[#CFE8FF]">
+                            {format.number(order.total)} aUEC
+                          </span>
+                        )}
+                        {order.meeting?.at ? (
+                          <span className="flex items-center gap-1 text-[#C9E4FF]">
+                            <CalendarClock
+                              aria-hidden="true"
+                              className="size-3.5 shrink-0"
+                            />
+                            {format.dateTime(new Date(order.meeting.at), {
+                              weekday: "short",
+                              hour: "2-digit",
+                              minute: "2-digit",
+                            })}
+                            {order.pickup && ` · ${order.pickup.name}`}
+                          </span>
+                        ) : (
+                          order.pickup &&
+                          order.status !== "QUOTED" && (
+                            <span className={MUTED}>{order.pickup.name}</span>
+                          )
                         )}
                         {late ? (
                           <Tag tone="warn" className="w-fit">
@@ -263,7 +331,10 @@ export default async function BoOrdersPage({
                           </Tag>
                         ) : (
                           <span className={MUTED}>
-                            {format.relativeTime(new Date(order.updatedAt), now)}
+                            {format.relativeTime(
+                              new Date(order.updatedAt),
+                              now,
+                            )}
                           </span>
                         )}
                         {action && (

@@ -1469,7 +1469,32 @@
       "soldOut": "Sold out",
       "onQuote": "On quote"
     },
-    "openShop": "Open a shop"
+    "openShop": "Open a shop",
+    "heroPill": "Marketplace · paid in game on hand-over",
+    "heroTitle": "What players sell across the Verse",
+    "families": {
+      "shipWeapon": "Ship weapon",
+      "fpsWeapon": "Personal weapon",
+      "weaponGear": "Weapon gear",
+      "armor": "Armor",
+      "shipComponent": "Component",
+      "ship": "Ship",
+      "vehicle": "Vehicle",
+      "resource": "Resource",
+      "consumable": "Consumable",
+      "electronics": "Electronics",
+      "service": "Service",
+      "other": "Item"
+    },
+    "trust": {
+      "delay": "~{value} {unit, select, minute {min} hour {h} other {d}}",
+      "deliveredLabel": "handed over",
+      "responseLabel": "first reply",
+      "rateLabel": "confirmed then handed over",
+      "delivered": "{count, plural, =0 {no hand-over yet} one {# hand-over} other {# hand-overs}}",
+      "respondsIn": "replies in {delay}",
+      "title": "Figures drawn from the shop's orders, not reviews."
+    }
   },
   "ShoppingItem": {
     "notFound": "Item not found",
@@ -1540,7 +1565,11 @@
     "manageListing": "Manage listing",
     "stockSummary": "Stock: {stock}, {reserved} reserved.",
     "hiddenByModeration": "This listing is hidden by moderators after reports: only its sellers can see it.",
-    "hiddenBySeller": "This listing is off sale: only its sellers can see it. Put it back on sale from the back office."
+    "hiddenBySeller": "This listing is off sale: only its sellers can see it. Put it back on sale from the back office.",
+    "system": "System",
+    "pickupHere": "Hand-over place, where the stock is",
+    "askShopShort": "Another quantity or a question?",
+    "seeShop": "See the shop"
   },
   "ShoppingNewItem": {
     "title": "Sell",
@@ -1579,7 +1608,29 @@
     "pickupHelp": "Where the buyer collects the item. It lets buyers filter listings by system.",
     "itemImageOptional": "Optional when the listing is linked to a catalogue item.",
     "itemStock": "Quantity in stock",
-    "itemStockHelp": "How many units you sell. You can adjust it, or link the listing to a lot of your inventory, from the back office."
+    "itemStockHelp": "How many units you sell. You can adjust it, or link the listing to a lot of your inventory, from the back office.",
+    "steps": {
+      "what": "What you're selling",
+      "stock": "Where the stock comes from",
+      "price": "Price and hand-over"
+    },
+    "typeHelp": {
+      "OBJECT": "An item, a ship, a resource: direct purchase available.",
+      "SERVICE": "A service on quote: escort, fitting, transport…"
+    },
+    "stockSource": {
+      "manual": "I enter the quantity",
+      "lot": "A lot from my inventory"
+    },
+    "stockSourceHelp": {
+      "manual": "You adjust it from the back office.",
+      "lot": "Quantity and place follow the lot; it goes down on hand-over."
+    },
+    "stockLotExplain": "A listing linked to a lot is created from the inventory: select the lot, then the tag button “Put on sale”.",
+    "stockLotLink": "Open the inventory",
+    "serviceNoStock": "A service has no stock: it stays visible and sells on quote.",
+    "preview": "Preview on the marketplace",
+    "previewName": "Your listing name"
   },
   "ShopDetails": {
     "backOffice": "Back-Office",
@@ -1593,7 +1644,16 @@
     "next": "Next",
     "pageInfo": "Page {page} of {totalPages}",
     "noItems": "This shop has no listings yet.",
-    "hiddenByModeration": "This shop is hidden by moderators after reports: only its sellers can see it."
+    "hiddenByModeration": "This shop is hidden by moderators after reports: only its sellers can see it.",
+    "tabs": {
+      "items": "Listings",
+      "services": "Services",
+      "about": "About"
+    },
+    "tabsLabel": "Shop sections",
+    "kpiListings": "listings on sale",
+    "askQuote": "Ask for a quote",
+    "noServices": "This shop offers no service yet."
   },
   "ShopOrders": {
     "formTitle": "Place a free order",
@@ -1783,7 +1843,13 @@
       "hint": "Your friends see it next to your name. On automatic, or if you leave the chosen organization, each sees the first organization you have in common.",
       "saved": "Displayed organization updated.",
       "error": "Saving failed. Try again."
-    }
+    },
+    "rsiHandle": "RSI handle",
+    "rsiHandlePlaceholder": "Your in-game name",
+    "rsiHandleSave": "Save",
+    "rsiHandleSaved": "RSI handle saved",
+    "rsiHandleInvalid": "3 to 32 characters: letters, digits, _ and -.",
+    "rsiHandleHelp": "Shown to the other side of a confirmed order, so you can add each other in game."
   },
   "Organizations": {
     "home": "Home",
@@ -3643,7 +3709,8 @@
     "confirm": {
       "refuse": "Confirm refusal",
       "cancel": "Confirm cancellation",
-      "decline": "Confirm"
+      "decline": "Confirm",
+      "deliver": "Confirm the hand-over?"
     },
     "errors": {
       "NOT_ALLOWED": "This action is no longer possible: the order has probably changed, reload the page.",
@@ -3670,6 +3737,58 @@
       "DELIVERED": "{name} handed the order over",
       "REFUSED": "{name} refused the order",
       "CANCELLED": "{name} cancelled the order"
+    },
+    "number": "No. {number}",
+    "nextStep": "Next step:",
+    "meeting": {
+      "title": "Rendez-vous",
+      "noTime": "Time to agree on",
+      "set": "Set the rendez-vous",
+      "edit": "Change the rendez-vous",
+      "when": "Date and time (your time zone)",
+      "spot": "Exact spot",
+      "spotPlaceholder": "Hangar 03, pad B…",
+      "save": "Save",
+      "cancel": "Cancel",
+      "copyHandle": "Copy {handle}",
+      "copied": "Copied",
+      "addContact": {
+        "buyer": "Add the seller as a contact in game:",
+        "seller": "Add the buyer as a contact in game:"
+      },
+      "noHandle": {
+        "buyer": "The seller hasn't set an RSI handle: ask for it in the thread.",
+        "seller": "The buyer hasn't set an RSI handle: ask for it in the thread."
+      },
+      "ownHandleMissing": "Your RSI handle isn't set.",
+      "profileLink": "Set it on your profile",
+      "errors": {
+        "NOT_ALLOWED": "Only the shop sets the rendez-vous.",
+        "INVALID_DATE": "Invalid date.",
+        "CLOSED": "The order is closed."
+      }
+    },
+    "next": {
+      "buyer": {
+        "PENDING": "The shop has to confirm the order",
+        "QUOTED": "Accept or decline the quote",
+        "CONFIRMED": "The shop is preparing the order",
+        "ACCEPTED": "The shop is preparing the order",
+        "READY": "Meet the seller at the rendez-vous",
+        "DELIVERED": "Order handed over",
+        "REFUSED": "Order closed",
+        "CANCELLED": "Order closed"
+      },
+      "seller": {
+        "PENDING": "Confirm or refuse it",
+        "QUOTED": "The buyer has to answer the quote",
+        "CONFIRMED": "Prepare the order, then mark it ready",
+        "ACCEPTED": "Prepare the order, then mark it ready",
+        "READY": "Hand the order over at the rendez-vous",
+        "DELIVERED": "Order handed over",
+        "REFUSED": "Order closed",
+        "CANCELLED": "Order closed"
+      }
     }
   },
   "Cart": {
@@ -3714,7 +3833,12 @@
     "doneNotFound": "This checkout can't be found.",
     "itemsCount": "{count, plural, one {# item} other {# items}}",
     "pickupProposed": "Suggested location: {name}",
-    "followOrders": "Follow my orders"
+    "followOrders": "Follow my orders",
+    "pickupOfLine": "Where {name} is",
+    "choosePickupOf": "Choose the hand-over place for {shop}",
+    "pickupToChoose": "Place to choose",
+    "lineToFix": "Line to fix",
+    "readyToValidate": "Ready"
   },
   "ShopCreate": {
     "title": "Open a shop",
@@ -3766,7 +3890,8 @@
         "toHandle": "to handle",
         "ready": "ready to hand over",
         "delivered": "handed over this month",
-        "revenue": "aUEC handed over this month"
+        "revenue": "aUEC handed over this month",
+        "vsPrevious": "{delta} vs last month"
       },
       "columns": {
         "pending": "Requested",

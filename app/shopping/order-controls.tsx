@@ -136,16 +136,34 @@ export function OrderControls({
         >
           {t("send")}
         </Button>
-        {primary.map((action) => (
-          <Button
-            key={action}
-            type="button"
-            onClick={() => act(action)}
-            disabled={isPending}
-          >
-            {t(`actions.${action}`)}
-          </Button>
-        ))}
+        {primary.map((action) =>
+          // La remise sort le stock pour de bon : elle se confirme aussi.
+          action === "deliver" ? (
+            <Button
+              key={action}
+              type="button"
+              variant={confirming === action ? "default" : "outline"}
+              onClick={() =>
+                confirming === action ? act(action) : setConfirming(action)
+              }
+              onBlur={() => setConfirming(null)}
+              disabled={isPending}
+            >
+              {confirming === action
+                ? t("confirm.deliver")
+                : t(`actions.${action}`)}
+            </Button>
+          ) : (
+            <Button
+              key={action}
+              type="button"
+              onClick={() => act(action)}
+              disabled={isPending}
+            >
+              {t(`actions.${action}`)}
+            </Button>
+          ),
+        )}
         {secondary.map((action) => (
           <Button
             key={action}

@@ -1,4 +1,5 @@
 import {
+  getCategoryCounts,
   getListingFacets,
   getShopSummaries,
   LISTING_SORTS,
@@ -6,9 +7,8 @@ import {
   searchListings,
 } from "@/lib/shop-items";
 import { Suspense } from "react";
-import { MapPinIcon } from "@heroicons/react/24/outline";
 import {
-  CategoryChips,
+  CategoryTiles,
   FacetSidebar,
   ListingSearchBar,
 } from "@/app/shopping/filters";
@@ -18,7 +18,6 @@ import { auth } from "@/lib/auth";
 import { countOpenOrdersForUser } from "@/lib/shop-orders";
 import Link from "next/link";
 import type { Metadata } from "next";
-import Image from "next/image";
 import { getFormatter, getTranslations } from "next-intl/server";
 import {
   Breadcrumb,
@@ -30,7 +29,19 @@ import {
 } from "@/components/ui/breadcrumb";
 import { Button } from "@/components/ui/button";
 import { RememberListUrl } from "@/components/remember-list-url";
-import { MUTED, PAGE_PANEL, ShopLogo, stockTag, Tag } from "@/app/shopping/ui";
+import {
+  GLASS_CARD,
+  ListingCard,
+  MUTED,
+  PAGE_SHELL,
+  PagePill,
+  ShopCard,
+  stockTag,
+} from "@/app/shopping/ui";
+import GlowBackground from "@/components/glow-background";
+import { listingFamily } from "@/lib/listing-categories";
+import { getShopTrust } from "@/lib/shop-trust";
+import { trustTexts } from "@/app/shopping/trust";
 import { cn } from "@/lib/utils";
 import { syncAllLinkedListingsThrottled } from "@/lib/shop-stock";
 import { FILTER_KEYS } from "@/app/shopping/filter-keys";
@@ -87,19 +98,24 @@ export default async function ShoppingPage({
   const session = await auth.api.getSession({ headers: await headers() });
   // Les annonces reliées à un lot d'inventaire reprennent son état récent.
   await syncAllLinkedListingsThrottled();
-  const [{ items, total, shopCount }, facets, shops, openOrders] =
+  const [{ items, total, shopCount }, facets, counts, shops, openOrders] =
     await Promise.all([
       searchListings(filters, {
         offset: (page - 1) * PAGE_SIZE,
         limit: PAGE_SIZE,
       }),
       getListingFacets(),
+      getCategoryCounts(),
       getShopSummaries(8),
       session?.user?.id
         ? countOpenOrdersForUser(new ObjectId(session.user.id))
         : 0,
     ]);
   const totalPages = Math.max(1, Math.ceil(total / PAGE_SIZE));
+  const [trustByShop, texts] = await Promise.all([
+    getShopTrust(shops.map((shop) => shop.id)),
+    trustTexts(),
+  ]);
 
   /** L'adresse d'une autre page de résultats, filtres conservés. */
   const pageHref = (target: number) => {
@@ -114,136 +130,134 @@ export default async function ShoppingPage({
   };
 
   return (
-    <div className={cn(PAGE_PANEL, "max-w-7xl")}>
-      <Breadcrumb>
-        <BreadcrumbList>
-          <BreadcrumbItem>
-            <BreadcrumbLink href="/">{t("home")}</BreadcrumbLink>
-          </BreadcrumbItem>
-          <BreadcrumbSeparator />
-          <BreadcrumbItem>
-            <BreadcrumbPage>{t("title")}</BreadcrumbPage>
-          </BreadcrumbItem>
-        </BreadcrumbList>
-      </Breadcrumb>
-      <RememberListUrl />
+    <div className="relative overflow-hidden">
+      <GlowBackground />
+      <div className={PAGE_SHELL}>
+        <Breadcrumb>
+          <BreadcrumbList>
+            <BreadcrumbItem>
+              <BreadcrumbLink href="/">{t("home")}</BreadcrumbLink>
+            </BreadcrumbItem>
+            <BreadcrumbSeparator />
+            <BreadcrumbItem>
+              <BreadcrumbPage>{t("title")}</BreadcrumbPage>
+            </BreadcrumbItem>
+          </BreadcrumbList>
+        </Breadcrumb>
+        <RememberListUrl />
 
-      <div className="flex flex-wrap items-end justify-between gap-4">
-        <div className="space-y-1">
-          <h1 className="text-2xl font-bold">{t("title")}</h1>
-          <p className={cn("text-sm", MUTED)}>
-            {t("resultsCount", { count: total, shops: shopCount })}
-          </p>
-        </div>
-        <div className="flex flex-wrap gap-2">
-          <Button asChild variant="outline">
-            <Link href="/shopping/my-orders">
-              {t("myOrders")}
-              {openOrders > 0 && (
-                <span className="rounded-full bg-[#9ED0FF]/15 px-1.5 font-mono text-xs">
-                  {openOrders}
-                </span>
-              )}
-            </Link>
-          </Button>
-          <Button asChild>
-            <Link href="/shopping/sell">{t("ctaSellButton")}</Link>
-          </Button>
-        </div>
-      </div>
+        <header className="space-y-5">
+          <div className="flex flex-wrap items-end justify-between gap-4">
+            <div className="max-w-2xl space-y-3">
+              <PagePill>{t("heroPill")}</PagePill>
+              <h1 className="text-3xl font-bold tracking-tight text-[#C9E4FF] sm:text-4xl">
+                {t("heroTitle")}
+              </h1>
+              <p className={cn("text-sm sm:text-base", MUTED)}>
+                {t("resultsCount", { count: total, shops: shopCount })}
+              </p>
+            </div>
+            <div className="flex flex-wrap gap-2">
+              <Button asChild variant="outline">
+                <Link href="/shopping/my-orders">
+                  {t("myOrders")}
+                  {openOrders > 0 && (
+                    <span className="rounded-full bg-[#9ED0FF]/15 px-1.5 font-mono text-xs">
+                      {openOrders}
+                    </span>
+                  )}
+                </Link>
+              </Button>
+              <Button asChild>
+                <Link href="/shopping/sell">{t("ctaSellButton")}</Link>
+              </Button>
+            </div>
+          </div>
+          <Suspense fallback={null}>
+            <ListingSearchBar />
+            <CategoryTiles
+              categories={counts.categories}
+              services={counts.services}
+              total={counts.total}
+            />
+          </Suspense>
+        </header>
 
-      <section className="space-y-4">
-        <h2 className="sr-only">{t("latestTitle")}</h2>
-        <Suspense fallback={null}>
-          <ListingSearchBar />
-          <CategoryChips categories={facets.categories} />
-        </Suspense>
-
-        <div className="grid gap-6 lg:grid-cols-[200px_1fr]">
+        <section className="grid gap-6 lg:grid-cols-[200px_1fr]">
+          <h2 className="sr-only">{t("latestTitle")}</h2>
           <aside aria-label={t("filtersLabel")}>
-            <Suspense fallback={null}>
-              <FacetSidebar systems={facets.systems} sizes={facets.sizes} />
-            </Suspense>
+            {/* Sur mobile, les filtres se replient pour laisser voir les annonces. */}
+            <details className="group rounded-xl border border-[#9ED0FF]/15 bg-[#0B3A5A]/60 lg:hidden">
+              <summary className="flex cursor-pointer items-center justify-between px-4 py-2.5 text-sm font-semibold text-[#C9E4FF]">
+                {t("filtersLabel")}
+                <span
+                  aria-hidden="true"
+                  className="transition-transform group-open:rotate-180"
+                >
+                  ▾
+                </span>
+              </summary>
+              <div className="px-4 pb-4">
+                <Suspense fallback={null}>
+                  <FacetSidebar systems={facets.systems} sizes={facets.sizes} />
+                </Suspense>
+              </div>
+            </details>
+            <div className="hidden lg:block">
+              <Suspense fallback={null}>
+                <FacetSidebar systems={facets.systems} sizes={facets.sizes} />
+              </Suspense>
+            </div>
           </aside>
 
           <div className="min-w-0 space-y-4">
             {items.length === 0 ? (
-              <p className={MUTED}>
+              <p className={cn(GLASS_CARD, "p-6", MUTED)}>
                 {filtered ? t("noResults") : t("noItems")}
               </p>
             ) : (
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
                 {items.map((item) => {
                   const tag = stockTag(item.type, item.available ?? 0);
+                  const family = listingFamily(item);
                   const details =
                     item.type === "SERVICE"
-                      ? [t("types.SERVICE")]
-                      : [
-                          item.category,
-                          item.size !== undefined && `S${item.size}`,
-                          item.manufacturer,
-                        ].filter(Boolean);
+                      ? []
+                      : [item.category, item.manufacturer].filter(Boolean);
+                  const caption = [
+                    t(`families.${family}`),
+                    item.type !== "SERVICE" &&
+                      item.size !== undefined &&
+                      `S${item.size}`,
+                  ]
+                    .filter(Boolean)
+                    .join(" · ");
                   return (
-                    <div
+                    <ListingCard
                       key={item.id}
-                      className="relative flex flex-col overflow-hidden rounded-xl border border-[#9ED0FF]/15 bg-[#0B3A5A]/70 transition-colors hover:border-[#9ED0FF]/50"
-                    >
-                      <Image
-                        alt=""
-                        src={item.image || "/item_empty.png"}
-                        className="aspect-16/10 w-full object-cover"
-                        width={400}
-                        height={250}
-                      />
-                      <div className="flex flex-1 flex-col gap-1.5 p-3">
-                        <h3 className="font-semibold text-[#CCE7FF]">
-                          <Link
-                            href={`/shopping/i/${item.id}`}
-                            className="after:absolute after:inset-0"
-                          >
-                            {item.name}
-                          </Link>
-                        </h3>
-                        {details.length > 0 && (
-                          <p className={cn("text-xs", MUTED)}>
-                            {details.join(" · ")}
-                          </p>
-                        )}
-                        {item.location && (
-                          <p
-                            className={cn(
-                              "flex items-center gap-1 text-xs",
-                              MUTED,
-                            )}
-                          >
-                            <MapPinIcon
-                              aria-hidden="true"
-                              className="size-3.5 shrink-0"
-                            />
-                            {item.location.name}
-                            {item.location.system &&
-                              ` · ${item.location.system}`}
-                          </p>
-                        )}
-                        <div className="mt-auto flex items-center justify-between gap-2 pt-1">
-                          <span className="font-mono font-semibold text-[#CFE8FF]">
-                            {format.number(Number(item.price))} aUEC
-                          </span>
-                          <Tag tone={tag.tone}>
-                            {t(`stockTags.${tag.key}`, { count: tag.count })}
-                          </Tag>
-                        </div>
-                        <Link
-                          href={`/shops/${item.shop.id}`}
-                          className={cn(
-                            "relative z-10 w-fit text-xs hover:underline",
-                            MUTED,
-                          )}
-                        >
-                          {item.shop.name}
-                        </Link>
-                      </div>
-                    </div>
+                      href={`/shopping/i/${item.id}`}
+                      name={item.name}
+                      image={item.image}
+                      family={family}
+                      caption={caption}
+                      details={details.join(" · ") || undefined}
+                      location={
+                        item.location &&
+                        [item.location.name, item.location.system]
+                          .filter(Boolean)
+                          .join(" · ")
+                      }
+                      price={`${format.number(Number(item.price))} aUEC`}
+                      tag={{
+                        tone: tag.tone,
+                        label: t(`stockTags.${tag.key}`, { count: tag.count }),
+                      }}
+                      shop={{
+                        href: `/shops/${item.shop.id}`,
+                        name: item.shop.name,
+                        logo: item.shop.logo,
+                      }}
+                    />
                   );
                 })}
               </div>
@@ -269,44 +283,41 @@ export default async function ShoppingPage({
               </div>
             )}
           </div>
-        </div>
-      </section>
+        </section>
 
-      <section className="space-y-4">
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <h2 className="text-xl font-bold">{t("shops")}</h2>
-          <Link
-            href="/shops/new"
-            className="text-sm text-[#CCE7FF] hover:underline"
-          >
-            {t("openShop")}
-          </Link>
-        </div>
-        {shops.length === 0 ? (
-          <p className={MUTED}>{t("noShops")}</p>
-        ) : (
-          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
-            {shops.map((shop) => (
-              <Link
-                key={shop.id}
-                href={`/shops/${shop.id}`}
-                className="flex items-center gap-3 rounded-xl border border-[#9ED0FF]/25 bg-[#092F49]/50 px-3 py-3 transition-colors hover:border-[#9ED0FF]/50"
-              >
-                <ShopLogo name={shop.name} logo={shop.logo} />
-                <span className="min-w-0">
-                  <span className="block truncate font-semibold text-[#CCE7FF]">
-                    {shop.name}
-                  </span>
-                  <span className={cn("block text-xs", MUTED)}>
-                    {t("itemsCount", { count: shop.itemCount })}
-                    {shop.system && ` · ${shop.system}`}
-                  </span>
-                </span>
-              </Link>
-            ))}
+        <section className="space-y-4">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <h2 className="text-xl font-bold text-[#C9E4FF]">{t("shops")}</h2>
+            <Link
+              href="/shops/new"
+              className="text-sm text-[#CCE7FF] hover:underline"
+            >
+              {t("openShop")}
+            </Link>
           </div>
-        )}
-      </section>
+          {shops.length === 0 ? (
+            <p className={MUTED}>{t("noShops")}</p>
+          ) : (
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+              {shops.map((shop) => (
+                <ShopCard
+                  key={shop.id}
+                  href={`/shops/${shop.id}`}
+                  name={shop.name}
+                  logo={shop.logo}
+                  meta={[
+                    t("itemsCount", { count: shop.itemCount }),
+                    texts.summary(trustByShop.get(shop.id) ?? { delivered: 0 }),
+                    shop.system,
+                  ]
+                    .filter(Boolean)
+                    .join(" · ")}
+                />
+              ))}
+            </div>
+          )}
+        </section>
+      </div>
     </div>
   );
 }

@@ -28,10 +28,7 @@ export function PlaceOrderForm({ shopId }: { shopId: string }) {
   }
 
   return (
-    <form
-      onSubmit={handleSubmit}
-      className="space-y-4 rounded-xl border border-[#9ED0FF]/25 bg-[#092F49]/50 p-4"
-    >
+    <form onSubmit={handleSubmit} className="space-y-4">
       <p className="text-sm text-[#9ED0FF]/70">{t("formDescription")}</p>
 
       <div className="space-y-1">

@@ -76,7 +76,12 @@ export async function removeFromCartAction(listingId: string): Promise<void> {
  * signale. Redirige vers le récapitulatif des commandes créées.
  */
 export async function checkoutCartAction(input: {
-  shops: { shopId: string; proposedPickup?: string; note?: string }[];
+  shops: {
+    shopId: string;
+    proposedPickup?: string;
+    pickupListingId?: string;
+    note?: string;
+  }[];
 }): Promise<{ error?: CheckoutError; shopId?: string }> {
   const session = await requireSession();
   assertRecord(input);
@@ -87,10 +92,12 @@ export async function checkoutCartAction(input: {
     assertRecord(entry);
     assertText(entry.shopId, 200);
     assertOptionalText(entry.proposedPickup, 2000);
+    assertOptionalText(entry.pickupListingId, 200);
     assertOptionalText(entry.note, 10_000);
     return {
       shopId: entry.shopId,
       proposedPickup: entry.proposedPickup ?? undefined,
+      pickupListingId: entry.pickupListingId ?? undefined,
       note: entry.note ?? undefined,
     };
   });

@@ -14,7 +14,7 @@ import {
   BreadcrumbPage,
   BreadcrumbSeparator,
 } from "@/components/ui/breadcrumb";
-import { PAGE_PANEL } from "@/app/shopping/ui";
+import { PAGE_SHELL } from "@/app/shopping/ui";
 import { OrderView } from "@/app/shopping/order-view";
 import { cn } from "@/lib/utils";
 
@@ -50,7 +50,7 @@ export default async function MyOrderDetailPage({
   const shop = await getShop(order.shopId);
 
   return (
-    <div className={cn(PAGE_PANEL, "max-w-5xl")}>
+    <div className={cn(PAGE_SHELL, "max-w-5xl")}>
       <Breadcrumb>
         <BreadcrumbList>
           <BreadcrumbItem>

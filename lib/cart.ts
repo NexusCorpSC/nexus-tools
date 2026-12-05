@@ -36,6 +36,8 @@ export type CartLine = {
   listingId: string;
   name: string;
   image: string;
+  /** La catégorie du catalogue, pour le visuel de remplacement. */
+  category?: string;
   unitPrice: number;
   quantity: number;
   available: number;
@@ -193,6 +195,7 @@ export async function getCartGroups(userId: ObjectId): Promise<CartGroup[]> {
       listingId: doc.id,
       name: doc.name,
       image: doc.image,
+      category: doc.category,
       unitPrice: Number(doc.price) || 0,
       quantity: line.quantity,
       available,

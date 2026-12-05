@@ -111,6 +111,15 @@ async function ensureMarketplace(database: Db) {
   await database
     .collection("shopOrders")
     .createIndex({ shopId: 1, createdAt: -1 }, { name: "shopOrders_shop" });
+  // Le numéro court d'une commande, absent des commandes d'avant.
+  await database.collection("shopOrders").createIndex(
+    { number: 1 },
+    {
+      name: "shopOrders_number",
+      unique: true,
+      partialFilterExpression: { number: { $type: "number" } },
+    },
+  );
   // Les magasins d'un joueur, comptés à la création d'un nouveau.
   await database.collection("shops").createIndex({ ownerId: 1 });
   // Les annonces qui suivent un lot, resynchronisées à chaque lecture.
@@ -180,7 +189,11 @@ async function ensureJobBoard(database: Db) {
   await parts.createIndex({ userId: 1, status: 1 });
   await parts.createIndex(
     { contractId: 1, cycle: 1, userId: 1 },
-    { unique: true, name: "one_active_part", partialFilterExpression: { status: "ACTIVE" } },
+    {
+      unique: true,
+      name: "one_active_part",
+      partialFilterExpression: { status: "ACTIVE" },
+    },
   );
   await parts.createIndex(
     { contractId: 1, cycle: 1 },

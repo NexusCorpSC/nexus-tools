@@ -15,7 +15,7 @@ import {
 } from "@/components/ui/breadcrumb";
 import { ListLink } from "@/components/list-link";
 import { Button } from "@/components/ui/button";
-import { MUTED, PAGE_PANEL } from "@/app/shopping/ui";
+import { MUTED, PAGE_SHELL } from "@/app/shopping/ui";
 import { cn } from "@/lib/utils";
 import { CartForm } from "./cart-form";
 
@@ -40,7 +40,7 @@ export default async function CartPage() {
   );
 
   return (
-    <div className={cn(PAGE_PANEL, "max-w-6xl")}>
+    <div className={cn(PAGE_SHELL, "max-w-6xl")}>
       <Breadcrumb>
         <BreadcrumbList>
           <BreadcrumbItem>
