@@ -158,6 +158,7 @@ export default async function ShopItemDetailsPage({
         <div className="space-y-4">
           <ListingVisual
             image={item.image}
+            alt={item.name}
             family={listingFamily(item)}
             caption={tShopping(`families.${listingFamily(item)}`)}
             className="aspect-16/10 w-full rounded-2xl border border-[#9ED0FF]/15"

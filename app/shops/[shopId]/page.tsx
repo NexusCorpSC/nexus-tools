@@ -40,10 +40,11 @@ import { MessageSquare } from "lucide-react";
 import { getShopTrust } from "@/lib/shop-trust";
 import { trustTexts } from "@/app/shopping/trust";
 
-const SHOP_TABS = ["items", "services", "about"] as const;
-type ShopTab = (typeof SHOP_TABS)[number];
 import { listingFamily } from "@/lib/listing-categories";
 import { cn } from "@/lib/utils";
+
+const SHOP_TABS = ["items", "services", "about"] as const;
+type ShopTab = (typeof SHOP_TABS)[number];
 
 export async function generateMetadata({
   params,

@@ -197,6 +197,7 @@ export function ListingVisual({
   width = 400,
   height = 250,
   iconClassName,
+  alt = "",
 }: {
   image?: string | null;
   family: ListingFamily;
@@ -206,11 +207,13 @@ export function ListingVisual({
   width?: number;
   height?: number;
   iconClassName?: string;
+  /** Texte de la photo quand elle est le visuel principal ; vide sur une carte déjà titrée. */
+  alt?: string;
 }) {
   if (image) {
     return (
       <Image
-        alt=""
+        alt={alt}
         src={image}
         width={width}
         height={height}
