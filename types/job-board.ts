@@ -310,6 +310,8 @@ export type AppJobBoardSummary = {
   /** Les contrats ouverts de mes orgas. */
   open: AppOpenContract[];
   toReview: number;
+  /** Mes orgas : où j'ai un Job Board, si j'y publie, et ce que j'y ai à valider. */
+  orgs: { id: string; name: string; isEditor: boolean; toReview: number }[];
   events: ContractNotice[];
   unseen: number;
   now: string;

@@ -2087,6 +2087,12 @@ export async function getAppJobBoard(actor: Actor, since?: string): Promise<AppJ
         }),
       ),
     toReview: reviewCounts.reduce((sum, count) => sum + count, 0),
+    orgs: orgs.map((org, index) => ({
+      id: org.id,
+      name: org.name,
+      isEditor: org.editor,
+      toReview: reviewCounts[index],
+    })),
     events: events.map(toNotice),
     unseen,
     now: next.toISOString(),
