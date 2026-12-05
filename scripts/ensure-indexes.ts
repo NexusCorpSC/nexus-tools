@@ -161,6 +161,63 @@ async function ensureRequests(database: Db) {
   );
 }
 
+// ─── Job Board des organisations ─────────────────────────────────────────────
+
+/**
+ * Les contrats d'une orga (tableau, terminés, récurrents à renouveler), les
+ * engagements (un seul en cours par joueur et par cycle ; un seul tout court
+ * sur un contrat individuel), les livraisons (file « À valider », mérite du
+ * mois, une mission partagée comptée une seule fois) et la cloche.
+ */
+async function ensureJobBoard(database: Db) {
+  const contracts = database.collection("orgContracts");
+  await contracts.createIndex({ id: 1 }, { unique: true });
+  await contracts.createIndex({ orgId: 1, status: 1, updatedAt: -1 });
+  await contracts.createIndex({ orgId: 1, "recurrence.nextAt": 1 });
+  const parts = database.collection("contractParts");
+  await parts.createIndex({ contractId: 1, cycle: 1, status: 1 });
+  await parts.createIndex({ orgId: 1, status: 1, releaseAt: 1 });
+  await parts.createIndex({ userId: 1, status: 1 });
+  await parts.createIndex(
+    { contractId: 1, cycle: 1, userId: 1 },
+    { unique: true, name: "one_active_part", partialFilterExpression: { status: "ACTIVE" } },
+  );
+  await parts.createIndex(
+    { contractId: 1, cycle: 1 },
+    {
+      unique: true,
+      name: "one_solo_taker",
+      partialFilterExpression: { status: "ACTIVE", solo: true },
+    },
+  );
+  const deliveries = database.collection("contractDeliveries");
+  await deliveries.createIndex({ id: 1 }, { unique: true });
+  await deliveries.createIndex({ contractId: 1, cycle: 1, status: 1 });
+  await deliveries.createIndex({ orgId: 1, status: 1, createdAt: 1 });
+  await deliveries.createIndex({ orgId: 1, status: 1, reviewedAt: 1 });
+  await deliveries.createIndex({ userId: 1, createdAt: -1 });
+  // Une mission partagée en jeu compte une seule fois : un même identifiant de
+  // partie par contrat, tant que la livraison n'est ni refusée ni retirée.
+  await deliveries.createIndex(
+    { contractId: 1, runId: 1 },
+    {
+      unique: true,
+      name: "one_mission_run",
+      partialFilterExpression: {
+        runId: { $exists: true },
+        status: { $in: ["PENDING", "VALIDATED"] },
+      },
+    },
+  );
+  const notices = database.collection("contractNotices");
+  await notices.createIndex({ userId: 1, at: -1 });
+  await notices.createIndex({ userId: 1, seenAt: 1 });
+  await notices.createIndex(
+    { at: 1 },
+    { name: "notices_ttl", expireAfterSeconds: 60 * 24 * 60 * 60 },
+  );
+}
+
 // ─── Présence en jeu ──────────────────────────────────────────────────────────
 
 /**
@@ -865,6 +922,7 @@ const STEPS: [string, (database: Db) => Promise<void>][] = [
   ["chat", ensureChat],
   ["shares", ensureShares],
   ["timeline", ensureTimeline],
+  ["jobBoard", ensureJobBoard],
 ];
 
 async function main() {

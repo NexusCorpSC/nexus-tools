@@ -3944,7 +3944,9 @@
       "notes:read": "read your notepad",
       "notes:write": "write in your notepad",
       "requests:read": "read the request board, your requests and your offers",
-      "requests:write": "post and manage your requests, make offers and negotiate"
+      "requests:write": "post and manage your requests, make offers and negotiate",
+      "contracts:read": "read your organizations' Job Board, your commitments and deliveries",
+      "contracts:write": "post contracts, commit, declare and validate deliveries on your organizations' Job Board"
     },
     "warning": "An authorized application acts on your behalf. You can remove this access at any time in your settings.",
     "website": "Application website",
@@ -4219,6 +4221,13 @@
         "offer_request": "Sending the offer",
         "offer_message": "Sending the message",
         "offer_action": "Updating the offer",
+        "search_org_contracts": "Reading the Job Board",
+        "get_org_contract": "Reading the contract",
+        "create_org_contract": "Posting the contract",
+        "take_contract": "Committing to the contract",
+        "declare_contract_delivery": "Declaring the delivery",
+        "review_contract_delivery": "Reviewing the delivery",
+        "close_org_contract": "Closing the contract",
         "sell_lot": "Listing the lot for sale",
         "contribute_item_edit": "Suggesting an item fix",
         "contribute_place_create": "Suggesting a place",
@@ -5445,5 +5454,287 @@
     "confirm": "Connect the app",
     "invalidTitle": "Invalid link",
     "invalidBody": "Start the sign-in again from the Nexus App application."
+  },
+  "JobBoard": {
+    "title": "Job Board",
+    "subtitle": "Your organization's contracts: commit, deliver, and the receiver validates. Only validated work fills a contract and earns merit.",
+    "publish": "Post a contract",
+    "back": "{org} Job Board",
+    "membersOnly": "The Job Board is for members of the organization.",
+    "editorsOnly": "Only the organization's editors post and edit contracts.",
+    "publishedBy": "posted by {name}",
+    "searchPlaceholder": "Search contracts",
+    "kindAll": "All",
+    "units": "units",
+    "unitShort": "unit",
+    "cancel": "Cancel",
+    "priority": "Priority",
+    "recurring": "{days, plural, =1 {Daily} =7 {Weekly} other {Every # days}}",
+    "meritPer": "{merit} / unit",
+    "participants": "{count, plural, =0 {Nobody committed} one {# committed} other {# committed}}",
+    "due": "due {when}",
+    "renews": "resets {when}",
+    "youHave": "You have {quantity}",
+    "youHaveAt": "You have {quantity} at {location}",
+    "myPart": "Your share: {validated} validated · {pending} to validate · {promised} promised",
+    "partLine": "{validated} validated · {pending} to validate · {promised} promised",
+    "engage": "Commit",
+    "engaged": "Committed",
+    "update": "Update",
+    "leave": "Withdraw my commitment",
+    "promise": "I plan to deliver ({unit})",
+    "promisePlaceholder": "Optional",
+    "promiseHint": "A promise blocks nothing: others can deliver too. Without a delivery, it is released after the contract's delay.",
+    "yourPart": "Your share",
+    "takenBySomeone": "Another member took this individual contract.",
+    "filledHint": "Target reached. Deliveries still pending can still be validated.",
+    "partsTitle": "{count, plural, =0 {Commitments} one {# commitment} other {# commitments}}",
+    "nobody": "Nobody has committed yet.",
+    "deliveriesTitle": "Deliveries",
+    "noDeliveries": "No delivery declared for this cycle.",
+    "tabs": {
+      "label": "Job Board views",
+      "board": "Board",
+      "mine": "My commitments",
+      "review": "To validate",
+      "merit": "Merit",
+      "done": "Finished"
+    },
+    "empty": {
+      "board": "No open contract right now.",
+      "mine": "You are not committed to any contract.",
+      "review": "Nothing to validate.",
+      "done": "No contract finished in the last 60 days."
+    },
+    "kinds": {
+      "collect": "Collection",
+      "mission": "Mission",
+      "patrol": "Patrol",
+      "task": "Task"
+    },
+    "modes": {
+      "solo": "Individual",
+      "team": "Collective"
+    },
+    "status": {
+      "OPEN": "Open",
+      "TAKEN": "Taken",
+      "FILLED": "Filled",
+      "EXPIRED": "Expired",
+      "CLOSED": "Closed"
+    },
+    "deliveryStatus": {
+      "PENDING": "To validate",
+      "VALIDATED": "Validated",
+      "REFUSED": "Refused",
+      "WITHDRAWN": "Withdrawn"
+    },
+    "how": {
+      "deposit": "Dropped at the collection point",
+      "hand": "Handed over in person",
+      "parcel": "Sent by Nexus parcel",
+      "other": "Other"
+    },
+    "fields": {
+      "object": "Target",
+      "quality": "Quality",
+      "reward": "Pay",
+      "merit": "Merit",
+      "receiver": "Receiver",
+      "due": "Due",
+      "renews": "Next cycle",
+      "cap": "Max per player",
+      "maxParticipants": "Max participants",
+      "mission": "Mission",
+      "place": "Location",
+      "item": "Item"
+    },
+    "object": {
+      "mission": "{count} × {title}",
+      "patrol": "{count, plural, one {# patrol} other {# patrols}} · {place}",
+      "task": "{count, plural, one {# time} other {# times}}"
+    },
+    "reward": {
+      "none": "—",
+      "perUnit": "{amount} aUEC / {unit}",
+      "pool": "{amount} aUEC to share"
+    },
+    "progress": {
+      "label": "Contract progress",
+      "validated": "{value} / {target} validated",
+      "pending": "{value} to validate",
+      "promised": "{value} promised",
+      "remaining": "{value} left"
+    },
+    "slots": {
+      "title": "Shifts",
+      "free": "Free",
+      "take": "Take",
+      "release": "Give back"
+    },
+    "declare": {
+      "title": "Declare a delivery",
+      "lot": "From my inventory",
+      "noLot": "No inventory lot",
+      "slot": "Shift",
+      "quantity": "Quantity ({unit})",
+      "count": {
+        "mission": "Missions completed",
+        "patrol": "Patrols",
+        "task": "Times"
+      },
+      "quality": "Quality",
+      "how": "Hand-over",
+      "note": "Note for the receiver",
+      "notePlaceholder": {
+        "collect": "Crate 3 in the hangar, Area18",
+        "mission": "Run with Vex and Orin",
+        "patrol": "All quiet, two pirates chased off",
+        "task": "What was done"
+      },
+      "missionHint": "A mission shared in game counts once: only one team member declares it. The app recognizes it in the game log.",
+      "patrolHint": "From the app, patrol check-in attaches your NPS readings to help the validator.",
+      "takeSlotFirst": "Take a shift before declaring a patrol.",
+      "submit": "Declare",
+      "sent": "Delivery declared: the receiver will validate it."
+    },
+    "review": {
+      "validate": "Validate",
+      "partial": "Partly",
+      "refuse": "Refuse",
+      "quantity": "Validated quantity",
+      "partialReason": "Reason (optional)",
+      "reason": "Reason for refusal",
+      "reasonShown": "Reason: {reason}",
+      "pay": "Mark as paid",
+      "paid": "paid",
+      "unpaid": "to pay",
+      "withdraw": "Withdraw",
+      "validatedPart": "{value} validated",
+      "merit": "+{merit} merit",
+      "lot": "Lot: {name}",
+      "proofGameLog": "Game log: “{title}” completed on {when}",
+      "proofPatrol": "{fixes} NPS readings, {near} within 5 km of the location, closest {km} km",
+      "proofPatrolNoPlace": "{fixes} NPS readings (the location has no position)",
+      "near": "Declared within 15 minutes of a delivery by {name}: maybe the same shared mission, which counts only once."
+    },
+    "merit": {
+      "title": "{month} ranking",
+      "previous": "Previous month",
+      "next": "Next month",
+      "member": "Member",
+      "points": "Merit",
+      "deliveries": "Deliveries",
+      "reward": "Pay (aUEC)",
+      "unpaid": "Left to pay",
+      "empty": "No validated delivery this month."
+    },
+    "owner": {
+      "title": "Management",
+      "edit": "Edit",
+      "close": "Close the contract",
+      "confirmClose": "Confirm closing",
+      "reopen": "Reopen"
+    },
+    "form": {
+      "newTitle": "Post a contract",
+      "editTitle": "Edit the contract",
+      "kind": "Contract type",
+      "kindHint": {
+        "collect": "Bring back a resource or items",
+        "mission": "Complete a game mission",
+        "patrol": "Hold a location, in shifts",
+        "task": "Anything else"
+      },
+      "modeHint": {
+        "team": "several members contribute",
+        "solo": "a single member takes it"
+      },
+      "material": "Resource or item",
+      "materialPlaceholder": "Iron, Quantanium…",
+      "freeName": "…or a free name",
+      "change": "Change",
+      "unit": "Unit",
+      "minQuality": "Minimum quality",
+      "missionPlaceholder": "Tech Smugglers…",
+      "placePlaceholder": "Our base, a station…",
+      "slotStart": "Shift start",
+      "slotEnd": "Shift end",
+      "addSlot": "Add a shift",
+      "removeSlot": "Remove",
+      "slotsHint": "Each shift counts as one patrol. Without shifts, the target says how many patrols.",
+      "title": "Title",
+      "autoTitle": {
+        "collect": "Collect {count} {unit} of {name}",
+        "mission": "Mission: {title}",
+        "patrol": "Patrol: {place}"
+      },
+      "target": "Target ({unit})",
+      "targetUnit": {
+        "mission": "missions",
+        "patrol": "patrols",
+        "task": "times"
+      },
+      "perPlayerCap": "Max per player",
+      "maxParticipants": "Max participants",
+      "none": "No limit",
+      "rewardKind": {
+        "none": "None",
+        "perUnit": "Per validated unit",
+        "pool": "Shared pool",
+        "text": "Other (text)"
+      },
+      "rewardPerUnit": "aUEC per {unit}",
+      "rewardPool": "Pool (aUEC)",
+      "rewardText": "Pay",
+      "merit": "Merit per {unit}",
+      "recurrence": "Recurrence",
+      "once": "Once",
+      "firstRenewal": "End of the first cycle",
+      "carryOver": "Keep commitments from one cycle to the next (otherwise they are released at each reset)",
+      "release": "Release a promise without delivery after",
+      "releaseDays": "{days} days",
+      "releaseNever": "Never",
+      "priority": "Priority (top of the board)",
+      "note": "Instructions",
+      "notePlaceholder": "Where to drop, whom to hand to, what matters…",
+      "publish": "Post",
+      "save": "Save"
+    },
+    "errors": {
+      "generic": "Something went wrong. Try again.",
+      "invalid": "Check the form fields.",
+      "invalidDetail": "Check the form: {detail}",
+      "notFound": "This contract no longer exists.",
+      "notMember": "The Job Board is for members of the organization.",
+      "notEditor": "Only the organization's editors can do this.",
+      "notReviewer": "Only the receiver and editors validate deliveries.",
+      "closed": "This contract is no longer open.",
+      "taken": "Another member already took this contract.",
+      "full": "This contract already has all its participants.",
+      "slotTaken": "This shift is already taken.",
+      "cap": "You would go over the per-player maximum.",
+      "notYours": "This is not your commitment or delivery.",
+      "alreadyReviewed": "This delivery was already handled.",
+      "missionCounted": "This mission was already declared by a team member: a shared mission counts only once.",
+      "tooMany": "Limit reached. Try again later."
+    },
+    "bell": {
+      "label": "Job Board",
+      "labelUnseen": "Job Board, {count} new",
+      "title": "Job Board",
+      "openOrgs": "My organizations",
+      "loading": "Loading…",
+      "error": "Could not load the activity.",
+      "empty": "Nothing new on your organizations' contracts.",
+      "contract": "<b>{name}</b> posted a contract ({org}) · {summary}",
+      "delivery": "<b>{name}</b> declared a delivery to validate · {summary}",
+      "validated": "<b>{name}</b> validated your delivery (+{merit} merit) · {summary}",
+      "refused": "<b>{name}</b> refused your delivery · {summary}",
+      "released": "Your commitment was released for lack of delivery · {summary}",
+      "filled": "Contract filled · {summary}",
+      "paid": "<b>{name}</b> paid you · {summary}",
+      "alerts": "Notify me of new contracts from my organizations"
+    }
   }
 }

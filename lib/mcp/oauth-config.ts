@@ -49,6 +49,8 @@ export const MCP_SCOPES = [
   "marketplace:write",
   "requests:read",
   "requests:write",
+  "contracts:read",
+  "contracts:write",
   "contributions:write",
 ] as const;
 

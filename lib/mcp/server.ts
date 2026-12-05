@@ -30,6 +30,7 @@ import { registerParcelTools } from "./tools/parcels";
 import { registerPlayerTools } from "./tools/players";
 import { registerRefiningTools } from "./tools/refining";
 import { registerRequestTools } from "./tools/requests";
+import { registerJobBoardTools } from "./tools/job-board";
 import { registerSearchTools } from "./tools/search";
 import { registerSharingTools } from "./tools/sharing";
 import { registerSocialTools } from "./tools/social";
@@ -64,6 +65,7 @@ export function registerNexusServer(mcp: McpServer) {
   registerMarketplaceReadTools(server);
   registerMarketplacePersonalTools(server);
   registerRequestTools(server);
+  registerJobBoardTools(server);
   registerInventoryTools(server);
   registerParcelTools(server);
   registerRefiningTools(server);

@@ -19,6 +19,8 @@ import { countUnseenInvitations } from "@/lib/shares";
 import { InvitationsBell } from "@/components/invitations-bell";
 import { RequestsBell } from "@/components/requests-bell";
 import { countUnseenNotices } from "@/lib/player-requests";
+import { JobBoardBell } from "@/components/job-board-bell";
+import { jobBellState } from "@/lib/job-board";
 
 const userNavigation = [
   { name: "myProfile", href: "/profile" },
@@ -63,7 +65,7 @@ export default async function Topbar() {
         .findOne({ _id: new ObjectId(session?.user?.id) })
     : null;
 
-  const [friendsPlaying, badge, cartCount, unseenInvitations, unseenRequests] =
+  const [friendsPlaying, badge, cartCount, unseenInvitations, unseenRequests, jobBell] =
     user
       ? await Promise.all([
           countFriendsPlaying(user._id),
@@ -71,8 +73,9 @@ export default async function Topbar() {
           countCartItems(user._id),
           countUnseenInvitations(String(user._id)),
           countUnseenNotices(user._id),
+          jobBellState(user._id),
         ])
-      : [0, null, 0, 0, 0];
+      : [0, null, 0, 0, 0, { unseen: 0, inOrg: false }];
 
   return (
     <header className="relative z-40 border-b border-[#9ED0FF]/15 bg-gray-800">
@@ -168,6 +171,17 @@ export default async function Topbar() {
                 unseenRequests > 0 ? iconButton : `${iconButton} max-[1600px]:hidden`
               }
             />
+
+            {/* Le Job Board des orgas : seulement pour un membre d'orga, et comme
+                les demandes, sous 1600 px seulement avec du neuf. */}
+            {(jobBell.inOrg || jobBell.unseen > 0) && (
+              <JobBoardBell
+                initialUnseen={jobBell.unseen}
+                className={
+                  jobBell.unseen > 0 ? iconButton : `${iconButton} max-[1600px]:hidden`
+                }
+              />
+            )}
 
             <InvitationsBell
               initialUnseen={unseenInvitations}
