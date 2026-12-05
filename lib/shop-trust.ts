@@ -1,5 +1,6 @@
 import "server-only";
 
+import { unstable_cache } from "next/cache";
 import db from "@/lib/db";
 import type { OrderEntry, OrderStatus } from "@/lib/shop-orders";
 
@@ -33,12 +34,30 @@ function median(values: number[]) {
     : (sorted[middle - 1] + sorted[middle]) / 2;
 }
 
-/** Les chiffres de confiance de plusieurs magasins, en une requête. */
+/** Les chiffres bougent au fil des commandes : un quart d'heure de retard suffit. */
+const TRUST_CACHE_SECONDS = 900;
+
+/**
+ * Les chiffres de confiance de plusieurs magasins, en une requête, gardés un
+ * quart d'heure en cache : la vitrine les affiche à chaque visite.
+ */
 export async function getShopTrust(
   shopIds: string[],
 ): Promise<Map<string, ShopTrust>> {
+  if (shopIds.length === 0) return new Map();
+  const ids = [...new Set(shopIds)].sort();
+  const entries = await unstable_cache(
+    () => computeShopTrust(ids),
+    ["shop-trust", ...ids],
+    { revalidate: TRUST_CACHE_SECONDS },
+  )();
+  return new Map(entries);
+}
+
+async function computeShopTrust(
+  shopIds: string[],
+): Promise<[string, ShopTrust][]> {
   const result = new Map<string, ShopTrust>();
-  if (shopIds.length === 0) return result;
   for (const id of shopIds) result.set(id, { delivered: 0 });
 
   const since = new Date(
@@ -53,6 +72,7 @@ export async function getShopTrust(
       createdAt: string;
       firstSeller?: OrderEntry;
       confirmed: boolean;
+      hasTimeline: boolean;
     }>([
       { $match: { shopId: { $in: shopIds } } },
       {
@@ -61,6 +81,7 @@ export async function getShopTrust(
           shopId: 1,
           status: 1,
           createdAt: 1,
+          hasTimeline: { $isArray: "$timeline" },
           firstSeller: {
             $first: {
               $filter: {
@@ -103,9 +124,11 @@ export async function getShopTrust(
     }
 
     // Seules les commandes closes après confirmation comptent pour le taux :
-    // une demande refusée d'emblée ne dit rien de la parole tenue.
+    // une demande refusée d'emblée ne dit rien de la parole tenue. Les
+    // commandes d'avant le fil n'en disent rien non plus : on ne saurait pas
+    // si un refus suivait une confirmation, elles fausseraient le taux.
     const closed = row.status === "DELIVERED" || row.status === "REFUSED";
-    if (closed && (row.confirmed || row.status === "DELIVERED")) {
+    if (row.hasTimeline && closed && row.confirmed) {
       const entry = confirmed.get(row.shopId) ?? { total: 0, delivered: 0 };
       entry.total += 1;
       if (row.status === "DELIVERED") entry.delivered += 1;
@@ -123,7 +146,7 @@ export async function getShopTrust(
       trust.handoverRate = rate.delivered / rate.total;
     }
   }
-  return result;
+  return [...result];
 }
 
 /** Le délai de réponse en clair et arrondi : « ~2 h », « ~15 min », « ~3 j ». */

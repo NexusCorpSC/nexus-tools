@@ -53,10 +53,12 @@ export type OrderEntry = {
   at: string;
   role: OrderRole;
   authorName: string;
-  kind: "message" | "quote" | "status";
+  kind: "message" | "quote" | "status" | "meeting";
   body?: string;
   quote?: number;
   status?: OrderStatus;
+  /** Le rendez-vous tel que le magasin vient de le fixer ; vide s'il l'a retiré. */
+  meeting?: OrderMeeting;
 };
 
 /**
@@ -536,21 +538,66 @@ export async function countOrdersForUser(userId: ObjectId): Promise<number> {
  * Le rendez-vous de remise, fixé ou changé par le magasin tant que la
  * commande est en cours. Un champ vide l'efface.
  */
+/**
+ * Le nom affiché d'un joueur dans une commande. Jamais son e-mail : l'autre
+ * partie le lirait dans le fil.
+ */
+export function orderAuthorName(user: { name?: string | null }): string {
+  return user.name?.trim() || "?";
+}
+
+/** Un rendez-vous plus d'un jour dans le passé ou à plus de 90 jours est refusé. */
+const MEETING_PAST_MS = 24 * 3600 * 1000;
+const MEETING_AHEAD_MS = 90 * 24 * 3600 * 1000;
+
+/**
+ * L'heure de rendez-vous envoyée par le magasin, en ISO : `undefined` pour
+ * l'effacer, `null` si elle est illisible ou hors des bornes.
+ */
+export function parseMeetingAt(value: unknown): string | undefined | null {
+  if (value === undefined || value === null || value === "") return undefined;
+  if (typeof value !== "string") return null;
+  const time = Date.parse(value);
+  if (!Number.isFinite(time)) return null;
+  const now = Date.now();
+  if (time < now - MEETING_PAST_MS || time > now + MEETING_AHEAD_MS) {
+    return null;
+  }
+  return new Date(time).toISOString();
+}
+
 export async function setOrderMeeting(
   orderId: string,
+  authorName: string,
   meeting: OrderMeeting,
 ): Promise<boolean> {
-  const set: Record<string, unknown> = {
-    updatedAt: new Date().toISOString(),
+  const doc = await orders().findOne({
+    id: orderId,
+    status: { $in: OPEN_STATUSES },
+  });
+  if (!doc) return false;
+  const next: OrderMeeting = {
+    ...(meeting.at && { at: meeting.at }),
+    ...(meeting.spot && { spot: meeting.spot }),
   };
-  const unset: Record<string, ""> = {};
-  if (meeting.at) set["meeting.at"] = meeting.at;
-  else unset["meeting.at"] = "";
-  if (meeting.spot) set["meeting.spot"] = meeting.spot;
-  else unset["meeting.spot"] = "";
+  if (doc.meeting?.at === next.at && doc.meeting?.spot === next.spot) {
+    return true;
+  }
+  // Le fil garde la trace du changement pour l'acheteur. `updatedAt` n'est pas
+  // touché : il sert au retard du back-office, qu'un rendez-vous ne règle pas.
+  const added = entry("seller", authorName, { kind: "meeting", meeting: next });
   const result = await orders().updateOne(
     { id: orderId, status: { $in: OPEN_STATUSES } },
-    { $set: set, ...(Object.keys(unset).length && { $unset: unset }) },
+    {
+      ...(next.at || next.spot
+        ? { $set: { meeting: next } }
+        : { $unset: { meeting: "" } }),
+      $push: {
+        timeline: {
+          $each: doc.timeline ? [added] : [...legacyTimeline(doc), added],
+        },
+      },
+    },
   );
   return result.matchedCount > 0;
 }

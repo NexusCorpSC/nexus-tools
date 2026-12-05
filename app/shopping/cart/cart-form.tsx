@@ -68,8 +68,16 @@ export function CartForm({ groups }: { groups: CartGroup[] }) {
   const [notes, setNotes] = useState<Record<string, string>>({});
 
   const pickupOf = (group: CartGroup): Pickup => {
-    if (pickups[group.shopId]) return pickups[group.shopId];
     const places = lineLocations(group);
+    const stored = pickups[group.shopId];
+    // Un choix qui vise une ligne retirée du panier depuis ne compte plus.
+    if (
+      stored &&
+      (stored.choice === "other" ||
+        places.some((place) => place.listingId === stored.choice))
+    ) {
+      return stored;
+    }
     return {
       choice:
         places.length === 0

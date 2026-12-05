@@ -1,3 +1,4 @@
+import { LocalDateTime } from "@/app/shopping/meeting";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { getFormatter, getTranslations } from "next-intl/server";
@@ -312,11 +313,12 @@ export default async function BoOrdersPage({
                               aria-hidden="true"
                               className="size-3.5 shrink-0"
                             />
-                            {format.dateTime(new Date(order.meeting.at), {
-                              weekday: "short",
-                              hour: "2-digit",
-                              minute: "2-digit",
-                            })}
+                            <span className="whitespace-nowrap">
+                              <LocalDateTime
+                                iso={order.meeting.at}
+                                weekday={false}
+                              />
+                            </span>
                             {order.pickup && ` · ${order.pickup.name}`}
                           </span>
                         ) : (

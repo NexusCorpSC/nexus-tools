@@ -8,6 +8,8 @@ import { MAX_ORDER_MESSAGE } from "@/lib/marketplace-purchase";
 import {
   addOrderMessage,
   getOrderById,
+  orderAuthorName,
+  parseMeetingAt,
   type OrderAction,
   type ShopOrder,
   setOrderMeeting,
@@ -90,7 +92,7 @@ export async function POST(request: Request, { params }: Params) {
   } catch {
     return NextResponse.json({ error: "Invalid body" }, { status: 400 });
   }
-  const authorName = user.name || user.email || "?";
+  const authorName = orderAuthorName(user);
   const text = (value: unknown) =>
     typeof value === "string"
       ? value.trim().slice(0, MAX_ORDER_MESSAGE) || undefined
@@ -127,19 +129,15 @@ export async function POST(request: Request, { params }: Params) {
     if (role !== "seller") {
       return NextResponse.json({ error: "NOT_ALLOWED" }, { status: 403 });
     }
-    let at: string | undefined;
-    if (typeof body.at === "string" && body.at) {
-      const time = Date.parse(body.at);
-      if (!Number.isFinite(time)) {
-        return NextResponse.json({ error: "INVALID_DATE" }, { status: 400 });
-      }
-      at = new Date(time).toISOString();
+    const at = parseMeetingAt(body.at);
+    if (at === null) {
+      return NextResponse.json({ error: "INVALID_DATE" }, { status: 400 });
     }
     const spot =
       typeof body.spot === "string"
         ? body.spot.trim().slice(0, MAX_MEETING_SPOT) || undefined
         : undefined;
-    if (!(await setOrderMeeting(orderId, { at, spot }))) {
+    if (!(await setOrderMeeting(orderId, authorName, { at, spot }))) {
       return NextResponse.json({ error: "CLOSED" }, { status: 409 });
     }
   } else {

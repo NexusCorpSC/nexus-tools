@@ -13,6 +13,7 @@ import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { auth } from "@/lib/auth";
 import { removeFromCart, setCartQuantity } from "@/lib/cart";
+import { orderAuthorName } from "@/lib/shop-orders";
 import {
   addListingToCart,
   type CartError,
@@ -104,7 +105,7 @@ export async function checkoutCartAction(input: {
   const result = await checkoutCart(
     {
       id: new ObjectId(session.user.id),
-      name: session.user.name || session.user.email || "?",
+      name: orderAuthorName(session.user),
     },
     shops,
   );

@@ -3721,11 +3721,14 @@
         "buyer": "El vendedor no ha indicado su handle de RSI: pídelo en el hilo.",
         "seller": "El comprador no ha indicado su handle de RSI: pídelo en el hilo."
       },
+      "changed": "{name} fijó la cita",
+      "cleared": "{name} quitó la cita",
+      "unverified": "Handle declarado por el jugador, sin verificar: compruébalo en el juego.",
       "ownHandleMissing": "Tu handle de RSI no está indicado.",
       "profileLink": "Indicarlo en el perfil",
       "errors": {
         "NOT_ALLOWED": "Solo la tienda fija la cita.",
-        "INVALID_DATE": "Fecha no válida.",
+        "INVALID_DATE": "Fecha no válida: elige una hora entre ayer y los próximos 90 días.",
         "CLOSED": "El pedido está cerrado."
       }
     },

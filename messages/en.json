@@ -3760,11 +3760,14 @@
         "buyer": "The seller hasn't set an RSI handle: ask for it in the thread.",
         "seller": "The buyer hasn't set an RSI handle: ask for it in the thread."
       },
+      "changed": "{name} set the meeting",
+      "cleared": "{name} removed the meeting",
+      "unverified": "Handle declared by the player, not verified: check it in game.",
       "ownHandleMissing": "Your RSI handle isn't set.",
       "profileLink": "Set it on your profile",
       "errors": {
         "NOT_ALLOWED": "Only the shop sets the rendez-vous.",
-        "INVALID_DATE": "Invalid date.",
+        "INVALID_DATE": "Invalid date: pick a time between yesterday and the next 90 days.",
         "CLOSED": "The order is closed."
       }
     },
