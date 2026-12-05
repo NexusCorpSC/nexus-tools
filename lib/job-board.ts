@@ -811,14 +811,21 @@ async function countToReview(userId: ObjectId, orgId: string, isEditor: boolean)
   if (isEditor) return deliveries().countDocuments({ orgId, status: "PENDING" });
   const mineToReview = await contracts().distinct("id", { orgId, "receiver.id": userId });
   if (mineToReview.length === 0) return 0;
-  return deliveries().countDocuments({ contractId: { $in: mineToReview }, status: "PENDING" });
+  return deliveries().countDocuments({
+    contractId: { $in: mineToReview },
+    status: "PENDING",
+    userId: { $ne: userId },
+  });
 }
 
 /** La file « À valider » : les livraisons en attente que le lecteur peut trancher. */
 export async function listReviewQueue(actor: Actor, orgId: string): Promise<ReviewItem[]> {
   const access = await orgAccess(orgId, actor.id);
+  const reviewable = access.isEditor
+    ? undefined
+    : await contracts().distinct("id", { orgId, "receiver.id": actor.id });
   const pending = await deliveries()
-    .find({ orgId, status: "PENDING" })
+    .find({ orgId, status: "PENDING", ...(reviewable && { contractId: { $in: reviewable } }) })
     .sort({ createdAt: 1 })
     .limit(200)
     .toArray();
@@ -835,6 +842,7 @@ export async function listReviewQueue(actor: Actor, orgId: string): Promise<Revi
     const doc = byId.get(one.contractId);
     const contract = described.get(one.contractId);
     if (!doc || !contract || !canReview(doc, actor.id, access.isEditor)) return [];
+    if (!access.isEditor && one.userId.equals(actor.id)) return [];
     return [
       {
         delivery: toDelivery(one, avatars),
@@ -1149,7 +1157,12 @@ function recurrenceOf(
 }
 
 async function checkOpenLimit(orgId: string) {
-  const open = await contracts().countDocuments({ orgId, status: "OPEN" });
+  // Un contrat ponctuel échu reste « OPEN » en base (EXPIRED est calculé) : il ne compte plus.
+  const open = await contracts().countDocuments({
+    orgId,
+    status: "OPEN",
+    $or: [{ dueAt: { $exists: false } }, { dueAt: { $gt: new Date() } }, { recurrence: { $exists: true } }],
+  });
   if (open >= MAX_OPEN_CONTRACTS) {
     throw new ContractError("tooMany", 429, `at most ${MAX_OPEN_CONTRACTS} open contracts per organization`);
   }
@@ -1282,6 +1295,10 @@ export async function changeContract(
     set.status = "CLOSED";
   } else if (input.action === "reopen") {
     if (doc.status === "OPEN") invalid("the contract is already open");
+    if (doc.status === "FILLED" && input.target === undefined) {
+      // Rouvrir un contrat rempli sans relever l'objectif le remplirait aussitôt.
+      invalid("raise the target to reopen a filled contract");
+    }
     await checkOpenLimit(doc.orgId);
     set.status = "OPEN";
   }
@@ -1313,7 +1330,9 @@ export async function changeContract(
       target = slots.length;
     } else unset.slots = "";
   }
-  if (input.target !== undefined && !(doc.kind === "patrol" && (set.slots ?? doc.slots)?.length)) {
+  // La liste de créneaux telle qu'elle sera après la modification.
+  const nextSlots = set.slots ?? (unset.slots !== undefined ? [] : doc.slots);
+  if (input.target !== undefined && !(doc.kind === "patrol" && nextSlots?.length)) {
     const value = optionalNumber(input.target, "target", { min: 0.01, max: MAX_CONTRACT_TARGET });
     if (value === undefined) invalid("target cannot be empty");
     if ((doc.kind !== "collect" || !doc.unit) && !Number.isInteger(value)) invalid("target must be a whole number");
@@ -1358,6 +1377,7 @@ export async function changeContract(
     }
   }
   if (input.dueAt !== undefined && !set.recurrence && !(doc.recurrence && input.recurrence === undefined)) {
+    if (dueAt && dueAt <= now) invalid("dueAt is in the past");
     if (dueAt) set.dueAt = dueAt;
     else unset.dueAt = "";
   }
@@ -1469,7 +1489,19 @@ async function ensurePart(actor: Actor, doc: DbContract, input: TakeInput): Prom
     };
     try {
       await parts().insertOne(created);
+      if (doc.mode === "team" && doc.maxParticipants !== undefined) {
+        // Deux engagements simultanés ont pu passer le compte : le dernier arrivé se retire.
+        const after = await parts()
+          .find({ contractId: doc.id, cycle: doc.cycle, status: "ACTIVE" }, { projection: { _id: 1 } })
+          .sort({ createdAt: 1, _id: 1 })
+          .toArray();
+        if (after.slice(doc.maxParticipants).some((one) => one._id.equals(created._id))) {
+          await parts().deleteOne({ _id: created._id });
+          throw new ContractError("full", 409, "the contract has all its participants");
+        }
+      }
     } catch (error) {
+      if (error instanceof ContractError) throw error;
       if (!isDuplicateKey(error)) throw error;
       // Deux clics : l'engagement existe déjà. Pris par un autre : contrat individuel pris.
       const again = await parts().findOne({
@@ -1816,6 +1848,10 @@ export async function reviewDelivery(
 
   if (!canReview(doc, actor.id, isEditor)) {
     throw new ContractError("notReviewer", 403, "only the receiver or an editor reviews deliveries");
+  }
+  if (!isEditor && delivery.userId.equals(actor.id)) {
+    // Un réceptionnaire ne valide ni ne paie ses propres livraisons : un éditeur s'en charge.
+    throw new ContractError("notReviewer", 403, "a receiver does not review their own deliveries");
   }
 
   if (action === "pay") {

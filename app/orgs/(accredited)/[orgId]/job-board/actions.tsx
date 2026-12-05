@@ -215,11 +215,20 @@ export function DeclareForm({ detail }: { detail: ContractDetail }) {
   );
   const declaredSlots = new Set(
     detail.deliveries
-      .filter((one) => one.slotId && (one.status === "PENDING" || one.status === "VALIDATED"))
+      .filter(
+        (one) =>
+          one.slotId &&
+          one.cycle === contract.cycle &&
+          (one.status === "PENDING" || one.status === "VALIDATED"),
+      )
       .map((one) => one.slotId!),
   );
   const openSlots = mySlots.filter((slot) => !declaredSlots.has(slot.id));
-  const [slotId, setSlotId] = useState(openSlots[0]?.id ?? "");
+  const [chosenSlot, setSlotId] = useState(openSlots[0]?.id ?? "");
+  // Après une déclaration, le créneau choisi quitte la liste : le suivant le remplace.
+  const slotId = openSlots.some((slot) => slot.id === chosenSlot)
+    ? chosenSlot
+    : (openSlots[0]?.id ?? "");
   const [sent, setSent] = useState(false);
 
   if (contract.status !== "OPEN" && contract.status !== "TAKEN") return null;
@@ -361,7 +370,7 @@ export function DeliveryActions({
   viewerId,
 }: {
   delivery: ContractDelivery;
-  contract: Pick<OrgContract, "canReview" | "kind" | "unit">;
+  contract: Pick<OrgContract, "canReview" | "kind" | "unit"> & { canManage?: boolean };
   viewerId: string;
 }) {
   const { call, busy, error, t } = useJobApi();
@@ -370,9 +379,11 @@ export function DeliveryActions({
   const [reason, setReason] = useState("");
   const url = `/api/job-board/deliveries/${encodeURIComponent(delivery.id)}`;
   const mine = delivery.user.id === viewerId;
+  // Un réceptionnaire ne tranche pas ses propres livraisons : un éditeur s'en charge.
+  const reviews = contract.canReview && !(mine && !contract.canManage);
 
   if (delivery.status === "PENDING") {
-    if (!contract.canReview) {
+    if (!reviews) {
       return mine ? (
         <span className="flex flex-col items-end gap-1">
           <button
@@ -472,7 +483,7 @@ export function DeliveryActions({
     );
   }
 
-  if (delivery.status === "VALIDATED" && delivery.reward && !delivery.paidAt && contract.canReview) {
+  if (delivery.status === "VALIDATED" && delivery.reward && !delivery.paidAt && reviews) {
     return (
       <span className="flex flex-col items-end gap-1">
         <button
@@ -526,7 +537,7 @@ export function OwnerActions({ contract }: { contract: OrgContract }) {
               {t("owner.close")}
             </button>
           ))}
-        {(closed || contract.status === "FILLED") && (
+        {closed && (
           <button
             type="button"
             className={GHOST_BUTTON_SM}

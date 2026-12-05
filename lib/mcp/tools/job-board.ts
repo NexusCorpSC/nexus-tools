@@ -595,7 +595,7 @@ export function registerJobBoardTools(server: McpServer) {
     {
       title: "Close or reopen a contract",
       description:
-        "For organization editors: close a Job Board contract (pending deliveries can still be validated) or reopen a closed or filled one. Asks the user to confirm first.",
+        "For organization editors: close a Job Board contract (pending deliveries can still be validated) or reopen a closed one (a filled one reopens when its target is raised). Asks the user to confirm first.",
       inputSchema: z.object({
         contractId: z.string(),
         action: z.enum(["close", "reopen"]),

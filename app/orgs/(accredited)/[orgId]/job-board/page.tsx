@@ -80,7 +80,10 @@ export default async function JobBoardPage({
   }
   const [review, merit] = await Promise.all([
     tab === "review" ? listReviewQueue(actor, orgId) : Promise.resolve([]),
-    tab === "merit" ? meritRanking(actor, orgId, search.month) : Promise.resolve(null),
+    tab === "merit"
+      ? // Un mois mal formé dans l'adresse retombe sur le mois courant.
+        meritRanking(actor, orgId, search.month).catch(() => meritRanking(actor, orgId))
+      : Promise.resolve(null),
   ]);
 
   const base = `/orgs/${orgId}/job-board`;

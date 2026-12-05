@@ -158,7 +158,11 @@ export default async function ContractPage({
                 {contract.slots.map((slot) => {
                   const mine = slot.takenBy?.id === viewerId;
                   const declared = deliveries.find(
-                    (one) => one.slotId === slot.id && one.status !== "REFUSED" && one.status !== "WITHDRAWN",
+                    (one) =>
+                      one.slotId === slot.id &&
+                      one.cycle === contract.cycle &&
+                      one.status !== "REFUSED" &&
+                      one.status !== "WITHDRAWN",
                   );
                   return (
                     <li key={slot.id} className="flex flex-wrap items-center gap-3 py-2 text-sm">
