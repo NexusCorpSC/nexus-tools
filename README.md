@@ -93,6 +93,11 @@ Le site est disponible en français, en anglais et en espagnol.
 
 - **Organisations** : membres, inventaire commun, blueprints de l'orga,
   présence en jeu.
+- **Job Board** de l'orga : les éditeurs publient des contrats (collecter
+  10 SCU de Fer 800+, terminer une mission, tenir des créneaux de patrouille,
+  une tâche libre), individuels ou collectifs, ponctuels ou récurrents. Les
+  membres s'engagent et déclarent leurs livraisons ; le réceptionnaire valide,
+  ce qui donne des points de mérite (classement du mois) et la paie prévue.
 - **Évènements** d'orga ou personnels : calendrier, inscriptions, escouades,
   partage par lien ou avec un joueur précis.
 - **Escouades en temps réel** : qui est prêt, qui est à terre, annonces du

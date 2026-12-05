@@ -3905,7 +3905,9 @@
       "notes:read": "leer tu bloc de notas",
       "notes:write": "escribir en tu bloc de notas",
       "requests:read": "leer el tablón de peticiones, tus peticiones y tus ofertas",
-      "requests:write": "publicar y gestionar tus peticiones, hacer ofertas y negociar"
+      "requests:write": "publicar y gestionar tus peticiones, hacer ofertas y negociar",
+      "contracts:read": "leer el Job Board de tus organizaciones, tus compromisos y entregas",
+      "contracts:write": "publicar contratos, comprometerte, declarar y validar entregas en el Job Board de tus organizaciones"
     },
     "warning": "Una aplicación autorizada actúa en tu nombre. Puedes retirar este acceso en cualquier momento en tus ajustes.",
     "website": "Sitio de la aplicación",
@@ -4180,6 +4182,13 @@
         "offer_request": "Envío de la oferta",
         "offer_message": "Envío del mensaje",
         "offer_action": "Actualización de la oferta",
+        "search_org_contracts": "Lectura del Job Board",
+        "get_org_contract": "Lectura del contrato",
+        "create_org_contract": "Publicación del contrato",
+        "take_contract": "Compromiso con el contrato",
+        "declare_contract_delivery": "Declaración de la entrega",
+        "review_contract_delivery": "Revisión de la entrega",
+        "close_org_contract": "Cierre del contrato",
         "sell_lot": "Puesta en venta del lote",
         "contribute_item_edit": "Propuesta de corrección de objeto",
         "contribute_place_create": "Propuesta de lugar",
@@ -5406,5 +5415,287 @@
     "confirm": "Conectar la aplicación",
     "invalidTitle": "Enlace no válido",
     "invalidBody": "Vuelve a iniciar la conexión desde la aplicación Nexus App."
+  },
+  "JobBoard": {
+    "title": "Job Board",
+    "subtitle": "Los contratos de la organización: comprométete, entrega y el receptor valida. Solo lo validado completa un contrato y da mérito.",
+    "publish": "Publicar un contrato",
+    "back": "Job Board de {org}",
+    "membersOnly": "El Job Board está reservado a los miembros de la organización.",
+    "editorsOnly": "Solo los editores de la organización publican y modifican contratos.",
+    "publishedBy": "publicado por {name}",
+    "searchPlaceholder": "Buscar un contrato",
+    "kindAll": "Todos",
+    "units": "unidades",
+    "unitShort": "unidad",
+    "cancel": "Cancelar",
+    "priority": "Prioritario",
+    "recurring": "{days, plural, =1 {Cada día} =7 {Cada semana} other {Cada # días}}",
+    "meritPer": "{merit} / unidad",
+    "participants": "{count, plural, =0 {Nadie comprometido} one {# comprometido} other {# comprometidos}}",
+    "due": "vence {when}",
+    "renews": "se reinicia {when}",
+    "youHave": "Tienes {quantity}",
+    "youHaveAt": "Tienes {quantity} en {location}",
+    "myPart": "Tu parte: {validated} validado · {pending} por validar · {promised} prometido",
+    "partLine": "{validated} validado · {pending} por validar · {promised} prometido",
+    "engage": "Comprometerme",
+    "engaged": "Comprometido",
+    "update": "Actualizar",
+    "leave": "Retirar mi compromiso",
+    "promise": "Pienso entregar ({unit})",
+    "promisePlaceholder": "Opcional",
+    "promiseHint": "Una promesa no bloquea nada: los demás también pueden entregar. Sin entrega, se libera sola tras el plazo del contrato.",
+    "yourPart": "Tu parte",
+    "takenBySomeone": "Otro miembro tomó este contrato individual.",
+    "filledHint": "Objetivo alcanzado. Las entregas pendientes aún pueden validarse.",
+    "partsTitle": "{count, plural, =0 {Compromisos} one {# compromiso} other {# compromisos}}",
+    "nobody": "Nadie se ha comprometido todavía.",
+    "deliveriesTitle": "Entregas",
+    "noDeliveries": "Ninguna entrega declarada en este ciclo.",
+    "tabs": {
+      "label": "Vistas del Job Board",
+      "board": "Tablón",
+      "mine": "Mis compromisos",
+      "review": "Por validar",
+      "merit": "Mérito",
+      "done": "Terminados"
+    },
+    "empty": {
+      "board": "Ningún contrato abierto por ahora.",
+      "mine": "No estás comprometido en ningún contrato.",
+      "review": "Nada que validar.",
+      "done": "Ningún contrato terminado en los últimos 60 días."
+    },
+    "kinds": {
+      "collect": "Recolección",
+      "mission": "Misión",
+      "patrol": "Patrulla",
+      "task": "Tarea"
+    },
+    "modes": {
+      "solo": "Individual",
+      "team": "Colectivo"
+    },
+    "status": {
+      "OPEN": "Abierto",
+      "TAKEN": "Tomado",
+      "FILLED": "Completado",
+      "EXPIRED": "Vencido",
+      "CLOSED": "Cerrado"
+    },
+    "deliveryStatus": {
+      "PENDING": "Por validar",
+      "VALIDATED": "Validada",
+      "REFUSED": "Rechazada",
+      "WITHDRAWN": "Retirada"
+    },
+    "how": {
+      "deposit": "Depositado en el punto de recogida",
+      "hand": "Entregado en mano",
+      "parcel": "Enviado por paquete Nexus",
+      "other": "Otro"
+    },
+    "fields": {
+      "object": "Objetivo",
+      "quality": "Calidad",
+      "reward": "Pago",
+      "merit": "Mérito",
+      "receiver": "Receptor",
+      "due": "Vencimiento",
+      "renews": "Próximo ciclo",
+      "cap": "Máx. por jugador",
+      "maxParticipants": "Participantes máx.",
+      "mission": "Misión",
+      "place": "Lugar",
+      "item": "Ficha"
+    },
+    "object": {
+      "mission": "{count} × {title}",
+      "patrol": "{count, plural, one {# patrulla} other {# patrullas}} · {place}",
+      "task": "{count, plural, one {# vez} other {# veces}}"
+    },
+    "reward": {
+      "none": "—",
+      "perUnit": "{amount} aUEC / {unit}",
+      "pool": "{amount} aUEC a repartir"
+    },
+    "progress": {
+      "label": "Avance del contrato",
+      "validated": "{value} / {target} validado",
+      "pending": "{value} por validar",
+      "promised": "{value} prometido",
+      "remaining": "{value} restante"
+    },
+    "slots": {
+      "title": "Turnos",
+      "free": "Libre",
+      "take": "Tomar",
+      "release": "Devolver"
+    },
+    "declare": {
+      "title": "Declarar una entrega",
+      "lot": "Desde mi inventario",
+      "noLot": "Sin lote del inventario",
+      "slot": "Turno",
+      "quantity": "Cantidad ({unit})",
+      "count": {
+        "mission": "Misiones terminadas",
+        "patrol": "Patrullas",
+        "task": "Veces"
+      },
+      "quality": "Calidad",
+      "how": "Entrega",
+      "note": "Nota para el receptor",
+      "notePlaceholder": {
+        "collect": "Caja 3 del hangar, Area18",
+        "mission": "Partida con Vex y Orin",
+        "patrol": "Sin novedad, dos piratas ahuyentados",
+        "task": "Lo que se hizo"
+      },
+      "missionHint": "Una misión compartida en el juego cuenta una sola vez: solo un miembro del equipo la declara. La app la reconoce en el registro del juego.",
+      "patrolHint": "Desde la app, el fichaje de patrulla adjunta tus lecturas NPS para ayudar al validador.",
+      "takeSlotFirst": "Toma un turno antes de declarar una patrulla.",
+      "submit": "Declarar",
+      "sent": "Entrega declarada: el receptor la validará."
+    },
+    "review": {
+      "validate": "Validar",
+      "partial": "En parte",
+      "refuse": "Rechazar",
+      "quantity": "Cantidad validada",
+      "partialReason": "Motivo (opcional)",
+      "reason": "Motivo del rechazo",
+      "reasonShown": "Motivo: {reason}",
+      "pay": "Marcar como pagado",
+      "paid": "pagado",
+      "unpaid": "por pagar",
+      "withdraw": "Retirar",
+      "validatedPart": "{value} validado",
+      "merit": "+{merit} mérito",
+      "lot": "Lote: {name}",
+      "proofGameLog": "Registro del juego: «{title}» terminada el {when}",
+      "proofPatrol": "{fixes} lecturas NPS, {near} a menos de 5 km del lugar, lo más cerca {km} km",
+      "proofPatrolNoPlace": "{fixes} lecturas NPS (el lugar no tiene posición)",
+      "near": "Declarada a menos de 15 minutos de una entrega de {name}: quizá la misma misión compartida, que solo cuenta una vez."
+    },
+    "merit": {
+      "title": "Clasificación de {month}",
+      "previous": "Mes anterior",
+      "next": "Mes siguiente",
+      "member": "Miembro",
+      "points": "Mérito",
+      "deliveries": "Entregas",
+      "reward": "Pago (aUEC)",
+      "unpaid": "Por pagar",
+      "empty": "Ninguna entrega validada este mes."
+    },
+    "owner": {
+      "title": "Gestión",
+      "edit": "Modificar",
+      "close": "Cerrar el contrato",
+      "confirmClose": "Confirmar el cierre",
+      "reopen": "Reabrir"
+    },
+    "form": {
+      "newTitle": "Publicar un contrato",
+      "editTitle": "Modificar el contrato",
+      "kind": "Tipo de contrato",
+      "kindHint": {
+        "collect": "Traer un recurso u objetos",
+        "mission": "Terminar una misión del juego",
+        "patrol": "Vigilar un lugar, por turnos",
+        "task": "Todo lo demás"
+      },
+      "modeHint": {
+        "team": "varios miembros contribuyen",
+        "solo": "un solo miembro lo toma"
+      },
+      "material": "Recurso u objeto",
+      "materialPlaceholder": "Hierro, Quantanium…",
+      "freeName": "…o un nombre libre",
+      "change": "Cambiar",
+      "unit": "Unidad",
+      "minQuality": "Calidad mínima",
+      "missionPlaceholder": "Tech Smugglers…",
+      "placePlaceholder": "Nuestra base, una estación…",
+      "slotStart": "Inicio del turno",
+      "slotEnd": "Fin del turno",
+      "addSlot": "Añadir un turno",
+      "removeSlot": "Quitar",
+      "slotsHint": "Cada turno cuenta como una patrulla. Sin turnos, el objetivo indica cuántas patrullas.",
+      "title": "Título",
+      "autoTitle": {
+        "collect": "Recolectar {count} {unit} de {name}",
+        "mission": "Misión: {title}",
+        "patrol": "Patrulla: {place}"
+      },
+      "target": "Objetivo ({unit})",
+      "targetUnit": {
+        "mission": "misiones",
+        "patrol": "patrullas",
+        "task": "veces"
+      },
+      "perPlayerCap": "Máx. por jugador",
+      "maxParticipants": "Participantes máx.",
+      "none": "Sin límite",
+      "rewardKind": {
+        "none": "Ninguno",
+        "perUnit": "Por unidad validada",
+        "pool": "Fondo a repartir",
+        "text": "Otro (texto)"
+      },
+      "rewardPerUnit": "aUEC por {unit}",
+      "rewardPool": "Fondo (aUEC)",
+      "rewardText": "Pago",
+      "merit": "Mérito por {unit}",
+      "recurrence": "Recurrencia",
+      "once": "Una vez",
+      "firstRenewal": "Fin del primer ciclo",
+      "carryOver": "Conservar los compromisos de un ciclo al siguiente (si no, se liberan en cada reinicio)",
+      "release": "Liberar una promesa sin entrega tras",
+      "releaseDays": "{days} días",
+      "releaseNever": "Nunca",
+      "priority": "Prioritario (arriba del tablón)",
+      "note": "Instrucciones",
+      "notePlaceholder": "Dónde dejarlo, a quién entregarlo, qué importa…",
+      "publish": "Publicar",
+      "save": "Guardar"
+    },
+    "errors": {
+      "generic": "Se produjo un error. Inténtalo de nuevo.",
+      "invalid": "Revisa los campos del formulario.",
+      "invalidDetail": "Revisa el formulario: {detail}",
+      "notFound": "Este contrato ya no existe.",
+      "notMember": "El Job Board está reservado a los miembros de la organización.",
+      "notEditor": "Solo los editores de la organización pueden hacerlo.",
+      "notReviewer": "Solo el receptor y los editores validan las entregas.",
+      "closed": "Este contrato ya no está abierto.",
+      "taken": "Otro miembro ya tomó este contrato.",
+      "full": "Este contrato ya tiene todos sus participantes.",
+      "slotTaken": "Este turno ya está tomado.",
+      "cap": "Superarías el máximo por jugador.",
+      "notYours": "No es tu compromiso ni tu entrega.",
+      "alreadyReviewed": "Esta entrega ya fue tratada.",
+      "missionCounted": "Un miembro del equipo ya declaró esta misión: una misión compartida solo cuenta una vez.",
+      "tooMany": "Límite alcanzado. Inténtalo más tarde."
+    },
+    "bell": {
+      "label": "Job Board",
+      "labelUnseen": "Job Board, {count} novedades",
+      "title": "Job Board",
+      "openOrgs": "Mis organizaciones",
+      "loading": "Cargando…",
+      "error": "No se pudo cargar la actividad.",
+      "empty": "Nada nuevo en los contratos de tus organizaciones.",
+      "contract": "<b>{name}</b> publica un contrato ({org}) · {summary}",
+      "delivery": "<b>{name}</b> declaró una entrega por validar · {summary}",
+      "validated": "<b>{name}</b> validó tu entrega (+{merit} mérito) · {summary}",
+      "refused": "<b>{name}</b> rechazó tu entrega · {summary}",
+      "released": "Tu compromiso se liberó por falta de entrega · {summary}",
+      "filled": "Contrato completado · {summary}",
+      "paid": "<b>{name}</b> te pagó · {summary}",
+      "alerts": "Avisarme de los nuevos contratos de mis organizaciones"
+    }
   }
 }
