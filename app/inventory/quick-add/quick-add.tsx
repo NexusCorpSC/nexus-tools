@@ -28,6 +28,9 @@ import { LocationCombobox } from "../components";
 import { ItemNameCombobox } from "../item-name-combobox";
 import { quickAddItems } from "../actions";
 import type { QuickAddRow } from "@/lib/inventory-quick-add";
+import type { TooltipLot } from "@/lib/item-tooltip";
+import { convertQty } from "@/lib/units";
+import { TooltipCapture } from "./tooltip-capture";
 
 type Row = {
   key: number;
@@ -40,6 +43,13 @@ type Row = {
   /** A place named in a paste that matched none the reader can use. */
   locationText?: string;
   orgVisible: boolean;
+  /**
+   * Read from a screenshot of an item tooltip: its quantity must be there,
+   * where a typed row without one counts one.
+   */
+  fromCapture?: boolean;
+  /** The line OCR read, shown over the name to check against. */
+  raw?: string;
 };
 
 type Status =
@@ -180,6 +190,13 @@ export function QuickAddTable() {
       quality = parseInt(qualityText, 10);
     }
 
+    if (row.fromCapture && !row.quantity.trim()) {
+      return {
+        kind: "error",
+        message: t("quickAddErrorQuantityUnreadable"),
+        field: "quantity",
+      };
+    }
     const quantity = row.quantity.trim() ? parseNumber(row.quantity) : 1;
     if (!Number.isFinite(quantity) || quantity <= 0) {
       return { kind: "error", message: t("quickAddErrorQuantity"), field: "quantity" };
@@ -400,6 +417,39 @@ export function QuickAddTable() {
     resolveLocations(pasted);
   };
 
+  /**
+   * The lots read from a tooltip's capture, as rows after those already
+   * filled in. A resource is counted in the unit the reader already counts
+   * it in, when that is the same measure — cSCU for a refinery's yield — so
+   * the capture tops up that lot rather than starting another.
+   */
+  const addCaptured = (lots: TooltipLot[]) => {
+    const captured: Row[] = lots.map((lot) => {
+      const held = lot.unit ? heldUnit(lot.name) : undefined;
+      const converted =
+        held && lot.quantity !== undefined
+          ? convertQty(lot.quantity, lot.unit, held)
+          : undefined;
+      const unit = converted !== undefined ? held : lot.unit;
+      const quantity = converted ?? lot.quantity;
+      return {
+        key: nextKey.current++,
+        name: lot.name,
+        quality: lot.quality?.toString() ?? "",
+        quantity: quantity !== undefined ? String(quantity) : "",
+        unit: unit ?? "",
+        location: null,
+        orgVisible: defaultOrg,
+        fromCapture: true,
+        raw: lot.raw,
+      };
+    });
+    setRows((prev) => [
+      ...prev.filter((row) => statusOf(row).kind !== "empty"),
+      ...captured,
+    ]);
+  };
+
   const defaultQualityValid =
     !defaultQuality.trim() || /^\d+$/.test(defaultQuality.trim());
 
@@ -409,6 +459,8 @@ export function QuickAddTable() {
 
   return (
     <div className="space-y-4">
+      <TooltipCapture onLots={addCaptured} />
+
       {/* Defaults */}
       <div className="flex flex-wrap items-center gap-x-6 gap-y-3 rounded-xl border border-[#9ED0FF]/14 bg-[#0A2A42] px-4 py-3">
         <span className="text-xs font-semibold tracking-wider text-[#7E9FB7] uppercase">
@@ -546,6 +598,7 @@ export function QuickAddTable() {
                       onChange={(name) => update(row.key, { name })}
                       onPaste={handlePaste(row)}
                       placeholder={t("fieldNamePlaceholder")}
+                      title={row.raw}
                       aria-label={t("fieldName")}
                       invalid={errorField === "name"}
                       className={CELL}

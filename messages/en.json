@@ -2648,7 +2648,16 @@
       }
     },
     "locationPrivate": "Private places",
-    "completePrivatePlace": "Turn into a private place"
+    "completePrivatePlace": "Turn into a private place",
+    "quickAddErrorQuantityUnreadable": "Quantity unreadable on the capture",
+    "tooltipCaptureTitle": "Add from tooltip screenshots",
+    "tooltipCaptureHint": "Paste (Ctrl V) or drop a screenshot of an item's or an ore box's tooltip: each item read becomes a row to check.",
+    "tooltipCaptureChoose": "Choose images",
+    "tooltipCaptureWaiting": "Waiting…",
+    "tooltipCaptureReading": "Reading… {progress}%",
+    "tooltipCaptureNothing": "No item read",
+    "tooltipCaptureError": "Could not read",
+    "tooltipCaptureDismiss": "Remove the capture"
   },
   "Missions": {
     "title": "Missions",

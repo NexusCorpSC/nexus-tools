@@ -1,12 +1,17 @@
 /**
- * La lecture par OCR d'une capture du panneau de fin d'un ordre de raffinage,
- * dans le navigateur. Le texte lu passe ensuite par `parseWorkOrderText`.
+ * La lecture par OCR d'une capture d'écran du jeu, dans le navigateur : le
+ * panneau de fin d'un ordre de raffinage (`parseWorkOrderText`) ou
+ * l'infobulle d'un objet (`parseItemTooltipText`).
  */
 
 import {
   parseWorkOrderText,
   type WorkOrderParseResult,
 } from "@/lib/refinery-work-order";
+import {
+  parseItemTooltipText,
+  type TooltipParseResult,
+} from "@/lib/item-tooltip";
 
 /** Beyond this many pixels the upscaled capture only slows OCR down. */
 const MAX_OCR_PIXELS = 16_000_000;
@@ -55,13 +60,14 @@ async function prepareCapture(file: File): Promise<HTMLCanvasElement> {
 }
 
 /**
- * Lit la capture et en tire les lignes du panneau. `onProgress` reçoit
- * l'avancement de la reconnaissance, en pourcents.
+ * Le texte d'une capture d'écran du jeu, lu par OCR dans le navigateur, ligne
+ * par ligne. `onProgress` reçoit l'avancement de la reconnaissance, en
+ * pourcents.
  */
-export async function readWorkOrderCapture(
+export async function readCaptureText(
   file: File,
   onProgress?: (percent: number) => void,
-): Promise<WorkOrderParseResult> {
+): Promise<string> {
   const capture = await prepareCapture(file);
 
   // Loaded on demand: the OCR engine is far too heavy for the page bundle.
@@ -76,14 +82,36 @@ export async function readWorkOrderCapture(
   });
 
   try {
-    // One uniform block: the panel is a plain table, and the automatic
-    // layout splits its columns apart.
+    // One uniform block: the panels are plain tables, and the automatic
+    // layout splits their columns apart.
     await worker.setParameters({
       tessedit_pageseg_mode: PSM.SINGLE_BLOCK,
     });
     const { data } = await worker.recognize(capture);
-    return parseWorkOrderText(data.text);
+    return data.text;
   } finally {
     await worker.terminate();
   }
+}
+
+/**
+ * Lit la capture et en tire les lignes du panneau. `onProgress` reçoit
+ * l'avancement de la reconnaissance, en pourcents.
+ */
+export async function readWorkOrderCapture(
+  file: File,
+  onProgress?: (percent: number) => void,
+): Promise<WorkOrderParseResult> {
+  return parseWorkOrderText(await readCaptureText(file, onProgress));
+}
+
+/**
+ * Lit la capture d'une infobulle d'objet (une caisse de minerai, un objet) et
+ * en tire ce qu'il faut ajouter à l'inventaire.
+ */
+export async function readItemTooltipCapture(
+  file: File,
+  onProgress?: (percent: number) => void,
+): Promise<TooltipParseResult> {
+  return parseItemTooltipText(await readCaptureText(file, onProgress));
 }
