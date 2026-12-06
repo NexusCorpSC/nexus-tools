@@ -2647,7 +2647,16 @@
       }
     },
     "locationPrivate": "Lieux privés",
-    "completePrivatePlace": "Compléter en lieu privé"
+    "completePrivatePlace": "Compléter en lieu privé",
+    "quickAddErrorQuantityUnreadable": "Quantité illisible sur la capture",
+    "tooltipCaptureTitle": "Ajouter depuis des captures d'infobulles",
+    "tooltipCaptureHint": "Collez (Ctrl V) ou déposez une capture de l'infobulle d'un objet ou d'une caisse de minerai : chaque objet lu devient une ligne à vérifier.",
+    "tooltipCaptureChoose": "Choisir des images",
+    "tooltipCaptureWaiting": "En attente…",
+    "tooltipCaptureReading": "Lecture… {progress} %",
+    "tooltipCaptureNothing": "Aucun objet lu",
+    "tooltipCaptureError": "Lecture impossible",
+    "tooltipCaptureDismiss": "Retirer la capture"
   },
   "Missions": {
     "title": "Missions",

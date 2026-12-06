@@ -159,14 +159,18 @@ function levenshtein(a: string, b: string): number {
 /**
  * The known material a name read by OCR stands for: the closest one, when it
  * is close enough — "RON" is Iron, "LINDINUM" is Lindinium. A name matching
- * none is kept as read, in title case, to be checked by hand.
+ * none is kept as read, in title case, to be checked by hand. `names` widens
+ * the list, as an item tooltip does with the gems mined by hand.
  */
-export function snapMaterial(read: string): { name: string; known: boolean } {
+export function snapMaterial(
+  read: string,
+  names: readonly string[] = REFINED_MATERIALS,
+): { name: string; known: boolean } {
   const key = read.toLowerCase().replace(/[^a-z]/g, "");
   if (!key) return { name: read.trim(), known: false };
 
   let best: { name: string; distance: number } | null = null;
-  for (const material of REFINED_MATERIALS) {
+  for (const material of names) {
     const distance = levenshtein(
       key,
       material.toLowerCase().replace(/[^a-z]/g, ""),

@@ -2609,7 +2609,16 @@
       }
     },
     "locationPrivate": "Lugares privados",
-    "completePrivatePlace": "Convertir en lugar privado"
+    "completePrivatePlace": "Convertir en lugar privado",
+    "quickAddErrorQuantityUnreadable": "Cantidad ilegible en la captura",
+    "tooltipCaptureTitle": "Añadir desde capturas de descripciones emergentes",
+    "tooltipCaptureHint": "Pega (Ctrl V) o suelta una captura de la descripción emergente de un objeto o de una caja de mineral: cada objeto leído se convierte en una fila para revisar.",
+    "tooltipCaptureChoose": "Elegir imágenes",
+    "tooltipCaptureWaiting": "En espera…",
+    "tooltipCaptureReading": "Leyendo… {progress} %",
+    "tooltipCaptureNothing": "Ningún objeto leído",
+    "tooltipCaptureError": "No se pudo leer",
+    "tooltipCaptureDismiss": "Quitar la captura"
   },
   "Missions": {
     "title": "Misiones",

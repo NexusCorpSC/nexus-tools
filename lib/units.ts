@@ -43,3 +43,35 @@ export function toDisplayQty(quantity: number, unit?: string | null): number {
 export function fromDisplayQty(quantity: number, unit?: string | null): number {
   return roundQty(quantity * displayUnit(unit).perUnit);
 }
+
+/**
+ * How many of each make one SCU, the game's volumes included: an object's
+ * tooltip gives its volume in µSCU. Only for converting, not for showing — a
+ * lot counted in µSCU stays shown in µSCU, being far too small for SCU.
+ */
+const SCU_SCALES: Record<string, number> = {
+  scu: 1,
+  cscu: 100,
+  // The game's micro sign, the Greek mu that looks the same, and a plain u.
+  µscu: 1_000_000,
+  μscu: 1_000_000,
+  uscu: 1_000_000,
+};
+
+/**
+ * A quantity counted in `from`, in `to`: when both are the same unit, or the
+ * same measure at another scale (SCU, cSCU, µSCU). `undefined` otherwise.
+ */
+export function convertQty(
+  quantity: number,
+  from?: string | null,
+  to?: string | null,
+): number | undefined {
+  const source = (from?.trim() ?? "").toLowerCase();
+  const target = (to?.trim() ?? "").toLowerCase();
+  if (source === target) return quantity;
+  const sourceScale = SCU_SCALES[source];
+  const targetScale = SCU_SCALES[target];
+  if (sourceScale === undefined || targetScale === undefined) return undefined;
+  return roundQty((quantity / sourceScale) * targetScale);
+}
