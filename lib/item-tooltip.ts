@@ -103,7 +103,12 @@ function unitOf(prefix: string | undefined): TooltipUnit {
 }
 
 function readDecimal(raw: string): number | undefined {
-  const value = Number(raw.replace(",", "."));
+  // "1,250" is a thousand and more, "0,063" a decimal comma.
+  const value = Number(
+    /^\d{1,3},\d{3}$/.test(raw) && !raw.startsWith("0,")
+      ? raw.replace(",", "")
+      : raw.replace(",", "."),
+  );
   return Number.isFinite(value) ? value : undefined;
 }
 
@@ -162,7 +167,11 @@ function readResourceLine(line: string): TooltipLot | null {
 /** The tooltip's title: a first line of words, not a label. */
 function readTitle(lines: string[]): string | undefined {
   for (const line of lines) {
-    if (LABELLED.test(line) || LABEL.test(line)) return undefined;
+    // The title comes first: a label or a volume before it means there is
+    // none, and a resource line is never taken for one.
+    if (LABELLED.test(line) || LABEL.test(line) || readVolume(line)) {
+      return undefined;
+    }
     const cleaned = line
       .replace(/[^\p{L}\p{N}\s()'.&-]/gu, " ")
       .replace(/\s+/g, " ")
@@ -232,13 +241,18 @@ export function parseItemTooltipText(text: string): TooltipParseResult {
 
 /**
  * Whether a capture reads as an item tooltip rather than anything else on
- * screen: a resource line, quality and volume, or a title over lines labelled
- * as a tooltip's.
+ * screen — a weapon's stats, a kiosk's list, a contract — which the app's
+ * capture would otherwise search for: resource lines under a labelled box,
+ * or under a title that is itself a resource; or an object whose volume was
+ * read, as every object's tooltip gives it.
  */
 export function isItemTooltip(result: TooltipParseResult): boolean {
   if (result.lots.length === 0) return false;
   if (result.kind === "resource") {
-    return result.labelled || result.lots.some((lot) => lot.known);
+    return (
+      result.labelled ||
+      (result.title !== undefined && snapResource(result.title).known)
+    );
   }
-  return result.kind === "item";
+  return result.kind === "item" && result.volume !== undefined;
 }
