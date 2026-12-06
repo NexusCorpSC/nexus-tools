@@ -58,6 +58,63 @@ if (process.env.NODE_ENV === "development") {
   attachDatabasePool(db);
 }
 
+// Topologie fermée après un échec de connexion : le pilote (v6+, v7) ferme la
+// topologie quand la première connexion échoue (délai de sélection du
+// serveur, ETIMEDOUT, base saturée) mais la garde sur le client. Toutes les
+// requêtes suivantes de l'instance répondent alors « Topology is closed »
+// sans jamais retenter, et sous Fluid une instance vit des heures. On
+// relance donc la connexion nous-mêmes, avec un délai croissant tant
+// qu'elle échoue. Une fermeture voulue (`db.close()` des scripts) n'est pas
+// relancée.
+const RECONNECT_MIN_MS = 250;
+const RECONNECT_MAX_MS = 30_000;
+
+function keepReconnecting(client: MongoClient) {
+  let closedOnPurpose = false;
+  const close = client.close.bind(client);
+  client.close = async (...args: Parameters<MongoClient["close"]>) => {
+    closedOnPurpose = true;
+    return close(...args);
+  };
+
+  let nextDelay = RECONNECT_MIN_MS;
+  let timer: ReturnType<typeof setTimeout> | undefined;
+
+  client.on("topologyClosed", () => {
+    if (closedOnPurpose || timer) return;
+    // Le délai laisse aussi le pilote rendre son verrou de connexion : l'appel
+    // qui a échoué le tient encore quand l'évènement arrive. Il double à
+    // chaque échec (un échec referme la topologie, donc revient ici).
+    const delay = nextDelay;
+    nextDelay = Math.min(delay * 2, RECONNECT_MAX_MS);
+    timer = setTimeout(() => {
+      timer = undefined;
+      if (closedOnPurpose) return;
+      client.connect().then(
+        () => {
+          nextDelay = RECONNECT_MIN_MS;
+        },
+        (error: unknown) => {
+          console.warn(
+            `MongoDB : reconnexion échouée, nouvel essai dans ${nextDelay} ms`,
+            error,
+          );
+        },
+      );
+    }, delay);
+    // Ne pas retenir un script qui a fini son travail.
+    timer.unref?.();
+  });
+}
+
+const withReconnect = db as MongoClient & { _keepsReconnecting?: boolean };
+// En développement le client survit aux rechargements du module : ne
+// l'équiper qu'une fois.
+if (!withReconnect._keepsReconnecting) {
+  withReconnect._keepsReconnecting = true;
+  keepReconnecting(db);
+}
+
 // Export a module-scoped MongoClient. By doing this in a
 // separate module, the client can be shared across functions.
 export default db;
