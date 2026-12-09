@@ -2526,6 +2526,8 @@
     "deleteConfirmDescription": "This action is irreversible.",
     "deleteConfirmConfirm": "Delete",
     "packageAdd": "Add to package",
+    "packageQuantityPlaceholder": "Quantity (optional)",
+    "packageAllHint": "Leave empty to add the whole lot.",
     "packageTitle": "Package",
     "packageClear": "Clear",
     "packageDelete": "Delete from inventory",
