@@ -934,11 +934,16 @@ function AddToPackagePopover({
     if (value.trim() === "") {
       const available = availableOf(item);
       if (available <= 0) {
-        setError(t("errorQuantityExceedsAvailable", { available: 0 }));
+        setError(
+          item.reserved
+            ? t("errorQuantityExceedsAvailable", { available: 0 })
+            : t("errorQuantityExceedsStock"),
+        );
         return;
       }
       onAdd(available);
       setOpen(false);
+      setValue("");
       setError(null);
       return;
     }
