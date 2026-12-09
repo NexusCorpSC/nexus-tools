@@ -930,6 +930,23 @@ function AddToPackagePopover({
 
   const handleSubmit = (e: FormEvent) => {
     e.preventDefault();
+    // Left empty: the whole lot (what is still available) goes in.
+    if (value.trim() === "") {
+      const available = availableOf(item);
+      if (available <= 0) {
+        setError(
+          item.reserved
+            ? t("errorQuantityExceedsAvailable", { available: 0 })
+            : t("errorQuantityExceedsStock"),
+        );
+        return;
+      }
+      onAdd(available);
+      setOpen(false);
+      setValue("");
+      setError(null);
+      return;
+    }
     const parsed = parseFloat(value);
     if (isNaN(parsed) || parsed <= 0) {
       setError(t("errorQuantityInvalid"));
@@ -986,8 +1003,15 @@ function AddToPackagePopover({
             autoFocus
             value={value}
             onChange={(e) => setValue(e.target.value)}
-            placeholder={t("quantityDeltaPlaceholder")}
+            placeholder={t("packageQuantityPlaceholder")}
+            aria-describedby={`package-all-hint-${item.id}`}
           />
+          <p
+            id={`package-all-hint-${item.id}`}
+            className="text-xs text-muted-foreground"
+          >
+            {t("packageAllHint")}
+          </p>
           {error && <p className="text-xs text-red-300">{error}</p>}
           <Button type="submit" size="sm" className="w-full">
             {t("confirm")}

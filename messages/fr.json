@@ -2525,6 +2525,8 @@
     "deleteConfirmDescription": "Cette action est irréversible.",
     "deleteConfirmConfirm": "Supprimer",
     "packageAdd": "Ajouter au colis",
+    "packageQuantityPlaceholder": "Quantité (facultatif)",
+    "packageAllHint": "Laissez vide pour ajouter tout le lot.",
     "packageTitle": "Colis",
     "packageClear": "Vider",
     "packageDelete": "Supprimer de l'inventaire",
