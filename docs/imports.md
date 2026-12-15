@@ -57,6 +57,18 @@ requêtes pour tout. La recette complète d'un blueprint n'est qu'à son détail
 elle n'est demandée que pour les blueprints nouveaux ou dont les ingrédients
 ont changé (`--refresh-recipes` pour toutes les redemander).
 
+Le détail donne aussi, par emplacement, l'effet de la qualité du matériau sur
+les propriétés de l'objet fabriqué (`recipe.components[].modifiers`) ; pour un
+blueprint qui en a, la fiche de l'objet fabriqué (`/api/items/<uuid>`) donne
+les valeurs de base touchées (`recipe.craftedStats` : cadence, dégâts, DPS par
+mode de tir, intégrité, bouclier, vitesse quantique…). Le simulateur de qualité
+de la fiche blueprint et `get_blueprint_by_slug` s'en servent (calculs dans
+`lib/blueprint-quality.ts`, recopié dans nexus-app). Le recul des armes n'a pas
+de valeur de base au wiki : seul son écart s'affiche. Pour remplir ces champs
+sur les blueprints déjà en base, une fois :
+`npm run import:game-data -- blueprints --refresh-recipes` (environ deux
+requêtes par blueprint).
+
 Ce que le wiki n'a pas :
 
 - **Le montant de la récompense** de beaucoup de missions : une mission déjà

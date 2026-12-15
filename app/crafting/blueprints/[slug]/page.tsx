@@ -22,6 +22,8 @@ import {
   BlueprintCraftSection,
 } from "./server-components";
 import { BlueprintImageCover } from "@/app/crafting/blueprints/[slug]/components";
+import { QualitySimulator } from "./quality-simulator";
+import { hasQualityModifiers } from "@/lib/blueprint-quality";
 import type { Metadata } from "next";
 import { ConfirmBlock } from "@/components/confirm-block";
 import { redirect } from "next/navigation";
@@ -273,6 +275,10 @@ export default async function BlueprintDetailPage({
             </table>
           </div>
         </div>
+      )}
+
+      {blueprint.recipe && hasQualityModifiers(blueprint.recipe) && (
+        <QualitySimulator recipe={blueprint.recipe} />
       )}
 
       <Suspense

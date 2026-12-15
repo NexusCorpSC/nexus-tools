@@ -31,7 +31,11 @@
  *   - la sous-catégorie des blueprints : une fiche garde la sienne.
  */
 
-import type { BlueprintRecipe } from "@/types/crafting";
+import type {
+  BlueprintCraftedStat,
+  BlueprintQualityModifier,
+  BlueprintRecipe,
+} from "@/types/crafting";
 import {
   cleanGameText,
   fetchJson as fetchSourceJson,
@@ -641,6 +645,93 @@ function leaves(node: RawRequirement): RawRequirement[] {
   return [node];
 }
 
+/**
+ * Un effet de qualité brut (`tiers[].requirements.children[].modifiers[]`) :
+ * une courbe par tronçons (`value_segments`) ou une seule plage
+ * (`quality_range` + `modifier_range`). Une plage vide (`[]` ou `null`) dit
+ * que la propriété n'est pas touchée : l'effet est ignoré.
+ */
+function toQualityModifier(
+  raw: unknown,
+  betterWhen: Map<string, string>,
+): BlueprintQualityModifier | null {
+  if (!isObject(raw) || !isString(raw.key)) return null;
+  const additive = raw.value_range_type === "linear_integer_additive";
+  const segments: BlueprintQualityModifier["segments"] = [];
+  if (Array.isArray(raw.value_segments) && raw.value_segments.length > 0) {
+    for (const segment of raw.value_segments) {
+      if (!isObject(segment)) return null;
+      const start = additive
+        ? segment.additive_at_start
+        : segment.modifier_at_start;
+      const end = additive ? segment.additive_at_end : segment.modifier_at_end;
+      if (
+        !isNumber(segment.quality_min) ||
+        !isNumber(segment.quality_max) ||
+        !isNumber(start) ||
+        !isNumber(end)
+      )
+        return null;
+      segments.push({
+        from: segment.quality_min,
+        to: segment.quality_max,
+        start,
+        end,
+      });
+    }
+  } else if (
+    !additive &&
+    isObject(raw.quality_range) &&
+    isObject(raw.modifier_range) &&
+    isNumber(raw.quality_range.min) &&
+    isNumber(raw.quality_range.max) &&
+    isNumber(raw.modifier_range.at_min_quality) &&
+    isNumber(raw.modifier_range.at_max_quality)
+  ) {
+    segments.push({
+      from: raw.quality_range.min,
+      to: raw.quality_range.max,
+      start: raw.modifier_range.at_min_quality,
+      end: raw.modifier_range.at_max_quality,
+    });
+  }
+  if (segments.length === 0) return null;
+  const neutral = additive ? 0 : 1;
+  if (segments.every((s) => s.start === neutral && s.end === neutral))
+    return null;
+  const direction = betterWhen.get(raw.key);
+  return {
+    key: raw.key,
+    label: isString(raw.name) ? raw.name : raw.key,
+    betterWhen:
+      direction === "higher" || direction === "lower" || direction === "neutral"
+        ? direction
+        : undefined,
+    mode: additive ? "additive" : "multiplier",
+    segments,
+  };
+}
+
+/** Le sens (`better_when`) de chaque propriété, que seul `requirement_groups` donne. */
+function betterWhenByKey(data: Record<string, unknown>): Map<string, string> {
+  const directions = new Map<string, string>();
+  const visit = (node: unknown) => {
+    if (!isObject(node)) return;
+    if (Array.isArray(node.modifiers))
+      for (const modifier of node.modifiers)
+        if (
+          isObject(modifier) &&
+          isString(modifier.property_key) &&
+          isString(modifier.better_when)
+        )
+          directions.set(modifier.property_key, modifier.better_when);
+    if (Array.isArray(node.children)) node.children.forEach(visit);
+  };
+  if (Array.isArray(data.requirement_groups))
+    data.requirement_groups.forEach(visit);
+  return directions;
+}
+
 /** La recette d'un blueprint, depuis son détail : un emplacement par groupe. */
 function toRecipe(raw: unknown): BlueprintRecipe | null {
   if (!isObject(raw) || !isObject(raw.data)) return null;
@@ -656,9 +747,21 @@ function toRecipe(raw: unknown): BlueprintRecipe | null {
     return null;
   if (!isNumber(craftingTime)) return null;
 
+  const directions = betterWhenByKey(data);
   const components: BlueprintRecipe["components"] = [];
   for (const group of requirements.children) {
     if (!isObject(group) || !isString(group.name)) return null;
+    // Les effets sont portés par le groupe, parfois par un de ses matériaux.
+    const modifiers: BlueprintQualityModifier[] = [];
+    for (const node of [group, ...leaves(group)]) {
+      const raw = (node as { modifiers?: unknown }).modifiers;
+      if (!Array.isArray(raw)) continue;
+      for (const entry of raw) {
+        const modifier = toQualityModifier(entry, directions);
+        if (modifier && !modifiers.some((m) => m.key === modifier.key))
+          modifiers.push(modifier);
+      }
+    }
     const options = [];
     for (const leaf of leaves(group)) {
       const quantity = leaf.quantity_scu ?? leaf.quantity;
@@ -670,9 +773,151 @@ function toRecipe(raw: unknown): BlueprintRecipe | null {
         name: leaf.name,
       });
     }
-    components.push({ name: group.name, options });
+    components.push({
+      name: group.name,
+      options,
+      ...(modifiers.length > 0 ? { modifiers } : {}),
+    });
   }
   return { craftingTime, components };
+}
+
+/** L'objet fabriqué, pour les statistiques de base que la qualité modifie. */
+function outputItemId(raw: unknown): string | null {
+  if (!isObject(raw) || !isObject(raw.data)) return null;
+  return isString(raw.data.output_item_uuid) ? raw.data.output_item_uuid : null;
+}
+
+const num = (value: unknown): number | undefined =>
+  isNumber(value) ? value : undefined;
+
+/**
+ * Les statistiques de base de l'objet fabriqué (`/api/items/<uuid>`) que les
+ * propriétés de qualité touchent. Une propriété sans valeur connue (le recul
+ * des armes, absent du wiki) n'en a pas : le site n'affiche que son écart.
+ */
+export function toCraftedStats(
+  raw: unknown,
+  keys: Set<string>,
+): BlueprintCraftedStat[] {
+  if (!isObject(raw) || !isObject(raw.data)) return [];
+  const item = raw.data;
+  const stats: BlueprintCraftedStat[] = [];
+  const push = (
+    id: string,
+    value: number | undefined,
+    statKeys: string[],
+    unit?: string,
+    group?: string,
+  ) => {
+    const used = statKeys.filter((key) => keys.has(key));
+    if (value === undefined || used.length === 0) return;
+    // Un laser de minage a 0 dégât par tir : rien à multiplier.
+    if (value === 0 && statKeys.includes("weapon_damage")) return;
+    stats.push({
+      id,
+      value,
+      keys: used,
+      ...(unit ? { unit } : {}),
+      ...(group ? { group } : {}),
+    });
+  };
+
+  const weapon = isObject(item.personal_weapon)
+    ? item.personal_weapon
+    : isObject(item.vehicle_weapon)
+      ? item.vehicle_weapon
+      : null;
+  if (weapon) {
+    const damage = num(weapon.damage_per_shot);
+    const modes = (Array.isArray(weapon.modes) ? weapon.modes : []).filter(
+      (mode): mode is Record<string, unknown> =>
+        isObject(mode) && isNumber(mode.rpm),
+    );
+    if (modes.length === 0) {
+      push("damagePerShot", damage, ["weapon_damage"]);
+    }
+    for (const mode of modes) {
+      const group =
+        modes.length > 1 && isString(mode.mode) ? mode.mode : undefined;
+      push("fireRate", num(mode.rpm), ["weapon_firerate"], "RPM", group);
+      push("damagePerShot", damage, ["weapon_damage"], undefined, group);
+      push(
+        "dps",
+        num(mode.damage_per_second),
+        ["weapon_damage", "weapon_firerate"],
+        undefined,
+        group,
+      );
+    }
+  }
+
+  const durability = isObject(item.durability) ? item.durability : {};
+  push("health", num(durability.health), ["health_maxhealth"], "HP");
+  const shield = isObject(item.shield) ? item.shield : {};
+  push(
+    "shieldHealth",
+    num(shield.max_shield_health) ?? num(shield.max_health),
+    ["shield_maxhealth"],
+    "HP",
+  );
+  const powerPlant = isObject(item.power_plant) ? item.power_plant : {};
+  push("powerPips", num(powerPlant.power_segment_generation), [
+    "itemresource_powergeneration",
+  ]);
+  const cooler = isObject(item.cooler) ? item.cooler : {};
+  push("coolantRating", num(cooler.coolant_segment_generation), [
+    "itemresource_coolantgeneration",
+  ]);
+  const quantum = isObject(item.quantum_drive) ? item.quantum_drive : {};
+  const jump = isObject(quantum.standard_jump) ? quantum.standard_jump : {};
+  const speed = num(jump.drive_speed);
+  push(
+    "quantumSpeed",
+    speed === undefined ? undefined : speed / 1_000_000,
+    ["quantum_speed"],
+    "Mm/s",
+  );
+  push("quantumFuel", num(quantum.quantum_fuel_requirement), [
+    "quantum_fuelrequirement",
+  ]);
+  const radar = isObject(item.radar) ? item.radar : {};
+  const aim = isObject(radar.aim_assist) ? radar.aim_assist : {};
+  push(
+    "aimAssistMin",
+    num(aim.distance_min_assignment),
+    ["radar_minaimassistdistance"],
+    "m",
+  );
+  push(
+    "aimAssistMax",
+    num(aim.distance_max_assignment),
+    ["radar_maxaimassistdistance"],
+    "m",
+  );
+  const temperature = isObject(item.temperature_resistance)
+    ? item.temperature_resistance
+    : {};
+  push("tempMin", num(temperature.min), ["armor_temperaturemin"], "°C");
+  push("tempMax", num(temperature.max), ["armor_temperaturemax"], "°C");
+  const tractor = isObject(item.tractor_beam) ? item.tractor_beam : {};
+  const range = isObject(tractor.range) ? tractor.range : {};
+  const force = isObject(tractor.force) ? tractor.force : {};
+  push(
+    "tractorForce",
+    num(tractor.max_force) ?? num(force.max),
+    ["weapon_tractor_force"],
+    "N",
+  );
+  push("tractorMaxDistance", num(range.max), ["weapon_tractor_maxdist"], "m");
+  push(
+    "tractorFullStrength",
+    num(range.full_strength_distance),
+    ["weapon_tractor_fullstrengthdist"],
+    "m",
+  );
+  push("tractorMaxVolume", num(force.max_volume), ["weapon_tractor_maxvolume"]);
+  return stats;
 }
 
 /**
@@ -688,21 +933,50 @@ export async function loadWikiRecipes(
 ): Promise<Map<string, BlueprintRecipe>> {
   const recipes = new Map<string, BlueprintRecipe>();
   const failed: string[] = [];
+  const itemsMissing: string[] = [];
   await pool(
     gameIds.map((gameId) => async () => {
       stats.requests += 1;
       try {
-        const recipe = toRecipe(
-          await fetchJson(url(`blueprints/${gameId}`, { version })),
+        const detail = await fetchJson(
+          url(`blueprints/${gameId}`, { version }),
         );
-        if (recipe) recipes.set(gameId, recipe);
-        else failed.push(gameId);
+        const recipe = toRecipe(detail);
+        if (!recipe) {
+          failed.push(gameId);
+          return;
+        }
+        const keys = new Set(
+          recipe.components.flatMap((component) =>
+            (component.modifiers ?? []).map((modifier) => modifier.key),
+          ),
+        );
+        const itemId = outputItemId(detail);
+        if (keys.size > 0 && itemId) {
+          // L'objet fabriqué manque parfois au wiki : la recette reste bonne.
+          stats.requests += 1;
+          try {
+            const craftedStats = toCraftedStats(
+              await fetchJson(url(`items/${itemId}`, { version })),
+              keys,
+            );
+            if (craftedStats.length > 0) recipe.craftedStats = craftedStats;
+          } catch (error) {
+            if (!(error instanceof Error)) throw error;
+            itemsMissing.push(gameId);
+          }
+        }
+        recipes.set(gameId, recipe);
       } catch (error) {
         if (!(error instanceof Error)) throw error;
         failed.push(gameId);
       }
     }),
   );
+  if (itemsMissing.length > 0)
+    warnings.push(
+      `Statistiques de base : ${itemsMissing.length} objet(s) fabriqué(s) illisible(s), seuls leurs écarts de qualité s'afficheront : ${itemsMissing.join(", ")}`,
+    );
   if (failed.length > 0) {
     if (failed.length > Math.max(5, gameIds.length * 0.02)) {
       throw new SourceFormatError(
