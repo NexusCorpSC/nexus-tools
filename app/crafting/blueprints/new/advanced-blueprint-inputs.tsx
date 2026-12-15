@@ -246,17 +246,33 @@ function RecipeEditor({
         acc[row.componentName].push(row);
         return acc;
       }, {}),
-  ).map(([componentName, opts]) => ({
-    name: componentName,
-    options: opts.map((r) => ({
-      name: r.optionName,
-      quantity: parseFloat(r.quantity) || 0,
-      ...(r.minQuality !== "" ? { minQuality: parseInt(r.minQuality, 10) || 0 } : {}),
-    })),
-  }));
+  ).map(([componentName, opts]) => {
+    // Ce que l'éditeur ne montre pas (effets de qualité importés, unité)
+    // reste attaché à l'emplacement du même nom.
+    const previous = initial?.components.find((c) => c.name === componentName);
+    return {
+      name: componentName,
+      options: opts.map((r) => {
+        const unit = previous?.options.find((o) => o.name === r.optionName)?.unit;
+        return {
+          name: r.optionName,
+          quantity: parseFloat(r.quantity) || 0,
+          ...(r.minQuality !== "" ? { minQuality: parseInt(r.minQuality, 10) || 0 } : {}),
+          ...(unit ? { unit } : {}),
+        };
+      }),
+      ...(previous?.modifiers?.length ? { modifiers: previous.modifiers } : {}),
+    };
+  });
 
   // craftingTime is kept at 0 here; the form action merges it from the separate field
-  const serialized: BlueprintRecipe = { craftingTime: 0, components };
+  const serialized: BlueprintRecipe = {
+    craftingTime: 0,
+    components,
+    ...(initial?.craftedStats?.length
+      ? { craftedStats: initial.craftedStats }
+      : {}),
+  };
 
   return (
     <div className="space-y-2">

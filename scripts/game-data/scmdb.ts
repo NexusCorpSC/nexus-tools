@@ -18,7 +18,10 @@
 
 import { mkdir, readFile, readdir, writeFile } from "node:fs/promises";
 import path from "node:path";
-import type { BlueprintRecipe } from "@/types/crafting";
+import type {
+  BlueprintQualityModifier,
+  BlueprintRecipe,
+} from "@/types/crafting";
 import {
   cleanGameText,
   fetchJson as fetchSourceJson,
@@ -68,8 +71,22 @@ type RawBlueprint = {
   productName: string | null;
   tiers: {
     craftTimeSeconds: number;
-    slots: { name: string; options: RawSlotOption[] }[];
+    slots: {
+      name: string;
+      options: RawSlotOption[];
+      modifiers?: RawSlotModifier[] | null;
+    }[];
   }[];
+};
+
+/** Effet de la qualité d'un emplacement (multiplicateur linéaire). */
+type RawSlotModifier = {
+  startQuality?: number;
+  endQuality?: number;
+  modifierAtStart?: number;
+  modifierAtEnd?: number;
+  propertyName?: string;
+  propertyKey?: string;
 };
 
 type RawContract = {
@@ -207,19 +224,72 @@ function checkBlueprintsFile(raw: unknown): RawBlueprintsFile {
 
 // ─── Conversion ───────────────────────────────────────────────────────────────
 
+/** Les effets lisibles d'un emplacement ; un effet incomplet est ignoré. */
+function toModifiers(
+  raw: RawSlotModifier[] | null | undefined,
+): BlueprintQualityModifier[] {
+  if (!Array.isArray(raw)) return [];
+  // scmdb découpe une courbe par tronçons en plusieurs entrées de même clé.
+  const byKey = new Map<string, BlueprintQualityModifier>();
+  for (const modifier of raw) {
+    if (
+      !isObject(modifier) ||
+      !isString(modifier.propertyKey) ||
+      !isNumber(modifier.startQuality) ||
+      !isNumber(modifier.endQuality) ||
+      !isNumber(modifier.modifierAtStart) ||
+      !isNumber(modifier.modifierAtEnd)
+    )
+      continue;
+    const segment = {
+      from: modifier.startQuality,
+      to: modifier.endQuality,
+      start: modifier.modifierAtStart,
+      end: modifier.modifierAtEnd,
+    };
+    const existing = byKey.get(modifier.propertyKey);
+    if (existing) {
+      existing.segments.push(segment);
+      continue;
+    }
+    byKey.set(modifier.propertyKey, {
+      key: modifier.propertyKey,
+      label: isString(modifier.propertyName)
+        ? modifier.propertyName
+        : modifier.propertyKey,
+      mode: "multiplier",
+      segments: [segment],
+    });
+  }
+  return [...byKey.values()]
+    .map((modifier) => ({
+      ...modifier,
+      segments: modifier.segments.sort((a, b) => a.from - b.from),
+    }))
+    .filter((modifier) =>
+      modifier.segments.some(
+        (segment) => segment.start !== 1 || segment.end !== 1,
+      ),
+    );
+}
+
 function toRecipe(raw: RawBlueprint): BlueprintRecipe {
   const tier = raw.tiers[0];
   return {
     craftingTime: tier.craftTimeSeconds,
-    components: tier.slots.map((slot) => ({
-      name: slot.name,
-      options: slot.options.map((option) => ({
-        quantity: option.quantity,
-        minQuality: option.minQuality,
-        unit: option.type === "resource" ? "SCU" : "unit",
-        name: (option.resourceName ?? option.itemName)!,
-      })),
-    })),
+    components: tier.slots.map((slot) => {
+      const modifiers = toModifiers(slot.modifiers);
+      return {
+        name: slot.name,
+        options: slot.options.map((option) => ({
+          quantity: option.quantity,
+          minQuality: option.minQuality,
+          unit: option.type === "resource" ? "SCU" : "unit",
+          name: (option.resourceName ?? option.itemName)!,
+        })),
+        ...(modifiers.length > 0 ? { modifiers } : {}),
+      };
+    }),
   };
 }
 
