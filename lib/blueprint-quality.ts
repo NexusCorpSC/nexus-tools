@@ -11,8 +11,9 @@
  *   - une statistique touchée par plusieurs propriétés (le DPS par la cadence
  *     et les dégâts) multiplie leurs effets.
  *
- * Ce fichier est recopié tel quel dans nexus-app (src/lib/blueprint-quality.ts) :
- * les deux doivent rester identiques.
+ * Ce fichier existe dans nexus-tools (lib/blueprint-quality.ts) et dans
+ * nexus-app (src/lib/blueprint-quality.ts) : les deux doivent rester
+ * identiques, à l'import des types près (@/types/crafting, @/types/nexus).
  */
 
 import type {
