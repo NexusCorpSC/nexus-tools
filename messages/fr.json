@@ -528,13 +528,19 @@
           "tractorForce": "Force du rayon",
           "tractorMaxDistance": "Distance max.",
           "tractorFullStrength": "Distance à pleine force",
-          "tractorMaxVolume": "Volume max."
+          "tractorMaxVolume": "Volume max.",
+          "laserPower": "Puissance du laser",
+          "salvageSpeed": "Vitesse de récupération",
+          "salvageRadius": "Rayon de récupération",
+          "salvageEfficiency": "Efficacité d'extraction",
+          "radiationDissipation": "Dissipation des radiations"
         },
         "modes": {
           "Rapid": "Automatique",
           "Single": "Coup par coup",
           "Burst": "Rafale",
-          "Charge": "Charge"
+          "Charge": "Charge",
+          "Damage Beam": "Rayon"
         },
         "props": {
           "weapon_recoil_smoothness": "Lissage du recul",
@@ -559,7 +565,10 @@
           "weapon_tractor_fullstrengthdist": "Distance à pleine force",
           "weapon_tractor_maxvolume": "Volume max.",
           "weapon_reloadspeed": "Vitesse de rechargement",
-          "weapon_spread": "Dispersion"
+          "weapon_spread": "Dispersion",
+          "weapon_hullscraping_speed": "Vitesse de récupération",
+          "weapon_hullscraping_radius": "Rayon de récupération",
+          "weapon_hullscraping_efficiency": "Efficacité d'extraction"
         }
       }
     }

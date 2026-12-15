@@ -792,6 +792,29 @@ const num = (value: unknown): number | undefined =>
   isNumber(value) ? value : undefined;
 
 /**
+ * Les dégâts d'un tir. Le wiki arrondit `damage_per_shot` au dixième (13,8
+ * pour 13,75) : quand il n'est que l'arrondi des dégâts de chaque projectile
+ * (× projectiles), la valeur exacte est gardée. Une arme à charge garde
+ * `damage_per_shot`, le tir chargé.
+ */
+function weaponDamage(weapon: Record<string, unknown>): number | undefined {
+  const rounded = num(weapon.damage_per_shot);
+  const parts = Array.isArray(weapon.damages)
+    ? weapon.damages
+        .map((part) => (isObject(part) ? num(part.damage) : undefined))
+        // Le wiki liste parfois des parts de 0,0001 (distorsion…) : du bruit.
+        .filter(
+          (value): value is number => value !== undefined && value >= 0.01,
+        )
+    : [];
+  if (parts.length === 0) return rounded;
+  const pellets = num(weapon.pellets_per_shot) ?? 1;
+  const exact = parts.reduce((sum, value) => sum + value, 0) * pellets;
+  if (rounded === undefined || rounded === 0) return exact;
+  return Math.abs(rounded - exact) < 0.06 ? exact : rounded;
+}
+
+/**
  * Les statistiques de base de l'objet fabriqué (`/api/items/<uuid>`) que les
  * propriétés de qualité touchent. Une propriété sans valeur connue (le recul
  * des armes, absent du wiki) n'en a pas : le site n'affiche que son écart.
@@ -823,34 +846,89 @@ export function toCraftedStats(
     });
   };
 
-  const weapon = isObject(item.personal_weapon)
-    ? item.personal_weapon
-    : isObject(item.vehicle_weapon)
-      ? item.vehicle_weapon
-      : null;
+  const mining = isObject(item.mining_laser) ? item.mining_laser : null;
+  const weapon = mining
+    ? null
+    : isObject(item.personal_weapon)
+      ? item.personal_weapon
+      : isObject(item.vehicle_weapon)
+        ? item.vehicle_weapon
+        : null;
+  if (mining) {
+    // Un laser de minage : « Laser Power » (weapon_damage) est sa puissance.
+    const power = isObject(mining.laser_power) ? mining.laser_power : {};
+    push("laserPower", num(power.max) ?? num(power.maximum), ["weapon_damage"]);
+  }
   if (weapon) {
-    const damage = num(weapon.damage_per_shot);
+    const damage = weaponDamage(weapon);
     const modes = (Array.isArray(weapon.modes) ? weapon.modes : []).filter(
       (mode): mode is Record<string, unknown> =>
-        isObject(mode) && isNumber(mode.rpm),
+        isObject(mode) &&
+        (isNumber(mode.rpm) || isNumber(mode.damage_per_second)),
     );
-    if (modes.length === 0) {
-      push("damagePerShot", damage, ["weapon_damage"]);
-    }
-    for (const mode of modes) {
+    if (modes.length === 0) push("damagePerShot", damage, ["weapon_damage"]);
+    const names = modes.map((mode, index) =>
+      isString(mode.mode) && !/PLACEHOLDER/.test(mode.mode)
+        ? mode.mode
+        : `#${index + 1}`,
+    );
+    modes.forEach((mode, index) => {
+      // Deux modes du même nom (deux rafales) : numérotés « Burst #2 ».
+      const name = names[index];
+      const twins = names.filter((other) => other === name).length;
+      const rank = names
+        .slice(0, index)
+        .filter((other) => other === name).length;
       const group =
-        modes.length > 1 && isString(mode.mode) ? mode.mode : undefined;
-      push("fireRate", num(mode.rpm), ["weapon_firerate"], "RPM", group);
-      push("damagePerShot", damage, ["weapon_damage"], undefined, group);
+        modes.length > 1
+          ? twins > 1
+            ? `${name} #${rank + 1}`
+            : name
+          : undefined;
+      const rpm = num(mode.rpm);
+      push("fireRate", rpm, ["weapon_firerate"], "RPM", group);
+      if (rpm !== undefined)
+        push("damagePerShot", damage, ["weapon_damage"], undefined, group);
+      // Un rayon (pas de cadence) : son DPS ne dépend que des dégâts.
       push(
         "dps",
         num(mode.damage_per_second),
-        ["weapon_damage", "weapon_firerate"],
+        rpm !== undefined
+          ? ["weapon_damage", "weapon_firerate"]
+          : ["weapon_damage"],
         undefined,
         group,
       );
-    }
+    });
   }
+
+  const salvage = isObject(item.weapon_modifier)
+    ? isObject(item.weapon_modifier.salvage)
+      ? item.weapon_modifier.salvage
+      : {}
+    : {};
+  push("salvageSpeed", num(salvage.salvage_speed_multiplier), [
+    "weapon_hullscraping_speed",
+  ]);
+  push("salvageRadius", num(salvage.radius_multiplier), [
+    "weapon_hullscraping_radius",
+  ]);
+  const efficiency = num(salvage.extraction_efficiency);
+  push(
+    "salvageEfficiency",
+    efficiency === undefined ? undefined : efficiency * 100,
+    ["weapon_hullscraping_efficiency"],
+    "%",
+  );
+  const radiation = isObject(item.radiation_resistance)
+    ? item.radiation_resistance
+    : {};
+  push(
+    "radiationDissipation",
+    num(radiation.radiation_dissipation_rate),
+    ["armor_radiationdissipation"],
+    "mRem/s",
+  );
 
   const durability = isObject(item.durability) ? item.durability : {};
   push("health", num(durability.health), ["health_maxhealth"], "HP");

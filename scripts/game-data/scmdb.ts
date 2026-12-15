@@ -229,7 +229,9 @@ function toModifiers(
   raw: RawSlotModifier[] | null | undefined,
 ): BlueprintQualityModifier[] {
   if (!Array.isArray(raw)) return [];
-  return raw.flatMap((modifier) => {
+  // scmdb découpe une courbe par tronçons en plusieurs entrées de même clé.
+  const byKey = new Map<string, BlueprintQualityModifier>();
+  for (const modifier of raw) {
     if (
       !isObject(modifier) ||
       !isString(modifier.propertyKey) ||
@@ -238,27 +240,37 @@ function toModifiers(
       !isNumber(modifier.modifierAtStart) ||
       !isNumber(modifier.modifierAtEnd)
     )
-      return [];
-    if (modifier.modifierAtStart === 1 && modifier.modifierAtEnd === 1)
-      return [];
-    return [
-      {
-        key: modifier.propertyKey,
-        label: isString(modifier.propertyName)
-          ? modifier.propertyName
-          : modifier.propertyKey,
-        mode: "multiplier" as const,
-        segments: [
-          {
-            from: modifier.startQuality,
-            to: modifier.endQuality,
-            start: modifier.modifierAtStart,
-            end: modifier.modifierAtEnd,
-          },
-        ],
-      },
-    ];
-  });
+      continue;
+    const segment = {
+      from: modifier.startQuality,
+      to: modifier.endQuality,
+      start: modifier.modifierAtStart,
+      end: modifier.modifierAtEnd,
+    };
+    const existing = byKey.get(modifier.propertyKey);
+    if (existing) {
+      existing.segments.push(segment);
+      continue;
+    }
+    byKey.set(modifier.propertyKey, {
+      key: modifier.propertyKey,
+      label: isString(modifier.propertyName)
+        ? modifier.propertyName
+        : modifier.propertyKey,
+      mode: "multiplier",
+      segments: [segment],
+    });
+  }
+  return [...byKey.values()]
+    .map((modifier) => ({
+      ...modifier,
+      segments: modifier.segments.sort((a, b) => a.from - b.from),
+    }))
+    .filter((modifier) =>
+      modifier.segments.some(
+        (segment) => segment.start !== 1 || segment.end !== 1,
+      ),
+    );
 }
 
 function toRecipe(raw: RawBlueprint): BlueprintRecipe {

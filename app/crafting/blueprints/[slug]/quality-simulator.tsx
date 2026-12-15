@@ -113,6 +113,12 @@ export function QualitySimulator({ recipe }: { recipe: BlueprintRecipe }) {
     t.has(`props.${key}`) ? t(`props.${key}`) : fallback;
   const statLabel = (stat: BlueprintCraftedStat) =>
     t.has(`stats.${stat.id}`) ? t(`stats.${stat.id}`) : stat.id;
+  // « Burst #2 » : deux modes du même nom, numérotés à l'import.
+  const modeLabel = (group: string) => {
+    const [, name = group, rank] = /^(.*?)(?: ?#(\d+))?$/.exec(group) ?? [];
+    const label = name && t.has(`modes.${name}`) ? t(`modes.${name}`) : name;
+    return rank ? `${label} #${rank}`.trim() : label;
+  };
 
   const setQuality = (index: number, value: number) => {
     setTouched(true);
@@ -215,7 +221,7 @@ export function QualitySimulator({ recipe }: { recipe: BlueprintRecipe }) {
                       colSpan={4}
                       className="px-3 pt-3 pb-1 text-left text-xs font-semibold text-amber-300"
                     >
-                      {t.has(`modes.${group}`) ? t(`modes.${group}`) : group}
+                      {modeLabel(group)}
                     </th>
                   </tr>
                 )}

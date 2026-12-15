@@ -60,19 +60,46 @@ export function componentMinQuality(
   return clampQuality(option?.minQuality ?? QUALITY_MIN);
 }
 
+/**
+ * La qualité « de base » d'un emplacement : la plus haute où ses effets
+ * multiplicateurs valent encore ×1 (500 pour une courbe ×1,2 → ×0,8), comme
+ * scmdb. Sans effet qui passe par ×1 : 500.
+ */
+export function neutralQuality(component: BlueprintRecipeComponent): number {
+  let neutral: number | null = null;
+  for (const modifier of component.modifiers ?? []) {
+    if (modifier.mode !== "multiplier") continue;
+    for (const segment of modifier.segments) {
+      if (segment.end === segment.start) continue;
+      const t = (1 - segment.start) / (segment.end - segment.start);
+      if (t <= 0 || t > 1) continue;
+      const quality = Math.round(
+        segment.from + t * (segment.to - segment.from),
+      );
+      neutral = Math.max(neutral ?? QUALITY_MIN, quality);
+    }
+  }
+  return clampQuality(neutral ?? QUALITY_BASE);
+}
+
+/**
+ * Min : la qualité minimale de l'option ; Base : la qualité neutre ;
+ * 50 % : à mi-chemin entre la base et le maximum ; Max : 1000.
+ */
 export function presetQuality(
   preset: QualityPreset,
   component: BlueprintRecipeComponent,
   optionIndex = 0,
 ): number {
   const min = componentMinQuality(component, optionIndex);
+  const base = Math.max(min, neutralQuality(component));
   switch (preset) {
     case "min":
       return min;
     case "base":
-      return Math.max(min, QUALITY_BASE);
+      return base;
     case "half":
-      return clampQuality(min + (QUALITY_MAX - min) / 2);
+      return clampQuality((base + QUALITY_MAX) / 2);
     case "max":
       return QUALITY_MAX;
   }
