@@ -12,6 +12,9 @@
  *   --no-previews    n'envoie pas les aperçus (plus rapide, plans sans image)
  *   --match-existing rattache les plans aux lieux qui existent déjà sur le
  *                    même corps (même nom), au lieu d'en créer de nouveaux
+ *   --keep-plans     un lieu du fichier sans `plans` garde les plans qu'il a
+ *                    en base (export fait sans les dessiner) ; un lieu qui en
+ *                    porte suit la règle habituelle
  *   --move-to-game-body
  *                    avec --match-existing : un lieu trouvé ailleurs dans le
  *                    système est rangé sous le corps que donne le jeu
@@ -82,13 +85,14 @@ type Options = {
   uploadPreviews: boolean;
   matchExisting: boolean;
   moveToGameBody: boolean;
+  keepPlans: boolean;
 };
 
 function parseArgs(argv: string[]): Options {
   const fail = (message: string): never => {
     console.error(message);
     console.error(
-      "Usage : npm run import:outposts -- <fichier.nexus.json> [--dry-run] [--offline [--previews DIR]] [--filter TEXTE] [--no-previews] [--match-existing [--move-to-game-body]]",
+      "Usage : npm run import:outposts -- <fichier.nexus.json> [--dry-run] [--offline [--previews DIR]] [--filter TEXTE] [--no-previews] [--keep-plans] [--match-existing [--move-to-game-body]]",
     );
     process.exit(1);
   };
@@ -100,6 +104,7 @@ function parseArgs(argv: string[]): Options {
     uploadPreviews: true,
     matchExisting: false,
     moveToGameBody: false,
+    keepPlans: false,
   };
   for (let i = 0; i < argv.length; i++) {
     const arg = argv[i];
@@ -111,6 +116,7 @@ function parseArgs(argv: string[]): Options {
     else if (arg === "--no-previews") options.uploadPreviews = false;
     else if (arg === "--match-existing") options.matchExisting = true;
     else if (arg === "--move-to-game-body") options.moveToGameBody = true;
+    else if (arg === "--keep-plans") options.keepPlans = true;
     else if (arg.startsWith("--")) fail(`Option inconnue : ${arg}`);
     else if (!file) file = arg;
     else fail(`Argument en trop : ${arg}`);
@@ -265,6 +271,8 @@ type Report = {
   updated: number;
   plansWritten: number;
   plansKept: number;
+  /** Avec --keep-plans : lieux du fichier sans plans, dont on n'a pas touché les plans. */
+  plansLeft: number;
   positionsKept: number;
   deleted: number;
   failed: number;
@@ -394,6 +402,7 @@ async function runOnline(data: ExportFile, options: Options): Promise<number> {
     updated: 0,
     plansWritten: 0,
     plansKept: 0,
+    plansLeft: 0,
     positionsKept: 0,
     deleted: 0,
     failed: 0,
@@ -595,7 +604,9 @@ async function runOnline(data: ExportFile, options: Options): Promise<number> {
               .slug,
         );
         const owned = (existing?.plans ?? []).filter(isOwned);
-        if (
+        if (leavesPlans(place)) {
+          report.plansLeft += 1;
+        } else if (
           !existing ||
           owned.length === 0 ||
           plansHash(existing.plans ?? []) === existing.source?.plansHash
@@ -686,7 +697,16 @@ async function runOnline(data: ExportFile, options: Options): Promise<number> {
       return out;
     }
 
+    /** Avec --keep-plans, un lieu exporté sans plans garde ceux de la base. */
+    function leavesPlans(place: ExportPlace): boolean {
+      return options.keepPlans && place.plans === undefined;
+    }
+
     async function writePlans(place: ExportPlace, saved: Place) {
+      if (leavesPlans(place)) {
+        report.plansLeft += 1;
+        return;
+      }
       const current = saved.plans ?? [];
       const untouched =
         current.filter(isOwned).length === 0 ||
@@ -752,7 +772,8 @@ async function runOnline(data: ExportFile, options: Options): Promise<number> {
         ours.length === 0 || plansHash(ours) === target.gameFiles?.plansHash;
 
       if (options.dryRun) {
-        if (untouched) report.plansWritten += place.plans?.length ?? 0;
+        if (leavesPlans(place)) report.plansLeft += 1;
+        else if (untouched) report.plansWritten += place.plans?.length ?? 0;
         else report.plansKept += 1;
         return;
       }
@@ -778,6 +799,10 @@ async function runOnline(data: ExportFile, options: Options): Promise<number> {
             },
           },
         );
+      }
+      if (leavesPlans(place)) {
+        report.plansLeft += 1;
+        return;
       }
       if (!untouched) {
         report.plansKept += 1;
@@ -911,7 +936,7 @@ async function runOnline(data: ExportFile, options: Options): Promise<number> {
       `\n${options.dryRun ? "Essai à blanc, rien écrit. " : ""}${report.created} créé(s), ${report.updated + attached.length + linkedAgain} mis à jour, ${report.deleted} supprimé(s), ${report.failed} en erreur.`,
     );
     console.log(
-      `Plans : ${report.plansWritten} écrit(s), ${report.plansKept} lieu(x) aux plans retouchés à la main gardés. Positions de joueurs gardées : ${report.positionsKept}.`,
+      `Plans : ${report.plansWritten} écrit(s), ${report.plansKept} lieu(x) aux plans retouchés à la main gardés${options.keepPlans ? `, ${report.plansLeft} lieu(x) laissés avec leurs plans (--keep-plans)` : ""}. Positions de joueurs gardées : ${report.positionsKept}.`,
     );
 
     if (!options.dryRun) {
