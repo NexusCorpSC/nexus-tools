@@ -198,6 +198,16 @@ npm run clean:blobs -- --apply                                                  
 - **Un lieu importé que le jeu n'a plus est supprimé**, au besoin avec un plan
   retouché. Les lieux créés à la main qu'il contenait remontent à son parent.
 
+Un export fait sans dessiner les plans (aucun lieu ne porte `plans`) se lance
+avec `--keep-plans` : chaque lieu garde alors les plans qu'il a en base, et un
+nouveau lieu n'en a pas. Comme les identifiants du jeu changent d'un build à
+l'autre, l'export reprend l'identifiant d'un lieu déjà importé quand le même
+gabarit est au même endroit : c'est ce qui garde sa fiche et ses plans.
+
+```bash
+npm run import:outposts -- nyx-i-outposts.nexus.json --keep-plans --dry-run
+```
+
 Pour Stanton et Pyro, dont les avant-postes sont déjà au catalogue (missions,
 saisie à la main), l'import se lance avec `--match-existing`, sur un fichier
 dont le `body` est le système et où chaque avant-poste porte son corps :
