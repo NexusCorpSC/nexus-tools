@@ -126,6 +126,7 @@ export function CartForm({ groups }: { groups: CartGroup[] }) {
                 ? pickup.choice
                 : undefined,
             note: notes[group.shopId],
+            expectedSubtotal: group.subtotal,
           };
         }),
       });

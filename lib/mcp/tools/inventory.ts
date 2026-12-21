@@ -111,7 +111,7 @@ function lotLine(lot: z.infer<typeof lotSchema>): string {
     quantityText(lot.quantity, lot.unit),
     lot.quality !== undefined ? `quality ${lot.quality}` : undefined,
     lot.location ? `at ${lot.location}` : undefined,
-    lot.reserved ? `${lot.reserved} reserved for parcels` : undefined,
+    lot.reserved ? `${lot.reserved} reserved for parcels or orders` : undefined,
     lot.onSale
       ? `on sale at ${lot.onSale.map((s) => s.shopName).join(", ")}`
       : undefined,

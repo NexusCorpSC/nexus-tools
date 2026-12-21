@@ -17,6 +17,7 @@ import {
   type ShopItemDbModel,
 } from "@/lib/shop-items";
 import { syncLinkedListings } from "@/lib/shop-stock";
+import { inTransaction } from "@/lib/transaction";
 import {
   type DirectOrderError,
   type OrderPickup,
@@ -40,7 +41,8 @@ export type CartError =
   | "NOT_ENOUGH_STOCK"
   | "CART_FULL";
 
-export type CheckoutError = "EMPTY_CART" | "CART_CHANGED" | "PICKUP_REQUIRED";
+export type CheckoutError = 
+  "EMPTY_CART" | "CART_CHANGED" | "PRICE_CHANGED" | "PICKUP_REQUIRED";
 
 export type Buyer = { id: ObjectId; name: string };
 
@@ -53,7 +55,10 @@ async function purchasableListing(
   listingId: string,
   quantity: number,
   alreadyHeld = 0,
-): Promise<{ listing?: ShopItemDbModel; error?: DirectOrderError }> {
+): Promise<{
+  listing?: ShopItemDbModel;
+  error?: Exclude<DirectOrderError, "PRICE_CHANGED">;
+}> {
   if (!Number.isInteger(quantity) || quantity < 1) {
     return { error: "INVALID_QUANTITY" };
   }
@@ -126,6 +131,8 @@ export async function orderListingNow(
     /** Absent : le lieu de l'annonce. Présent : le lieu proposé par l'acheteur. */
     proposedPickup?: string;
     note?: string;
+    /** Le prix unitaire que l'acheteur a vu : s'il a changé, rien n'est commandé. */
+    expectedPrice?: number;
   },
 ): Promise<{
   orderId?: string;
@@ -138,6 +145,10 @@ export async function orderListingNow(
     input.quantity,
   );
   if (error || !listing) return { error: error ?? "LISTING_NOT_FOUND" };
+  const unitPrice = Number(listing.price) || 0;
+  if (input.expectedPrice !== undefined && input.expectedPrice !== unitPrice) {
+    return { error: "PRICE_CHANGED" };
+  }
   const pickup = pickupFor(listing.location, input.proposedPickup);
   if (!pickup) return { error: "PICKUP_REQUIRED" };
 
@@ -148,7 +159,7 @@ export async function orderListingNow(
         listingId: listing.id,
         name: listing.name,
         quantity: input.quantity,
-        unitPrice: Number(listing.price) || 0,
+        unitPrice,
       },
     ],
     pickup,
@@ -168,6 +179,8 @@ export type CheckoutChoice = {
    */
   pickupListingId?: string;
   note?: string;
+  /** Le sous-total que l'acheteur a vu : s'il a changé, rien n'est commandé. */
+  expectedSubtotal?: number;
 };
 
 /**
@@ -196,6 +209,11 @@ export async function checkoutCart(
   ) {
     return { error: "CART_CHANGED" };
   }
+  const repriced = groups.find((group) => {
+    const expected = byShop.get(group.shopId)?.expectedSubtotal;
+    return expected !== undefined && expected !== group.subtotal;
+  });
+  if (repriced) return { error: "PRICE_CHANGED", shopId: repriced.shopId };
 
   const pickups = new Map<string, OrderPickup>();
   for (const group of groups) {
@@ -210,28 +228,49 @@ export async function checkoutCart(
   }
 
   const checkoutId = randomUUID();
-  for (const group of groups) {
-    await placeDirectOrder({
-      shopId: group.shopId,
-      lines: group.lines.map((line) => ({
-        listingId: line.listingId,
-        name: line.name,
-        quantity: line.quantity,
-        unitPrice: line.unitPrice,
-      })),
-      pickup: pickups.get(group.shopId)!,
-      note:
-        byShop.get(group.shopId)?.note?.trim().slice(0, MAX_ORDER_MESSAGE) ||
-        undefined,
-      userId: buyer.id,
-      userName: buyer.name,
-      checkoutId,
-    });
-  }
+  const ordered = groups.flatMap((group) => group.lines);
+  const placed = await inTransaction(async (session) => {
+    // Relu dans la transaction : un double clic, ou le même panier validé sur
+    // un autre appareil, ne commande pas deux fois.
+    const lines = await getCartLines(buyer.id, session);
+    const unchanged =
+      lines.length === ordered.length &&
+      ordered.every((line) =>
+        lines.some(
+          (current) =>
+            current.listingId === line.listingId &&
+            current.quantity === line.quantity,
+        ),
+      );
+    if (!unchanged) return false;
+    await removeFromCart(
+      buyer.id,
+      ordered.map((line) => line.listingId),
+      session,
+    );
 
-  await removeFromCart(
-    buyer.id,
-    groups.flatMap((group) => group.lines.map((line) => line.listingId)),
-  );
+    for (const group of groups) {
+      await placeDirectOrder({
+        shopId: group.shopId,
+        lines: group.lines.map((line) => ({
+          listingId: line.listingId,
+          name: line.name,
+          quantity: line.quantity,
+          unitPrice: line.unitPrice,
+        })),
+        pickup: pickups.get(group.shopId)!,
+        note:
+          byShop.get(group.shopId)?.note?.trim().slice(0, MAX_ORDER_MESSAGE) ||
+          undefined,
+        userId: buyer.id,
+        userName: buyer.name,
+        checkoutId,
+        session,
+      });
+    }
+    return true;
+  });
+  if (!placed) return { error: "CART_CHANGED" };
+
   return { checkoutId, groups };
 }

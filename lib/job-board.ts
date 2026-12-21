@@ -5,6 +5,7 @@ import { ObjectId } from "bson";
 import db from "@/lib/db";
 import { getItemBySlug } from "@/lib/items";
 import { escapeRegex } from "@/lib/inventory";
+import { takeFromLot as removeFromLot } from "@/lib/inventory-lots";
 import { organizations, type DbOrganization } from "@/lib/orgs";
 import { getNpsBodies, PUBLIC_PLACES } from "@/lib/places";
 import { systemPositionOf, type Fix } from "@/lib/nps-geometry";
@@ -1815,12 +1816,7 @@ async function takeFromLot(delivery: DbDelivery, doc: DbContract, quantity: numb
     const scu = doc.unit === "cSCU" ? quantity / 100 : quantity;
     delta = fromDisplayQty(scu, lot.unit as string | undefined);
   }
-  const left = roundQty((lot.quantity as number) - delta);
-  if (left <= 0) {
-    await items.deleteOne({ _id: lot._id });
-  } else {
-    await items.updateOne({ _id: lot._id }, { $set: { quantity: left, updatedAt: new Date().toISOString() } });
-  }
+  await removeFromLot(delivery.userId.toHexString(), delivery.inventoryItemId, delta);
 }
 
 /** Valide (en tout ou en partie), refuse, marque payée ou retire une livraison. */

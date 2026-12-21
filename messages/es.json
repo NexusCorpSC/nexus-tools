@@ -1617,6 +1617,7 @@
       "OWN_SHOP": "No puedes pedir en tu propia tienda.",
       "INVALID_QUANTITY": "Elige una cantidad de al menos 1.",
       "NOT_ENOUGH_STOCK": "No queda suficiente stock para esta cantidad.",
+      "PRICE_CHANGED": "El precio ha cambiado entretanto: compruébalo antes de pedir.",
       "PICKUP_REQUIRED": "Indica un lugar de entrega."
     },
     "addToCart": "Añadir al carrito",
@@ -2637,7 +2638,7 @@
     "quickAddDone": "{created, plural, =0 {Ningún objeto creado} one {# objeto creado} other {# objetos creados}}, {merged, plural, =0 {ninguna fusión} one {# fusión} other {# fusiones}}.",
     "receiveParcel": "Recibir un paquete",
     "parcelsLink": "Mis paquetes",
-    "reservedInParcel": "{quantity} reservados en un paquete pendiente",
+    "reservedInParcel": "{quantity} reservados (paquetes en espera o pedidos)",
     "errorQuantityExceedsAvailable": "Solo hay {available} disponibles: el resto está reservado en un paquete.",
     "sell": {
       "action": "Poner a la venta",
@@ -3883,6 +3884,7 @@
     "errors": {
       "EMPTY_CART": "Tu carrito está vacío.",
       "CART_CHANGED": "El carrito cambió mientras tanto: revísalo y valida de nuevo.",
+      "PRICE_CHANGED": "Ha cambiado un precio en {shop}: revisa el carrito y valida de nuevo.",
       "PICKUP_REQUIRED": "Indica un lugar de entrega para {shop}.",
       "INVALID_QUANTITY": "Elige una cantidad de al menos 1."
     },

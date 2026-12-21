@@ -78,9 +78,14 @@ export function BuyBox({
             quantity,
             proposedPickup: proposeOther ? proposed : undefined,
             note,
+            expectedPrice: unitPrice,
           });
           // Sans erreur, l'action redirige vers la commande.
-          if (result?.error) setError(t(`orderErrors.${result.error}`));
+          if (result?.error) {
+            setError(t(`orderErrors.${result.error}`));
+            // Le prix ou le stock affichés ne sont plus les bons.
+            router.refresh();
+          }
         });
       }}
     >

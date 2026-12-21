@@ -1616,6 +1616,7 @@
       "OWN_SHOP": "You cannot order from your own shop.",
       "INVALID_QUANTITY": "Choose a quantity of at least 1.",
       "NOT_ENOUGH_STOCK": "There is not enough stock left for this quantity.",
+      "PRICE_CHANGED": "The price changed in the meantime: check it before ordering.",
       "PICKUP_REQUIRED": "Enter a handover location."
     },
     "addToCart": "Add to cart",
@@ -2676,7 +2677,7 @@
     "quickAddDone": "{created, plural, =0 {No item created} one {# item created} other {# items created}}, {merged, plural, =0 {no merge} one {# merge} other {# merges}}.",
     "receiveParcel": "Receive a parcel",
     "parcelsLink": "My parcels",
-    "reservedInParcel": "{quantity} reserved in a waiting parcel",
+    "reservedInParcel": "{quantity} reserved (pending parcels or orders)",
     "errorQuantityExceedsAvailable": "Only {available} available: the rest is reserved in a parcel.",
     "sell": {
       "action": "Put up for sale",
@@ -3922,6 +3923,7 @@
     "errors": {
       "EMPTY_CART": "Your cart is empty.",
       "CART_CHANGED": "The cart changed in the meantime: check it, then check out again.",
+      "PRICE_CHANGED": "A price changed at {shop}: check your cart, then check out again.",
       "PICKUP_REQUIRED": "Give a handover location for {shop}.",
       "INVALID_QUANTITY": "Choose a quantity of at least 1."
     },

@@ -45,9 +45,15 @@ export async function POST(request: NextRequest) {
   if (typeof name !== "string" || !name.trim()) {
     return NextResponse.json({ error: "name is required" }, { status: 400 });
   }
-  if (typeof quantity !== "number" || isNaN(quantity)) {
+  if (typeof quantity !== "number" || !Number.isFinite(quantity)) {
     return NextResponse.json(
       { error: "quantity must be a number" },
+      { status: 400 },
+    );
+  }
+  if (quantity < 0) {
+    return NextResponse.json(
+      { error: "quantity cannot be negative" },
       { status: 400 },
     );
   }

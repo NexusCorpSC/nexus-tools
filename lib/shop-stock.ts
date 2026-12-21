@@ -1,8 +1,15 @@
 import "server-only";
 
-import { ObjectId, type Filter } from "mongodb";
+import { ObjectId, type ClientSession, type Filter } from "mongodb";
 import db from "@/lib/db";
+import { takeFromLot } from "@/lib/inventory-lots";
+import {
+  lotReservations,
+  totalReserved,
+  type LotReservation,
+} from "@/lib/lot-reservations";
 import type { ListingLocation, ShopItemDbModel } from "@/lib/shop-items";
+import { roundQty } from "@/lib/utils";
 
 /**
  * Le stock des annonces et son historique.
@@ -49,8 +56,6 @@ type LotDbModel = {
   _id: ObjectId;
   name: string;
   quantity: number;
-  /** Ce que des colis en attente ont déjà promis. */
-  reserved?: number;
   locationId: string;
   userId: string;
 };
@@ -84,9 +89,22 @@ function toObjectIds(ids: (string | undefined)[]): ObjectId[] {
     .map((id) => new ObjectId(id));
 }
 
-/** Ce que le lot peut encore vendre : ni fractions, ni ce que des colis ont promis. */
-function lotStock(lot: LotDbModel): number {
-  return Math.max(0, Math.floor(lot.quantity - (lot.reserved ?? 0)));
+/**
+ * Ce que le lot peut encore vendre : ni fractions, ni ce que des colis ou
+ * d'autres annonces ont promis (`exceptListingId` : la réservation de cette
+ * annonce-là reste dans son propre stock).
+ */
+function lotStock(
+  lot: LotDbModel,
+  reservation: LotReservation | undefined,
+  exceptListingId?: string,
+): number {
+  return Math.max(
+    0,
+    Math.floor(
+      roundQty(lot.quantity - totalReserved(reservation, exceptListingId)),
+    ),
+  );
 }
 
 /** Ce que l'annonce propose du lot : tout, ou au plus son plafond. */
@@ -124,15 +142,19 @@ export async function recordMovement(
     StockMovementDbModel,
     "_id" | "listingId" | "shopId" | "listingName" | "at"
   >,
+  session?: ClientSession,
 ): Promise<void> {
-  await movements().insertOne({
-    _id: new ObjectId(),
-    listingId: listing.id,
-    shopId: listing.shopId,
-    listingName: listing.name,
-    ...fields,
-    at: new Date().toISOString(),
-  });
+  await movements().insertOne(
+    {
+      _id: new ObjectId(),
+      listingId: listing.id,
+      shopId: listing.shopId,
+      listingName: listing.name,
+      ...fields,
+      at: new Date().toISOString(),
+    },
+    { session },
+  );
 }
 
 function toMovement({ _id, ...doc }: StockMovementDbModel): StockMovement {
@@ -166,24 +188,37 @@ export async function getLastMovementOfShop(
  */
 export async function syncLinkedListings(
   filter: Filter<ShopItemDbModel>,
+  session?: ClientSession,
 ): Promise<void> {
   const linked = await listings()
     // `$and` garde un filtre de l'appelant sur `inventoryItemId` (les
     // annonces de certains lots) au lieu de l'écraser.
-    .find({ $and: [filter, { inventoryItemId: { $exists: true } }] })
+    .find({ $and: [filter, { inventoryItemId: { $exists: true } }] }, { session })
     .toArray();
   if (linked.length === 0) return;
 
   const lotDocs = await lots()
-    .find({ _id: { $in: toObjectIds(linked.map((l) => l.inventoryItemId)) } })
+    .find(
+      { _id: { $in: toObjectIds(linked.map((l) => l.inventoryItemId)) } },
+      { session },
+    )
     .toArray();
+  const reservations = await lotReservations(
+    lotDocs.map((lot) => lot._id.toString()),
+    session,
+  );
   const lotById = new Map(lotDocs.map((lot) => [lot._id.toString(), lot]));
   const places = await locationsById(lotDocs.map((lot) => lot.locationId));
 
   for (const listing of linked) {
     const lot = lotById.get(listing.inventoryItemId!);
     const reserved = listing.reserved ?? 0;
-    const offered = lot ? cappedStock(lotStock(lot), listing.lotLimit) : 0;
+    const offered = lot
+      ? cappedStock(
+          lotStock(lot, reservations.get(listing.inventoryItemId!), listing.id),
+          listing.lotLimit,
+        )
+      : 0;
     const stock = Math.max(reserved, offered);
     const location = lot ? places.get(lot.locationId) : undefined;
     const missing = !lot;
@@ -196,17 +231,23 @@ export async function syncLinkedListings(
     }
     if (Object.keys(set).length === 0) continue;
 
-    // Le filtre sur le stock lu évite d'écraser une remise faite entre-temps.
+    // Le filtre sur ce qu'on a lu évite d'écraser une remise ou une
+    // réservation faite entre-temps.
     const result = await listings().updateOne(
-      { id: listing.id, stock: listing.stock },
+      {
+        id: listing.id,
+        stock: listing.stock,
+        reserved: listing.reserved ?? { $exists: false },
+      },
       { $set: set },
+      { session },
     );
     if (result.modifiedCount > 0 && set.stock !== undefined) {
       await recordMovement(listing, {
         delta: stock - listing.stock,
         stockAfter: stock,
         source: "lot",
-      });
+      }, session);
     }
   }
 }
@@ -249,11 +290,14 @@ export async function searchOwnLots(
     .sort({ name: 1 })
     .limit(20)
     .toArray();
-  const places = await locationsById(docs.map((lot) => lot.locationId));
+  const [places, reservations] = await Promise.all([
+    locationsById(docs.map((lot) => lot.locationId)),
+    lotReservations(docs.map((lot) => lot._id.toString())),
+  ]);
   return docs.map((lot) => ({
     id: lot._id.toString(),
     name: lot.name,
-    quantity: lotStock(lot),
+    quantity: lotStock(lot, reservations.get(lot._id.toString())),
     location: places.get(lot.locationId),
   }));
 }
@@ -263,11 +307,14 @@ export async function getLot(lotId: string): Promise<LotSummary | null> {
   if (!ObjectId.isValid(lotId)) return null;
   const lot = await lots().findOne({ _id: new ObjectId(lotId) });
   if (!lot) return null;
-  const places = await locationsById([lot.locationId]);
+  const [places, reservations] = await Promise.all([
+    locationsById([lot.locationId]),
+    lotReservations([lotId]),
+  ]);
   return {
     id: lot._id.toString(),
     name: lot.name,
-    quantity: lotStock(lot),
+    quantity: lotStock(lot, reservations.get(lotId)),
     location: places.get(lot.locationId),
   };
 }
@@ -428,17 +475,19 @@ export async function unlinkLot(
 /**
  * La remise d'une commande : la réservation devient une sortie de stock, et
  * le lot suivi baisse d'autant. Un lot vidé disparaît de l'inventaire, comme
- * quand le joueur le retire lui-même.
+ * quand le joueur le retire lui-même. La session est celle de la commande :
+ * l'état « remise » et la sortie de stock vont ensemble.
  */
 export async function consumeStock(
   lines: { listingId: string; quantity: number }[],
   { orderId, byName }: { orderId: string; byName: string },
+  session: ClientSession,
 ): Promise<void> {
   for (const line of lines) {
     const listing = await listings().findOneAndUpdate(
       { id: line.listingId },
       { $inc: { reserved: -line.quantity, stock: -line.quantity } },
-      { returnDocument: "after" },
+      { returnDocument: "after", session },
     );
     if (!listing) continue;
 
@@ -447,21 +496,22 @@ export async function consumeStock(
       await listings().updateOne(
         { id: line.listingId, lotLimit: { $exists: true } },
         { $inc: { lotLimit: -line.quantity } },
+        { session },
       );
     }
 
     if (listing.inventoryItemId && ObjectId.isValid(listing.inventoryItemId)) {
-      const lotId = new ObjectId(listing.inventoryItemId);
-      const lot = await lots().findOneAndUpdate(
-        { _id: lotId },
-        {
-          $inc: { quantity: -line.quantity },
-          $set: { updatedAt: new Date().toISOString() } as Partial<LotDbModel>,
-        },
-        { returnDocument: "after" },
+      const lot = await lots().findOne(
+        { _id: new ObjectId(listing.inventoryItemId) },
+        { projection: { userId: 1 }, session },
       );
-      if (lot && lot.quantity <= 0) {
-        await lots().deleteOne({ _id: lotId, quantity: { $lte: 0 } });
+      if (lot) {
+        await takeFromLot(
+          lot.userId,
+          listing.inventoryItemId,
+          line.quantity,
+          session,
+        );
       }
     }
 
@@ -471,6 +521,6 @@ export async function consumeStock(
       source: "delivery",
       orderId,
       byName,
-    });
+    }, session);
   }
 }

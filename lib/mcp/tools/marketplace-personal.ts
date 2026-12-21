@@ -122,6 +122,8 @@ const ERRORS: Record<
   EMPTY_CART: "The cart is empty.",
   CART_CHANGED:
     "The cart changed (a shop was left out, or a line cannot be ordered anymore): read it again with cart_view.",
+  PRICE_CHANGED:
+    "The price changed in the meantime: read it again before ordering.",
   PICKUP_REQUIRED:
     "This seller set no handover place: propose one with proposedPickup.",
   NOT_ALLOWED:
@@ -571,9 +573,11 @@ export function registerMarketplacePersonalTools(server: McpServer) {
         );
       }
       const chosen = new Map(shops.map((shop) => [shop.shopId, shop]));
-      const choices = groups.map(
-        (group) => chosen.get(group.shopId) ?? { shopId: group.shopId },
-      );
+      const choices = groups.map((group) => ({
+        ...chosen.get(group.shopId),
+        shopId: group.shopId,
+        expectedSubtotal: group.subtotal,
+      }));
       const missing = groups.filter(
         (group) =>
           !group.location && !chosen.get(group.shopId)?.proposedPickup?.trim(),
@@ -677,7 +681,7 @@ export function registerMarketplacePersonalTools(server: McpServer) {
 
       const result = await orderListingNow(
         { id: new ObjectId(user.id), name: user.name },
-        { listingId, quantity, proposedPickup, note },
+        { listingId, quantity, proposedPickup, note, expectedPrice: price },
       );
       if (result.error || !result.orderId) {
         return fail(result.error ?? "LISTING_NOT_FOUND");

@@ -1,10 +1,13 @@
 import "server-only";
 
 import { ObjectId } from "bson";
+import type { ClientSession } from "mongodb";
 import { randomUUID } from "node:crypto";
 import db from "@/lib/db";
 import type { ShopItemDbModel } from "@/lib/shop-items";
 import { consumeStock, syncLinkedListings } from "@/lib/shop-stock";
+import { lockLots } from "@/lib/lot-reservations";
+import { inTransaction } from "@/lib/transaction";
 
 /**
  * Le cycle d'une commande :
@@ -256,7 +259,8 @@ export type DirectOrderError =
   | "NOT_FOR_SALE"
   | "OWN_SHOP"
   | "INVALID_QUANTITY"
-  | "NOT_ENOUGH_STOCK";
+  | "NOT_ENOUGH_STOCK"
+  | "PRICE_CHANGED";
 
 /**
  * Un achat direct : une annonce depuis sa fiche, ou les annonces d'un même
@@ -270,6 +274,7 @@ export async function placeDirectOrder({
   userId,
   userName,
   checkoutId,
+  session,
 }: {
   shopId: string;
   lines: OrderLine[];
@@ -279,6 +284,8 @@ export async function placeDirectOrder({
   userName: string;
   /** Le panier validé dont la commande fait partie. */
   checkoutId?: string;
+  /** La transaction du panier, dont toutes les commandes partent ensemble. */
+  session?: ClientSession;
 }): Promise<string> {
   const id = randomUUID();
   const now = new Date().toISOString();
@@ -292,6 +299,8 @@ export async function placeDirectOrder({
   if (note)
     timeline.push(entry("buyer", userName, { kind: "message", body: note }));
 
+  // Le numéro se prend hors transaction : un panier annulé en laisse un trou,
+  // mais deux paniers ne s'attendent pas sur le compteur.
   const number = await nextOrderNumber();
   await orders().insertOne({
     _id: new ObjectId(),
@@ -310,7 +319,7 @@ export async function placeDirectOrder({
     ...(checkoutId && { checkoutId }),
     createdAt: now,
     updatedAt: now,
-  });
+  }, { session });
 
   return id;
 }
@@ -627,9 +636,26 @@ export async function addOrderMessage(
 
 // ─── Stock ───────────────────────────────────────────────────────────────────
 
-/** Réserve les lignes sur le stock disponible, tout ou rien. */
-async function reserveLines(lines: OrderLine[]): Promise<boolean> {
-  const done: OrderLine[] = [];
+/**
+ * Réserve les lignes sur le stock disponible. Une ligne qui ne passe pas rend
+ * faux, et l'appelant annule la transaction : tout ou rien.
+ */
+async function reserveLines(
+  lines: OrderLine[],
+  session: ClientSession,
+): Promise<boolean> {
+  const filter = { id: { $in: lines.map((line) => line.listingId) } };
+  // Un lot peut être en vente dans plusieurs magasins et promis à des colis :
+  // on le verrouille, puis on réserve sur ce qu'il en reste maintenant.
+  const linked = await listings()
+    .find(filter, { projection: { inventoryItemId: 1 }, session })
+    .toArray();
+  await lockLots(
+    linked.flatMap((listing) => listing.inventoryItemId ?? []),
+    session,
+  );
+  await syncLinkedListings(filter, session);
+
   for (const line of lines) {
     const result = await listings().updateOne(
       {
@@ -642,21 +668,22 @@ async function reserveLines(lines: OrderLine[]): Promise<boolean> {
         },
       },
       { $inc: { reserved: line.quantity } },
+      { session },
     );
-    if (result.modifiedCount === 0) {
-      await releaseLines(done);
-      return false;
-    }
-    done.push(line);
+    if (result.modifiedCount === 0) return false;
   }
   return true;
 }
 
-async function releaseLines(lines: OrderLine[]): Promise<void> {
+async function releaseLines(
+  lines: OrderLine[],
+  session: ClientSession,
+): Promise<void> {
   for (const line of lines) {
     await listings().updateOne(
       { id: line.listingId },
       { $inc: { reserved: -line.quantity } },
+      { session },
     );
   }
 }
@@ -717,9 +744,18 @@ export function availableActions(
 export type TransitionError =
   "NOT_ALLOWED" | "NOT_ENOUGH_STOCK" | "INVALID_QUOTE";
 
+/** Annule la transaction en cours et rend l'erreur à l'appelant. */
+class TransitionFailure extends Error {
+  constructor(readonly code: TransitionError) {
+    super(code);
+  }
+}
+
 /**
- * Fait passer une commande à l'état suivant. Le filtre sur l'état de départ
- * rend la transition sûre si les deux parties agissent en même temps.
+ * Fait passer une commande à l'état suivant, avec la réservation, la
+ * libération ou la sortie de stock qui va avec : tout, ou rien. Si les deux
+ * parties agissent en même temps, la seconde repart de l'état laissé par la
+ * première, et n'est refusée que si son action n'y a plus de sens.
  */
 export async function transitionOrder(
   orderId: string,
@@ -736,27 +772,53 @@ export async function transitionOrder(
     quote?: number;
   },
 ): Promise<{ error?: TransitionError }> {
+  if (action === "quote" && !(quote !== undefined && quote >= 0)) {
+    return { error: "INVALID_QUOTE" };
+  }
+  try {
+    await inTransaction((session) =>
+      applyTransition(
+        orderId,
+        action,
+        { role, authorName, message, quote },
+        session,
+      ),
+    );
+    return {};
+  } catch (error) {
+    if (error instanceof TransitionFailure) return { error: error.code };
+    throw error;
+  }
+}
+
+async function applyTransition(
+  orderId: string,
+  action: OrderAction,
+  {
+    role,
+    authorName,
+    message,
+    quote,
+  }: {
+    role: OrderRole;
+    authorName: string;
+    message?: string;
+    quote?: number;
+  },
+  session: ClientSession,
+): Promise<void> {
   const rule = ORDER_ACTIONS[action];
-  const doc = await orders().findOne({ id: orderId });
-  if (!doc) return { error: "NOT_ALLOWED" };
+  const doc = await orders().findOne({ id: orderId }, { session });
+  if (!doc) throw new TransitionFailure("NOT_ALLOWED");
   const order = toShopOrder(doc);
   if (!availableActions(order, role).includes(action)) {
-    return { error: "NOT_ALLOWED" };
-  }
-  if (action === "quote" && (quote === undefined || quote < 0)) {
-    return { error: "INVALID_QUOTE" };
+    throw new TransitionFailure("NOT_ALLOWED");
   }
 
   // La confirmation réserve le stock d'un achat direct.
   const reserving = rule.to === "CONFIRMED" && order.lines.length > 0;
-  // Un lot d'inventaire a pu bouger depuis : on réserve sur son état du moment.
-  if (reserving) {
-    await syncLinkedListings({
-      id: { $in: order.lines.map((line) => line.listingId) },
-    });
-  }
-  if (reserving && !(await reserveLines(order.lines))) {
-    return { error: "NOT_ENOUGH_STOCK" };
+  if (reserving && !(await reserveLines(order.lines, session))) {
+    throw new TransitionFailure("NOT_ENOUGH_STOCK");
   }
 
   const added: OrderEntry[] = [];
@@ -791,21 +853,12 @@ export async function transitionOrder(
       timeline: { $each: doc.timeline ? added : [...order.timeline, ...added] },
     },
   };
-  const result = await orders().updateOne(
-    { id: orderId, status: { $in: rule.from } },
-    update,
-  );
-  if (result.modifiedCount === 0) {
-    if (reserving) await releaseLines(order.lines);
-    return { error: "NOT_ALLOWED" };
-  }
+  await orders().updateOne({ _id: doc._id }, update, { session });
 
   if (doc.reserved && (rule.to === "REFUSED" || rule.to === "CANCELLED")) {
-    await releaseLines(order.lines);
+    await releaseLines(order.lines, session);
   }
   if (rule.to === "DELIVERED" && doc.reserved) {
-    await consumeStock(order.lines, { orderId, byName: authorName });
+    await consumeStock(order.lines, { orderId, byName: authorName }, session);
   }
-
-  return {};
 }

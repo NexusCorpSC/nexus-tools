@@ -204,7 +204,9 @@ export function registerParcelTools(server: McpServer) {
     },
     async ({ items, confirm }, ctx) => {
       const user = await currentUser(ctx);
-      const reserved = await reservedQuantities(user.id);
+      const reserved = await reservedQuantities(
+        items.map((item) => item.lotId),
+      );
 
       // Le même lot deux fois compte pour la somme, comme dans `createParcel`.
       const wanted = new Map<string, number | undefined>();

@@ -638,6 +638,8 @@ async function ensureParcels(database: Db) {
   // Ce que les colis en attente d'un joueur réservent, lu à chaque lecture de
   // son inventaire.
   await parcels.createIndex({ senderId: 1, status: 1, expiresAt: 1 });
+  // Et par lot, pour le stock des annonces qui le suivent.
+  await parcels.createIndex({ "items.itemId": 1, status: 1, expiresAt: 1 });
 
   const attempts = database.collection("parcelCodeAttempts");
   await attempts.createIndex({ userId: 1, at: -1 });
