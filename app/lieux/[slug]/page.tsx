@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { ListLink } from "@/components/list-link";
 import Link from "next/link";
 import { headers } from "next/headers";
+import { notFound } from "next/navigation";
 import { getTranslations } from "next-intl/server";
 import { MapIcon, PlusIcon } from "@heroicons/react/24/outline";
 import { ImageCover } from "@/components/image-cover";
@@ -114,14 +115,7 @@ export default async function PlacePage({
       }
       return <PrivatePlaceView place={own} userId={session!.user.id} />;
     }
-    return (
-      <div className="m-2 mx-auto max-w-5xl space-y-4 rounded-2xl border border-[#9ED0FF]/15 bg-[#0B3A5A]/60 p-6 shadow-xl shadow-black/20 backdrop-blur-sm">
-        <h1 className="text-2xl font-bold">{t("notFound")}</h1>
-        <Button asChild variant="outline" size="sm">
-          <ListLink href="/lieux">{t("backToPlaces")}</ListLink>
-        </Button>
-      </div>
-    );
+    notFound();
   }
 
   const canEdit = await hasPermission(PLACES_EDIT_PERMISSION);

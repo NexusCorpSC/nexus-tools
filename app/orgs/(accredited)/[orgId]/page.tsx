@@ -169,8 +169,6 @@ export default async function OrganizationPage({
         .toArray()
     : [];
 
-  console.log(joinRequests);
-
   if (!organization) {
     return (
       <div className="m-2 mx-auto max-w-7xl space-y-4 rounded-2xl border border-[#9ED0FF]/15 bg-[#0B3A5A]/60 p-6 shadow-xl shadow-black/20 backdrop-blur-sm">
@@ -279,7 +277,9 @@ export default async function OrganizationPage({
           <Link href={`/orgs/${orgId}/events`}>{t("events")}</Link>
         </Button>
         {session?.user &&
-          organization.members.some((member) => member.userId.equals(session.user?.id)) && (
+          organization.members.some((member) =>
+            member.userId.equals(session.user?.id),
+          ) && (
             <Button asChild>
               <Link href={`/orgs/${orgId}/job-board`}>Job Board</Link>
             </Button>

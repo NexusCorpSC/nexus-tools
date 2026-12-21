@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { ListLink } from "@/components/list-link";
+import { notFound } from "next/navigation";
 import { getTranslations } from "next-intl/server";
 import { Button } from "@/components/ui/button";
 import { getItemDetails } from "@/lib/items";
@@ -63,17 +64,7 @@ export default async function ItemDetailPage({
   const { slug } = await params;
   const item = await getItemDetails(slug);
 
-  if (!item) {
-    const t = await getTranslations("Items");
-    return (
-      <div className="m-2 mx-auto max-w-7xl space-y-4 rounded-2xl border border-[#9ED0FF]/15 bg-[#0B3A5A]/60 p-6 shadow-xl shadow-black/20 backdrop-blur-sm">
-        <h1 className="mb-4 text-2xl font-bold">{t("notFound")}</h1>
-        <Button asChild variant="outline">
-          <ListLink href="/items">{t("backToItems")}</ListLink>
-        </Button>
-      </div>
-    );
-  }
+  if (!item) notFound();
 
   await recordView("item", item.slug);
   const [canEdit, contested, tr] = await Promise.all([

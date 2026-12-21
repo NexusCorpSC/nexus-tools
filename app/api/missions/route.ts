@@ -24,9 +24,10 @@ export async function GET(request: NextRequest) {
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const match: Record<string, any> = { ...ACTIVE_MISSION };
   if (query) {
+    const pattern = escapeRegex(query);
     match["$or"] = [
-      { title: { $regex: query, $options: "i" } },
-      { description: { $regex: query, $options: "i" } },
+      { title: { $regex: pattern, $options: "i" } },
+      { description: { $regex: pattern, $options: "i" } },
     ];
   }
   if (prefix) {

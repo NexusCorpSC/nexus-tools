@@ -26,7 +26,7 @@ import { QualitySimulator } from "./quality-simulator";
 import { hasQualityModifiers } from "@/lib/blueprint-quality";
 import type { Metadata } from "next";
 import { ConfirmBlock } from "@/components/confirm-block";
-import { redirect } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 
 export async function generateMetadata({
   params,
@@ -83,18 +83,7 @@ export default async function BlueprintDetailPage({
     redirect(`/crafting/blueprints/${blueprint.slug}`);
   }
 
-  if (!blueprint) {
-    return (
-      <div className="m-2 mx-auto max-w-7xl space-y-4 rounded-2xl border border-[#9ED0FF]/15 bg-[#0B3A5A]/60 p-6 shadow-xl shadow-black/20 backdrop-blur-sm">
-        <h1 className="text-2xl font-bold mb-4">{t("Blueprints.notFound")}</h1>
-        <Button asChild variant="outline">
-          <ListLink href="/crafting/blueprints">
-            {t("Blueprints.backToBlueprints")}
-          </ListLink>
-        </Button>
-      </div>
-    );
-  }
+  if (!blueprint) notFound();
 
   const wikeloTrades = await getWikeloTradesForBlueprint(blueprint.slug);
 

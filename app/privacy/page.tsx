@@ -3,7 +3,7 @@ import Link from "next/link";
 
 import LegalPage, { type LegalSection } from "@/components/legal-page";
 
-const UPDATED_AT = "10 octobre 2026";
+const UPDATED_AT = "21 décembre 2026";
 const CONTACT_EMAIL = "tools@services.nexus";
 
 export const metadata: Metadata = {
@@ -42,8 +42,9 @@ const sections: LegalSection[] = [
             sont transmises à aucun annonceur.
           </li>
           <li>
-            Aucun outil de mesure d&apos;audience ni de traçage publicitaire
-            n&apos;est utilisé.
+            La fréquentation du site est mesurée de façon{" "}
+            <strong>agrégée et sans cookie</strong> (Vercel Web Analytics).
+            Aucun traçage publicitaire n&apos;est utilisé.
           </li>
           <li>
             Certaines fonctionnalités, comme la feuille de cargo, ne quittent
@@ -96,6 +97,17 @@ const sections: LegalSection[] = [
           en vente, commandes et devis échangés.
         </p>
         <p>
+          <strong>Position en jeu</strong> — seulement si vous activez son
+          partage&nbsp;: la dernière position de votre personnage dans le jeu,
+          jamais votre position réelle. Seule la plus récente est gardée, et
+          elle s&apos;efface d&apos;elle-même.
+        </p>
+        <p>
+          <strong>Nexus Chat</strong> — si vous utilisez l&apos;assistant&nbsp;:
+          vos messages, ses réponses et la consommation de votre compte. Vos
+          conversations sont enregistrées pour que vous puissiez les reprendre.
+        </p>
+        <p>
           <strong>Applications connectées</strong> — si vous autorisez un
           assistant IA ou une application à accéder à votre compte (serveur
           MCP)&nbsp;: son nom, les accès accordés, la date de votre accord et
@@ -108,6 +120,11 @@ const sections: LegalSection[] = [
           de langue, et les journaux serveur générés par l&apos;hébergeur
           (adresse IP, date, page appelée, agent utilisateur) nécessaires au
           fonctionnement et à la sécurité du Service.
+        </p>
+        <p>
+          <strong>Mesure d&apos;audience</strong> — la page vue, le site de
+          provenance, le pays et le type d&apos;appareil et de navigateur, dans
+          des statistiques agrégées qui ne vous identifient pas.
         </p>
       </>
     ),
@@ -126,6 +143,10 @@ const sections: LegalSection[] = [
           <strong>Sécuriser le Service</strong> (prévention des abus,
           journalisation technique, limitation des requêtes) — intérêt légitime
           de l&apos;éditeur à maintenir un service disponible et sûr.
+        </li>
+        <li>
+          <strong>Mesurer la fréquentation</strong> du site, de façon agrégée —
+          intérêt légitime de l&apos;éditeur à savoir quels outils servent.
         </li>
         <li>
           <strong>Vous authentifier</strong> (envoi de codes à usage unique par
@@ -194,6 +215,11 @@ const sections: LegalSection[] = [
             lui adressez&nbsp;;
           </li>
           <li>
+            votre <strong>position en jeu</strong>, si vous la partagez, est
+            visible des amis et des organisations que vous avez choisis, pendant
+            que vous êtes en jeu&nbsp;;
+          </li>
+          <li>
             vos <strong>notes</strong> et votre inventaire non partagé ne sont
             visibles que par vous.
           </li>
@@ -212,8 +238,8 @@ const sections: LegalSection[] = [
         </p>
         <ul>
           <li>
-            <strong>Vercel</strong> — hébergement du site et stockage des images
-            téléversées&nbsp;;
+            <strong>Vercel</strong> — hébergement du site, stockage des images
+            téléversées et mesure d&apos;audience agrégée&nbsp;;
           </li>
           <li>
             <strong>MongoDB</strong> — base de données du Service&nbsp;;
@@ -224,6 +250,16 @@ const sections: LegalSection[] = [
           <li>
             <strong>Discord</strong> — uniquement si vous utilisez la connexion
             Discord ou les intégrations Discord&nbsp;;
+          </li>
+          <li>
+            <strong>Anthropic</strong> — uniquement si vous utilisez Nexus
+            Chat&nbsp;: vos messages et les données de votre compte que
+            l&apos;assistant consulte pour vous répondre&nbsp;;
+          </li>
+          <li>
+            <strong>Google</strong> — uniquement si vous utilisez la voix de
+            Nexus Chat&nbsp;: l&apos;enregistrement de votre question, pour la
+            transcrire, et le texte de la réponse, pour la lire&nbsp;;
           </li>
           <li>
             <strong>GitHub</strong> — distribution des mises à jour de Nexus
@@ -258,14 +294,14 @@ const sections: LegalSection[] = [
             connecté&nbsp;;
           </li>
           <li>
-            un <strong>cookie de langue</strong>, qui retient si vous préférez
-            le français ou l&apos;anglais.
+            un <strong>cookie de langue</strong>, qui retient la langue que vous
+            avez choisie.
           </li>
         </ul>
         <p>
-          Aucun cookie publicitaire, de mesure d&apos;audience ou de traçage
-          tiers n&apos;est déposé&nbsp;: aucune bannière de consentement
-          n&apos;est donc nécessaire.
+          La mesure d&apos;audience n&apos;en dépose pas. Aucun cookie
+          publicitaire ou de traçage tiers n&apos;est déposé&nbsp;: aucune
+          bannière de consentement n&apos;est donc nécessaire.
         </p>
       </>
     ),

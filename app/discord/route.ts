@@ -30,13 +30,11 @@ const rest = new REST({ version: "10" }).setToken(
 );
 
 export async function POST(req: Request) {
-  const body = await req.json();
-
+  // La signature porte sur le corps tel que Discord l'a envoyé, octet pour
+  // octet : le relire puis le réécrire en JSON peut le changer.
+  const rawBody = await req.text();
   const signature = req.headers.get("x-signature-ed25519");
   const timestamp = req.headers.get("x-signature-timestamp");
-  const rawBody = JSON.stringify(body);
-
-  console.debug(body);
 
   const isValid = await verify(
     rawBody,
@@ -48,8 +46,10 @@ export async function POST(req: Request) {
 
   if (!isValid) {
     console.warn("Invalid request signature");
-    return NextResponse.json({ success: false }, { status: 403 });
+    return NextResponse.json({ success: false }, { status: 401 });
   }
+
+  const body = JSON.parse(rawBody);
 
   if (body.type === 1) {
     return NextResponse.json({ type: 1 });
@@ -118,7 +118,6 @@ async function handleComponentSelectMenuInteraction(
   interaction: APIMessageComponentSelectMenuInteraction,
 ) {
   if (interaction.data.custom_id === "bp-slug") {
-    console.log(interaction.data);
     const slug = interaction.data.values[0];
 
     const blueprint = await getBlueprintBySlug(slug);

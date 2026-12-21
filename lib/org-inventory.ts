@@ -1,6 +1,7 @@
 import "server-only";
 import type { ObjectId } from "bson";
 import db from "@/lib/db";
+import { escapeRegex } from "@/lib/inventory";
 
 /**
  * L'inventaire partagé d'une organisation : les lots que ses membres rendent
@@ -64,7 +65,7 @@ export async function listOrgInventory(
     orgVisible: true,
   };
   if (query.trim()) {
-    baseMatch.name = { $regex: query.trim(), $options: "i" };
+    baseMatch.name = { $regex: escapeRegex(query.trim()), $options: "i" };
   }
   if (quality.trim()) {
     const minQuality = parseInt(quality, 10);
