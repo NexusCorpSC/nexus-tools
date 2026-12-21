@@ -11,7 +11,7 @@ import type { OfferStatus, PlayerRequest } from "@/types/requests";
 export const PAGE_PANEL =
   "m-2 mx-auto max-w-7xl space-y-6 rounded-2xl border border-[#9ED0FF]/15 bg-[#0B3A5A]/60 p-4 shadow-xl shadow-black/20 backdrop-blur-sm sm:p-6";
 
-export const MUTED = "text-[#9ED0FF]/70";
+export const MUTED = "text-[#9ED0FF]/80";
 
 /** Le bouton propre aux demandes : « J'en ai », « Publier ». */
 export const REQ_BUTTON =

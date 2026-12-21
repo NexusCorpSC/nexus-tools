@@ -322,7 +322,7 @@ export function PlanBoard({
 
   if (!plan || !current) {
     return (
-      <div className="flex h-dvh items-center justify-center text-sm text-[#9ED0FF]/70">
+      <div className="flex h-dvh items-center justify-center text-sm text-[#9ED0FF]/80">
         {t("gone")}
       </div>
     );
@@ -365,7 +365,7 @@ export function PlanBoard({
               place: plan.backgroundFrom.placeName,
               plan: plan.backgroundFrom.planName,
             })}
-            className="hidden shrink-0 items-center gap-1 text-xs text-[#9ED0FF]/70 underline-offset-2 hover:text-[#CCE7FF] hover:underline sm:flex"
+            className="hidden shrink-0 items-center gap-1 text-xs text-[#9ED0FF]/80 underline-offset-2 hover:text-[#CCE7FF] hover:underline sm:flex"
           >
             <MapPin className="size-3.5" />
             <span className="max-w-40 truncate">

@@ -14,6 +14,8 @@ import {
 import { Button } from "@/components/ui/button";
 import { hasPermission } from "@/lib/permissions";
 import { PLACES_EDIT_PERMISSION } from "@/types/places";
+import { headers } from "next/headers";
+import { auth } from "@/lib/auth";
 import { PlacesBrowser } from "./components";
 
 export const metadata: Metadata = {
@@ -32,6 +34,7 @@ export default async function PlacesPage() {
   const t = await getTranslations("Places");
   const tPrivate = await getTranslations("PrivatePlaces");
   const canEdit = await hasPermission(PLACES_EDIT_PERMISSION);
+  const session = await auth.api.getSession({ headers: await headers() });
 
   return (
     <div className="m-2 mx-auto max-w-7xl space-y-4 rounded-2xl border border-[#9ED0FF]/15 bg-[#0B3A5A]/60 p-6 shadow-xl shadow-black/20 backdrop-blur-sm">
@@ -74,7 +77,7 @@ export default async function PlacesPage() {
       </div>
 
       <Suspense>
-        <PlacesBrowser />
+        <PlacesBrowser signedIn={Boolean(session?.user)} />
       </Suspense>
 
       <p className="text-xs text-nexus">{t("footnote")}</p>

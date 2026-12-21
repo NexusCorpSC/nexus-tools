@@ -117,7 +117,7 @@ export function ShopInfoEditor({
             </Button>
           )}
         </div>
-        <p className="text-xs text-[#9ED0FF]/70">{t("shopLogoHelp")}</p>
+        <p className="text-xs text-[#9ED0FF]/80">{t("shopLogoHelp")}</p>
       </div>
 
       {error && <p className="text-sm text-red-300">{error}</p>}
@@ -201,7 +201,7 @@ export function AddSellerSearch({ shopId }: { shopId: string }) {
             </li>
           ))}
           {matches.length === 0 && (
-            <li className="px-3 py-2 text-sm text-[#9ED0FF]/70">
+            <li className="px-3 py-2 text-sm text-[#9ED0FF]/80">
               {t("addSellerNone")}
             </li>
           )}

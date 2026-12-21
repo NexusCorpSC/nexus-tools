@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { getTranslations } from "next-intl/server";
 import { ListLink } from "@/components/list-link";
@@ -61,19 +62,25 @@ export async function LoreShell({
   );
 }
 
-/** La miniature d'un article, servie par RSI. */
+/** La miniature d'un article, réduite : RSI ne sert que les originaux. */
 export function LoreThumbnail({
   src,
   className,
+  size = 64,
 }: {
   src?: string;
   className: string;
+  /** Largeur affichée, en pixels. */
+  size?: number;
 }) {
   if (!src) return null;
-  return (
-    // Servie par RSI, un hôte que `next/image` ne connaît pas.
-    // eslint-disable-next-line @next/next/no-img-element
-    <img src={src} alt="" loading="lazy" className={className} />
+  const image = { alt: "", loading: "lazy", className } as const;
+  // Un hôte inconnu de `next/image` ferait échouer la page entière.
+  return URL.parse(src)?.hostname === "cig-galactapedia-prod.s3.amazonaws.com" ? (
+    <Image src={src} width={size} height={size} {...image} />
+  ) : (
+    // eslint-disable-next-line @next/next/no-img-element, jsx-a11y/alt-text
+    <img src={src} {...image} />
   );
 }
 

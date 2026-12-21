@@ -202,7 +202,7 @@ export function NoteEditor({
   return (
     <div className={cn("flex min-h-0 flex-col gap-3", className)}>
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <span className="text-xs text-[#9ED0FF]/55">
+        <span className="text-xs text-[#9ED0FF]/75">
           <LastUpdated iso={note.updatedAt} />
         </span>
 
@@ -237,7 +237,7 @@ export function NoteEditor({
           {content.trim() ? (
             <MarkdownContent content={content} />
           ) : (
-            <p className="text-sm text-[#9ED0FF]/60">{t("emptyPreview")}</p>
+            <p className="text-sm text-[#9ED0FF]/75">{t("emptyPreview")}</p>
           )}
         </div>
       ) : (
@@ -255,7 +255,7 @@ export function NoteEditor({
         />
       )}
 
-      <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[#9ED0FF]/55">
+      <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[#9ED0FF]/75">
         <span aria-live="polite">{statusLabel}</span>
         <span>
           {t("characters", {

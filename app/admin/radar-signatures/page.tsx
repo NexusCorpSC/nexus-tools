@@ -21,7 +21,7 @@ export default async function AdminRadarSignaturesPage() {
           <h1 className="text-2xl font-bold text-[#CCE7FF]">
             Signatures radar
           </h1>
-          <p className="mt-1 text-[#9ED0FF]/70">
+          <p className="mt-1 text-[#9ED0FF]/80">
             La signature d&apos;un seul élément (rocher, astéroïde, panneau
             d&apos;épave) : le scanner du site{" "}
             <Link href="/industry/radar" className="underline">

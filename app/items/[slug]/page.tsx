@@ -1,3 +1,4 @@
+import { cache } from "react";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getTranslations } from "next-intl/server";
@@ -14,13 +15,16 @@ import { StandardView } from "./views/standard-view";
 import { VehicleView } from "./views/vehicle-view";
 import { WeaponView } from "./views/weapon-view";
 
+/** Lu une fois par requête, pour les métadonnées et pour la page. */
+const loadItem = cache(getItemDetails);
+
 export async function generateMetadata({
   params,
 }: {
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
-  const item = await getItemDetails(slug);
+  const item = await loadItem(slug);
 
   if (!item) {
     return { title: "Objet introuvable" };
@@ -60,7 +64,7 @@ export default async function ItemDetailPage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const item = await getItemDetails(slug);
+  const item = await loadItem(slug);
 
   if (!item) notFound();
 

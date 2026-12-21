@@ -28,7 +28,7 @@ function MatchRow({
         <p className="truncate font-medium text-[#CCE7FF]">
           {match.signature.name}
         </p>
-        <p className="text-xs text-[#9ED0FF]/60">
+        <p className="text-xs text-[#9ED0FF]/75">
           {t(`categories.${match.signature.category}`)} ·{" "}
           {t("base", { value: format(match.signature.value) })}
           {!match.exact &&
@@ -177,7 +177,7 @@ export default function RadarScanner({
           </div>
         )}
 
-        <p className="text-xs text-[#9ED0FF]/60">{t("howItWorks")}</p>
+        <p className="text-xs text-[#9ED0FF]/75">{t("howItWorks")}</p>
       </section>
 
       <section className="space-y-3">

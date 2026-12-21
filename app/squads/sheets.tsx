@@ -137,7 +137,7 @@ export function RolesSheet({
                   <span className="min-w-0 flex-1 truncate text-sm text-[#CCE7FF]">
                     {role.label}
                   </span>
-                  <span className="shrink-0 text-[10px] uppercase tracking-wider text-[#9ED0FF]/40">
+                  <span className="shrink-0 text-[10px] uppercase tracking-wider text-[#9ED0FF]/75">
                     {role.base ? t("baseRole") : t("customRole")}
                   </span>
 
@@ -260,7 +260,7 @@ function RoleEditor({
                 "rounded-full px-3 py-1 text-xs transition",
                 candidate.id === group.id
                   ? "bg-[#9ED0FF]/25 text-[#CCE7FF]"
-                  : "bg-[#061E30]/60 text-[#9ED0FF]/70 hover:text-[#CCE7FF]",
+                  : "bg-[#061E30]/60 text-[#9ED0FF]/80 hover:text-[#CCE7FF]",
               )}
             >
               {t(`roleGroups.${candidate.id}`)}
@@ -279,7 +279,7 @@ function RoleEditor({
                 "flex h-11 items-center justify-center rounded-md border transition",
                 icon === draft.icon
                   ? "border-[#9ED0FF]/60 bg-[#9ED0FF]/20 text-[#CCE7FF]"
-                  : "border-[#9ED0FF]/15 bg-[#061E30]/50 text-[#9ED0FF]/70 hover:text-[#CCE7FF]",
+                  : "border-[#9ED0FF]/15 bg-[#061E30]/50 text-[#9ED0FF]/80 hover:text-[#CCE7FF]",
               )}
             >
               <span className="sr-only">{icon}</span>
@@ -359,10 +359,10 @@ export function RaidSheet({
           <div className="space-y-4">
             <div>
               <div className="mb-1 flex items-baseline justify-between">
-                <span className="text-xs font-medium uppercase tracking-wider text-[#9ED0FF]/60">
+                <span className="text-xs font-medium uppercase tracking-wider text-[#9ED0FF]/75">
                   {t("linkedSquads")}
                 </span>
-                <span className="text-xs text-[#9ED0FF]/50">
+                <span className="text-xs text-[#9ED0FF]/75">
                   {raid.squads.length} ·{" "}
                   {t("players", {
                     count: raid.squads.reduce(
@@ -400,7 +400,7 @@ export function RaidSheet({
                         </span>
                       ) : null}
 
-                      <span className="min-w-0 flex-1 truncate text-xs text-[#9ED0FF]/60">
+                      <span className="min-w-0 flex-1 truncate text-xs text-[#9ED0FF]/75">
                         {t("players", { count: sub.members.length })}
                       </span>
 
@@ -454,7 +454,7 @@ export function RaidSheet({
                   {busy ? <Loader2 className="animate-spin" /> : <Plus />}
                   {t("newSquad")}
                 </Button>
-                <p className="text-xs text-[#9ED0FF]/60">
+                <p className="text-xs text-[#9ED0FF]/75">
                   {full
                     ? t("raidFull", { max: RAID_MAX_SQUADS })
                     : t("newSquadHint")}
@@ -463,7 +463,7 @@ export function RaidSheet({
             ) : null}
 
             <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[#9ED0FF]/10 pt-3">
-              <p className="flex items-center gap-2 text-sm text-[#9ED0FF]/70">
+              <p className="flex items-center gap-2 text-sm text-[#9ED0FF]/80">
                 <Copy className="size-4" aria-hidden="true" />
                 {t("raidCode")}
                 <CodeChip code={raid.code} tone="raid" />
@@ -517,7 +517,7 @@ export function RaidSheet({
             </form>
           </div>
         ) : (
-          <p className="text-sm text-[#9ED0FF]/70">{t("onlyCommandersRaid")}</p>
+          <p className="text-sm text-[#9ED0FF]/80">{t("onlyCommandersRaid")}</p>
         )}
       </DialogContent>
     </Dialog>

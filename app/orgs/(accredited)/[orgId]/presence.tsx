@@ -107,7 +107,7 @@ export function OrgPresenceSection({ orgId }: { orgId: string }) {
       <div className="flex items-baseline justify-between gap-4">
         <h2 className="text-xl font-semibold">{t("title")}</h2>
         {org ? (
-          <span className="text-sm text-[#9ED0FF]/60">
+          <span className="text-sm text-[#9ED0FF]/75">
             {t("count", { playing: playing.length, total: org.memberCount })}
           </span>
         ) : null}
@@ -124,7 +124,7 @@ export function OrgPresenceSection({ orgId }: { orgId: string }) {
           className={
             mine.playing
               ? "flex items-center gap-2 text-sm font-medium text-emerald-300"
-              : "flex items-center gap-2 text-sm text-[#9ED0FF]/70"
+              : "flex items-center gap-2 text-sm text-[#9ED0FF]/80"
           }
         >
           <span
@@ -178,7 +178,7 @@ export function OrgPresenceSection({ orgId }: { orgId: string }) {
       </form>
 
       {org && playing.length === 0 ? (
-        <p className="text-sm text-[#9ED0FF]/60">{t("nobody")}</p>
+        <p className="text-sm text-[#9ED0FF]/75">{t("nobody")}</p>
       ) : (
         <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {playing.map((member) => (
@@ -204,11 +204,11 @@ export function OrgPresenceSection({ orgId }: { orgId: string }) {
               </div>
               <div className="min-w-0 flex-1">
                 <p className="truncate text-sm font-semibold">{member.name}</p>
-                <p className="truncate text-xs text-[#9ED0FF]/70">
+                <p className="truncate text-xs text-[#9ED0FF]/80">
                   {member.activity ?? t("noActivity")}
                 </p>
               </div>
-              <span className="shrink-0 text-xs text-[#9ED0FF]/50">
+              <span className="shrink-0 text-xs text-[#9ED0FF]/75">
                 {formatElapsed(member.since, now)}
               </span>
             </li>
@@ -219,7 +219,7 @@ export function OrgPresenceSection({ orgId }: { orgId: string }) {
         <div className="space-y-2">
           <div className="flex items-baseline justify-between gap-4">
             <h3 className="text-lg font-semibold">{t("plannedTitle")}</h3>
-            <span className="text-sm text-[#9ED0FF]/60">
+            <span className="text-sm text-[#9ED0FF]/75">
               {org?.planned.length}
             </span>
           </div>
@@ -248,7 +248,7 @@ export function OrgPresenceSection({ orgId }: { orgId: string }) {
                       })}
                     </Link>
                   ) : (
-                    <p className="truncate text-xs text-[#9ED0FF]/70">
+                    <p className="truncate text-xs text-[#9ED0FF]/80">
                       {head.planned.activity ?? t("noPlannedActivity")}
                     </p>
                   )}

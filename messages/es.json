@@ -166,7 +166,7 @@
   "HomePage": {
     "title": "¡Bienvenido!",
     "intro1": "Nexus Tools es un conjunto de herramientas a tu disposición para organizar tu actividad en el Verse.",
-    "intro2": "La caja de herramientas está en desarrollo y algunas funciones están reservadas a un grupo de valientes testers. Si quieres sumarte a la aventura, ¡contacta con la Nexus Corporation! En cualquier caso, ¡tus comentarios sobre las funciones públicas son bienvenidos!",
+    "intro2": "El sitio cambia cada semana: dinos qué echas en falta o qué no funciona, tus comentarios deciden lo que viene después.",
     "features": {
       "title": "¡Organízate!",
       "subtitle": "Herramientas para facilitar la vida en comunidad.",
@@ -569,7 +569,8 @@
           "weapon_hullscraping_radius": "Radio de recuperación",
           "weapon_hullscraping_efficiency": "Eficiencia de extracción"
         }
-      }
+      },
+      "filterRemove": "Quitar {name}"
     }
   },
   "Items": {
@@ -1453,7 +1454,8 @@
       "latitude": "Latitud",
       "longitude": "Longitud",
       "altitude": "Altitud"
-    }
+    },
+    "sortLabel": "Ordenar"
   },
   "PlanetMap": {
     "show": "Mostrar",
@@ -2308,7 +2310,8 @@
     "requiredRep": "reputación necesaria",
     "startingRank": "al empezar",
     "savedHint": "El rango elegido se guarda al instante y lo ven los miembros de tus organizaciones.",
-    "saveFailed": "No se ha podido guardar la reputación. Inténtalo de nuevo."
+    "saveFailed": "No se ha podido guardar la reputación. Inténtalo de nuevo.",
+    "signIn": "Iniciar sesión"
   },
   "OrganizationReputations": {
     "title": "Reputación de los miembros",
@@ -5966,5 +5969,20 @@
     "code": "Código: {digest}",
     "retry": "Reintentar",
     "home": "Volver al inicio"
+  },
+  "Login": {
+    "title": "Iniciar sesión",
+    "email": "Correo electrónico",
+    "code": "Código recibido por correo",
+    "privacy": "Tu dirección de correo solo se usa para iniciar sesión en este sitio y no se comparte con terceros. Puedes pedir la eliminación de tus datos en cualquier momento.",
+    "submitCode": "Confirmar el código",
+    "resend": "Enviar otro código",
+    "resent": "Se ha enviado un código nuevo.",
+    "sendCode": "Enviar el código de acceso",
+    "discord": "Iniciar sesión con Discord",
+    "passkey": "Usar una clave de acceso (passkey)",
+    "badCode": "Este código no es válido o ha caducado. Compruébalo o pide uno nuevo.",
+    "sendFailed": "No se ha podido enviar el código. Inténtalo de nuevo en un momento.",
+    "failed": "No se ha podido iniciar sesión. Inténtalo de nuevo."
   }
 }

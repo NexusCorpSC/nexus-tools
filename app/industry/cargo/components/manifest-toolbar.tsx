@@ -120,7 +120,7 @@ export default function ManifestToolbar({
             ))}
           </SelectContent>
         </Select>
-        <p className="text-xs text-[#9ED0FF]/60">{t("maxContainerHint")}</p>
+        <p className="text-xs text-[#9ED0FF]/75">{t("maxContainerHint")}</p>
       </div>
 
       <div className="space-y-1">
@@ -129,7 +129,7 @@ export default function ManifestToolbar({
           <span className={`text-lg font-semibold ${remainingTone}`}>
             {remaining}
           </span>{" "}
-          <span className="text-[#9ED0FF]/70">
+          <span className="text-[#9ED0FF]/80">
             {t("remaining", { capacity })}
           </span>
         </p>
@@ -146,7 +146,7 @@ export default function ManifestToolbar({
             style={{ width: `${Math.min(100, Math.max(0, fillRatio))}%` }}
           />
         </div>
-        <p className="text-xs text-[#9ED0FF]/60">
+        <p className="text-xs text-[#9ED0FF]/75">
           {t("loaded", { used: usedVolume, capacity })}
         </p>
       </div>

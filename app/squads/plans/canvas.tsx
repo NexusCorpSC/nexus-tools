@@ -833,7 +833,7 @@ function LabelField({
       <button
         type="button"
         onClick={() => onDone("")}
-        className="min-h-11 shrink-0 rounded-md px-3 text-sm text-[#9ED0FF]/70 hover:text-[#CCE7FF]"
+        className="min-h-11 shrink-0 rounded-md px-3 text-sm text-[#9ED0FF]/80 hover:text-[#CCE7FF]"
       >
         {t("labelCancel")}
       </button>

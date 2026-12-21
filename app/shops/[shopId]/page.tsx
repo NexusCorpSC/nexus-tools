@@ -238,7 +238,7 @@ export default async function ShopPage({
                     "-mb-px border-b-2 px-3 py-2 text-sm transition-colors",
                     tab === entry.key
                       ? "border-[#CCE7FF] font-semibold text-[#C9E4FF]"
-                      : "border-transparent text-[#9ED0FF]/70 hover:text-[#C9E4FF]",
+                      : "border-transparent text-[#9ED0FF]/80 hover:text-[#C9E4FF]",
                   )}
                 >
                   {entry.label}

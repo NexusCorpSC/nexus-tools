@@ -213,7 +213,7 @@ function MemberRow({
             disabled={!editable}
             onClick={() => setEditingPosition(true)}
             className={cn(
-              "block max-w-full truncate text-left text-xs text-[#9ED0FF]/65",
+              "block max-w-full truncate text-left text-xs text-[#9ED0FF]/75",
               editable && "hover:text-[#CCE7FF]",
             )}
           >
@@ -257,7 +257,7 @@ function MemberRow({
             <Button
               variant="ghost"
               size="icon-sm"
-              className="shrink-0 text-[#9ED0FF]/70"
+              className="shrink-0 text-[#9ED0FF]/80"
               title={t("actions", { name: member.name })}
             >
               <span className="sr-only">{t("actions", { name: member.name })}</span>
@@ -266,7 +266,7 @@ function MemberRow({
           </PopoverTrigger>
           <PopoverContent align="end" className="w-56 p-1">
             <MenuItem
-              icon={<Pencil className="size-4 text-[#9ED0FF]/70" />}
+              icon={<Pencil className="size-4 text-[#9ED0FF]/80" />}
               onClick={() => {
                 setMenuOpen(false);
                 setEditingPosition(true);

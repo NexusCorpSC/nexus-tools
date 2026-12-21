@@ -128,7 +128,7 @@ export function SquadBoard({
             onChange={setPinned}
           />
         ) : (
-          <Users className="size-5 shrink-0 text-[#9ED0FF]/70" aria-hidden="true" />
+          <Users className="size-5 shrink-0 text-[#9ED0FF]/80" aria-hidden="true" />
         )}
 
         <Title
@@ -308,7 +308,7 @@ export function SquadBoard({
         </>
       )}
 
-      <p className="text-xs text-[#9ED0FF]/50">{t("appHint")}</p>
+      <p className="text-xs text-[#9ED0FF]/75">{t("appHint")}</p>
 
       {rolesTarget ? (
         <RolesSheet
@@ -458,7 +458,7 @@ function Segment({
         "flex min-h-9 items-center justify-center gap-1.5 rounded-md px-3 text-sm font-medium transition",
         active
           ? "bg-[#9ED0FF]/25 text-[#CCE7FF]"
-          : "text-[#9ED0FF]/60 hover:text-[#CCE7FF]",
+          : "text-[#9ED0FF]/75 hover:text-[#CCE7FF]",
       )}
     >
       {children}
@@ -581,7 +581,7 @@ function SquadSwitcher({
         </Button>
       </PopoverTrigger>
       <PopoverContent align="start" className="w-64 p-1">
-        <p className="px-2 py-1 text-[10px] font-medium uppercase tracking-wider text-[#9ED0FF]/50">
+        <p className="px-2 py-1 text-[10px] font-medium uppercase tracking-wider text-[#9ED0FF]/75">
           {t("mySquads")}
         </p>
         {memberships.map((membership) => (
@@ -597,7 +597,7 @@ function SquadSwitcher({
             <Users
               className={cn(
                 "size-4 shrink-0",
-                membership.id === current ? "text-[#CCE7FF]" : "text-[#9ED0FF]/60",
+                membership.id === current ? "text-[#CCE7FF]" : "text-[#9ED0FF]/75",
               )}
               aria-hidden="true"
             />
@@ -702,14 +702,14 @@ function Announcement({
       <Megaphone
         className={cn(
           "mt-0.5 size-4 shrink-0",
-          tone === "raid" ? "text-amber-300/80" : "text-[#9ED0FF]/60",
+          tone === "raid" ? "text-amber-300/80" : "text-[#9ED0FF]/75",
         )}
         aria-hidden="true"
       />
       <span
         className={cn(
           "min-w-0 flex-1 whitespace-pre-wrap text-sm leading-relaxed",
-          value ? "text-[#CCE7FF]" : "text-[#9ED0FF]/45",
+          value ? "text-[#CCE7FF]" : "text-[#9ED0FF]/75",
         )}
       >
         {value || placeholder}
@@ -732,7 +732,7 @@ function Announcement({
       className={cn(frame, "flex w-full items-start gap-2 text-left transition hover:bg-[#9ED0FF]/10")}
     >
       {body}
-      <Pencil className="mt-0.5 size-4 shrink-0 text-[#9ED0FF]/50" aria-hidden="true" />
+      <Pencil className="mt-0.5 size-4 shrink-0 text-[#9ED0FF]/75" aria-hidden="true" />
     </button>
   );
 }

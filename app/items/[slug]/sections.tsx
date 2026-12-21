@@ -329,10 +329,7 @@ export function BlueprintCard({
     >
       <div className="flex size-12 shrink-0 items-center justify-center overflow-hidden rounded-md bg-white/5">
         <ImageCover
-          imageUrl={
-            blueprint.imageUrl ??
-            `https://gwgsmex5adyadzri.public.blob.vercel-storage.com/blueprints/images/${blueprint.slug}.jpg`
-          }
+          imageUrl={blueprint.imageUrl}
           name={blueprint.name}
           width={96}
           height={96}
@@ -562,6 +559,8 @@ export async function CommonSections({
           {canEdit ? t("Admin.edit") : t("suggestEdit")}
         </Link>
         <Link
+          prefetch={false}
+          rel="nofollow"
           href={`/demandes/new?item=${encodeURIComponent(item.slug)}`}
           className="inline-flex h-9 items-center gap-1.5 px-2 text-sm text-nexus/70 hover:text-nexus-primary"
         >

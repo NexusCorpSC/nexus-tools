@@ -174,7 +174,7 @@
   "HomePage": {
     "title": "Welcome!",
     "intro1": "Nexus Tools is a set of tools at your disposal to organize your activity in the Verse.",
-    "intro2": "The toolbox is under development and some features are reserved for a group of brave testers. If you want to join the adventure, contact the Nexus Corporation! In any case, your feedback on public features is welcome!",
+    "intro2": "The site changes every week: tell us what you miss or what does not work, your feedback decides what comes next.",
     "features": {
       "title": "Get Organized!",
       "subtitle": "Tools to make community life easier.",
@@ -572,7 +572,8 @@
           "weapon_hullscraping_radius": "Salvage radius",
           "weapon_hullscraping_efficiency": "Extraction efficiency"
         }
-      }
+      },
+      "filterRemove": "Remove {name}"
     },
     "Inventory": {
       "title": "Inventory",
@@ -1461,7 +1462,8 @@
       "latitude": "Latitude",
       "longitude": "Longitude",
       "altitude": "Altitude"
-    }
+    },
+    "sortLabel": "Sort"
   },
   "PlanetMap": {
     "show": "Show",
@@ -2308,7 +2310,8 @@
     "requiredRep": "required reputation",
     "startingRank": "starting rank",
     "savedHint": "Your rank is saved immediately and visible to the members of your organizations.",
-    "saveFailed": "Your reputation could not be saved. Please try again."
+    "saveFailed": "Your reputation could not be saved. Please try again.",
+    "signIn": "Sign in"
   },
   "OrganizationReputations": {
     "title": "Members reputations",
@@ -5966,5 +5969,20 @@
     "code": "Code: {digest}",
     "retry": "Try again",
     "home": "Back to home"
+  },
+  "Login": {
+    "title": "Sign in",
+    "email": "Email",
+    "code": "Code received by email",
+    "privacy": "Your email address is only used to sign you in to this site and is not shared with third parties. You can ask for your data to be deleted at any time.",
+    "submitCode": "Confirm the code",
+    "resend": "Send a new code",
+    "resent": "A new code is on its way.",
+    "sendCode": "Send the sign-in code",
+    "discord": "Sign in with Discord",
+    "passkey": "Use a passkey",
+    "badCode": "This code is not valid or has expired. Check it or ask for a new one.",
+    "sendFailed": "The code could not be sent. Try again in a moment.",
+    "failed": "Sign-in failed. Try again."
   }
 }

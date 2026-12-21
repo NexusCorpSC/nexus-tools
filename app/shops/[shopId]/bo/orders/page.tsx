@@ -99,7 +99,7 @@ export default async function BoOrdersPage({
                 >
                   <span className="min-w-0 flex-1">
                     <span className="block font-semibold text-[#CCE7FF]">
-                      <span className="mr-2 font-mono text-xs text-[#9ED0FF]/70">
+                      <span className="mr-2 font-mono text-xs text-[#9ED0FF]/80">
                         {tOrders("number", { number: orderReference(order) })}
                       </span>
                       {order.userName}
@@ -291,7 +291,7 @@ export default async function BoOrdersPage({
                           className="flex items-baseline justify-between gap-2 text-sm font-semibold text-[#CCE7FF] hover:underline"
                         >
                           <span className="truncate">{order.userName}</span>
-                          <span className="font-mono text-[11px] font-normal text-[#9ED0FF]/70">
+                          <span className="font-mono text-[11px] font-normal text-[#9ED0FF]/80">
                             {tOrders("number", {
                               number: orderReference(order),
                             })}

@@ -33,7 +33,7 @@ export async function BlueprintOwnershipCard({
 
   if (!session?.user) {
     return (
-      <div className="rounded-xl border border-gray-200 p-5 flex flex-col gap-3">
+      <div className="rounded-xl border border-[#9ED0FF]/15 p-5 flex flex-col gap-3">
         <div className="flex items-center gap-2 ">
           <BookmarkIcon className="size-5 shrink-0" />
           <p className="text-sm">{t("ownershipLoginPrompt")}</p>
@@ -77,7 +77,7 @@ export async function BlueprintOwnershipCard({
   }
 
   return (
-    <div className="rounded-xl border border-gray-200  p-5 flex items-center justify-between gap-4">
+    <div className="rounded-xl border border-[#9ED0FF]/15  p-5 flex items-center justify-between gap-4">
       <div className="flex items-center gap-2 ">
         <BookmarkIcon className="size-5 shrink-0" />
         <p className="text-sm">{t("ownershipNotOwned")}</p>
@@ -109,7 +109,7 @@ export async function BlueprintOrgOwnersSection({
 
   if (!session?.user) {
     return (
-      <div className="rounded-xl border border-gray-200 p-5 flex flex-col gap-3">
+      <div className="rounded-xl border border-[#9ED0FF]/15 p-5 flex flex-col gap-3">
         <h2 className="text-sm font-semibold ">{t("orgOwnersTitle")}</h2>
         <p className="text-sm ">{t("orgOwnersLoginPrompt")}</p>
         <Button asChild size="sm" className="self-start">

@@ -39,7 +39,7 @@ export default async function ProfilePage() {
           {passKeys.map((pk) => (
             <li key={pk.id} className="flex items-center justify-between">
               <span>{pk.name}</span>
-              <span className="text-sm text-gray-500">
+              <span className="text-sm text-[#9ED0FF]/75">
                 Enregistré le{" "}
                 {new Date(pk.createdAt).toLocaleDateString("fr-FR", {
                   day: "2-digit",

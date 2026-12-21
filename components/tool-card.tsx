@@ -28,7 +28,7 @@ export default function ToolCard({
           {icon}
         </span>
         {tag ? (
-          <span className="rounded-full border border-[#9ED0FF]/20 bg-[#9ED0FF]/5 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider text-[#9ED0FF]/70">
+          <span className="rounded-full border border-[#9ED0FF]/20 bg-[#9ED0FF]/5 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider text-[#9ED0FF]/80">
             {tag}
           </span>
         ) : null}
@@ -38,7 +38,7 @@ export default function ToolCard({
         {title}
         <ArrowUpRightIcon className="h-4 w-4 -translate-x-1 opacity-0 transition-all duration-300 group-hover:translate-x-0 group-hover:opacity-100" />
       </p>
-      <p className="relative mt-2 text-sm leading-6 text-[#9ED0FF]/60">
+      <p className="relative mt-2 text-sm leading-6 text-[#9ED0FF]/75">
         {description}
       </p>
     </Link>

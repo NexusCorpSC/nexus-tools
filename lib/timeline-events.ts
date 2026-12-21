@@ -1,3 +1,4 @@
+import { readableGameText } from "@/lib/game-text";
 import "server-only";
 import { randomBytes } from "node:crypto";
 import { ObjectId, type WithId } from "mongodb";
@@ -559,7 +560,7 @@ export async function getMissionTitles(
       { projection: { title: 1 } },
     )
     .toArray();
-  return Object.fromEntries(docs.map((doc) => [String(doc._id), doc.title]));
+  return Object.fromEntries(docs.map((doc) => [String(doc._id), readableGameText(doc.title)]));
 }
 
 /**

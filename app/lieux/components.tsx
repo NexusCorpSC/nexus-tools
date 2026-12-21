@@ -141,7 +141,7 @@ function PlaceCardSkeleton() {
   );
 }
 
-export function PlacesBrowser() {
+export function PlacesBrowser({ signedIn }: { signedIn: boolean }) {
   const t = useTranslations("Places");
   const tPrivate = useTranslations("PrivatePlaces");
   const searchParams = useSearchParams();
@@ -267,9 +267,9 @@ export function PlacesBrowser() {
   );
 
   // Ses lieux privés, aux mêmes filtres : une liste courte, d'un bloc.
-  // Chargés même sous « Publics » : la réponse dit aussi qu'il est connecté,
-  // et donc si le sélecteur de visibilité s'affiche.
+  // Chargés même sous « Publics » : le sélecteur de visibilité en dit le nombre.
   useEffect(() => {
+    if (!signedIn) return;
     const timer = setTimeout(() => {
       const params = new URLSearchParams();
       if (query.trim()) params.set("query", query.trim());
@@ -284,7 +284,7 @@ export function PlacesBrowser() {
         .catch(() => setPrivatePlaces(null));
     }, 300);
     return () => clearTimeout(timer);
-  }, [query, type, system, body]);
+  }, [query, type, system, body, signedIn]);
 
   const debounceRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const isFirstRender = useRef(true);
@@ -373,6 +373,7 @@ export function PlacesBrowser() {
             value={query}
             onChange={(event) => setQuery(event.target.value)}
             placeholder={t("searchPlaceholder")}
+            aria-label={t("searchPlaceholder")}
             className="h-9 w-full rounded-md border border-input bg-background pl-9 pr-3 text-sm shadow-xs transition-[color,box-shadow] placeholder:text-muted-foreground focus:border-ring focus:outline-none focus:ring-1 focus:ring-ring"
           />
         </div>
@@ -382,7 +383,7 @@ export function PlacesBrowser() {
             value={type || ANY}
             onValueChange={(value) => setType(value === ANY ? "" : value)}
           >
-            <SelectTrigger className="h-9 text-sm">
+            <SelectTrigger className="h-9 text-sm" aria-label={t("filterAllTypes")}>
               <SelectValue placeholder={t("filterAllTypes")} />
             </SelectTrigger>
             <SelectContent>
@@ -405,7 +406,7 @@ export function PlacesBrowser() {
                 setBody("");
               }}
             >
-              <SelectTrigger className="h-9 text-sm">
+              <SelectTrigger className="h-9 text-sm" aria-label={t("filterAllSystems")}>
                 <SelectValue placeholder={t("filterAllSystems")} />
               </SelectTrigger>
               <SelectContent>
@@ -426,7 +427,7 @@ export function PlacesBrowser() {
               value={body || ANY}
               onValueChange={(value) => setBody(value === ANY ? "" : value)}
             >
-              <SelectTrigger className="h-9 text-sm">
+              <SelectTrigger className="h-9 text-sm" aria-label={t("filterAllBodies")}>
                 <SelectValue placeholder={t("filterAllBodies")} />
               </SelectTrigger>
               <SelectContent>
@@ -447,7 +448,7 @@ export function PlacesBrowser() {
               value={service || ANY}
               onValueChange={(value) => setService(value === ANY ? "" : value)}
             >
-              <SelectTrigger className="h-9 text-sm">
+              <SelectTrigger className="h-9 text-sm" aria-label={t("filterAllServices")}>
                 <SelectValue placeholder={t("filterAllServices")} />
               </SelectTrigger>
               <SelectContent>
@@ -465,7 +466,7 @@ export function PlacesBrowser() {
         {view === "grid" && (
           <div className="min-w-40">
             <Select value={sort} onValueChange={setSort}>
-              <SelectTrigger className="h-9 text-sm">
+              <SelectTrigger className="h-9 text-sm" aria-label={t("sortLabel")}>
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>

@@ -29,7 +29,7 @@ export function PlaceOrderForm({ shopId }: { shopId: string }) {
 
   return (
     <form onSubmit={handleSubmit} className="space-y-4">
-      <p className="text-sm text-[#9ED0FF]/70">{t("formDescription")}</p>
+      <p className="text-sm text-[#9ED0FF]/80">{t("formDescription")}</p>
 
       <div className="space-y-1">
         <label htmlFor="order-message" className="block text-sm font-medium">

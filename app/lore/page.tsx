@@ -111,11 +111,13 @@ export default async function LorePage({
             name="q"
             defaultValue={query}
             placeholder={t("searchPlaceholder")}
+            aria-label={t("searchPlaceholder")}
             className="h-9 w-full rounded-md border border-input bg-transparent pl-9 pr-3 text-sm shadow-xs outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50"
           />
         </div>
         <select
           name="category"
+          aria-label={t("allCategories")}
           defaultValue={category ?? ""}
           className="h-9 rounded-md border border-input bg-[#071E30] px-3 text-sm"
         >
@@ -128,7 +130,7 @@ export default async function LorePage({
         </select>
         <button
           type="submit"
-          className="h-9 rounded-md bg-[#2C7BE5] px-4 text-sm font-medium text-white hover:bg-[#2C7BE5]/85"
+          className="h-9 rounded-md bg-[#2670D3] px-4 text-sm font-medium text-white hover:bg-[#2C7BE5]/85"
         >
           {t("searchButton")}
         </button>

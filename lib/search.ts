@@ -1,3 +1,4 @@
+import { readableGameText, readableMission } from "@/lib/game-text";
 import "server-only";
 
 import { ObjectId } from "bson";
@@ -244,9 +245,9 @@ async function searchMissions({
   return docs.map((doc) => ({
     type: "mission" as const,
     id: doc._id.toString(),
-    title: doc.title,
+    title: readableGameText(String(doc.title ?? "")),
     subtitle: nonEmpty(doc.faction?.name) ?? nonEmpty(doc.category),
-    description: nonEmpty(doc.description),
+    description: nonEmpty(readableMission(doc).description),
     url: `/missions/${doc._id.toString()}`,
     meta: {
       ...(typeof doc.missionType === "string"

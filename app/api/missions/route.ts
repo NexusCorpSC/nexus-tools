@@ -2,6 +2,7 @@ import { NextResponse, NextRequest } from "next/server";
 import db from "@/lib/db";
 import { ACTIVE_MISSION } from "@/lib/data/missions";
 import { ObjectId } from "bson";
+import { readableMission } from "@/lib/game-text";
 import { escapeRegex } from "@/lib/inventory";
 
 export async function GET(request: NextRequest) {
@@ -119,7 +120,7 @@ export async function GET(request: NextRequest) {
   ]);
 
   return NextResponse.json({
-    missions,
+    missions: missions.map(readableMission),
     total,
     page,
     limit,

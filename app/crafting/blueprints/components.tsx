@@ -51,6 +51,7 @@ function MaterialTagInput({
   placeholder: string;
   compact?: boolean;
 }) {
+  const t = useTranslations("Crafting.Blueprints");
   const [inputValue, setInputValue] = useState("");
   const [suggestions, setSuggestions] = useState<string[]>([]);
   const [showSuggestions, setShowSuggestions] = useState(false);
@@ -100,6 +101,7 @@ function MaterialTagInput({
             <button
               type="button"
               onClick={() => removeTag(tag)}
+              aria-label={t("filterRemove", { name: tag })}
               className="hover:text-primary/60 transition-colors"
             >
               <XMarkIcon className="size-3" />
@@ -173,10 +175,7 @@ function BlueprintCard({
     >
       <div className="relative w-full aspect-square bg-muted flex items-center justify-center overflow-hidden">
         <BlueprintImageCover
-          imageUrl={
-            blueprint.imageUrl ??
-            `https://gwgsmex5adyadzri.public.blob.vercel-storage.com/blueprints/images/${blueprint.slug}.jpg`
-          }
+          imageUrl={blueprint.imageUrl}
           name={blueprint.name}
           fallback
           // Une vignette de la grille : la taille des cartes d'objets, et pas
@@ -410,6 +409,7 @@ export function BlueprintGrid({ isLoggedIn }: { isLoggedIn: boolean }) {
           value={query}
           onChange={(e) => setQuery(e.target.value)}
           placeholder={t("searchPlaceholder")}
+          aria-label={t("searchPlaceholder")}
           className="w-full h-9 pl-9 pr-9 rounded-md border border-input bg-background text-sm placeholder:text-muted-foreground focus:outline-none focus:ring-1 focus:ring-ring focus:border-ring shadow-xs transition-[color,box-shadow]"
         />
         {query && (
@@ -439,7 +439,7 @@ export function BlueprintGrid({ isLoggedIn }: { isLoggedIn: boolean }) {
               setSubcategory("");
             }}
           >
-            <SelectTrigger className="h-9 text-sm">
+            <SelectTrigger className="h-9 text-sm" aria-label={t("filterAllCategories")}>
               <SelectValue placeholder={t("filterAllCategories")} />
             </SelectTrigger>
             <SelectContent>
@@ -460,7 +460,7 @@ export function BlueprintGrid({ isLoggedIn }: { isLoggedIn: boolean }) {
               value={subcategory || "_all"}
               onValueChange={(v) => setSubcategory(v === "_all" ? "" : v)}
             >
-              <SelectTrigger className="h-9 text-sm">
+              <SelectTrigger className="h-9 text-sm" aria-label={t("filterAllSubcategories")}>
                 <SelectValue placeholder={t("filterAllSubcategories")} />
               </SelectTrigger>
               <SelectContent>
@@ -511,6 +511,7 @@ export function BlueprintGrid({ isLoggedIn }: { isLoggedIn: boolean }) {
               value={materials}
               onChange={setMaterials}
               placeholder={t("filterMaterialsPlaceholder")}
+              aria-label={t("filterMaterialsPlaceholder")}
               compact
             />
           </div>

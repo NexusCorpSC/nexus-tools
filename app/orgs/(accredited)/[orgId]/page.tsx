@@ -175,7 +175,7 @@ export default async function OrganizationPage({
         <Breadcrumb>
           <BreadcrumbList>
             <BreadcrumbItem>
-              <BreadcrumbLink href="/">Home</BreadcrumbLink>
+              <BreadcrumbLink href="/">{t("home")}</BreadcrumbLink>
             </BreadcrumbItem>
             <BreadcrumbSeparator />
             <BreadcrumbItem>
@@ -198,7 +198,7 @@ export default async function OrganizationPage({
       <Breadcrumb>
         <BreadcrumbList>
           <BreadcrumbItem>
-            <BreadcrumbLink href="/">Home</BreadcrumbLink>
+            <BreadcrumbLink href="/">{t("home")}</BreadcrumbLink>
           </BreadcrumbItem>
           <BreadcrumbSeparator />
           <BreadcrumbItem>
@@ -310,7 +310,7 @@ export default async function OrganizationPage({
                     <Image
                       alt=""
                       src={member.avatar}
-                      className="size-12 flex-none rounded-full bg-gray-50"
+                      className="size-12 flex-none rounded-full bg-white/5"
                       height={50}
                       width={50}
                     />

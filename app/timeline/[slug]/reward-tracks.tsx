@@ -181,7 +181,7 @@ export function RewardTracks({
     return (
       <section className="rounded-xl border border-[#9ED0FF]/15 bg-[#0E2C45] p-5">
         <p className="text-sm text-muted-foreground">{t("none")}</p>
-        <Link href={`/timeline/${slug}/modifier#rewards`} className="mt-2 inline-block text-sm">
+        <Link prefetch={false} rel="nofollow" href={`/timeline/${slug}/modifier#rewards`} className="mt-2 inline-block text-sm">
           {t("addTrack")}
         </Link>
       </section>
@@ -232,7 +232,7 @@ export function RewardTracks({
                 type="button"
                 disabled={pending || !dirty}
                 onClick={save}
-                className="h-8 rounded-lg bg-[#2C7BE5] px-3 text-[13px] font-semibold text-white hover:bg-[#2569C4] disabled:opacity-50"
+                className="h-8 rounded-lg bg-[#2670D3] px-3 text-[13px] font-semibold text-white hover:bg-[#2569C4] disabled:opacity-50"
               >
                 {t("save")}
               </button>

@@ -257,7 +257,7 @@ export default function HaloNavigator({
                         <span className="block truncate font-medium text-[#F2F7FC]">
                           {candidate.to.label}
                         </span>
-                        <span className="block text-xs text-[#9ED0FF]/70">
+                        <span className="block text-xs text-[#9ED0FF]/80">
                           {t("cutAtShort", {
                             distance: gm(candidate.pass.targetRemaining),
                           })}
@@ -274,7 +274,7 @@ export default function HaloNavigator({
               })}
             </ul>
           ) : (
-            <p className="text-sm text-[#9ED0FF]/70">
+            <p className="text-sm text-[#9ED0FF]/80">
               {t("noCandidate", { band: band.id, from: from.label })}
             </p>
           )}
@@ -316,9 +316,9 @@ export default function HaloNavigator({
                 </span>
               </div>
               {passes.length > 1 && (
-                <p className="text-xs text-[#9ED0FF]/70">{t("twice")}</p>
+                <p className="text-xs text-[#9ED0FF]/80">{t("twice")}</p>
               )}
-              <p className="text-xs text-[#9ED0FF]/60">
+              <p className="text-xs text-[#9ED0FF]/75">
                 {t("travelled", { distance: gm(pass.targetTravelled) })}
               </p>
             </div>
@@ -350,7 +350,7 @@ export default function HaloNavigator({
             </h2>
             <table className="w-full text-sm">
               <thead>
-                <tr className="text-left text-xs text-[#9ED0FF]/70">
+                <tr className="text-left text-xs text-[#9ED0FF]/80">
                   <th className="py-1 font-normal">{t("table.band")}</th>
                   <th className="py-1 font-normal">{t("table.cut")}</th>
                   <th className="py-1 font-normal">{t("table.window")}</th>
@@ -414,7 +414,7 @@ export default function HaloNavigator({
             ))}
         </div>
 
-        <div className="space-y-1 text-xs text-[#9ED0FF]/70">
+        <div className="space-y-1 text-xs text-[#9ED0FF]/80">
           <p className="font-semibold text-[#CCE7FF]">{t("howTitle")}</p>
           <ol className="list-decimal space-y-0.5 pl-4">
             <li>{t("how1", { to: to?.label ?? "…" })}</li>

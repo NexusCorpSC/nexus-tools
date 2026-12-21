@@ -77,12 +77,12 @@ export default async function ConsentPage({
       </div>
       <p className="text-[#CCE7FF]">{t("intro", { client: name })}</p>
       {client.client_uri && (
-        <p className="text-sm text-[#9ED0FF]/70">
+        <p className="text-sm text-[#9ED0FF]/80">
           {t("website")} :{" "}
           <span className="font-mono">{new URL(client.client_uri).host}</span>
         </p>
       )}
-      <p className="text-sm text-[#9ED0FF]/70">
+      <p className="text-sm text-[#9ED0FF]/80">
         {t("signedInAs", { name: session.user.name })}
       </p>
       <div>

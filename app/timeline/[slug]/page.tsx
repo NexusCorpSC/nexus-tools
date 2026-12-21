@@ -146,7 +146,7 @@ async function Guide({
         </div>
         <Link
           href={`${guidePath}?section=new`}
-          className="inline-flex h-8 items-center gap-1.5 rounded-lg bg-[#2C7BE5] px-3 text-[13px] font-semibold text-white hover:bg-[#2569C4]"
+          className="inline-flex h-8 items-center gap-1.5 rounded-lg bg-[#2670D3] px-3 text-[13px] font-semibold text-white hover:bg-[#2569C4]"
         >
           <PencilSquareIcon className="size-4" />
           {t("addSection")}
@@ -219,6 +219,8 @@ async function Missions({
         </h2>
         <span className="text-xs text-muted-foreground">{t("missionsHint")}</span>
         <Link
+          prefetch={false}
+          rel="nofollow"
           href={`${timelinePath(event.slug)}/modifier#missions`}
           className="ml-auto inline-flex h-8 items-center rounded-lg border border-[#9ED0FF]/28 px-3 text-[13px] font-semibold text-[#CCE7FF] hover:bg-[#0B3A5A]"
         >
@@ -453,6 +455,8 @@ export default async function TimelineEventPage({ params, searchParams }: Props)
               <p className="text-xs text-muted-foreground">{t("endTimeUnknown")}</p>
             )}
             <Link
+              prefetch={false}
+              rel="nofollow"
               href={`${base}/modifier`}
               className="inline-flex items-center gap-1.5 pt-1 text-xs"
             >
@@ -518,7 +522,7 @@ export default async function TimelineEventPage({ params, searchParams }: Props)
             )}
             <Link
               href={`${base}/guide?section=new`}
-              className="flex h-8 items-center justify-center rounded-lg bg-[#2C7BE5] px-3 text-[13px] font-semibold text-white no-underline hover:bg-[#2569C4]"
+              className="flex h-8 items-center justify-center rounded-lg bg-[#2670D3] px-3 text-[13px] font-semibold text-white no-underline hover:bg-[#2569C4]"
             >
               {t("contribute")}
             </Link>

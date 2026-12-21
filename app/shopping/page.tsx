@@ -289,6 +289,8 @@ export default async function ShoppingPage({
           <div className="flex flex-wrap items-center justify-between gap-2">
             <h2 className="text-xl font-bold text-[#C9E4FF]">{t("shops")}</h2>
             <Link
+              prefetch={false}
+              rel="nofollow"
               href="/shops/new"
               className="text-sm text-[#CCE7FF] hover:underline"
             >

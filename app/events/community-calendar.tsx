@@ -435,7 +435,7 @@ function PlanButton({
   if (myOrgs.length === 0) {
     return (
       <Button asChild className={cn("h-11 px-5", primaryButton)}>
-        <Link href="/events/new">{label}</Link>
+        <Link prefetch={false} rel="nofollow" href="/events/new">{label}</Link>
       </Button>
     );
   }
@@ -453,6 +453,8 @@ function PlanButton({
           {t("Community.planFor")}
         </p>
         <Link
+          prefetch={false}
+          rel="nofollow"
           href="/events/new"
           className="flex min-h-10 items-center gap-2 rounded-md px-2 text-sm hover:bg-[#9ED0FF]/10"
         >

@@ -1,3 +1,4 @@
+import { cache } from "react";
 import type { Metadata } from "next";
 import { ListLink } from "@/components/list-link";
 import Link from "next/link";
@@ -47,13 +48,16 @@ import {
 const TABS = ["apercu", "services", "magasins", "plan", "carte"] as const;
 type Tab = (typeof TABS)[number];
 
+/** Lu une fois par requête, pour les métadonnées et pour la page. */
+const loadPlace = cache(getPlaceDetails);
+
 export async function generateMetadata({
   params,
 }: {
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
-  const place = await getPlaceDetails(slug);
+  const place = await loadPlace(slug);
 
   // Un lieu privé n'a rien à dire aux moteurs ni aux aperçus de lien.
   if (!place) {
@@ -97,7 +101,7 @@ export default async function PlacePage({
   const t = await getTranslations("Places");
   const { slug } = await params;
   const { onglet, lieu, plan, lat, lon, z } = await searchParams;
-  const place = await getPlaceDetails(slug);
+  const place = await loadPlace(slug);
 
   if (!place) {
     // Un lieu privé a sa fiche à la même adresse, pour qui le voit seulement.
@@ -416,7 +420,7 @@ export default async function PlacePage({
             {/* Un magasin ne contient pas d'autre lieu. Un visiteur passe par la connexion. */}
             {place.type !== "shop" && (
               <Button asChild variant="outline" size="sm" className="mt-2">
-                <Link href={`/lieux/${place.slug}/contribuer/lieu`}>
+                <Link prefetch={false} rel="nofollow" href={`/lieux/${place.slug}/contribuer/lieu`}>
                   <PlusIcon className="size-4" />
                   {t("proposeChild")}
                   <PointsChip points={POINTS.placeCreate} />
@@ -610,20 +614,20 @@ async function PlanContributeLinks({
   return (
     <div className="flex flex-wrap items-center justify-center gap-2">
       <Button asChild size="sm">
-        <Link href={`/lieux/${slug}/contribuer/dessin`}>
+        <Link prefetch={false} rel="nofollow" href={`/lieux/${slug}/contribuer/dessin`}>
           {t("planDrawn")}
           <PointsChip points={POINTS.planDrawn} />
         </Link>
       </Button>
       <Button asChild variant="outline" size="sm">
-        <Link href={`/lieux/${slug}/contribuer/plan`}>
+        <Link prefetch={false} rel="nofollow" href={`/lieux/${slug}/contribuer/plan`}>
           {t("planImage")}
           <PointsChip points={POINTS.planImage} />
         </Link>
       </Button>
       {improvePlanId && (
         <Button asChild variant="ghost" size="sm">
-          <Link href={`/lieux/${slug}/contribuer/plan?plan=${improvePlanId}`}>
+          <Link prefetch={false} rel="nofollow" href={`/lieux/${slug}/contribuer/plan?plan=${improvePlanId}`}>
             {t("improvePlan")}
           </Link>
         </Button>

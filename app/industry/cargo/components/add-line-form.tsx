@@ -127,7 +127,7 @@ export default function AddLineForm({
             <ScreenshotImportDialog onImport={setQuick} />
           </div>
         </div>
-        <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[#9ED0FF]/60">
+        <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[#9ED0FF]/75">
           <p>
             {t("quickEntryHint")}
             {quickParse.source === "objectives" && (
@@ -161,7 +161,7 @@ export default function AddLineForm({
         </div>
       </div>
 
-      <div className="flex items-center gap-3 text-xs text-[#9ED0FF]/50">
+      <div className="flex items-center gap-3 text-xs text-[#9ED0FF]/75">
         <span className="h-px flex-1 bg-[#9ED0FF]/15" />
         {t("or")}
         <span className="h-px flex-1 bg-[#9ED0FF]/15" />
@@ -228,7 +228,7 @@ export default function AddLineForm({
         </div>
 
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <p className="text-xs text-[#9ED0FF]/70">
+          <p className="text-xs text-[#9ED0FF]/80">
             {preview ? (
               <>
                 <span className="font-medium text-[#C9E4FF]">

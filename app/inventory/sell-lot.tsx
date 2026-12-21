@@ -269,7 +269,7 @@ function NoShopPanel() {
       <p className="text-sm font-medium text-[#CCE7FF]">{t("noShopTitle")}</p>
       <p className="text-xs text-[#7E9FB7]">{t("noShopText")}</p>
       <Button asChild size="sm">
-        <Link href="/shops/new">
+        <Link prefetch={false} rel="nofollow" href="/shops/new">
           <BuildingStorefrontIcon className="mr-1.5 size-4" />
           {t("noShopOpen")}
         </Link>

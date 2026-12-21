@@ -80,7 +80,7 @@ export default async function RequestsBoardPage({
       <RememberListUrl />
       <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
         <h1 className="text-2xl font-bold text-[#E3F1FF]">{t("title")}</h1>
-        <Link href="/demandes/new" className={cn(REQ_BUTTON, "ml-auto")}>
+        <Link prefetch={false} rel="nofollow" href="/demandes/new" className={cn(REQ_BUTTON, "ml-auto")}>
           {t("publish")}
         </Link>
         <p className={cn("basis-full text-sm", MUTED)}>{t("subtitle")}</p>
@@ -190,7 +190,7 @@ async function Board({ userId, search }: { userId: ObjectId; search: Search }) {
           </label>
           <MagnifyingGlassIcon
             aria-hidden="true"
-            className="pointer-events-none absolute top-2 left-2.5 size-5 text-[#9ED0FF]/55"
+            className="pointer-events-none absolute top-2 left-2.5 size-5 text-[#9ED0FF]/75"
           />
           <input
             id="requests-q"
@@ -227,7 +227,7 @@ async function Board({ userId, search }: { userId: ObjectId; search: Search }) {
       {requests.length === 0 ? (
         <div className="rounded-xl border border-dashed border-[#9ED0FF]/25 px-4 py-8 text-center">
           <p className="text-sm text-[#A9CDEE]">{t("emptyBoard")}</p>
-          <Link href="/demandes/new" className="mt-3 inline-block text-sm font-medium text-[#FFB98A] hover:underline">
+          <Link prefetch={false} rel="nofollow" href="/demandes/new" className="mt-3 inline-block text-sm font-medium text-[#FFB98A] hover:underline">
             {t("emptyBoardCta")}
           </Link>
         </div>

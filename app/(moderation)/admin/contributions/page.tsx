@@ -33,11 +33,11 @@ export default async function AdminContributionsPage() {
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div>
             <h1 className="text-2xl font-bold text-[#CCE7FF]">{t("title")}</h1>
-            <p className="mt-1 text-[#9ED0FF]/70">
+            <p className="mt-1 text-[#9ED0FF]/80">
               {total > 0 ? t("header", { count: total }) : t("headerEmpty")}
             </p>
             {total > 0 && (
-              <p className="mt-1 text-xs text-[#9ED0FF]/55">{t("shortcuts")}</p>
+              <p className="mt-1 text-xs text-[#9ED0FF]/75">{t("shortcuts")}</p>
             )}
           </div>
         </div>

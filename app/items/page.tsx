@@ -61,7 +61,7 @@ export default async function ItemsPage() {
           </Button>
         ) : (
           <Button asChild size="sm" variant="outline">
-            <Link href="/items/proposer">
+            <Link prefetch={false} rel="nofollow" href="/items/proposer">
               <PlusIcon className="size-4 mr-1.5" />
               {t("proposeItem")}
               <span className="ml-1.5 font-mono text-[11px] font-bold text-amber-200">

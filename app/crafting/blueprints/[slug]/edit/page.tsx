@@ -100,7 +100,7 @@ export default async function EditBlueprintPage({
         </BreadcrumbList>
       </Breadcrumb>
 
-      <h1 className="text-2xl font-bold text-gray-900">
+      <h1 className="text-2xl font-bold text-[#CCE7FF]">
         {tAdmin("editPageTitle")}
       </h1>
 

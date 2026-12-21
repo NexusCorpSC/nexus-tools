@@ -80,7 +80,7 @@ export default async function ReportsPage({
           <h1 className="text-2xl font-bold text-[#CCE7FF]">
             {t("Admin.title")}
           </h1>
-          <p className="mt-1 text-[#9ED0FF]/70">
+          <p className="mt-1 text-[#9ED0FF]/80">
             {total > 0
               ? t("Admin.header", { count: total })
               : t("Admin.headerEmpty")}

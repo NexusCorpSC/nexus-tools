@@ -31,7 +31,7 @@ import { cn } from "@/lib/utils";
 const TONE_CLASS: Record<DeltaTone, string> = {
   better: "text-emerald-400",
   worse: "text-red-400",
-  neutral: "text-gray-400",
+  neutral: "text-[#9ED0FF]/75",
 };
 
 function useNumber() {
@@ -172,11 +172,11 @@ export function QualitySimulator({ recipe }: { recipe: BlueprintRecipe }) {
         >
           {t("title")}
         </h2>
-        <p className="mt-1 text-sm text-gray-400">{t("intro")}</p>
+        <p className="mt-1 text-sm text-[#9ED0FF]/75">{t("intro")}</p>
       </div>
 
       <div className="flex flex-wrap items-center gap-2 rounded-lg border border-[#9ED0FF]/15 bg-nexus-bg/60 px-3 py-2">
-        <span className="text-xs font-semibold uppercase tracking-wide text-gray-400">
+        <span className="text-xs font-semibold uppercase tracking-wide text-[#9ED0FF]/75">
           {t("presets")}
         </span>
         {QUALITY_PRESETS.map((preset) => (
@@ -197,7 +197,7 @@ export function QualitySimulator({ recipe }: { recipe: BlueprintRecipe }) {
             <caption className="bg-nexus-bg px-3 py-2 text-left text-xs font-semibold uppercase tracking-wide text-nexus-primary">
               {t("productStats")}
             </caption>
-            <thead className="border-b border-[#9ED0FF]/15 text-xs text-gray-400">
+            <thead className="border-b border-[#9ED0FF]/15 text-xs text-[#9ED0FF]/75">
               <tr>
                 <th className="px-3 py-1.5 text-left font-medium">
                   {t("stat")}
@@ -233,7 +233,7 @@ export function QualitySimulator({ recipe }: { recipe: BlueprintRecipe }) {
                     return (
                       <tr key={`${stat.group}-${stat.id}`}>
                         <td className="px-3 py-1.5">{statLabel(stat)}</td>
-                        <td className="whitespace-nowrap px-3 py-1.5 text-right font-mono tabular-nums text-gray-400">
+                        <td className="whitespace-nowrap px-3 py-1.5 text-right font-mono tabular-nums text-[#9ED0FF]/75">
                           {number.value(stat.value)}
                           {unit}
                         </td>
@@ -272,7 +272,7 @@ export function QualitySimulator({ recipe }: { recipe: BlueprintRecipe }) {
                     <td className="px-3 py-1.5">
                       {label(effect.key, effect.label)}
                     </td>
-                    <td className="px-3 py-1.5 text-right text-gray-500">—</td>
+                    <td className="px-3 py-1.5 text-right text-[#9ED0FF]/75">—</td>
                     <td
                       className={cn(
                         "whitespace-nowrap px-3 py-1.5 text-right font-mono font-semibold tabular-nums",
@@ -294,7 +294,7 @@ export function QualitySimulator({ recipe }: { recipe: BlueprintRecipe }) {
               </tbody>
             )}
           </table>
-          <p className="border-t border-[#9ED0FF]/10 px-3 py-2 text-xs text-gray-500">
+          <p className="border-t border-[#9ED0FF]/10 px-3 py-2 text-xs text-[#9ED0FF]/75">
             {uncovered.length > 0 ? `${t("noBaseValue")} ` : ""}
             {t("combineNote")}
           </p>
@@ -317,7 +317,7 @@ export function QualitySimulator({ recipe }: { recipe: BlueprintRecipe }) {
                   {component.name}
                 </h3>
                 {option && (
-                  <span className="font-mono text-xs text-gray-400">
+                  <span className="font-mono text-xs text-[#9ED0FF]/75">
                     {number.value(option.quantity)}{" "}
                     {option.unit === "unit" ? t("units") : "SCU"}
                   </span>
@@ -325,7 +325,7 @@ export function QualitySimulator({ recipe }: { recipe: BlueprintRecipe }) {
               </div>
               {component.options.length > 1 ? (
                 <label className="mt-1 flex items-center gap-2 text-sm">
-                  <span className="text-gray-400">{t("material")}</span>
+                  <span className="text-[#9ED0FF]/75">{t("material")}</span>
                   <select
                     value={options[index]}
                     onChange={(event) => {
@@ -353,7 +353,7 @@ export function QualitySimulator({ recipe }: { recipe: BlueprintRecipe }) {
 
               {component.modifiers?.length ? (
                 <div className="mt-3 flex items-center gap-3">
-                  <span className="text-xs uppercase tracking-wide text-gray-400">
+                  <span className="text-xs uppercase tracking-wide text-[#9ED0FF]/75">
                     {t("quality")}
                   </span>
                   <input
@@ -394,7 +394,7 @@ export function QualitySimulator({ recipe }: { recipe: BlueprintRecipe }) {
                   ))}
                 </ul>
               ) : (
-                <p className="mt-3 text-xs text-gray-500">{t("noEffect")}</p>
+                <p className="mt-3 text-xs text-[#9ED0FF]/75">{t("noEffect")}</p>
               )}
             </div>
           );
@@ -438,7 +438,7 @@ function ModifierRow({
       <div className="flex items-baseline justify-between gap-3 text-sm">
         <span>{label}</span>
         <span className="flex items-baseline gap-3 font-mono tabular-nums">
-          <span className="text-xs text-gray-400">
+          <span className="text-xs text-[#9ED0FF]/75">
             {additive
               ? `${value > 0 ? "+" : ""}${value}`
               : `×${number.fixed(value, 3)}`}
@@ -452,7 +452,7 @@ function ModifierRow({
           )}
         </span>
       </div>
-      <p className="mt-0.5 text-xs text-gray-500">{range}</p>
+      <p className="mt-0.5 text-xs text-[#9ED0FF]/75">{range}</p>
     </li>
   );
 }

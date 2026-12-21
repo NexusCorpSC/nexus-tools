@@ -68,7 +68,7 @@ export default async function NotesPage() {
 
       <h1 className="mb-4 text-2xl font-bold">{t("title")}</h1>
 
-      <p className="text-sm text-[#9ED0FF]/70">
+      <p className="text-sm text-[#9ED0FF]/80">
         {t("instructions")} {t("shortcutHint", { shortcut: t("shortcut") })}
       </p>
 

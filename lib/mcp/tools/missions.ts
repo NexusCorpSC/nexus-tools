@@ -1,5 +1,6 @@
 import "server-only";
 import type { McpServer } from "@modelcontextprotocol/server";
+import { readableGameText, readableMission } from "@/lib/game-text";
 import { revalidatePath } from "next/cache";
 import { ObjectId } from "mongodb";
 import { z } from "zod";
@@ -408,10 +409,10 @@ export function registerMissionTools(server: McpServer) {
       const faction = toMissionFaction(mission.faction);
       const structured = {
         id,
-        title: String(mission.title ?? ""),
+        title: readableGameText(String(mission.title ?? "")),
         category: mission.category || undefined,
         missionType: mission.missionType || undefined,
-        description: mission.description || undefined,
+        description: readableMission(mission).description || undefined,
         faction,
         rewardUEC:
           typeof mission.rewardUEC === "number" ? mission.rewardUEC : undefined,
@@ -600,7 +601,7 @@ export function registerMissionTools(server: McpServer) {
         const id = String(doc._id);
         return {
           id,
-          title: String(doc.title ?? ""),
+          title: readableGameText(String(doc.title ?? "")),
           category: doc.category || undefined,
           missionType: doc.missionType || undefined,
           faction: toMissionFaction(doc.faction),
@@ -866,7 +867,7 @@ export function registerMissionTools(server: McpServer) {
           const id = String(doc._id);
           return {
             id,
-            title: String(doc.title ?? ""),
+            title: readableGameText(String(doc.title ?? "")),
             missionType: doc.missionType || undefined,
             rewardUEC:
               typeof doc.rewardUEC === "number" ? doc.rewardUEC : undefined,

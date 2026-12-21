@@ -166,7 +166,7 @@
   "HomePage": {
     "title": "Bienvenue !",
     "intro1": "Nexus Tools est un ensemble d'outils à votre disposition pour organiser votre activité dans le Verse.",
-    "intro2": "La boîte à outils est en période de développement et certaines fonctionnalités sont réservées à un ensemble de courageux testeurs. Si vous souhaitez participer à l'aventure, contactez la Nexus Corporation ! Dans tous les cas, vos retours sur les fonctionnalités publiques sont les bienvenus !",
+    "intro2": "Le site évolue chaque semaine : dites-nous ce qui vous manque ou ce qui ne marche pas, vos retours décident de la suite.",
     "features": {
       "title": "Organisez-vous !",
       "subtitle": "Des outils pour faciliter la vie en communauté.",
@@ -569,7 +569,8 @@
           "weapon_hullscraping_radius": "Rayon de récupération",
           "weapon_hullscraping_efficiency": "Efficacité d'extraction"
         }
-      }
+      },
+      "filterRemove": "Retirer {name}"
     }
   },
   "Items": {
@@ -1453,7 +1454,8 @@
       "latitude": "Latitude",
       "longitude": "Longitude",
       "altitude": "Altitude"
-    }
+    },
+    "sortLabel": "Trier"
   },
   "PlanetMap": {
     "show": "Afficher",
@@ -2308,7 +2310,8 @@
     "requiredRep": "réputation requise",
     "startingRank": "au départ",
     "savedHint": "Le rang choisi est enregistré tout de suite et visible par les membres de vos organisations.",
-    "saveFailed": "La réputation n'a pas pu être enregistrée. Réessayez."
+    "saveFailed": "La réputation n'a pas pu être enregistrée. Réessayez.",
+    "signIn": "Se connecter"
   },
   "OrganizationReputations": {
     "title": "Réputation des membres",
@@ -5966,5 +5969,20 @@
     "code": "Code : {digest}",
     "retry": "Réessayer",
     "home": "Retour à l'accueil"
+  },
+  "Login": {
+    "title": "Connexion",
+    "email": "E-mail",
+    "code": "Code reçu par e-mail",
+    "privacy": "Votre adresse e-mail ne sert qu'à vous connecter à ce site et n'est pas partagée avec des tiers. Vous pouvez demander la suppression de vos données à tout moment.",
+    "submitCode": "Valider le code",
+    "resend": "Renvoyer un code",
+    "resent": "Un nouveau code est parti.",
+    "sendCode": "Envoyer le code de connexion",
+    "discord": "Se connecter avec Discord",
+    "passkey": "Utiliser une clé d'accès (passkey)",
+    "badCode": "Ce code n'est pas valide ou a expiré. Vérifiez-le ou demandez-en un nouveau.",
+    "sendFailed": "Le code n'a pas pu être envoyé. Réessayez dans un instant.",
+    "failed": "La connexion a échoué. Réessayez."
   }
 }

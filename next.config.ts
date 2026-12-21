@@ -66,6 +66,25 @@ const nextConfig: NextConfig = {
         hostname: "media.starcitizen.tools",
         port: "",
       },
+      {
+        protocol: "https",
+        hostname: "cdn.star-citizen.wiki",
+        port: "",
+      },
+      {
+        protocol: "https",
+        hostname: "cstone.space",
+        port: "",
+        pathname: "/uifimages/**",
+      },
+      // Vignettes de la Galactapedia (pages /lore), servies en pleine taille
+      // par RSI : quinze mégaoctets pour une liste d'articles.
+      {
+        protocol: "https",
+        hostname: "cig-galactapedia-prod.s3.amazonaws.com",
+        port: "",
+        pathname: "/upload/**",
+      },
       // Plans des véhicules (vues orthographiques de Fleetyards) quand ils ne
       // sont pas recopiés dans le blob storage. L'url publiée est une
       // redirection vers le stockage, que l'optimiseur suit.

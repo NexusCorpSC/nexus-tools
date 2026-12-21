@@ -109,7 +109,7 @@ export default async function Topbar() {
             <div className="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3">
               <MagnifyingGlassIcon
                 aria-hidden="true"
-                className="h-5 w-5 text-[#9ED0FF]/55"
+                className="h-5 w-5 text-[#9ED0FF]/75"
               />
             </div>
             <input

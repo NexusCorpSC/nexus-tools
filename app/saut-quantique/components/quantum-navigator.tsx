@@ -231,7 +231,7 @@ export default function QuantumNavigator({
 
         {mode === "marker" &&
           (data && !data.markers ? (
-            <p className="text-sm text-[#9ED0FF]/70">{t("markersSignIn")}</p>
+            <p className="text-sm text-[#9ED0FF]/80">{t("markersSignIn")}</p>
           ) : (
             <label className="block space-y-1">
               <span className="text-sm font-medium text-[#CCE7FF]">
@@ -255,7 +255,7 @@ export default function QuantumNavigator({
                 ))}
               </select>
               {data?.markers && markers.length === 0 && (
-                <span className="block text-xs text-[#9ED0FF]/70">
+                <span className="block text-xs text-[#9ED0FF]/80">
                   {t("noMarkers")}
                 </span>
               )}
@@ -324,7 +324,7 @@ export default function QuantumNavigator({
                 rows={2}
                 className="font-mono text-xs"
               />
-              <span className="block text-xs text-[#9ED0FF]/70">
+              <span className="block text-xs text-[#9ED0FF]/80">
                 {coordinatesText.trim() !== "" && !coordinates
                   ? t("coordinatesInvalid")
                   : t("coordinatesHint")}
@@ -382,7 +382,7 @@ export default function QuantumNavigator({
                             ? `${candidate.from.name} → ${candidate.to.name}`
                             : candidate.to.name}
                         </span>
-                        <span className="block text-xs text-[#9ED0FF]/70">
+                        <span className="block text-xs text-[#9ED0FF]/80">
                           {candidate.cut
                             ? t("cutAtShort", {
                                 distance: format(candidate.remaining),
@@ -405,10 +405,10 @@ export default function QuantumNavigator({
       <section className="space-y-4">
         {failed && <p className="text-sm text-amber-300">{t("loadFailed")}</p>}
         {!data && !failed && (
-          <p className="text-sm text-[#9ED0FF]/70">{t("loading")}</p>
+          <p className="text-sm text-[#9ED0FF]/80">{t("loading")}</p>
         )}
         {data && !target && (
-          <p className="text-sm text-[#9ED0FF]/70">{t("noTarget")}</p>
+          <p className="text-sm text-[#9ED0FF]/80">{t("noTarget")}</p>
         )}
 
         {plan?.kind === "surface" && (
@@ -448,7 +448,7 @@ export default function QuantumNavigator({
                 })}
               </p>
             )}
-            <p className="text-xs text-[#9ED0FF]/70">{t("surface.finish")}</p>
+            <p className="text-xs text-[#9ED0FF]/80">{t("surface.finish")}</p>
           </div>
         )}
 
@@ -485,7 +485,7 @@ export default function QuantumNavigator({
                 })}
               </p>
               {selected.from && selected.cut && !from && (
-                <p className="text-xs text-[#9ED0FF]/70">
+                <p className="text-xs text-[#9ED0FF]/80">
                   {t("goFirst", { from: selected.from.name })}
                 </p>
               )}
@@ -504,7 +504,7 @@ export default function QuantumNavigator({
           />
         )}
 
-        <div className="space-y-1 text-xs text-[#9ED0FF]/70">
+        <div className="space-y-1 text-xs text-[#9ED0FF]/80">
           <p className="font-semibold text-[#CCE7FF]">{t("howTitle")}</p>
           <ol className="list-decimal space-y-0.5 pl-4">
             <li>{t("how1")}</li>

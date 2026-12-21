@@ -87,7 +87,7 @@ export default async function MyOrdersPage({
       <div className="flex items-center justify-between gap-3">
         <div className="min-w-0">
           <p className="font-semibold text-[#CCE7FF]">
-            <span className="mr-2 font-mono text-xs text-[#9ED0FF]/70">
+            <span className="mr-2 font-mono text-xs text-[#9ED0FF]/80">
               {tOrders("number", { number: orderReference(order) })}
             </span>
             {shopNames.get(order.shopId) ?? t("shop")}

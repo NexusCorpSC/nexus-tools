@@ -26,6 +26,7 @@ export default async function ReputationPage({
   params: Promise<{ orgId: string }>;
 }) {
   const t = await getTranslations("OrganizationReputations");
+  const tNav = await getTranslations("Organizations");
 
   const { orgId } = await params;
 
@@ -182,7 +183,7 @@ export default async function ReputationPage({
       <Breadcrumb>
         <BreadcrumbList>
           <BreadcrumbItem>
-            <BreadcrumbLink href="/">Home</BreadcrumbLink>
+            <BreadcrumbLink href="/">{tNav("home")}</BreadcrumbLink>
           </BreadcrumbItem>
           <BreadcrumbSeparator />
           <BreadcrumbItem>
