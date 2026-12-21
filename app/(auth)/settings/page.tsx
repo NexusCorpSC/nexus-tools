@@ -4,6 +4,7 @@ import { headers } from "next/headers";
 import { ObjectId } from "mongodb";
 import { isHiddenFromLeaderboard } from "@/lib/gamification";
 import { AddPasskeyForm, LeaderboardVisibilityToggle } from "./components";
+import { AccountDataSection } from "./account-data";
 import { ConnectedApps } from "./connected-apps";
 
 export const metadata: Metadata = {
@@ -61,6 +62,7 @@ export default async function ProfilePage() {
 
       <ConnectedApps />
 
+      <AccountDataSection email={session.user.email} />
     </div>
   );
 }

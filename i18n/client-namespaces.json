@@ -16,6 +16,7 @@
   ],
   "sections": {
     "(auth)": [
+      "AccountData",
       "ConnectedApps",
       "ErrorPage",
       "PlannedSession",

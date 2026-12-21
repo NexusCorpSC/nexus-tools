@@ -5984,5 +5984,24 @@
     "badCode": "This code is not valid or has expired. Check it or ask for a new one.",
     "sendFailed": "The code could not be sent. Try again in a moment.",
     "failed": "Sign-in failed. Try again."
+  },
+  "AccountData": {
+    "title": "Your data",
+    "exportIntro": "A JSON file with everything the site keeps about you: profile, inventory, notes, orders, contributions, conversations…",
+    "export": "Download my data",
+    "deleteIntro": "Deleting your account is immediate and cannot be undone. Download your data first if you want to keep it.",
+    "delete": "Delete my account",
+    "confirmTitle": "Delete your account?",
+    "confirmIntro": "This is permanent: nobody will be able to restore your account.",
+    "erased": "Erased: profile, sign-ins, inventory, notes, private places, markers, friends, shop and listings, conversations.",
+    "kept": "Kept without your name: completed orders, delivered parcels, organization contracts and published contributions.",
+    "typeEmail": "To confirm, type your address: {email}",
+    "deleteForever": "Delete permanently",
+    "deleting": "Deleting…",
+    "mismatch": "The address does not match the one on the account.",
+    "stale": "For your security, sign out and sign in again before deleting your account.",
+    "blockedOrders": "{count, plural, one {One order is still in progress} other {# orders are still in progress}}: complete or cancel them first.",
+    "blockedOrganization": "You are the only editor of {name}: appoint another one first.",
+    "failed": "The deletion did not complete. Try again."
   }
 }

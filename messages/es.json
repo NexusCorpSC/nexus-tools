@@ -5984,5 +5984,24 @@
     "badCode": "Este código no es válido o ha caducado. Compruébalo o pide uno nuevo.",
     "sendFailed": "No se ha podido enviar el código. Inténtalo de nuevo en un momento.",
     "failed": "No se ha podido iniciar sesión. Inténtalo de nuevo."
+  },
+  "AccountData": {
+    "title": "Tus datos",
+    "exportIntro": "Un archivo JSON con todo lo que el sitio guarda sobre ti: perfil, inventario, notas, pedidos, contribuciones, conversaciones…",
+    "export": "Descargar mis datos",
+    "deleteIntro": "La eliminación de la cuenta es inmediata y no se puede deshacer. Descarga antes tus datos si quieres conservarlos.",
+    "delete": "Eliminar mi cuenta",
+    "confirmTitle": "¿Eliminar tu cuenta?",
+    "confirmIntro": "Esta acción es definitiva: nadie podrá restaurar tu cuenta.",
+    "erased": "Se borran: perfil, inicios de sesión, inventario, notas, lugares privados, marcadores, amigos, tienda y anuncios, conversaciones.",
+    "kept": "Se conservan sin tu nombre: pedidos terminados, paquetes entregados, contratos de organización y contribuciones publicadas.",
+    "typeEmail": "Para confirmar, escribe tu dirección: {email}",
+    "deleteForever": "Eliminar definitivamente",
+    "deleting": "Eliminando…",
+    "mismatch": "La dirección no coincide con la de la cuenta.",
+    "stale": "Por seguridad, cierra sesión y vuelve a iniciarla antes de eliminar tu cuenta.",
+    "blockedOrders": "{count, plural, one {Un pedido sigue en curso} other {# pedidos siguen en curso}}: termínalos o cancélalos antes.",
+    "blockedOrganization": "Eres el único editor de {name}: nombra a otro antes.",
+    "failed": "La eliminación no se ha completado. Inténtalo de nuevo."
   }
 }

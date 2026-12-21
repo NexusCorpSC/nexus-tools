@@ -377,7 +377,11 @@ const sections: LegalSection[] = [
           Une partie de ces droits s&apos;exerce directement depuis le
           Service&nbsp;: votre profil vous permet de modifier votre pseudonyme
           et votre avatar, et chaque outil vous permet de supprimer les contenus
-          que vous y avez créés.
+          que vous y avez créés. Vos{" "}
+          <Link href="/settings#donnees">paramètres</Link> vous permettent de
+          télécharger toutes vos données et de supprimer votre compte. La
+          suppression efface vos contenus privés&nbsp;; les commandes terminées
+          et les contributions publiées restent, sans votre nom.
         </p>
         <p>
           Pour toute autre demande, écrivez à{" "}

@@ -5984,5 +5984,24 @@
     "badCode": "Ce code n'est pas valide ou a expiré. Vérifiez-le ou demandez-en un nouveau.",
     "sendFailed": "Le code n'a pas pu être envoyé. Réessayez dans un instant.",
     "failed": "La connexion a échoué. Réessayez."
+  },
+  "AccountData": {
+    "title": "Vos données",
+    "exportIntro": "Un fichier JSON avec tout ce que le site garde sur vous : profil, inventaire, notes, commandes, contributions, conversations…",
+    "export": "Télécharger mes données",
+    "deleteIntro": "La suppression du compte est immédiate et sans retour. Téléchargez vos données avant, si vous y tenez.",
+    "delete": "Supprimer mon compte",
+    "confirmTitle": "Supprimer votre compte ?",
+    "confirmIntro": "Cette action est définitive : personne ne pourra restaurer votre compte.",
+    "erased": "Effacés : profil, connexions, inventaire, notes, lieux privés, marqueurs, amis, magasin et annonces, conversations.",
+    "kept": "Gardés sans votre nom : commandes terminées, colis remis, contrats d'organisation et contributions publiées.",
+    "typeEmail": "Pour confirmer, recopiez votre adresse : {email}",
+    "deleteForever": "Supprimer définitivement",
+    "deleting": "Suppression…",
+    "mismatch": "L'adresse ne correspond pas à celle du compte.",
+    "stale": "Par sécurité, déconnectez-vous puis reconnectez-vous avant de supprimer votre compte.",
+    "blockedOrders": "{count, plural, one {Une commande est encore en cours} other {# commandes sont encore en cours}} : terminez-les ou annulez-les d'abord.",
+    "blockedOrganization": "Vous êtes le seul éditeur de {name} : nommez-en un autre d'abord.",
+    "failed": "La suppression n'est pas allée au bout. Réessayez."
   }
 }
