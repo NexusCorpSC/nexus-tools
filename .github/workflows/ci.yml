@@ -53,6 +53,10 @@ jobs:
         if: ${{ !cancelled() }}
         run: npm run i18n:check && npm run i18n:client -- --check
 
+      - name: Code partagé avec l'app
+        if: ${{ !cancelled() }}
+        run: npm run shared:check
+
       - name: Tests
         if: ${{ !cancelled() }}
         env:
