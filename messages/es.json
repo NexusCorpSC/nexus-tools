@@ -404,7 +404,6 @@
       "ownershipRemove": "Quitar de mis planos",
       "orgOwnersTitle": "¿Quién tiene este plano en mi organización?",
       "orgOwnersLoginPrompt": "Inicia sesión para ver los miembros de tu organización que tienen este plano.",
-      "orgOwnersSelectPlaceholder": "Seleccionar una organización...",
       "orgOwnersEmpty": "Ningún miembro de esta organización tiene este plano.",
       "orgOwnersLoading": "Cargando miembros...",
       "orgOwnersNoOrgs": "No eres miembro de ninguna organización.",
@@ -1682,8 +1681,6 @@
     "itemImageFormats": "PNG o JPG, máx. 2MB",
     "cancel": "Cancelar",
     "addArticle": "Añadir el artículo a la tienda",
-    "noFeaturedItems": "No hay artículos destacados por el momento.",
-    "noShops": "No hay tiendas disponibles por el momento.",
     "catalogueItem": "Objeto del catálogo (opcional)",
     "catalogueSearchPlaceholder": "Buscar un objeto del juego…",
     "catalogueNone": "Ningún objeto encontrado.",
@@ -2270,8 +2267,48 @@
     "connectToUse": "Inicia sesión para llevar un registro de tus reputaciones y compartirlas con tu organización.",
     "backToHome": "Volver al inicio",
     "noFactions": "El administrador no ha configurado las facciones.",
-    "selectCurrentLevelInstructions": "Selecciona el nivel alcanzado actualmente (completado) para cada facción.",
-    "clearSelection": "Borrar"
+    "selectCurrentLevelInstructions": "Tu rango con cada facción, tal como aparece en la pestaña Reputación del mobiGlas. Haz clic en la barra para cambiarlo: se guarda al instante.",
+    "trackedFactions": "Facciones seguidas",
+    "maxedRanks": "Rangos máximos",
+    "searchLabel": "Buscar una facción, una carrera o un rango",
+    "searchPlaceholder": "Facción, carrera o rango…",
+    "viewLabel": "Mostrar",
+    "view": {
+      "all": "Todas",
+      "started": "Empezadas",
+      "todo": "Por empezar"
+    },
+    "familyLabel": "Tipo de carrera",
+    "family": {
+      "all": "Todas",
+      "guild": "Gremios",
+      "hauling": "Transporte",
+      "faction": "Contratos de facción",
+      "trade": "Comercio"
+    },
+    "group": {
+      "guild": "Gremios y oficios",
+      "hauling": "Transporte",
+      "faction": "Contratos de facción",
+      "trade": "Comercio"
+    },
+    "noMatchTitle": "Ninguna facción coincide",
+    "noMatchHint": "Prueba con otro nombre o muestra todas las facciones.",
+    "lawful": "legal",
+    "unlawful": "ilegal",
+    "removed": "retirada del juego en {version}",
+    "maxBadge": "Rango máximo",
+    "noCareer": "Esta facción no tiene ninguna carrera.",
+    "rankOf": "Rango de {career} con {faction}",
+    "ladderOf": "Escala de {career}",
+    "nextRank": "Próximo rango: {rank}",
+    "nextRankWithRep": "Próximo rango: {rank} · {rep} de reputación",
+    "topRank": "El rango más alto de esta escala.",
+    "standing": "Standing",
+    "requiredRep": "reputación necesaria",
+    "startingRank": "al empezar",
+    "savedHint": "El rango elegido se guarda al instante y lo ven los miembros de tus organizaciones.",
+    "saveFailed": "No se ha podido guardar la reputación. Inténtalo de nuevo."
   },
   "OrganizationReputations": {
     "title": "Reputación de los miembros",
@@ -5922,5 +5959,12 @@
       "paid": "<b>{name}</b> te pagó · {summary}",
       "alerts": "Avisarme de los nuevos contratos de mis organizaciones"
     }
+  },
+  "ErrorPage": {
+    "title": "Se ha producido un error",
+    "text": "No se ha podido mostrar la página. Inténtalo de nuevo; si el error vuelve, avísanos con el código de abajo.",
+    "code": "Código: {digest}",
+    "retry": "Reintentar",
+    "home": "Volver al inicio"
   }
 }

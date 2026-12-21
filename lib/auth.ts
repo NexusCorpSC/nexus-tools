@@ -174,7 +174,7 @@ export const auth = betterAuth({
   databaseHooks: {
     user: {
       create: {
-        before: async (user, ctx) => {
+        before: async (user) => {
           return {
             data: {
               // Enforce user name to be defined, use random if needed

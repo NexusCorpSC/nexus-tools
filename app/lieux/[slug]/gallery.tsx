@@ -235,7 +235,9 @@ function AddMediaDialog({
   // Les aperçus sont des URL d'objets : elles se libèrent quand l'image quitte
   // le brouillon, sinon chacune resterait en mémoire jusqu'au rechargement.
   const draftsRef = useRef(drafts);
-  draftsRef.current = drafts;
+  useEffect(() => {
+    draftsRef.current = drafts;
+  }, [drafts]);
   useEffect(
     () => () =>
       draftsRef.current.forEach((draft) => URL.revokeObjectURL(draft.preview)),

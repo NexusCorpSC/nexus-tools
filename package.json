@@ -25,6 +25,7 @@
     "mcp:smoke": "tsx scripts/mcp-smoke.ts",
     "mcp:smoke:seed": "tsx --env-file-if-exists=.env.local scripts/mcp-smoke-seed.ts",
     "i18n:client": "tsx scripts/i18n-client-namespaces.ts",
+    "i18n:check": "node scripts/i18n-check.mjs",
     "mcp:views": "vite build --config mcp-views/vite.config.ts",
     "test": "vitest run"
   },
@@ -93,6 +94,7 @@
     "zod": "^4.6.7"
   },
   "devDependencies": {
+    "@formatjs/icu-messageformat-parser": "^3.5.23",
     "@modelcontextprotocol/client": "^2.4.0",
     "@tailwindcss/postcss": "^4.3.5",
     "@types/leaflet": "^1.9.20",

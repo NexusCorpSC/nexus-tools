@@ -404,7 +404,6 @@
       "ownershipRemove": "Retirer de mes plans",
       "orgOwnersTitle": "Qui possède ce plan dans mon organisation ?",
       "orgOwnersLoginPrompt": "Connectez-vous pour voir les membres de votre organisation qui possèdent ce plan.",
-      "orgOwnersSelectPlaceholder": "Sélectionner une organisation...",
       "orgOwnersEmpty": "Aucun membre de cette organisation ne possède ce plan.",
       "orgOwnersLoading": "Chargement des membres...",
       "orgOwnersNoOrgs": "Vous n'êtes membre d'aucune organisation.",
@@ -5960,5 +5959,12 @@
       "paid": "<b>{name}</b> vous a payé · {summary}",
       "alerts": "Me prévenir des nouveaux contrats de mes orgas"
     }
+  },
+  "ErrorPage": {
+    "title": "Une erreur est survenue",
+    "text": "La page n'a pas pu s'afficher. Réessayez ; si l'erreur revient, signalez-la-nous avec le code ci-dessous.",
+    "code": "Code : {digest}",
+    "retry": "Réessayer",
+    "home": "Retour à l'accueil"
   }
 }

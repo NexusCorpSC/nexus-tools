@@ -139,7 +139,6 @@ export async function BlueprintOrgOwnersSection({
       blueprintId={blueprint.id}
       organizations={orgs}
       sectionTitle={t("orgOwnersTitle")}
-      selectPlaceholder={t("orgOwnersSelectPlaceholder")}
       emptyLabel={t("orgOwnersEmpty")}
       loadingLabel={t("orgOwnersLoading")}
       noOrgsLabel={t("orgOwnersNoOrgs")}

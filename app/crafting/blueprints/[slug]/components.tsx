@@ -42,7 +42,6 @@ type Props = {
   blueprintId: string;
   organizations: Org[];
   sectionTitle: string;
-  selectPlaceholder: string;
   emptyLabel: string;
   loadingLabel: string;
   noOrgsLabel: string;
@@ -52,7 +51,6 @@ export function BlueprintOrgOwnersClient({
   blueprintId,
   organizations,
   sectionTitle,
-  selectPlaceholder,
   emptyLabel,
   loadingLabel,
   noOrgsLabel,

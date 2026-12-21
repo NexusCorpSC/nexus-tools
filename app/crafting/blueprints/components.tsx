@@ -163,6 +163,9 @@ function BlueprintCard({
   showQuickAdd: boolean;
 }) {
   const t = useTranslations("Crafting.Blueprints");
+  // Ajouté depuis cette carte : la liste, chargée avant, ne le sait pas encore.
+  const [added, setAdded] = useState(false);
+  const owned = blueprint.owned || added;
   return (
     <Link
       href={`/crafting/blueprints/${blueprint.slug}`}
@@ -187,13 +190,16 @@ function BlueprintCard({
             T{blueprint.tier}
           </span>
         )}
-        {blueprint.owned && (
+        {owned && (
           <span className="absolute top-2 right-2 px-2 py-0.5 text-xs font-semibold bg-green-500 text-white rounded-full shadow">
             {t("owned")}
           </span>
         )}
-        {showQuickAdd && !blueprint.owned && (
-          <BlueprintQuickAdd blueprint={blueprint} />
+        {showQuickAdd && !owned && (
+          <BlueprintQuickAdd
+            blueprint={blueprint}
+            onAdded={() => setAdded(true)}
+          />
         )}
       </div>
       <div className="p-3 flex flex-col gap-0.5 flex-1">

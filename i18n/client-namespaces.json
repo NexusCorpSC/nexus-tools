@@ -1,6 +1,7 @@
 {
   "shell": [
     "Chat",
+    "ErrorPage",
     "Footer",
     "HomePage",
     "Invitations",
@@ -15,11 +16,13 @@
   "sections": {
     "(auth)": [
       "ConnectedApps",
+      "ErrorPage",
       "PlannedSession",
       "Profile"
     ],
     "(moderation)": [
       "Contributions",
+      "ErrorPage",
       "OrgEvents",
       "Places",
       "Reports"
@@ -27,24 +30,29 @@
     "admin": [
       "Chat",
       "Contributions",
+      "ErrorPage",
       "Items",
       "Places",
       "Reports"
     ],
     "chat": [
-      "Chat"
+      "Chat",
+      "ErrorPage"
     ],
     "contributions": [
       "Contributions",
+      "ErrorPage",
       "OrgEvents",
       "Places"
     ],
     "crafting": [
       "Contributions",
       "Crafting",
+      "ErrorPage",
       "OrgEvents"
     ],
     "demandes": [
+      "ErrorPage",
       "Inventory",
       "Items",
       "Parcels",
@@ -52,10 +60,12 @@
       "Requests"
     ],
     "e": [
+      "ErrorPage",
       "OrgEvents",
       "Share"
     ],
     "events": [
+      "ErrorPage",
       "OrgEvents",
       "Places",
       "Share"
@@ -63,6 +73,7 @@
     "industry": [
       "AaronHalo",
       "Cargo",
+      "ErrorPage",
       "Industry",
       "Inventory",
       "Items",
@@ -71,12 +82,14 @@
       "Refining"
     ],
     "inventory": [
+      "ErrorPage",
       "Inventory",
       "Items",
       "Parcels"
     ],
     "items": [
       "Contributions",
+      "ErrorPage",
       "Items",
       "OrgEvents",
       "Places",
@@ -84,6 +97,7 @@
     ],
     "lieux": [
       "Contributions",
+      "ErrorPage",
       "Markers",
       "OrgEvents",
       "Places",
@@ -93,23 +107,28 @@
       "Share"
     ],
     "lore": [
+      "ErrorPage",
       "Reports"
     ],
     "marqueurs": [
+      "ErrorPage",
       "Markers",
       "Places",
       "Share"
     ],
     "missions": [
       "Contributions",
+      "ErrorPage",
       "Missions",
       "Places"
     ],
     "notes": [
+      "ErrorPage",
       "Notes"
     ],
     "orgs": [
       "Contributions",
+      "ErrorPage",
       "Inventory",
       "Items",
       "JobBoard",
@@ -123,13 +142,16 @@
       "Share"
     ],
     "reps": [
+      "ErrorPage",
       "Reputations"
     ],
     "saut-quantique": [
+      "ErrorPage",
       "QuantumRoute"
     ],
     "shopping": [
       "Cart",
+      "ErrorPage",
       "Inventory",
       "Items",
       "Orders",
@@ -142,6 +164,7 @@
       "ShoppingNewItem"
     ],
     "shops": [
+      "ErrorPage",
       "Inventory",
       "Items",
       "Orders",
@@ -154,17 +177,20 @@
       "ShoppingNewItem"
     ],
     "squads": [
+      "ErrorPage",
       "Places",
       "Plans",
       "Squads"
     ],
     "starmap": [
+      "ErrorPage",
       "Markers",
       "Places",
       "StarMap"
     ],
     "timeline": [
       "Contributions",
+      "ErrorPage",
       "Places",
       "Timeline"
     ]

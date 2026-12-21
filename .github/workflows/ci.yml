@@ -1,0 +1,60 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# Un nouveau push remplace le contrôle en cours sur la même branche.
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+# Le build lui-même est fait par Vercel, sur chaque PR.
+jobs:
+  checks:
+    name: Contrôles
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - uses: actions/checkout@v6
+
+      - uses: actions/setup-node@v6
+        with:
+          node-version: "24"
+          cache: npm
+
+      # MongoDB en mémoire, pour les tests d'inventaire et de commandes.
+      - uses: actions/cache@v5
+        with:
+          path: ~/.cache/mongodb-binaries
+          key: mongodb-${{ runner.os }}-${{ hashFiles('tests/mongo.ts', 'package-lock.json') }}
+
+      - name: Installer les dépendances
+        run: npm ci
+
+      # `next-env.d.ts` et les types des routes ne sont pas versionnés.
+      - name: Générer les types de Next
+        run: npx next typegen
+
+      - name: Types
+        run: npx tsc --noEmit
+
+      - name: Lint
+        if: ${{ !cancelled() }}
+        run: npm run lint -- --quiet
+
+      - name: Traductions
+        if: ${{ !cancelled() }}
+        run: npm run i18n:check && npm run i18n:client -- --check
+
+      - name: Tests
+        if: ${{ !cancelled() }}
+        env:
+          MONGOMS_DOWNLOAD_DIR: /home/runner/.cache/mongodb-binaries
+        run: npm test

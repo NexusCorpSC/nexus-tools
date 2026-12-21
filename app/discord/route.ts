@@ -344,9 +344,6 @@ async function handleSearchBlueprintsCommand(
     return NextResponse.json({ success: true }, { status: 200 });
   }
 
-  const embed = new EmbedBuilder().setDescription(
-    "Voici quelques blueprints correspondant à votre recherche :",
-  );
   const actionRow = new ActionRowBuilder<SelectMenuBuilder>().addComponents(
     new SelectMenuBuilder().setCustomId("bp-slug").setOptions(
       blueprints.map((bp) => {

@@ -3,7 +3,6 @@ import db from "./db";
 import { Blueprint, UserBlueprint } from "@/types/crafting";
 import { ObjectId, Document } from "bson";
 import { Organization } from "@/app/orgs/page";
-import { inspect } from "node:util";
 
 export async function searchBlueprints(
   query: string,

@@ -26,6 +26,9 @@ const MIN_REMOTE_QUERY = 2;
 /** Beyond this, typing more narrows the list faster than scrolling it. */
 const MAX_SUGGESTIONS = 50;
 
+/** One array for every render: a new one each time would redo the suggestions. */
+const NO_NAMES: string[] = [];
+
 type Suggestion = { name: string; held: boolean; kind?: ItemSummary["kind"] };
 
 /**
@@ -40,7 +43,7 @@ type Suggestion = { name: string; held: boolean; kind?: ItemSummary["kind"] };
 export function ItemNameCombobox({
   value,
   onChange,
-  held = [],
+  held = NO_NAMES,
   inputRef,
   id,
   placeholder,
@@ -111,6 +114,7 @@ export function ItemNameCombobox({
     };
   }, [remoteSearch]);
 
+  const servedItems = served.items;
   const suggestions = useMemo<Suggestion[]>(() => {
     const needle = fold(typed);
     if (!needle) return held.map((name) => ({ name, held: true }));
@@ -123,7 +127,7 @@ export function ItemNameCombobox({
     }
     // The API also matches descriptions and makers: only names count here.
     // While a newer search is on its way, the last answer still narrows down.
-    const remote = typed.length >= MIN_REMOTE_QUERY ? served.items : [];
+    const remote = typed.length >= MIN_REMOTE_QUERY ? servedItems : [];
     for (const item of remote) {
       const key = fold(item.name);
       if (!byName.has(key) && key.includes(needle)) {
@@ -141,7 +145,7 @@ export function ItemNameCombobox({
           a.name.localeCompare(b.name),
       )
       .slice(0, MAX_SUGGESTIONS);
-  }, [typed, held, served.items]);
+  }, [typed, held, servedItems]);
 
   // Only the name exactly as typed left: nothing to offer.
   const visible =

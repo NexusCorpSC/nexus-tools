@@ -1,8 +1,6 @@
 import type { Metadata } from "next";
-import { ListLink } from "@/components/list-link";
 import { notFound } from "next/navigation";
 import { getTranslations } from "next-intl/server";
-import { Button } from "@/components/ui/button";
 import { getItemDetails } from "@/lib/items";
 import { hasPermission } from "@/lib/permissions";
 import { ITEMS_EDIT_PERMISSION, type ItemDetails } from "@/types/items";

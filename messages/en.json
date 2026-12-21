@@ -407,7 +407,6 @@
       "ownershipRemove": "Remove from my blueprints",
       "orgOwnersTitle": "Who owns this blueprint in my organization?",
       "orgOwnersLoginPrompt": "Sign in to see organization members who own this blueprint.",
-      "orgOwnersSelectPlaceholder": "Select an organization...",
       "orgOwnersEmpty": "No member of this organization owns this blueprint.",
       "orgOwnersLoading": "Loading members...",
       "orgOwnersNoOrgs": "You are not a member of any organization.",
@@ -577,7 +576,8 @@
     },
     "Inventory": {
       "title": "Inventory",
-      "header": "Keep your inventory of materials and items up to date to facilitate the management of your crafting recipes."
+      "header": "Keep your inventory of materials and items up to date to facilitate the management of your crafting recipes.",
+      "home": "Home"
     }
   },
   "Items": {
@@ -1681,8 +1681,6 @@
     "itemImageFormats": "PNG or JPG, max 2MB",
     "cancel": "Cancel",
     "addArticle": "Add the item to the shop",
-    "noFeaturedItems": "No featured items at the moment.",
-    "noShops": "No shops available at the moment.",
     "catalogueItem": "Catalogue item (optional)",
     "catalogueSearchPlaceholder": "Search a game item…",
     "catalogueNone": "No item found.",
@@ -5961,5 +5959,12 @@
       "paid": "<b>{name}</b> paid you · {summary}",
       "alerts": "Notify me of new contracts from my organizations"
     }
+  },
+  "ErrorPage": {
+    "title": "Something went wrong",
+    "text": "The page could not be displayed. Try again; if the error comes back, report it to us with the code below.",
+    "code": "Code: {digest}",
+    "retry": "Try again",
+    "home": "Back to home"
   }
 }

@@ -58,7 +58,7 @@ export default function Login() {
         {emailSent ? (
           <form
             className="space-y-4"
-            action={async (formData) => {
+            action={async () => {
               const { data, error } = await authClient.signIn.emailOtp({
                 email,
                 otp: code,
@@ -130,7 +130,7 @@ export default function Login() {
         ) : (
           <form
             className="space-y-4"
-            action={async (formData) => {
+            action={async () => {
               await authClient.emailOtp.sendVerificationOtp({
                 email,
                 type: "sign-in",

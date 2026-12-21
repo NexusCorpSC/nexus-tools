@@ -15,7 +15,6 @@ import { auth } from "@/lib/auth";
 import { headers } from "next/headers";
 import { requireAdmin } from "@/lib/permissions";
 import db from "@/lib/db";
-import { ObjectId } from "bson";
 import { BlueprintRecipe } from "@/types/crafting";
 
 // ─── Types ────────────────────────────────────────────────────────────────────
