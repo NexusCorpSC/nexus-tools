@@ -9,6 +9,8 @@ describe("textes du jeu", () => {
     ["Near [NearbyLocation], [ScripAmount] scrip", "Near [nearby location], [scrip amount] scrip"],
     ["[Contractor|SignOff]", "[sign off]"],
     ["[location|address] <None>", "[location]"],
+    ["[Mk2] [Tier 2] [XenoThreat]", "[Mk2] [Tier 2] [XenoThreat]"],
+    ["[MissionMaxSCUSize]", "[mission max scu size]"],
     ["[URGENT] Help [Bonus]", "[URGENT] Help [Bonus]"],
   ])("%s", (raw, expected) => {
     expect(readableGameText(raw)).toBe(expected);

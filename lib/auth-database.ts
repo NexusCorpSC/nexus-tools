@@ -44,10 +44,15 @@ export function authDatabase(): Db {
   return database;
 }
 
-/** Attend les index demandés jusqu'ici, et rend les messages des échecs. */
-export async function authIndexFailures(): Promise<string[]> {
+/** Attend les index demandés jusqu'ici, et rend les échecs. */
+export async function authIndexFailures(): Promise<
+  { message: string; code?: unknown }[]
+> {
   const results = await Promise.allSettled(pending);
   return results
     .filter((result) => result.status === "rejected")
-    .map(({ reason }) => (reason instanceof Error ? reason.message : String(reason)));
+    .map(({ reason }) => ({
+      message: reason instanceof Error ? reason.message : String(reason),
+      code: (reason as { code?: unknown } | null)?.code,
+    }));
 }

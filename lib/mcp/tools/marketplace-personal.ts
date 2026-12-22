@@ -48,7 +48,10 @@ import {
 } from "@/lib/shop-stock";
 import { viewMeta } from "../apps";
 import { currentUser, type McpUser, personalTool } from "../auth";
-import { confirmParam, confirmWrite, writeOutput } from "../confirm";
+import {
+  approvedTotalParam,
+  confirmParam,
+  confirmWrite, writeOutput } from "../confirm";
 import {
   mdLink,
   PAGE_SIZE,
@@ -141,6 +144,8 @@ const ERRORS: Record<
     "This listing follows an inventory lot: change the lot, or its cap with lotLimit.",
   NOT_AN_OBJECT: "Only item listings can follow a lot.",
   NOT_LINKED: "This listing does not follow an inventory lot.",
+  RESERVED:
+    "Orders have reserved units of this listing: hand them over or cancel them first.",
 };
 
 const fail = (code: keyof typeof ERRORS) => toolError(ERRORS[code] ?? code);
@@ -545,15 +550,17 @@ export function registerMarketplacePersonalTools(server: McpServer) {
             "Choices per shop; shops left out use their handover place and no note",
           ),
         confirm: confirmParam,
+        approvedTotal: approvedTotalParam,
       }),
       outputSchema: writeOutput({
         orders: z.array(orderSchema),
         url: z.string(),
+        approvedTotal: z.number(),
       }),
       annotations: WRITE,
       scopeChallenge: challenges.cart_checkout,
     },
-    async ({ shops = [], confirm }, ctx) => {
+    async ({ shops = [], confirm, approvedTotal }, ctx) => {
       const user = await currentUser(ctx);
       const userId = new ObjectId(user.id);
       const groups = await getCartGroups(userId);
@@ -588,8 +595,9 @@ export function registerMarketplacePersonalTools(server: McpServer) {
         );
       }
 
+      const total = groups.reduce((sum, group) => sum + group.subtotal, 0);
       const summary =
-        `Place ${groups.length} order${groups.length > 1 ? "s" : ""} for ${user.name}, ${money(groups.reduce((sum, group) => sum + group.subtotal, 0))} in total:\n` +
+        `Place ${groups.length} order${groups.length > 1 ? "s" : ""} for ${user.name}, ${money(total)} in total:\n` +
         groups
           .map((group) => {
             const choice = chosen.get(group.shopId);
@@ -606,7 +614,10 @@ export function registerMarketplacePersonalTools(server: McpServer) {
             );
           })
           .join("\n");
-      const confirmation = confirmWrite(ctx, summary, confirm);
+      const confirmation = confirmWrite(ctx, summary, confirm, {
+        total: total,
+        approved: approvedTotal,
+      });
       if (!confirmation.confirmed) return confirmation.result;
 
       const result = await checkoutCart(
@@ -651,12 +662,19 @@ export function registerMarketplacePersonalTools(server: McpServer) {
           ),
         note: z.string().max(MAX_ORDER_MESSAGE).optional(),
         confirm: confirmParam,
+        approvedTotal: approvedTotalParam,
       }),
-      outputSchema: writeOutput({ order: orderSchema }),
+      outputSchema: writeOutput({
+        order: orderSchema,
+        approvedTotal: z.number(),
+      }),
       annotations: WRITE,
       scopeChallenge: challenges.order_now,
     },
-    async ({ listingId, quantity, proposedPickup, note, confirm }, ctx) => {
+    async (
+      { listingId, quantity, proposedPickup, note, confirm, approvedTotal },
+      ctx,
+    ) => {
       const user = await currentUser(ctx);
       await syncLinkedListings({ id: listingId });
       const listing = await db
@@ -676,7 +694,10 @@ export function registerMarketplacePersonalTools(server: McpServer) {
         (proposedPickup?.trim() ? " (proposed)" : "") +
         (note ? `, note: “${note}”` : "") +
         ".";
-      const confirmation = confirmWrite(ctx, summary, confirm);
+      const confirmation = confirmWrite(ctx, summary, confirm, {
+        total: price * quantity,
+        approved: approvedTotal,
+      });
       if (!confirmation.confirmed) return confirmation.result;
 
       const result = await orderListingNow(

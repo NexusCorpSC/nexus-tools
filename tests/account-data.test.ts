@@ -1,5 +1,5 @@
 import { ObjectId } from "mongodb";
-import { describe, expect, it } from "vitest";
+import { beforeEach, describe, expect, it, vi } from "vitest";
 import db from "@/lib/db";
 import {
   AccountDeletionBlocked,
@@ -9,6 +9,14 @@ import {
   exportAccount,
   withoutName,
 } from "@/lib/account-data";
+
+const blob = vi.hoisted(() => ({ list: vi.fn(), del: vi.fn() }));
+vi.mock("@vercel/blob", () => blob);
+
+beforeEach(() => {
+  blob.list.mockReset().mockResolvedValue({ blobs: [] });
+  blob.del.mockReset().mockResolvedValue(undefined);
+});
 
 const ME = new ObjectId();
 const OTHER = new ObjectId();
@@ -145,6 +153,123 @@ describe("suppression du compte", () => {
     await expect(deleteAccount(me)).rejects.toBeInstanceOf(AccountDeletionBlocked);
     expect(await c("users").countDocuments()).toBe(2);
     expect(await c("notes").countDocuments()).toBe(2);
+  });
+});
+
+describe("ce que la revue avait trouvé", () => {
+  it("exporte plans, inscriptions et créneaux, sans ceux des autres", async () => {
+    await seed();
+    await c("user-blueprints").insertOne({ userId: me, blueprintId: "plan-laser" });
+    await c("chatUsage").insertOne({ userId: ME, model: "petit-modele" });
+    await c("orgEvents").insertOne({
+      title: "Sortie",
+      createdBy: { userId: me, name: "Zara" },
+      registrations: [
+        { userId: me, answers: ["ma réponse"] },
+        { userId: other, answers: ["sa réponse"] },
+      ],
+    });
+    await c("orgContracts").insertOne({
+      id: "k",
+      createdBy: { id: ME, name: "Zara" },
+      slots: [
+        { id: "1", takenBy: { id: ME, name: "Zara" } },
+        { id: "2", takenBy: { id: OTHER, name: "Milo-créneau" } },
+      ],
+    });
+    const data = await exportAccount(me);
+    const text = JSON.stringify(data);
+    for (const expected of ["plan-laser", "petit-modele", "ma réponse"]) {
+      expect(text).toContain(expected);
+    }
+    for (const absent of ["sa réponse", "Milo-créneau", "secret"]) {
+      expect(text).not.toContain(absent);
+    }
+    expect(data.contractSlots).toMatchObject([{ slots: [{ id: "1" }] }]);
+
+    await deleteAccount(me);
+    expect(await c("user-blueprints").countDocuments()).toBe(0);
+  });
+
+  it("retire son nom là où il est écrit sans son identifiant", async () => {
+    await seed();
+    await c("shops").insertOne({ id: "deux", ownerId: ME, sellers: [ME, OTHER] });
+    await c("shopOrders").insertMany([
+      {
+        id: "vendue",
+        userId: OTHER,
+        userName: "Milo",
+        shopId: "deux",
+        status: "DELIVERED",
+        timeline: [
+          { role: "buyer", authorName: "Milo" },
+          { role: "seller", authorName: "Zara" },
+        ],
+      },
+      {
+        id: "ancienne",
+        userId: ME,
+        userName: "Zara",
+        shopId: "lui",
+        status: "DELIVERED",
+        timeline: [
+          { role: "buyer", authorName: "VieuxPseudo" },
+          { role: "seller", authorName: "Milo" },
+        ],
+      },
+    ]);
+    await c("shopStockMovements").insertOne({ shopId: "deux", byName: "Zara" });
+    await c("playerRequests").insertOne({ id: "r", userId: ME, userName: "Zara" });
+    await c("requestNotices").insertMany([
+      { userId: OTHER, requestId: "r", actorName: "Zara" },
+      { userId: OTHER, requestId: "autre", actorName: "Milo" },
+    ]);
+    await c("contractDeliveries").insertMany([
+      { id: "d1", contractId: "k", userId: ME, userName: "Zara" },
+      { id: "d2", contractId: "k", userId: OTHER, userName: "Milo", nearDelivery: { id: "d1", userName: "Zara" } },
+    ]);
+    await c("contractNotices").insertOne({ userId: OTHER, contractId: "k", actorName: "Zara" });
+    await c("timelineBugs").insertOne({ id: "b", userId: OTHER, affectedBy: [ME, OTHER], affectedCount: 2 });
+
+    await deleteAccount(me);
+    for (const name of ["shopOrders", "shopStockMovements", "requestNotices", "contractDeliveries", "contractNotices"]) {
+      const text = JSON.stringify(await c(name).find().toArray());
+      expect(text, name).not.toMatch(/Zara|VieuxPseudo/);
+    }
+    expect(await c("shopOrders").distinct("timeline.authorName")).toContain("Milo");
+    expect(await c("timelineBugs").findOne({ id: "b" })).toMatchObject({ affectedCount: 1 });
+  });
+
+  it("efface son avatar et le logo du magasin qui ferme, avant le compte", async () => {
+    await seed();
+    const logo = "https://x.public.blob.vercel-storage.com/shops/seul/logo.png";
+    await c("shops").insertOne({ id: "seul", ownerId: ME, sellers: [ME], logo });
+    blob.list.mockResolvedValue({ blobs: [{ url: "https://x/avatar.png" }] });
+    blob.del.mockRejectedValueOnce(new Error("stockage injoignable"));
+    await expect(deleteAccount(me)).rejects.toThrow("stockage");
+    expect(await c("users").countDocuments({ _id: ME })).toBe(1);
+
+    await deleteAccount(me);
+    expect(blob.list).toHaveBeenCalledWith({ prefix: `users/${me}/` });
+    expect(blob.del).toHaveBeenLastCalledWith(["https://x/avatar.png", logo]);
+    expect(await c("users").countDocuments({ _id: ME })).toBe(0);
+  });
+
+  it("ne laisse ni organisation vide, ni organisation sans éditeur", async () => {
+    await seed();
+    await c("organizations").insertOne({
+      _id: "solo" as unknown as ObjectId,
+      name: "Solo",
+      members: [{ userId: ME, editor: true }],
+    });
+    await c("organizations").updateOne(
+      { name: "Orga" },
+      { $push: { members: { userId: new ObjectId() } } } as object,
+    );
+    const results = await Promise.allSettled([deleteAccount(me), deleteAccount(other)]);
+    expect(results.filter(({ status }) => status === "fulfilled")).toHaveLength(1);
+    const org = await c("organizations").findOne({ name: "Orga" });
+    expect(org?.members.some((one: { editor?: boolean }) => one.editor)).toBe(true);
   });
 });
 

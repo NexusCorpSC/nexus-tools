@@ -412,6 +412,8 @@
       "orgOwnersNoOrgs": "You are not a member of any organization.",
       "owned": "Owned",
       "filterTitle": "Filters",
+      "filterCategory": "Category",
+      "filterSubcategory": "Subcategory",
       "filterAllCategories": "All categories",
       "filterAllSubcategories": "All subcategories",
       "filterOwnedAll": "All",
@@ -2752,6 +2754,7 @@
     "home": "Home",
     "header": "Explore all missions within the 'Verse.",
     "searchPlaceholder": "Search for a mission...",
+    "filterFaction": "Faction",
     "filterAllFactions": "All factions",
     "filterWithBlueprints": "With blueprints",
     "filterReset": "Reset filters",
@@ -4126,7 +4129,8 @@
         "OPEN_ORDERS": "This listing is part of an ongoing order: take it off sale in the meantime.",
         "INVALID_LIMIT": "The maximum quantity must be a whole number of at least 1.",
         "ALREADY_ON_SALE": "This lot is already followed by another listing of this shop.",
-        "NOT_LINKED": "This listing does not follow a lot."
+        "NOT_LINKED": "This listing does not follow a lot.",
+        "RESERVED": "Orders have reserved units of this listing: hand them over or cancel them first."
       }
     },
     "sellers": {
@@ -4655,6 +4659,7 @@
     "source": "Source: RSI's Galactapedia and starmap, via the Star Citizen Wiki API.",
     "searchPlaceholder": "Search: Vanduul, Kellar, Banu…",
     "searchButton": "Search",
+    "category": "Category",
     "allCategories": "All categories",
     "resultsCount": "{count, plural, =0 {No article} one {# article} other {# articles}}",
     "noResults": "No article matches.",

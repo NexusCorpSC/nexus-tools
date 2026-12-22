@@ -133,6 +133,7 @@ function MaterialTagInput({
           }}
           onBlur={() => setTimeout(() => setShowSuggestions(false), 150)}
           placeholder={value.length === 0 ? placeholder : ""}
+          aria-label={placeholder}
           className="flex-1 min-w-28 outline-none bg-transparent text-sm placeholder:text-muted-foreground"
         />
       </div>
@@ -439,7 +440,7 @@ export function BlueprintGrid({ isLoggedIn }: { isLoggedIn: boolean }) {
               setSubcategory("");
             }}
           >
-            <SelectTrigger className="h-9 text-sm" aria-label={t("filterAllCategories")}>
+            <SelectTrigger className="h-9 text-sm" aria-label={t("filterCategory")}>
               <SelectValue placeholder={t("filterAllCategories")} />
             </SelectTrigger>
             <SelectContent>
@@ -460,7 +461,7 @@ export function BlueprintGrid({ isLoggedIn }: { isLoggedIn: boolean }) {
               value={subcategory || "_all"}
               onValueChange={(v) => setSubcategory(v === "_all" ? "" : v)}
             >
-              <SelectTrigger className="h-9 text-sm" aria-label={t("filterAllSubcategories")}>
+              <SelectTrigger className="h-9 text-sm" aria-label={t("filterSubcategory")}>
                 <SelectValue placeholder={t("filterAllSubcategories")} />
               </SelectTrigger>
               <SelectContent>
@@ -511,7 +512,6 @@ export function BlueprintGrid({ isLoggedIn }: { isLoggedIn: boolean }) {
               value={materials}
               onChange={setMaterials}
               placeholder={t("filterMaterialsPlaceholder")}
-              aria-label={t("filterMaterialsPlaceholder")}
               compact
             />
           </div>

@@ -934,7 +934,14 @@ async function run(era: "legacy" | "2026-07-28"): Promise<number> {
       if (ok && c.write && era === "legacy") {
         // Sans élicitation : rien n'est fait avant `confirm: true`.
         ok = result.structured.status === "confirmation_required";
-        if (ok) result = await call(c.tool, { ...args, confirm: true });
+        const { approvedTotal } = result.structured;
+        if (ok) {
+          result = await call(c.tool, {
+            ...args,
+            confirm: true,
+            ...(approvedTotal !== undefined && { approvedTotal }),
+          });
+        }
       }
       if (ok && c.write) {
         ok =

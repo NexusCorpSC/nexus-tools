@@ -234,7 +234,7 @@ export function registerParcelTools(server: McpServer) {
         const available = roundQty((lot.quantity as number) - held);
         if (available <= 0) {
           return toolError(
-            `${lot.name}: all of it is already reserved by parcels waiting to be accepted.`,
+            `${lot.name}: all of it is already reserved by parcels waiting to be accepted or by orders.`,
           );
         }
         const quantity = asked ?? available;
@@ -242,7 +242,7 @@ export function registerParcelTools(server: McpServer) {
           return toolError(
             `${lot.name}: only ${quantityText(available, unit)} available` +
               (held
-                ? ` (${quantityText(held, unit)} already reserved by other parcels).`
+                ? ` (${quantityText(held, unit)} already reserved by other parcels or by orders).`
                 : "."),
           );
         }

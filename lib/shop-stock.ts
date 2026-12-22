@@ -327,7 +327,8 @@ export type StockError =
   | "NOT_AN_OBJECT"
   | "ALREADY_ON_SALE"
   | "INVALID_LIMIT"
-  | "NOT_LINKED";
+  | "NOT_LINKED"
+  | "RESERVED";
 
 /** Corrige à la main le stock d'une annonce qui ne suit pas de lot. */
 export async function changeManualStock(
@@ -385,13 +386,18 @@ export async function linkLot(
   }
 
   // Un autre lot repart sans plafond : celui de l'ancien ne vaut plus rien.
-  await listings().updateOne(
-    { id: listing.id },
+  const linked = await listings().updateOne(
+    {
+      id: listing.id,
+      // Une commande a réservé : son lot ne change plus avant la remise.
+      reserved: { $not: { $gt: 0 } },
+    },
     {
       $set: { inventoryItemId: lotId },
       $unset: { lotMissing: "", lotLimit: "" },
     },
   );
+  if (linked.matchedCount === 0) return { error: "RESERVED" };
   await recordMovement(listing, {
     delta: 0,
     stockAfter: listing.stock,
@@ -458,18 +464,24 @@ export async function setLotLimit(
 export async function unlinkLot(
   listing: ShopItemDbModel,
   { byName }: { byName: string },
-): Promise<void> {
-  if (!listing.inventoryItemId) return;
-  await listings().updateOne(
-    { id: listing.id },
+): Promise<{ error?: StockError }> {
+  if (!listing.inventoryItemId) return {};
+  const unlinked = await listings().updateOne(
+    {
+      id: listing.id,
+      // Une commande a réservé : son lot ne change plus avant la remise.
+      reserved: { $not: { $gt: 0 } },
+    },
     { $unset: { inventoryItemId: "", lotMissing: "", lotLimit: "" } },
   );
+  if (unlinked.matchedCount === 0) return { error: "RESERVED" };
   await recordMovement(listing, {
     delta: 0,
     stockAfter: listing.stock,
     source: "unlink",
     byName,
   });
+  return {};
 }
 
 /**

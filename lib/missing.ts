@@ -1,3 +1,4 @@
+import { readableGameText } from "@/lib/game-text";
 import "server-only";
 import { ObjectId, type Document, type Filter } from "mongodb";
 import db from "@/lib/db";
@@ -158,7 +159,7 @@ const SOURCES: Record<MissingKind, Source> = {
     projection: { title: 1, category: 1, missionType: 1 },
     toEntry: (doc) => ({
       slug: String(doc._id),
-      name: doc.title,
+      name: readableGameText(doc.title),
       detail: [doc.missionType, doc.category].filter(Boolean).join(" · "),
       href: `/missions/${doc._id}`,
       fillHref: `/missions/${doc._id}/contribuer`,

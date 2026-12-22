@@ -9,7 +9,7 @@ import {
   type OrderAction,
   type OrderRole,
 } from "@/lib/shop-orders";
-import { syncLinkedListings } from "@/lib/shop-stock";
+import { linkLot, syncLinkedListings, unlinkLot } from "@/lib/shop-stock";
 import {
   addListing,
   addLot,
@@ -108,6 +108,25 @@ describe("cycle d'une commande", () => {
     expect(await act(placed!.id, "confirm")).toEqual({ error: "NOT_ENOUGH_STOCK" });
     expect((await getListing(a))?.reserved ?? 0).toBe(0);
     expect((await getOrderById(placed!.id))?.status).toBe("PENDING");
+  });
+});
+
+describe("lien entre une annonce et un lot", () => {
+  it("ne change pas tant qu'une commande a réservé", async () => {
+    const lot = await addLot({ quantity: 10 });
+    const linked = await addListing(await addShop(), { inventoryItemId: lot });
+    const sold = await order(linked, 8);
+    await act(sold, "confirm");
+    const by = { byName: "X" };
+    expect(await unlinkLot((await getListing(linked))!, by)).toEqual({ error: "RESERVED" });
+    const other = await addLot();
+    expect(
+      await linkLot((await getListing(linked))!, other, { userId: SELLER, ...by }),
+    ).toEqual({ error: "RESERVED" });
+    expect((await getListing(linked))?.inventoryItemId).toBe(lot);
+
+    await act(sold, "cancel", "buyer");
+    expect(await unlinkLot((await getListing(linked))!, by)).toEqual({});
   });
 });
 

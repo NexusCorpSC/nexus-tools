@@ -189,7 +189,7 @@ export function MissionsExplorer({
         </div>
 
         <Select value={factionId || "all"} onValueChange={handleFaction}>
-          <SelectTrigger className="w-48" aria-label={t("filterAllFactions")}>
+          <SelectTrigger className="w-48" aria-label={t("filterFaction")}>
             <SelectValue placeholder={t("filterAllFactions")} />
           </SelectTrigger>
           <SelectContent>

@@ -117,7 +117,7 @@ export default async function LorePage({
         </div>
         <select
           name="category"
-          aria-label={t("allCategories")}
+          aria-label={t("category")}
           defaultValue={category ?? ""}
           className="h-9 rounded-md border border-input bg-[#071E30] px-3 text-sm"
         >

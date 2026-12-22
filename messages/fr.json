@@ -409,6 +409,8 @@
       "orgOwnersNoOrgs": "Vous n'êtes membre d'aucune organisation.",
       "owned": "Possédé",
       "filterTitle": "Filtres",
+      "filterCategory": "Catégorie",
+      "filterSubcategory": "Sous-catégorie",
       "filterAllCategories": "Toutes les catégories",
       "filterAllSubcategories": "Toutes les sous-catégories",
       "filterOwnedAll": "Tous",
@@ -2752,6 +2754,7 @@
     "home": "Accueil",
     "header": "Explorer toutes les missions du 'Verse.",
     "searchPlaceholder": "Rechercher une mission...",
+    "filterFaction": "Faction",
     "filterAllFactions": "Toutes les factions",
     "filterWithBlueprints": "Avec blueprints",
     "filterReset": "Réinitialiser",
@@ -4126,7 +4129,8 @@
         "OPEN_ORDERS": "Cette annonce est engagée dans une commande en cours : retirez-la de la vente en attendant.",
         "INVALID_LIMIT": "La quantité maximale doit être un nombre entier d'au moins 1.",
         "ALREADY_ON_SALE": "Ce lot est déjà suivi par une autre annonce de ce magasin.",
-        "NOT_LINKED": "Cette annonce ne suit pas de lot."
+        "NOT_LINKED": "Cette annonce ne suit pas de lot.",
+        "RESERVED": "Des commandes ont réservé des unités de cette annonce : remettez-les ou annulez-les d'abord."
       }
     },
     "sellers": {
@@ -4655,6 +4659,7 @@
     "source": "Source : Galactapedia et starmap de RSI, via l'API du Star Citizen Wiki.",
     "searchPlaceholder": "Chercher en anglais : Vanduul, Kellar, Banu…",
     "searchButton": "Chercher",
+    "category": "Catégorie",
     "allCategories": "Toutes les catégories",
     "resultsCount": "{count, plural, =0 {Aucun article} one {# article} other {# articles}}",
     "noResults": "Aucun article ne correspond. Les articles sont en anglais : essayez des mots anglais.",

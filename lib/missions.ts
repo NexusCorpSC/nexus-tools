@@ -42,7 +42,7 @@ export async function getMissionForEdit(
   if (!doc) return null;
   return {
     id: String(doc._id),
-    title: doc.title,
+    title: readableGameText(doc.title),
     placeSlugs: doc.placeSlugs,
     tip: doc.tip,
   };

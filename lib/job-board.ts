@@ -2,6 +2,7 @@ import "server-only";
 
 import { randomUUID } from "node:crypto";
 import { ObjectId } from "bson";
+import { readableGameText } from "@/lib/game-text";
 import db from "@/lib/db";
 import { getItemBySlug } from "@/lib/items";
 import { escapeRegex } from "@/lib/inventory";
@@ -611,7 +612,9 @@ async function describe(
       ...(doc.name && { name: doc.name }),
       ...(doc.unit && { unit: doc.unit }),
       ...(doc.minQuality !== undefined && { minQuality: doc.minQuality }),
-      ...(doc.mission && { mission: doc.mission }),
+      ...(doc.mission && {
+        mission: { ...doc.mission, title: readableGameText(doc.mission.title) },
+      }),
       ...(doc.place && { place: doc.place }),
       ...(doc.slots && {
         slots: doc.slots.map((slot) => ({

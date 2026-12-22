@@ -10,8 +10,11 @@ import { Button } from "@/components/ui/button";
  * Où revenir après la connexion : un chemin du site, jamais une autre origine.
  */
 function safeCallbackUrl(value: string | null): string {
-  if (!value || !value.startsWith("/") || value.startsWith("//")) return "/";
-  return value;
+  const base = "http://nexus.invalid";
+  // Lue comme le navigateur la lira : `//` et `/\\` mènent à un autre site.
+  const url = value?.startsWith("/") ? URL.parse(value, base) : null;
+  // Rendue telle quelle : `/.//` deviendrait `//` une fois normalisée.
+  return value && url?.origin === base ? value : "/";
 }
 
 export default function Login() {
@@ -214,16 +217,16 @@ export default function Login() {
           className="w-full"
           onClick={async () => {
             setError(null);
-            await authClient.signIn.passkey({
+            // Rendue, l'erreur couvre aussi l'abandon et l'absence de clé, où
+            // `onError` n'est pas appelé.
+            const { error } = await authClient.signIn.passkey({
               fetchOptions: {
                 onSuccess(ctx) {
                   continueAfterSignIn(ctx.data);
                 },
-                onError() {
-                  setError(t("failed"));
-                },
               },
             });
+            if (error) setError(t("failed"));
           }}
         >
           {t("passkey")}

@@ -18,6 +18,14 @@ const SINGLE_WORDS = new Set([
 const MODIFIERS = new Set([
   "address", "name", "last", "first", "target", "listall", "full",
 ]);
+/** Des noms propres du jeu, qu'une majuscule intérieure ferait prendre pour un emplacement. */
+const PROPER = new Set(["xenothreat", "ninetails"]);
+/** « NearbyLocation » : « nearby location » ; « MaxSCUSize » : « max scu size ». */
+const spaced = (name: string) =>
+  name
+    .replace(/([a-z])([A-Z])/g, "$1 $2")
+    .replace(/([A-Z])([A-Z][a-z])/g, "$1 $2")
+    .toLowerCase();
 const NAMES: Record<string, string> = {
   targetname: "target",
   nearbylocation: "nearby location",
@@ -28,14 +36,16 @@ function readable(raw: string): string | null {
   const [head, ...rest] = raw.split("|").map((part) => part.trim());
   // « Contractor|SignOff » : ce que dit le commanditaire, pas son nom.
   const name = head.toLowerCase() === "contractor" && rest[0] ? rest[0] : head;
-  const bare = name.replace(/\d+$/, "").replace(/_\w*$/, "");
+  // Le numéro d'un emplacement (« Dropoff2 ») ne dit rien au joueur.
+  const bare = name.replace(/\d+$/, "").replace(/_\w*$/, "").trim();
   const key = bare.toLowerCase();
-  const camel = /[a-z][A-Z]/.test(bare);
-  if (rest.length === 0 && !camel && name === bare && !SINGLE_WORDS.has(key)) {
-    return null;
-  }
-  const words =
-    NAMES[key] ?? bare.replace(/([a-z])([A-Z])/g, "$1 $2").toLowerCase();
+  const placeholder =
+    rest.length > 0 ||
+    name.includes("_") ||
+    SINGLE_WORDS.has(key) ||
+    (/[a-z][A-Z]/.test(bare) && !PROPER.has(key));
+  if (!placeholder) return null;
+  const words = NAMES[key] ?? spaced(bare);
   const detail = rest.at(-1);
   if (
     detail &&
@@ -43,7 +53,7 @@ function readable(raw: string): string | null {
     !MODIFIERS.has(detail.toLowerCase()) &&
     /^[A-Za-z]+$/.test(detail)
   ) {
-    return `${words} ${detail.replace(/([a-z])([A-Z])/g, "$1 $2").toLowerCase()}`;
+    return `${words} ${spaced(detail)}`;
   }
   return words;
 }

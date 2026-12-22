@@ -383,7 +383,7 @@ export function PlacesBrowser({ signedIn }: { signedIn: boolean }) {
             value={type || ANY}
             onValueChange={(value) => setType(value === ANY ? "" : value)}
           >
-            <SelectTrigger className="h-9 text-sm" aria-label={t("filterAllTypes")}>
+            <SelectTrigger className="h-9 text-sm" aria-label={t("filterType")}>
               <SelectValue placeholder={t("filterAllTypes")} />
             </SelectTrigger>
             <SelectContent>
@@ -406,7 +406,7 @@ export function PlacesBrowser({ signedIn }: { signedIn: boolean }) {
                 setBody("");
               }}
             >
-              <SelectTrigger className="h-9 text-sm" aria-label={t("filterAllSystems")}>
+              <SelectTrigger className="h-9 text-sm" aria-label={t("filterSystem")}>
                 <SelectValue placeholder={t("filterAllSystems")} />
               </SelectTrigger>
               <SelectContent>
@@ -427,7 +427,7 @@ export function PlacesBrowser({ signedIn }: { signedIn: boolean }) {
               value={body || ANY}
               onValueChange={(value) => setBody(value === ANY ? "" : value)}
             >
-              <SelectTrigger className="h-9 text-sm" aria-label={t("filterAllBodies")}>
+              <SelectTrigger className="h-9 text-sm" aria-label={t("filterBody")}>
                 <SelectValue placeholder={t("filterAllBodies")} />
               </SelectTrigger>
               <SelectContent>
@@ -448,7 +448,7 @@ export function PlacesBrowser({ signedIn }: { signedIn: boolean }) {
               value={service || ANY}
               onValueChange={(value) => setService(value === ANY ? "" : value)}
             >
-              <SelectTrigger className="h-9 text-sm" aria-label={t("filterAllServices")}>
+              <SelectTrigger className="h-9 text-sm" aria-label={t("filterService")}>
                 <SelectValue placeholder={t("filterAllServices")} />
               </SelectTrigger>
               <SelectContent>
