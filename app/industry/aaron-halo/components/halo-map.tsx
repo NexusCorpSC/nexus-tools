@@ -133,7 +133,7 @@ export default function HaloMap({
         )}
         {here && <circle {...here} r={0.8} fill="#FF9F7A" />}
       </svg>
-      <figcaption className="flex flex-wrap gap-x-4 gap-y-1 px-3 pb-2 text-[11px] text-[#9ED0FF]/70">
+      <figcaption className="flex flex-wrap gap-x-4 gap-y-1 px-3 pb-2 text-[11px] text-[#9ED0FF]/80">
         <span>
           <span className="mr-1 inline-block size-2 rounded-full bg-emerald-400" />
           {t("legend.cut")}

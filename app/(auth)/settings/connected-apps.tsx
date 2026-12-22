@@ -36,7 +36,7 @@ export async function ConnectedApps() {
       <h2 id="applications" className="scroll-mt-20 pt-4 text-xl font-semibold">
         {t("title")}
       </h2>
-      <p className="text-sm text-[#9ED0FF]/70">{t("intro")}</p>
+      <p className="text-sm text-[#9ED0FF]/80">{t("intro")}</p>
       {apps.length === 0 ? (
         <p>{t("empty")}</p>
       ) : (
@@ -48,14 +48,14 @@ export async function ConnectedApps() {
             >
               <div className="min-w-0">
                 <p className="font-medium">{name}</p>
-                <p className="text-sm text-[#9ED0FF]/70">
+                <p className="text-sm text-[#9ED0FF]/80">
                   {t("since", {
                     date: new Date(consent.createdAt).toLocaleDateString(
                       locale,
                     ),
                   })}
                 </p>
-                <p className="text-sm text-[#9ED0FF]/70">
+                <p className="text-sm text-[#9ED0FF]/80">
                   {t("scopes", {
                     scopes: consent.scopes.map(scopeLabel).join(", "),
                   })}

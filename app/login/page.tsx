@@ -3,22 +3,29 @@
 import { authClient } from "@/lib/auth-client";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useState } from "react";
+import { useTranslations } from "next-intl";
 import { Button } from "@/components/ui/button";
 
 /**
  * Où revenir après la connexion : un chemin du site, jamais une autre origine.
  */
 function safeCallbackUrl(value: string | null): string {
-  if (!value || !value.startsWith("/") || value.startsWith("//")) return "/";
-  return value;
+  const base = "http://nexus.invalid";
+  // Lue comme le navigateur la lira : `//` et `/\\` mènent à un autre site.
+  const url = value?.startsWith("/") ? URL.parse(value, base) : null;
+  // Rendue telle quelle : `/.//` deviendrait `//` une fois normalisée.
+  return value && url?.origin === base ? value : "/";
 }
 
 export default function Login() {
+  const t = useTranslations("Login");
   const sParams = useSearchParams();
   const callbackUrl = safeCallbackUrl(sParams.get("callbackUrl"));
   const [email, setEmail] = useState("");
   const [code, setCode] = useState("");
   const [emailSent, setEmailSent] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const [notice, setNotice] = useState<string | null>(null);
   const router = useRouter();
 
   // Venue d'un assistant (connexion OAuth du serveur MCP) : la page porte la
@@ -49,22 +56,50 @@ export default function Login() {
     }
   }
 
+  /** Vrai si le code est parti. */
+  async function sendCode(): Promise<boolean> {
+    setError(null);
+    setNotice(null);
+    const { error } = await authClient.emailOtp.sendVerificationOtp({
+      email,
+      type: "sign-in",
+    });
+    if (error) setError(t("sendFailed"));
+    return !error;
+  }
+
   return (
     <div className="flex min-h-screen items-center justify-center px-4 py-12">
       <div className="flex w-full max-w-sm flex-col space-y-4 rounded-2xl border border-[#9ED0FF]/20 bg-[#0B3A5A]/70 p-8 shadow-xl shadow-black/20 backdrop-blur-sm">
         <h1 className="mb-6 text-center text-2xl font-bold text-[#CCE7FF]">
-          Login
+          {t("title")}
         </h1>
+        {error && (
+          <p
+            role="alert"
+            className="rounded-md border border-red-400/40 bg-red-950/40 px-3 py-2 text-sm text-red-200"
+          >
+            {error}
+          </p>
+        )}
+        {notice && (
+          <p role="status" className="text-sm text-[#9ED0FF]">
+            {notice}
+          </p>
+        )}
         {emailSent ? (
           <form
             className="space-y-4"
-            action={async (formData) => {
+            action={async () => {
+              setError(null);
+              setNotice(null);
               const { data, error } = await authClient.signIn.emailOtp({
                 email,
                 otp: code,
               });
 
-              if (!error) continueAfterSignIn(data);
+              if (error) setError(t("badCode"));
+              else continueAfterSignIn(data);
             }}
           >
             <div>
@@ -72,11 +107,12 @@ export default function Login() {
                 htmlFor="email"
                 className="block text-sm font-medium text-[#9ED0FF]/80"
               >
-                Email :
+                {t("email")}
               </label>
               <input
                 type="email"
                 id="email"
+                autoComplete="email"
                 name="email"
                 className="mt-1 block w-full rounded-md border border-[#9ED0FF]/25 bg-[#06243A]/70 px-3 py-2 text-[#CCE7FF] shadow-xs placeholder:text-[#9ED0FF]/45 focus:border-[#9ED0FF]/45 focus:outline-hidden focus:ring-[#9ED0FF]/50 sm:text-sm"
                 value={email}
@@ -90,11 +126,13 @@ export default function Login() {
                 htmlFor="otp"
                 className="block text-sm font-medium text-[#9ED0FF]/80"
               >
-                Code :
+                {t("code")}
               </label>
               <input
                 type="text"
                 id="otp"
+                inputMode="numeric"
+                autoComplete="one-time-code"
                 name="otp"
                 className="mt-1 block w-full rounded-md border border-[#9ED0FF]/25 bg-[#06243A]/70 px-3 py-2 text-[#CCE7FF] shadow-xs placeholder:text-[#9ED0FF]/45 focus:border-[#9ED0FF]/45 focus:outline-hidden focus:ring-[#9ED0FF]/50 sm:text-sm"
                 value={code}
@@ -103,39 +141,29 @@ export default function Login() {
               />
             </div>
 
-            <div className="mt-2 text-xs text-[#9ED0FF]/60">
+            <div className="mt-2 text-xs text-[#9ED0FF]/75">
               <p>
-                Note: Votre adresse email ne sera utilisée que pour
-                l&apos;authentification sur ce site et ne sera pas partagée avec
-                des tiers. Vous pouvez demander la suppression de vos données à
-                tout moment.
+                {t("privacy")}
               </p>
             </div>
 
-            <Button type="submit">Valider le code</Button>
+            <Button type="submit">{t("submitCode")}</Button>
 
             <Button
               type="button"
               variant="ghost"
               onClick={async () => {
-                await authClient.emailOtp.sendVerificationOtp({
-                  email,
-                  type: "sign-in",
-                });
+                if (await sendCode()) setNotice(t("resent"));
               }}
             >
-              Renvoyer un code
+              {t("resend")}
             </Button>
           </form>
         ) : (
           <form
             className="space-y-4"
-            action={async (formData) => {
-              await authClient.emailOtp.sendVerificationOtp({
-                email,
-                type: "sign-in",
-              });
-              setEmailSent(true);
+            action={async () => {
+              if (await sendCode()) setEmailSent(true);
             }}
           >
             <div>
@@ -143,11 +171,12 @@ export default function Login() {
                 htmlFor="email"
                 className="block text-sm font-medium text-[#9ED0FF]/80"
               >
-                Email :
+                {t("email")}
               </label>
               <input
                 type="email"
                 id="email"
+                autoComplete="email"
                 name="email"
                 className="mt-1 block w-full rounded-md border border-[#9ED0FF]/25 bg-[#06243A]/70 px-3 py-2 text-[#CCE7FF] shadow-xs placeholder:text-[#9ED0FF]/45 focus:border-[#9ED0FF]/45 focus:outline-hidden focus:ring-[#9ED0FF]/50 sm:text-sm"
                 value={email}
@@ -156,17 +185,14 @@ export default function Login() {
               />
             </div>
 
-            <div className="mt-2 text-xs text-[#9ED0FF]/60">
+            <div className="mt-2 text-xs text-[#9ED0FF]/75">
               <p>
-                Note: Votre adresse email ne sera utilisée que pour
-                l&apos;authentification sur ce site et ne sera pas partagée avec
-                des tiers. Vous pouvez demander la suppression de vos données à
-                tout moment.
+                {t("privacy")}
               </p>
             </div>
 
             <Button type="submit" className="w-full">
-              Envoyer le code de connexion
+              {t("sendCode")}
             </Button>
           </form>
         )}
@@ -184,22 +210,26 @@ export default function Login() {
             });
           }}
         >
-          Login with Discord
+          {t("discord")}
         </Button>
 
         <Button
           className="w-full"
           onClick={async () => {
-            await authClient.signIn.passkey({
+            setError(null);
+            // Rendue, l'erreur couvre aussi l'abandon et l'absence de clé, où
+            // `onError` n'est pas appelé.
+            const { error } = await authClient.signIn.passkey({
               fetchOptions: {
                 onSuccess(ctx) {
                   continueAfterSignIn(ctx.data);
                 },
               },
             });
+            if (error) setError(t("failed"));
           }}
         >
-          Utiliser WebAuthN/PassKey
+          {t("passkey")}
         </Button>
       </div>
     </div>

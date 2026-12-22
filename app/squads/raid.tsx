@@ -70,7 +70,7 @@ export function RaidBoard({
             />
 
             {open && squad.announcements ? (
-              <p className="mt-1 whitespace-pre-wrap pl-7 text-xs text-[#9ED0FF]/65">
+              <p className="mt-1 whitespace-pre-wrap pl-7 text-xs text-[#9ED0FF]/75">
                 {squad.announcements}
               </p>
             ) : null}
@@ -117,7 +117,7 @@ function SubSquadHeader({
         type="button"
         title={toggleLabel}
         onClick={onToggle}
-        className="flex size-8 shrink-0 items-center justify-center rounded-md text-[#9ED0FF]/70 transition hover:bg-[#9ED0FF]/10 hover:text-[#CCE7FF]"
+        className="flex size-8 shrink-0 items-center justify-center rounded-md text-[#9ED0FF]/80 transition hover:bg-[#9ED0FF]/10 hover:text-[#CCE7FF]"
       >
         <span className="sr-only">{toggleLabel}</span>
         {open ? (
@@ -175,7 +175,7 @@ function SubSquadHeader({
             ))}
 
           {squad.members.length > PIPS_SHOWN ? (
-            <span className="text-xs text-[#9ED0FF]/50">
+            <span className="text-xs text-[#9ED0FF]/75">
               +{squad.members.length - PIPS_SHOWN}
             </span>
           ) : null}

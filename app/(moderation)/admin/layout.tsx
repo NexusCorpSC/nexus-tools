@@ -20,7 +20,7 @@ export default async function ModerationLayout({
           <h1 className="mb-4 text-2xl font-bold text-[#CCE7FF]">
             Accès refusé
           </h1>
-          <p className="mb-6 text-[#9ED0FF]/70">
+          <p className="mb-6 text-[#9ED0FF]/80">
             Vous n&apos;avez pas les permissions nécessaires pour accéder à cette
             page.
           </p>

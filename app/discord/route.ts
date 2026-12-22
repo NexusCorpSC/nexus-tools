@@ -30,13 +30,11 @@ const rest = new REST({ version: "10" }).setToken(
 );
 
 export async function POST(req: Request) {
-  const body = await req.json();
-
+  // La signature porte sur le corps tel que Discord l'a envoyé, octet pour
+  // octet : le relire puis le réécrire en JSON peut le changer.
+  const rawBody = await req.text();
   const signature = req.headers.get("x-signature-ed25519");
   const timestamp = req.headers.get("x-signature-timestamp");
-  const rawBody = JSON.stringify(body);
-
-  console.debug(body);
 
   const isValid = await verify(
     rawBody,
@@ -44,12 +42,17 @@ export async function POST(req: Request) {
     timestamp,
     process.env.DISCORD_PUBLIC_KEY ?? "",
     crypto.webcrypto.subtle,
+    undefined,
+    // En secondes ; la valeur de la bibliothèque laisse passer dix jours.
+    15 * 60,
   );
 
   if (!isValid) {
     console.warn("Invalid request signature");
-    return NextResponse.json({ success: false }, { status: 403 });
+    return NextResponse.json({ success: false }, { status: 401 });
   }
+
+  const body = JSON.parse(rawBody);
 
   if (body.type === 1) {
     return NextResponse.json({ type: 1 });
@@ -118,7 +121,6 @@ async function handleComponentSelectMenuInteraction(
   interaction: APIMessageComponentSelectMenuInteraction,
 ) {
   if (interaction.data.custom_id === "bp-slug") {
-    console.log(interaction.data);
     const slug = interaction.data.values[0];
 
     const blueprint = await getBlueprintBySlug(slug);
@@ -345,9 +347,6 @@ async function handleSearchBlueprintsCommand(
     return NextResponse.json({ success: true }, { status: 200 });
   }
 
-  const embed = new EmbedBuilder().setDescription(
-    "Voici quelques blueprints correspondant à votre recherche :",
-  );
   const actionRow = new ActionRowBuilder<SelectMenuBuilder>().addComponents(
     new SelectMenuBuilder().setCustomId("bp-slug").setOptions(
       blueprints.map((bp) => {

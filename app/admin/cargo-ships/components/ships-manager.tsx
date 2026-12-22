@@ -198,7 +198,7 @@ export default function ShipsManager({
         )}
 
         {ships.length === 0 ? (
-          <p className="py-6 text-center text-sm text-[#9ED0FF]/70">
+          <p className="py-6 text-center text-sm text-[#9ED0FF]/80">
             Aucun vaisseau enregistré pour le moment.
           </p>
         ) : (
@@ -212,7 +212,7 @@ export default function ShipsManager({
                   <p className="truncate font-medium text-[#CCE7FF]">
                     {ship.name}
                   </p>
-                  <p className="text-xs text-[#9ED0FF]/60">
+                  <p className="text-xs text-[#9ED0FF]/75">
                     {ship.capacity} SCU · id {ship.id}
                   </p>
                 </div>

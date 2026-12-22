@@ -638,6 +638,8 @@ async function ensureParcels(database: Db) {
   // Ce que les colis en attente d'un joueur réservent, lu à chaque lecture de
   // son inventaire.
   await parcels.createIndex({ senderId: 1, status: 1, expiresAt: 1 });
+  // Et par lot, pour le stock des annonces qui le suivent.
+  await parcels.createIndex({ "items.itemId": 1, status: 1, expiresAt: 1 });
 
   const attempts = database.collection("parcelCodeAttempts");
   await attempts.createIndex({ userId: 1, at: -1 });
@@ -789,7 +791,7 @@ async function ensureCommunity(database: Db) {
 /**
  * Le fournisseur OAuth du serveur MCP (better-auth) : il cherche les clients
  * par `clientId`, les consentements par joueur et client, les jetons de
- * rafraîchissement par valeur. L'adaptateur MongoDB ne crée aucun index.
+ * rafraîchissement par valeur.
  */
 async function ensureOAuth(database: Db) {
   await database.collection("oauthClients").createIndex({ clientId: 1 });
@@ -799,6 +801,33 @@ async function ensureOAuth(database: Db) {
   const refresh = database.collection("oauthRefreshTokens");
   await refresh.createIndex({ token: 1 });
   await refresh.createIndex({ clientId: 1, userId: 1 });
+  // better-auth ne la demande qu'à la première écriture, trop tard pour `auth`.
+  await database
+    .collection("oauthClientResources")
+    .createIndex({ clientId: 1, resourceId: 1 }, { unique: true });
+}
+
+/** IndexOptionsConflict et IndexKeySpecsConflict : un index équivalent existe. */
+const SAME_INDEX: unknown[] = [85, 86];
+
+/**
+ * Les index que better-auth demande pour ses propres collections. Le site ne
+ * les crée plus en production (`lib/auth-database.ts`). Un index du même nom
+ * ou des mêmes champs, posé avant par ce script, suffit : c'est signalé, pas
+ * compté comme un échec. Le reste (des doublons sur un index unique) en est un.
+ */
+async function ensureAuth() {
+  process.env.ENSURE_AUTH_INDEXES = "1";
+  const { auth } = await import("@/lib/auth");
+  await auth.$context;
+  // Les créations partent à la suite de la construction de l'adaptateur.
+  await new Promise((resolve) => setTimeout(resolve, 100));
+  const { authIndexFailures } = await import("@/lib/auth-database");
+  const failures = await authIndexFailures();
+  for (const { message } of failures) console.warn(`auth : ${message}`);
+  if (failures.some(({ code }) => !SAME_INDEX.includes(code))) {
+    throw new Error("un index de better-auth manque");
+  }
 }
 
 /**
@@ -931,6 +960,7 @@ const STEPS: [string, (database: Db) => Promise<void>][] = [
   ["reports", ensureReports],
   ["community", ensureCommunity],
   ["oauth", ensureOAuth],
+  ["auth", ensureAuth],
   ["planDrafts", ensurePlanDrafts],
   ["chat", ensureChat],
   ["shares", ensureShares],

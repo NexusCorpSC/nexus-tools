@@ -35,7 +35,7 @@ export function ChangeTable({
   return (
     <div className="overflow-x-auto rounded-lg border border-[#9ED0FF]/12">
       <table className="w-full min-w-[480px] text-left text-xs">
-        <thead className="bg-[#08243A] text-[#9ED0FF]/70">
+        <thead className="bg-[#08243A] text-[#9ED0FF]/80">
           <tr>
             <th className="w-40 px-3 py-1.5 font-medium">{t("diffField")}</th>
             <th className="px-3 py-1.5 font-medium">
@@ -53,10 +53,10 @@ export function ChangeTable({
                 {label(change.field)}
               </td>
               <td className="whitespace-pre-line break-words px-3 py-1.5 text-red-200/80">
-                {change.before ?? <span className="text-[#9ED0FF]/40">—</span>}
+                {change.before ?? <span className="text-[#9ED0FF]/75">—</span>}
               </td>
               <td className="whitespace-pre-line break-words px-3 py-1.5 text-emerald-200">
-                {change.after ?? <span className="text-[#9ED0FF]/40">—</span>}
+                {change.after ?? <span className="text-[#9ED0FF]/75">—</span>}
               </td>
             </tr>
           ))}
@@ -139,7 +139,7 @@ export function ContributionBody({
         <ChangeTable changes={contribution.changes} />
       )}
       {contribution.source && (
-        <p className="break-words text-xs text-[#9ED0FF]/70">
+        <p className="break-words text-xs text-[#9ED0FF]/80">
           {t("source")}{" "}
           {/^https?:\/\//.test(contribution.source) ? (
             <a

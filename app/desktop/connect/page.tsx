@@ -79,14 +79,14 @@ export default async function DesktopConnectPage({
       <p className="mb-2 text-sm text-[#9ED0FF]/80">
         {t("body", { name: session.user.name || session.user.email })}
       </p>
-      <p className="mb-6 text-xs text-[#9ED0FF]/60">{t("warning")}</p>
+      <p className="mb-6 text-xs text-[#9ED0FF]/75">{t("warning")}</p>
       <form action={confirmDesktopConnectAction}>
         <input type="hidden" name="port" value={params.port} />
         <input type="hidden" name="state" value={params.state} />
         <input type="hidden" name="challenge" value={params.challenge} />
         <button
           type="submit"
-          className="h-10 w-full rounded-md bg-[#2C7BE5] px-4 text-sm font-medium text-white hover:bg-[#2C7BE5]/85"
+          className="h-10 w-full rounded-md bg-[#2670D3] px-4 text-sm font-medium text-white hover:bg-[#2C7BE5]/85"
         >
           {t("confirm")}
         </button>

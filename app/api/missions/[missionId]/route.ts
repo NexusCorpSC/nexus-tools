@@ -3,6 +3,7 @@ import db from "@/lib/db";
 import { ObjectId } from "bson";
 import { auth } from "@/lib/auth";
 import { headers } from "next/headers";
+import { readableMission } from "@/lib/game-text";
 import { missionBlueprintsLookup } from "@/lib/missions";
 
 export async function GET(
@@ -44,6 +45,6 @@ export async function GET(
     return NextResponse.json({ error: "Mission not found" }, { status: 404 });
   }
 
-  return NextResponse.json(mission);
+  return NextResponse.json(readableMission(mission));
 }
 

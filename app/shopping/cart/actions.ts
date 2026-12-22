@@ -82,6 +82,8 @@ export async function checkoutCartAction(input: {
     proposedPickup?: string;
     pickupListingId?: string;
     note?: string;
+    /** Le sous-total affiché, pour ne pas commander à un autre prix. */
+    expectedSubtotal?: number;
   }[];
 }): Promise<{ error?: CheckoutError; shopId?: string }> {
   const session = await requireSession();
@@ -95,11 +97,15 @@ export async function checkoutCartAction(input: {
     assertOptionalText(entry.proposedPickup, 2000);
     assertOptionalText(entry.pickupListingId, 200);
     assertOptionalText(entry.note, 10_000);
+    if (entry.expectedSubtotal !== undefined) {
+      assertNumber(entry.expectedSubtotal);
+    }
     return {
       shopId: entry.shopId,
       proposedPickup: entry.proposedPickup ?? undefined,
       pickupListingId: entry.pickupListingId ?? undefined,
       note: entry.note ?? undefined,
+      expectedSubtotal: entry.expectedSubtotal,
     };
   });
   const result = await checkoutCart(

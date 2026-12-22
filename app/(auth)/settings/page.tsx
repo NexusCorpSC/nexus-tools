@@ -4,6 +4,7 @@ import { headers } from "next/headers";
 import { ObjectId } from "mongodb";
 import { isHiddenFromLeaderboard } from "@/lib/gamification";
 import { AddPasskeyForm, LeaderboardVisibilityToggle } from "./components";
+import { AccountDataSection } from "./account-data";
 import { ConnectedApps } from "./connected-apps";
 
 export const metadata: Metadata = {
@@ -39,7 +40,7 @@ export default async function ProfilePage() {
           {passKeys.map((pk) => (
             <li key={pk.id} className="flex items-center justify-between">
               <span>{pk.name}</span>
-              <span className="text-sm text-gray-500">
+              <span className="text-sm text-[#9ED0FF]/75">
                 Enregistré le{" "}
                 {new Date(pk.createdAt).toLocaleDateString("fr-FR", {
                   day: "2-digit",
@@ -61,6 +62,7 @@ export default async function ProfilePage() {
 
       <ConnectedApps />
 
+      <AccountDataSection email={session.user.email} />
     </div>
   );
 }

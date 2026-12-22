@@ -166,7 +166,7 @@
   "HomePage": {
     "title": "¡Bienvenido!",
     "intro1": "Nexus Tools es un conjunto de herramientas a tu disposición para organizar tu actividad en el Verse.",
-    "intro2": "La caja de herramientas está en desarrollo y algunas funciones están reservadas a un grupo de valientes testers. Si quieres sumarte a la aventura, ¡contacta con la Nexus Corporation! En cualquier caso, ¡tus comentarios sobre las funciones públicas son bienvenidos!",
+    "intro2": "El sitio cambia cada semana: dinos qué echas en falta o qué no funciona, tus comentarios deciden lo que viene después.",
     "features": {
       "title": "¡Organízate!",
       "subtitle": "Herramientas para facilitar la vida en comunidad.",
@@ -404,12 +404,13 @@
       "ownershipRemove": "Quitar de mis planos",
       "orgOwnersTitle": "¿Quién tiene este plano en mi organización?",
       "orgOwnersLoginPrompt": "Inicia sesión para ver los miembros de tu organización que tienen este plano.",
-      "orgOwnersSelectPlaceholder": "Seleccionar una organización...",
       "orgOwnersEmpty": "Ningún miembro de esta organización tiene este plano.",
       "orgOwnersLoading": "Cargando miembros...",
       "orgOwnersNoOrgs": "No eres miembro de ninguna organización.",
       "owned": "En posesión",
       "filterTitle": "Filtros",
+      "filterCategory": "Categoría",
+      "filterSubcategory": "Subcategoría",
       "filterAllCategories": "Todas las categorías",
       "filterAllSubcategories": "Todas las subcategorías",
       "filterOwnedAll": "Todos",
@@ -570,7 +571,8 @@
           "weapon_hullscraping_radius": "Radio de recuperación",
           "weapon_hullscraping_efficiency": "Eficiencia de extracción"
         }
-      }
+      },
+      "filterRemove": "Quitar {name}"
     }
   },
   "Items": {
@@ -1454,7 +1456,8 @@
       "latitude": "Latitud",
       "longitude": "Longitud",
       "altitude": "Altitud"
-    }
+    },
+    "sortLabel": "Ordenar"
   },
   "PlanetMap": {
     "show": "Mostrar",
@@ -1617,6 +1620,7 @@
       "OWN_SHOP": "No puedes pedir en tu propia tienda.",
       "INVALID_QUANTITY": "Elige una cantidad de al menos 1.",
       "NOT_ENOUGH_STOCK": "No queda suficiente stock para esta cantidad.",
+      "PRICE_CHANGED": "El precio ha cambiado entretanto: compruébalo antes de pedir.",
       "PICKUP_REQUIRED": "Indica un lugar de entrega."
     },
     "addToCart": "Añadir al carrito",
@@ -1681,8 +1685,6 @@
     "itemImageFormats": "PNG o JPG, máx. 2MB",
     "cancel": "Cancelar",
     "addArticle": "Añadir el artículo a la tienda",
-    "noFeaturedItems": "No hay artículos destacados por el momento.",
-    "noShops": "No hay tiendas disponibles por el momento.",
     "catalogueItem": "Objeto del catálogo (opcional)",
     "catalogueSearchPlaceholder": "Buscar un objeto del juego…",
     "catalogueNone": "Ningún objeto encontrado.",
@@ -2269,8 +2271,49 @@
     "connectToUse": "Inicia sesión para llevar un registro de tus reputaciones y compartirlas con tu organización.",
     "backToHome": "Volver al inicio",
     "noFactions": "El administrador no ha configurado las facciones.",
-    "selectCurrentLevelInstructions": "Selecciona el nivel alcanzado actualmente (completado) para cada facción.",
-    "clearSelection": "Borrar"
+    "selectCurrentLevelInstructions": "Tu rango con cada facción, tal como aparece en la pestaña Reputación del mobiGlas. Haz clic en la barra para cambiarlo: se guarda al instante.",
+    "trackedFactions": "Facciones seguidas",
+    "maxedRanks": "Rangos máximos",
+    "searchLabel": "Buscar una facción, una carrera o un rango",
+    "searchPlaceholder": "Facción, carrera o rango…",
+    "viewLabel": "Mostrar",
+    "view": {
+      "all": "Todas",
+      "started": "Empezadas",
+      "todo": "Por empezar"
+    },
+    "familyLabel": "Tipo de carrera",
+    "family": {
+      "all": "Todas",
+      "guild": "Gremios",
+      "hauling": "Transporte",
+      "faction": "Contratos de facción",
+      "trade": "Comercio"
+    },
+    "group": {
+      "guild": "Gremios y oficios",
+      "hauling": "Transporte",
+      "faction": "Contratos de facción",
+      "trade": "Comercio"
+    },
+    "noMatchTitle": "Ninguna facción coincide",
+    "noMatchHint": "Prueba con otro nombre o muestra todas las facciones.",
+    "lawful": "legal",
+    "unlawful": "ilegal",
+    "removed": "retirada del juego en {version}",
+    "maxBadge": "Rango máximo",
+    "noCareer": "Esta facción no tiene ninguna carrera.",
+    "rankOf": "Rango de {career} con {faction}",
+    "ladderOf": "Escala de {career}",
+    "nextRank": "Próximo rango: {rank}",
+    "nextRankWithRep": "Próximo rango: {rank} · {rep} de reputación",
+    "topRank": "El rango más alto de esta escala.",
+    "standing": "Standing",
+    "requiredRep": "reputación necesaria",
+    "startingRank": "al empezar",
+    "savedHint": "El rango elegido se guarda al instante y lo ven los miembros de tus organizaciones.",
+    "saveFailed": "No se ha podido guardar la reputación. Inténtalo de nuevo.",
+    "signIn": "Iniciar sesión"
   },
   "OrganizationReputations": {
     "title": "Reputación de los miembros",
@@ -2637,7 +2680,7 @@
     "quickAddDone": "{created, plural, =0 {Ningún objeto creado} one {# objeto creado} other {# objetos creados}}, {merged, plural, =0 {ninguna fusión} one {# fusión} other {# fusiones}}.",
     "receiveParcel": "Recibir un paquete",
     "parcelsLink": "Mis paquetes",
-    "reservedInParcel": "{quantity} reservados en un paquete pendiente",
+    "reservedInParcel": "{quantity} reservados (paquetes en espera o pedidos)",
     "errorQuantityExceedsAvailable": "Solo hay {available} disponibles: el resto está reservado en un paquete.",
     "sell": {
       "action": "Poner a la venta",
@@ -2711,6 +2754,7 @@
     "home": "Inicio",
     "header": "Explora todas las misiones del 'Verse.",
     "searchPlaceholder": "Buscar una misión...",
+    "filterFaction": "Facción",
     "filterAllFactions": "Todas las facciones",
     "filterWithBlueprints": "Con blueprints",
     "filterReset": "Restablecer",
@@ -3883,6 +3927,7 @@
     "errors": {
       "EMPTY_CART": "Tu carrito está vacío.",
       "CART_CHANGED": "El carrito cambió mientras tanto: revísalo y valida de nuevo.",
+      "PRICE_CHANGED": "Ha cambiado un precio en {shop}: revisa el carrito y valida de nuevo.",
       "PICKUP_REQUIRED": "Indica un lugar de entrega para {shop}.",
       "INVALID_QUANTITY": "Elige una cantidad de al menos 1."
     },
@@ -4084,7 +4129,8 @@
         "OPEN_ORDERS": "Este anuncio forma parte de un pedido en curso: retíralo de la venta mientras tanto.",
         "INVALID_LIMIT": "La cantidad máxima debe ser un número entero de al menos 1.",
         "ALREADY_ON_SALE": "Este lote ya lo sigue otro anuncio de esta tienda.",
-        "NOT_LINKED": "Este anuncio no sigue ningún lote."
+        "NOT_LINKED": "Este anuncio no sigue ningún lote.",
+        "RESERVED": "Hay pedidos que han reservado unidades de este anuncio: entrégalos o cancélalos primero."
       }
     },
     "sellers": {
@@ -4613,6 +4659,7 @@
     "source": "Fuente: Galactapedia y mapa estelar de RSI, a través de la API de Star Citizen Wiki.",
     "searchPlaceholder": "Buscar en inglés: Vanduul, Kellar, Banu…",
     "searchButton": "Buscar",
+    "category": "Categoría",
     "allCategories": "Todas las categorías",
     "resultsCount": "{count, plural, =0 {Ningún artículo} one {# artículo} other {# artículos}}",
     "noResults": "Ningún artículo coincide. Los artículos están en inglés: prueba con palabras en inglés.",
@@ -5920,5 +5967,46 @@
       "paid": "<b>{name}</b> te pagó · {summary}",
       "alerts": "Avisarme de los nuevos contratos de mis organizaciones"
     }
+  },
+  "ErrorPage": {
+    "title": "Se ha producido un error",
+    "text": "No se ha podido mostrar la página. Inténtalo de nuevo; si el error vuelve, avísanos con el código de abajo.",
+    "code": "Código: {digest}",
+    "retry": "Reintentar",
+    "home": "Volver al inicio"
+  },
+  "Login": {
+    "title": "Iniciar sesión",
+    "email": "Correo electrónico",
+    "code": "Código recibido por correo",
+    "privacy": "Tu dirección de correo solo se usa para iniciar sesión en este sitio y no se comparte con terceros. Puedes pedir la eliminación de tus datos en cualquier momento.",
+    "submitCode": "Confirmar el código",
+    "resend": "Enviar otro código",
+    "resent": "Se ha enviado un código nuevo.",
+    "sendCode": "Enviar el código de acceso",
+    "discord": "Iniciar sesión con Discord",
+    "passkey": "Usar una clave de acceso (passkey)",
+    "badCode": "Este código no es válido o ha caducado. Compruébalo o pide uno nuevo.",
+    "sendFailed": "No se ha podido enviar el código. Inténtalo de nuevo en un momento.",
+    "failed": "No se ha podido iniciar sesión. Inténtalo de nuevo."
+  },
+  "AccountData": {
+    "title": "Tus datos",
+    "exportIntro": "Un archivo JSON con todo lo que el sitio guarda sobre ti: perfil, inventario, notas, pedidos, contribuciones, conversaciones…",
+    "export": "Descargar mis datos",
+    "deleteIntro": "La eliminación de la cuenta es inmediata y no se puede deshacer. Descarga antes tus datos si quieres conservarlos.",
+    "delete": "Eliminar mi cuenta",
+    "confirmTitle": "¿Eliminar tu cuenta?",
+    "confirmIntro": "Esta acción es definitiva: nadie podrá restaurar tu cuenta.",
+    "erased": "Se borran: perfil, inicios de sesión, inventario, notas, lugares privados, marcadores, amigos, tienda y anuncios, conversaciones.",
+    "kept": "Se conservan sin tu nombre: pedidos terminados, paquetes entregados, contratos de organización y contribuciones publicadas.",
+    "typeEmail": "Para confirmar, escribe tu dirección: {email}",
+    "deleteForever": "Eliminar definitivamente",
+    "deleting": "Eliminando…",
+    "mismatch": "La dirección no coincide con la de la cuenta.",
+    "stale": "Por seguridad, cierra sesión y vuelve a iniciarla antes de eliminar tu cuenta.",
+    "blockedOrders": "{count, plural, one {Un pedido sigue en curso} other {# pedidos siguen en curso}}: termínalos o cancélalos antes.",
+    "blockedOrganization": "Eres el único editor de {name}: nombra a otro antes.",
+    "failed": "La eliminación no se ha completado. Inténtalo de nuevo."
   }
 }

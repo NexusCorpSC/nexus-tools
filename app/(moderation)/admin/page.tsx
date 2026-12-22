@@ -29,7 +29,7 @@ export default async function AdminPage() {
         <h1 className="mb-4 text-2xl font-bold text-[#CCE7FF]">
           Bienvenue dans l&apos;Admin
         </h1>
-        <p className="mb-6 text-[#9ED0FF]/70">
+        <p className="mb-6 text-[#9ED0FF]/80">
           Utilisez le menu pour naviguer entre les différentes sections de
           l&apos;administration.
         </p>

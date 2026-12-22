@@ -159,7 +159,7 @@ export default function ManifestTable({
 
   if (lines.length === 0) {
     return (
-      <div className="rounded-lg border border-[#9ED0FF]/15 bg-[#0B3A5A]/40 py-10 text-center text-sm text-[#9ED0FF]/70">
+      <div className="rounded-lg border border-[#9ED0FF]/15 bg-[#0B3A5A]/40 py-10 text-center text-sm text-[#9ED0FF]/80">
         {t("emptyManifest")}
       </div>
     );
@@ -169,7 +169,7 @@ export default function ManifestTable({
     return (
       <div className="space-y-3">
         {filtersBar}
-        <div className="rounded-lg border border-[#9ED0FF]/15 bg-[#0B3A5A]/40 py-10 text-center text-sm text-[#9ED0FF]/70">
+        <div className="rounded-lg border border-[#9ED0FF]/15 bg-[#0B3A5A]/40 py-10 text-center text-sm text-[#9ED0FF]/80">
           {t("noMatchingLine")}
         </div>
       </div>
@@ -293,7 +293,7 @@ export default function ManifestTable({
                         {quantity}
                       </td>
                     ))}
-                    <td className={`${numericCell} text-[#9ED0FF]/70`}>
+                    <td className={`${numericCell} text-[#9ED0FF]/80`}>
                       {containerCount(line.quantities)}
                     </td>
                     <td className="px-2 py-2 text-right whitespace-nowrap">

@@ -258,15 +258,18 @@ export function LotPanel({
           variant="outline"
           size="sm"
           disabled={isPending}
-          onClick={() =>
+          onClick={() => {
+            setError(null);
             startTransition(async () => {
-              await unlinkLotAction(itemId);
-              router.refresh();
-            })
-          }
+              const result = await unlinkLotAction(itemId);
+              if (result.error) setError(t(`errors.${result.error}`));
+              else router.refresh();
+            });
+          }}
         >
           {t("unlink")}
         </Button>
+        {error && <p className="text-sm text-red-300">{error}</p>}
       </div>
     );
   }

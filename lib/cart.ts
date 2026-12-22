@@ -1,6 +1,7 @@
 import "server-only";
 
 import { ObjectId } from "bson";
+import type { ClientSession } from "mongodb";
 import db from "@/lib/db";
 import {
   isListingOnSale,
@@ -69,8 +70,12 @@ function listings() {
 
 export async function getCartLines(
   userId: ObjectId,
+  session?: ClientSession,
 ): Promise<CartLineDbModel[]> {
-  const cart = await carts().findOne({ userId }, { projection: { lines: 1 } });
+  const cart = await carts().findOne(
+    { userId },
+    { projection: { lines: 1 }, session },
+  );
   return cart?.lines ?? [];
 }
 
@@ -141,6 +146,7 @@ export async function setCartQuantity(
 export async function removeFromCart(
   userId: ObjectId,
   listingIds: string[],
+  session?: ClientSession,
 ): Promise<void> {
   if (listingIds.length === 0) return;
   await carts().updateOne(
@@ -149,6 +155,7 @@ export async function removeFromCart(
       $pull: { lines: { listingId: { $in: listingIds } } },
       $set: { updatedAt: new Date().toISOString() },
     },
+    { session },
   );
 }
 

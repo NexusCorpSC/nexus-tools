@@ -121,7 +121,7 @@ export function Toolbar({
           onClick={run}
           className={cn(
             "flex size-11 shrink-0 items-center justify-center rounded-lg transition md:size-10",
-            "text-[#9ED0FF]/60 hover:bg-[#9ED0FF]/10 hover:text-[#CCE7FF]",
+            "text-[#9ED0FF]/75 hover:bg-[#9ED0FF]/10 hover:text-[#CCE7FF]",
             !live && "cursor-default opacity-30 hover:bg-transparent",
           )}
         >
@@ -149,7 +149,7 @@ export function Toolbar({
               "flex size-11 shrink-0 items-center justify-center rounded-lg transition md:size-10",
               chosen
                 ? "bg-[#9ED0FF]/25 text-[#CCE7FF]"
-                : "text-[#9ED0FF]/60 hover:bg-[#9ED0FF]/10 hover:text-[#CCE7FF]",
+                : "text-[#9ED0FF]/75 hover:bg-[#9ED0FF]/10 hover:text-[#CCE7FF]",
               !usable && "cursor-default opacity-30 hover:bg-transparent",
             )}
           >
@@ -203,7 +203,7 @@ export function Toolbar({
             "flex size-11 shrink-0 items-center justify-center rounded-lg transition md:size-10",
             candidate === width
               ? "bg-[#9ED0FF]/20 text-[#CCE7FF]"
-              : "text-[#9ED0FF]/60 hover:bg-[#9ED0FF]/10",
+              : "text-[#9ED0FF]/75 hover:bg-[#9ED0FF]/10",
             !editable && "cursor-default opacity-30",
           )}
         >
@@ -234,7 +234,7 @@ export function Toolbar({
               "flex size-11 shrink-0 items-center justify-center rounded-lg transition md:size-10",
               candidate === dash
                 ? "bg-[#9ED0FF]/20 text-[#CCE7FF]"
-                : "text-[#9ED0FF]/60 hover:bg-[#9ED0FF]/10",
+                : "text-[#9ED0FF]/75 hover:bg-[#9ED0FF]/10",
               !usable && "cursor-default opacity-30",
             )}
           >

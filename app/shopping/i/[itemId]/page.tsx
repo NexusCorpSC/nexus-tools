@@ -11,6 +11,7 @@ import { ObjectId } from "bson";
 import { BuyBox, LoginToBuy } from "./buy-box";
 import Link from "next/link";
 import type { Metadata } from "next";
+import { notFound } from "next/navigation";
 import { ChatBubbleLeftIcon, MapPinIcon } from "@heroicons/react/24/outline";
 import type { ReactNode } from "react";
 import { getShopTrust } from "@/lib/shop-trust";
@@ -93,16 +94,7 @@ export default async function ShopItemDetailsPage({
   const onSale = !!item && isListingOnSale(item, item.shop);
 
   // Une annonce retirée ou masquée n'existe plus que pour ses vendeurs.
-  if (!item || (!onSale && !isSeller)) {
-    return (
-      <div className={PAGE_SHELL}>
-        <h1 className="text-2xl font-bold">{t("notFound")}</h1>
-        <ListLink href="/shopping" className="text-[#CCE7FF] hover:underline">
-          {t("backToShopping")}
-        </ListLink>
-      </div>
-    );
-  }
+  if (!item || (!onSale && !isSeller)) notFound();
 
   const available = Math.max(0, item.stock - (item.reserved ?? 0));
   const canBuy = onSale && item.type === "OBJECT" && available > 0;

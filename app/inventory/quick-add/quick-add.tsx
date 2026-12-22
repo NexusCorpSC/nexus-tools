@@ -76,6 +76,20 @@ function sameText(a: string | undefined, b: string | undefined) {
   return (a ?? "").trim().toLowerCase() === (b ?? "").trim().toLowerCase();
 }
 
+const INITIAL_ROWS = 3;
+
+function emptyRow(key: number, orgVisible: boolean): Row {
+  return {
+    key,
+    name: "",
+    quality: "",
+    quantity: "",
+    unit: "",
+    location: null,
+    orgVisible,
+  };
+}
+
 /**
  * The quick-add table: several items typed one after another, or pasted from a
  * spreadsheet, and added in one go.
@@ -91,17 +105,10 @@ export function QuickAddTable() {
   const locale = useLocale();
   const router = useRouter();
 
-  const nextKey = useRef(0);
+  // The first keys go to the rows the table opens with.
+  const nextKey = useRef(INITIAL_ROWS);
   const blankRow = useCallback(
-    (orgVisible: boolean): Row => ({
-      key: nextKey.current++,
-      name: "",
-      quality: "",
-      quantity: "",
-      unit: "",
-      location: null,
-      orgVisible,
-    }),
+    (orgVisible: boolean) => emptyRow(nextKey.current++, orgVisible),
     [],
   );
 
@@ -110,11 +117,9 @@ export function QuickAddTable() {
   const [defaultQuality, setDefaultQuality] = useState("");
   const [defaultDescription, setDefaultDescription] = useState("");
   const [defaultOrg, setDefaultOrg] = useState(false);
-  const [rows, setRows] = useState<Row[]>(() => [
-    blankRow(false),
-    blankRow(false),
-    blankRow(false),
-  ]);
+  const [rows, setRows] = useState<Row[]>(() =>
+    Array.from({ length: INITIAL_ROWS }, (_, key) => emptyRow(key, false)),
+  );
   const [existing, setExisting] = useState<InventoryItemWithLocation[]>([]);
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);

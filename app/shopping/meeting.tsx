@@ -139,7 +139,7 @@ export function MeetingEditor({
       }}
     >
       <label className="block space-y-1 text-xs">
-        <span className="text-[#9ED0FF]/70">{t("meeting.when")}</span>
+        <span className="text-[#9ED0FF]/80">{t("meeting.when")}</span>
         <Input
           type="datetime-local"
           value={when}
@@ -147,7 +147,7 @@ export function MeetingEditor({
         />
       </label>
       <label className="block space-y-1 text-xs">
-        <span className="text-[#9ED0FF]/70">{t("meeting.spot")}</span>
+        <span className="text-[#9ED0FF]/80">{t("meeting.spot")}</span>
         <Input
           value={where}
           maxLength={120}

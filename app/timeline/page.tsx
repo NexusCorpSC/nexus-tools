@@ -98,7 +98,7 @@ async function LiveHero({ event }: { event: TimelineEventSummary }) {
         <div className="mt-auto flex flex-wrap gap-2">
           <Link
             href={timelinePath(event.slug)}
-            className="inline-flex h-10 items-center rounded-lg bg-[#2C7BE5] px-4 text-sm font-semibold text-white hover:bg-[#2569C4]"
+            className="inline-flex h-10 items-center rounded-lg bg-[#2670D3] px-4 text-sm font-semibold text-white hover:bg-[#2569C4]"
           >
             {t("open")}
           </Link>
@@ -297,7 +297,7 @@ export default async function TimelinePage({
           </div>
           <button
             type="submit"
-            className="h-9 rounded-md bg-[#2C7BE5] px-4 text-sm font-medium text-white hover:bg-[#2C7BE5]/85"
+            className="h-9 rounded-md bg-[#2670D3] px-4 text-sm font-medium text-white hover:bg-[#2C7BE5]/85"
           >
             {t("searchButton")}
           </button>

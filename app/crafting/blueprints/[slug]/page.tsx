@@ -14,7 +14,7 @@ import {
 } from "@/components/ui/breadcrumb";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
-import { Suspense } from "react";
+import { cache, Suspense } from "react";
 import {
   BlueprintOwnershipCard,
   BlueprintOrgOwnersSection,
@@ -26,7 +26,10 @@ import { QualitySimulator } from "./quality-simulator";
 import { hasQualityModifiers } from "@/lib/blueprint-quality";
 import type { Metadata } from "next";
 import { ConfirmBlock } from "@/components/confirm-block";
-import { redirect } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
+
+/** Lu une fois par requête, pour les métadonnées et pour la page. */
+const loadBlueprint = cache(getBlueprintBySlug);
 
 export async function generateMetadata({
   params,
@@ -34,7 +37,7 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
-  const blueprint = await getBlueprintBySlug(slug);
+  const blueprint = await loadBlueprint(slug);
 
   if (!blueprint) {
     return { title: "Blueprint introuvable" };
@@ -44,10 +47,6 @@ export async function generateMetadata({
     ? blueprint.description.slice(0, 160)
     : `Blueprint de crafting Star Citizen : ${blueprint.name}. Catégorie : ${blueprint.category}.`;
 
-  const imageUrl =
-    blueprint.imageUrl ??
-    `https://gwgsmex5adyadzri.public.blob.vercel-storage.com/blueprints/images/${blueprint.slug}.jpg`;
-
   return {
     title: blueprint.name,
     description,
@@ -56,13 +55,15 @@ export async function generateMetadata({
       title: `${blueprint.name} — Blueprints Nexus Tools`,
       description,
       url: `https://tools.services.nexus/crafting/blueprints/${blueprint.slug}`,
-      images: [{ url: imageUrl, alt: blueprint.name }],
+      images: blueprint.imageUrl
+        ? [{ url: blueprint.imageUrl, alt: blueprint.name }]
+        : [],
     },
     twitter: {
       card: "summary_large_image",
       title: `${blueprint.name} — Blueprints Nexus Tools`,
       description,
-      images: [imageUrl],
+      images: blueprint.imageUrl ? [blueprint.imageUrl] : [],
     },
   };
 }
@@ -75,7 +76,7 @@ export default async function BlueprintDetailPage({
   const t = await getTranslations("Crafting");
   const { slug } = await params;
 
-  const blueprint = await getBlueprintBySlug(slug);
+  const blueprint = await loadBlueprint(slug);
 
   // Un ancien slug, d'avant un renommage en jeu : la fiche a déménagé. Pas
   // de redirection permanente : un renommage suivant peut rendre ce slug.
@@ -83,18 +84,7 @@ export default async function BlueprintDetailPage({
     redirect(`/crafting/blueprints/${blueprint.slug}`);
   }
 
-  if (!blueprint) {
-    return (
-      <div className="m-2 mx-auto max-w-7xl space-y-4 rounded-2xl border border-[#9ED0FF]/15 bg-[#0B3A5A]/60 p-6 shadow-xl shadow-black/20 backdrop-blur-sm">
-        <h1 className="text-2xl font-bold mb-4">{t("Blueprints.notFound")}</h1>
-        <Button asChild variant="outline">
-          <ListLink href="/crafting/blueprints">
-            {t("Blueprints.backToBlueprints")}
-          </ListLink>
-        </Button>
-      </div>
-    );
-  }
+  if (!blueprint) notFound();
 
   const wikeloTrades = await getWikeloTradesForBlueprint(blueprint.slug);
 
@@ -103,7 +93,7 @@ export default async function BlueprintDetailPage({
       <Breadcrumb>
         <BreadcrumbList>
           <BreadcrumbItem>
-            <BreadcrumbLink href="/">Home</BreadcrumbLink>
+            <BreadcrumbLink href="/">{t("home")}</BreadcrumbLink>
           </BreadcrumbItem>
           <BreadcrumbSeparator />
           <BreadcrumbItem>
@@ -138,15 +128,14 @@ export default async function BlueprintDetailPage({
         </div>
       </div>
 
-      <div className="relative w-full overflow-hidden rounded-xl border border-gray-200">
-        <BlueprintImageCover
-          imageUrl={
-            blueprint.imageUrl ??
-            `https://gwgsmex5adyadzri.public.blob.vercel-storage.com/blueprints/images/${blueprint.slug}.jpg`
-          }
-          name={blueprint.name}
-        />
-      </div>
+      {blueprint.imageUrl && (
+        <div className="relative w-full overflow-hidden rounded-xl border border-[#9ED0FF]/15">
+          <BlueprintImageCover
+            imageUrl={blueprint.imageUrl}
+            name={blueprint.name}
+          />
+        </div>
+      )}
 
       <div>
         <h2 className="text-sm font-semibold  uppercase tracking-wide mb-1">
@@ -210,10 +199,10 @@ export default async function BlueprintDetailPage({
             {Object.entries(blueprint.statistics).map(([name, stat]) => (
               <div
                 key={name}
-                className="rounded-lg border border-gray-200 bg-gray-50 px-3 py-2"
+                className="rounded-lg border border-[#9ED0FF]/15 bg-white/5 px-3 py-2"
               >
-                <p className="text-xs text-gray-500">{name}</p>
-                <p className="text-sm font-semibold text-gray-900">
+                <p className="text-xs text-[#9ED0FF]/75">{name}</p>
+                <p className="text-sm font-semibold text-[#CCE7FF]">
                   {stat.value}
                   {stat.unit ? ` ${stat.unit}` : ""}
                 </p>
@@ -226,12 +215,12 @@ export default async function BlueprintDetailPage({
       {/* Recipe */}
       {blueprint.recipe && blueprint.recipe.components.length > 0 && (
         <div>
-          <h2 className="text-sm font-semibold text-gray-500 uppercase tracking-wide mb-2">
+          <h2 className="text-sm font-semibold text-[#9ED0FF]/75 uppercase tracking-wide mb-2">
             {t("Blueprints.recipe")}
           </h2>
-          <div className="rounded-lg border border-gray-200 overflow-hidden">
+          <div className="rounded-lg border border-[#9ED0FF]/15 overflow-hidden">
             <table className="w-full text-sm">
-              <thead className="bg-nexus-bg text-nexus-primary border-b border-gray-200">
+              <thead className="bg-nexus-bg text-nexus-primary border-b border-[#9ED0FF]/15">
                 <tr>
                   <th className="text-left px-4 py-2 text-xs font-semibold  uppercase tracking-wide">
                     {t("Blueprints.recipeComponent")}
@@ -283,7 +272,7 @@ export default async function BlueprintDetailPage({
 
       <Suspense
         fallback={
-          <div className="rounded-xl border border-gray-200 p-5 animate-pulse h-16" />
+          <div className="rounded-xl border border-[#9ED0FF]/15 p-5 animate-pulse h-16" />
         }
       >
         <BlueprintCraftSection blueprint={blueprint} />
@@ -291,7 +280,7 @@ export default async function BlueprintDetailPage({
 
       <Suspense
         fallback={
-          <div className="rounded-xl border border-gray-200 p-5 animate-pulse h-16" />
+          <div className="rounded-xl border border-[#9ED0FF]/15 p-5 animate-pulse h-16" />
         }
       >
         <BlueprintOwnershipCard blueprint={blueprint} />
@@ -300,14 +289,14 @@ export default async function BlueprintDetailPage({
       {!blueprint.isDefault && (
         <Suspense
           fallback={
-            <div className="rounded-xl border border-gray-200  p-5 animate-pulse h-16" />
+            <div className="rounded-xl border border-[#9ED0FF]/15  p-5 animate-pulse h-16" />
           }
         >
           <BlueprintOrgOwnersSection blueprint={blueprint} />
         </Suspense>
       )}
 
-      <p className="text-xs text-gray-600">
+      <p className="text-xs text-[#9ED0FF]/75">
         Images retrieved from various incredible tools such as{" "}
         <Link href="https://starcitizen.tools/" target="_blank">
           Star Citizen Tools

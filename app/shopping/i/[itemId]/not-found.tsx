@@ -1,0 +1,17 @@
+import { getTranslations } from "next-intl/server";
+import { ListLink } from "@/components/list-link";
+import { Button } from "@/components/ui/button";
+
+/** Affichée par `notFound()` : la réponse part alors avec un vrai statut 404. */
+export default async function NotFound() {
+  const t = await getTranslations("ShoppingItem");
+
+  return (
+    <div className="m-2 mx-auto max-w-5xl space-y-4 rounded-2xl border border-[#9ED0FF]/15 bg-[#0B3A5A]/60 p-6 shadow-xl shadow-black/20 backdrop-blur-sm">
+      <h1 className="text-2xl font-bold">{t("notFound")}</h1>
+      <Button asChild variant="outline">
+        <ListLink href="/shopping">{t("backToShopping")}</ListLink>
+      </Button>
+    </div>
+  );
+}

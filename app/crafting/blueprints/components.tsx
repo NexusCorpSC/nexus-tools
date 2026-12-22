@@ -51,6 +51,7 @@ function MaterialTagInput({
   placeholder: string;
   compact?: boolean;
 }) {
+  const t = useTranslations("Crafting.Blueprints");
   const [inputValue, setInputValue] = useState("");
   const [suggestions, setSuggestions] = useState<string[]>([]);
   const [showSuggestions, setShowSuggestions] = useState(false);
@@ -100,6 +101,7 @@ function MaterialTagInput({
             <button
               type="button"
               onClick={() => removeTag(tag)}
+              aria-label={t("filterRemove", { name: tag })}
               className="hover:text-primary/60 transition-colors"
             >
               <XMarkIcon className="size-3" />
@@ -131,6 +133,7 @@ function MaterialTagInput({
           }}
           onBlur={() => setTimeout(() => setShowSuggestions(false), 150)}
           placeholder={value.length === 0 ? placeholder : ""}
+          aria-label={placeholder}
           className="flex-1 min-w-28 outline-none bg-transparent text-sm placeholder:text-muted-foreground"
         />
       </div>
@@ -163,6 +166,9 @@ function BlueprintCard({
   showQuickAdd: boolean;
 }) {
   const t = useTranslations("Crafting.Blueprints");
+  // Ajouté depuis cette carte : la liste, chargée avant, ne le sait pas encore.
+  const [added, setAdded] = useState(false);
+  const owned = blueprint.owned || added;
   return (
     <Link
       href={`/crafting/blueprints/${blueprint.slug}`}
@@ -170,10 +176,7 @@ function BlueprintCard({
     >
       <div className="relative w-full aspect-square bg-muted flex items-center justify-center overflow-hidden">
         <BlueprintImageCover
-          imageUrl={
-            blueprint.imageUrl ??
-            `https://gwgsmex5adyadzri.public.blob.vercel-storage.com/blueprints/images/${blueprint.slug}.jpg`
-          }
+          imageUrl={blueprint.imageUrl}
           name={blueprint.name}
           fallback
           // Une vignette de la grille : la taille des cartes d'objets, et pas
@@ -187,13 +190,16 @@ function BlueprintCard({
             T{blueprint.tier}
           </span>
         )}
-        {blueprint.owned && (
+        {owned && (
           <span className="absolute top-2 right-2 px-2 py-0.5 text-xs font-semibold bg-green-500 text-white rounded-full shadow">
             {t("owned")}
           </span>
         )}
-        {showQuickAdd && !blueprint.owned && (
-          <BlueprintQuickAdd blueprint={blueprint} />
+        {showQuickAdd && !owned && (
+          <BlueprintQuickAdd
+            blueprint={blueprint}
+            onAdded={() => setAdded(true)}
+          />
         )}
       </div>
       <div className="p-3 flex flex-col gap-0.5 flex-1">
@@ -404,6 +410,7 @@ export function BlueprintGrid({ isLoggedIn }: { isLoggedIn: boolean }) {
           value={query}
           onChange={(e) => setQuery(e.target.value)}
           placeholder={t("searchPlaceholder")}
+          aria-label={t("searchPlaceholder")}
           className="w-full h-9 pl-9 pr-9 rounded-md border border-input bg-background text-sm placeholder:text-muted-foreground focus:outline-none focus:ring-1 focus:ring-ring focus:border-ring shadow-xs transition-[color,box-shadow]"
         />
         {query && (
@@ -433,7 +440,7 @@ export function BlueprintGrid({ isLoggedIn }: { isLoggedIn: boolean }) {
               setSubcategory("");
             }}
           >
-            <SelectTrigger className="h-9 text-sm">
+            <SelectTrigger className="h-9 text-sm" aria-label={t("filterCategory")}>
               <SelectValue placeholder={t("filterAllCategories")} />
             </SelectTrigger>
             <SelectContent>
@@ -454,7 +461,7 @@ export function BlueprintGrid({ isLoggedIn }: { isLoggedIn: boolean }) {
               value={subcategory || "_all"}
               onValueChange={(v) => setSubcategory(v === "_all" ? "" : v)}
             >
-              <SelectTrigger className="h-9 text-sm">
+              <SelectTrigger className="h-9 text-sm" aria-label={t("filterSubcategory")}>
                 <SelectValue placeholder={t("filterAllSubcategories")} />
               </SelectTrigger>
               <SelectContent>

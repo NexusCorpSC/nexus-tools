@@ -53,7 +53,7 @@ export default function Footer() {
             <Link
               key={item.name}
               href={item.href}
-              className="text-[#9ED0FF]/70 transition-colors hover:text-[#CCE7FF]"
+              className="text-[#9ED0FF]/80 transition-colors hover:text-[#CCE7FF]"
             >
               {t(`links.${item.name}`)}
             </Link>
@@ -65,14 +65,14 @@ export default function Footer() {
             <Link
               key={item.name}
               href={item.href}
-              className="text-[#9ED0FF]/70 transition-colors hover:text-[#CCE7FF]"
+              className="text-[#9ED0FF]/80 transition-colors hover:text-[#CCE7FF]"
             >
               <span className="sr-only">{item.name}</span>
               <item.icon aria-hidden="true" className="h-6 w-6" />
             </Link>
           ))}
         </div>
-        <p className="mt-10 text-center text-sm/6 text-[#9ED0FF]/55">
+        <p className="mt-10 text-center text-sm/6 text-[#9ED0FF]/75">
           {t("copyright")}
         </p>
       </div>

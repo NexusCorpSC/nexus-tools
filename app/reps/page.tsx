@@ -41,9 +41,16 @@ export default async function ReputationPage() {
 
         <p>{t("connectToUse")}</p>
 
-        <Button asChild>
-          <Link href="/">{t("backToHome")}</Link>
-        </Button>
+        <div className="flex flex-wrap gap-2">
+          <Button asChild>
+            <Link href="/login?callbackUrl=%2Freps" rel="nofollow">
+              {t("signIn")}
+            </Link>
+          </Button>
+          <Button asChild variant="outline">
+            <Link href="/">{t("backToHome")}</Link>
+          </Button>
+        </div>
       </div>
     );
   }

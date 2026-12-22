@@ -30,7 +30,7 @@ export default function FeatureCard({
         <p className="text-lg font-semibold tracking-tight text-[#C9E4FF] group-hover:text-white transition-colors">
           {title}
         </p>
-        <p className="mt-2 text-sm leading-6 text-[#9ED0FF]/60">{description}</p>
+        <p className="mt-2 text-sm leading-6 text-[#9ED0FF]/75">{description}</p>
       </div>
       {children}
     </Link>

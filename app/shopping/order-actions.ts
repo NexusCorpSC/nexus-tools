@@ -72,6 +72,8 @@ export async function placeDirectOrderAction(input: {
   /** Absent : le lieu de l'annonce. Présent : le lieu proposé par l'acheteur. */
   proposedPickup?: string;
   note?: string;
+  /** Le prix unitaire affiché, pour ne pas commander à un autre prix. */
+  expectedPrice?: number;
 }): Promise<{ error?: DirectOrderError | "PICKUP_REQUIRED" }> {
   const session = await requireSession();
   assertRecord(input);
@@ -79,6 +81,7 @@ export async function placeDirectOrderAction(input: {
   assertNumber(input.quantity);
   assertOptionalText(input.proposedPickup, 2000);
   assertOptionalText(input.note, 10_000);
+  if (input.expectedPrice !== undefined) assertNumber(input.expectedPrice);
   const result = await orderListingNow(
     { id: new ObjectId(session.user.id), name: displayName(session.user) },
     {
@@ -86,6 +89,7 @@ export async function placeDirectOrderAction(input: {
       quantity: input.quantity,
       proposedPickup: input.proposedPickup ?? undefined,
       note: input.note ?? undefined,
+      expectedPrice: input.expectedPrice,
     },
   );
   if (result.error || !result.orderId) return { error: result.error };

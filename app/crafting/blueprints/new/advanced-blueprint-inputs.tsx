@@ -369,13 +369,13 @@ function CraftingTimeInput({
           autoComplete="off"
         />
         {display && !error && (
-          <span className="text-sm text-gray-500">= {seconds}s</span>
+          <span className="text-sm text-[#9ED0FF]/75">= {seconds}s</span>
         )}
       </div>
       {error && (
         <p className="text-xs text-red-500">{tLabels.craftingTimeInvalid}</p>
       )}
-      <p className="text-xs text-gray-400">{tLabels.craftingTimeHint}</p>
+      <p className="text-xs text-[#9ED0FF]/75">{tLabels.craftingTimeHint}</p>
       {/* Hidden field stores the value in seconds */}
       <input type="hidden" name="craftingTime" value={seconds || ""} />
     </div>
@@ -426,14 +426,14 @@ export function AdvancedBlueprintInputs({
       {/* Statistics */}
       <div className="space-y-1.5">
         <Label>{tLabels.fieldStatistics}</Label>
-        <p className="text-xs text-gray-500">{tLabels.fieldStatisticsHint}</p>
+        <p className="text-xs text-[#9ED0FF]/75">{tLabels.fieldStatisticsHint}</p>
         <StatisticsEditor tLabels={tLabels} initial={initialStatistics} />
       </div>
 
       {/* Recipe */}
       <div className="space-y-1.5">
         <Label>{tLabels.fieldRecipe}</Label>
-        <p className="text-xs text-gray-500">{tLabels.fieldRecipeHint}</p>
+        <p className="text-xs text-[#9ED0FF]/75">{tLabels.fieldRecipeHint}</p>
         <RecipeEditor tLabels={tLabels} initial={initialRecipe} />
       </div>
     </>

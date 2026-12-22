@@ -2,23 +2,29 @@ import { Blueprint } from "@/types/crafting";
 import { addBlueprintAction } from "./actions";
 import { Button } from "@/components/ui/button";
 import { PlusIcon } from "@heroicons/react/24/solid";
-import { useCallback, useState } from "react";
+import { useState } from "react";
 import { useTranslations } from "next-intl";
 import { Loader2 } from "lucide-react";
 
-export function BlueprintQuickAdd({ blueprint }: { blueprint: Blueprint & { owned?: boolean } }) {
+export function BlueprintQuickAdd({
+    blueprint,
+    onAdded,
+}: {
+    blueprint: Blueprint;
+    onAdded: () => void;
+}) {
     const [isAdding, setIsAdding] = useState(false);
     
-    const onClick = useCallback(async (e: React.MouseEvent<HTMLButtonElement>) => {
+    const onClick = async (e: React.MouseEvent<HTMLButtonElement>) => {
         e.preventDefault();
-
         setIsAdding(true);
-
-        await addBlueprintAction(blueprint.id, blueprint.slug);
-        blueprint.owned = true;
-
-        setIsAdding(false);
-    }, [blueprint.id, blueprint.slug, addBlueprintAction, setIsAdding, isAdding]);
+        try {
+            await addBlueprintAction(blueprint.id, blueprint.slug);
+            onAdded();
+        } finally {
+            setIsAdding(false);
+        }
+    };
     const t = useTranslations("Crafting.Blueprints");
     
     return (

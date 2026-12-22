@@ -32,7 +32,7 @@ export function escapeRegex(text: string): string {
 /**
  * L'inventaire d'un joueur, lot par lot, du plus récemment touché au plus
  * ancien : `GET /api/inventory/items` (site et app) et le serveur MCP.
- * Chaque lot porte ce que des colis en attente en réservent et ses annonces.
+ * Chaque lot porte ce que des colis en attente et des commandes en réservent et ses annonces.
  */
 export async function listInventory(
   userId: string,
@@ -77,8 +77,10 @@ export async function listInventory(
     ])
     .toArray();
 
-  // What parcels still waiting promise of each lot (`lib/parcels.ts`).
-  const reserved = await reservedQuantities(userId);
+  // What parcels still waiting and confirmed orders promise of each lot.
+  const reserved = await reservedQuantities(
+    docs.map((item) => item._id.toString()),
+  );
   // The listings that follow each lot, for the "on sale" badge.
   const sales = await getLotSales(docs.map((item) => item._id.toString()));
 

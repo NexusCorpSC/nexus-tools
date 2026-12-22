@@ -1,3 +1,4 @@
+import { readableGameText } from "@/lib/game-text";
 import "server-only";
 import { ObjectId } from "mongodb";
 import db from "@/lib/db";
@@ -41,7 +42,7 @@ export async function getMissionForEdit(
   if (!doc) return null;
   return {
     id: String(doc._id),
-    title: doc.title,
+    title: readableGameText(doc.title),
     placeSlugs: doc.placeSlugs,
     tip: doc.tip,
   };
@@ -118,7 +119,7 @@ export async function listMissionsAt(
     .sort({ title: 1 })
     .limit(limit)
     .toArray();
-  return docs.map((doc) => ({ id: String(doc._id), title: doc.title }));
+  return docs.map((doc) => ({ id: String(doc._id), title: readableGameText(doc.title) }));
 }
 
 /**

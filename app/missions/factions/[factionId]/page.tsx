@@ -12,6 +12,7 @@ import {
 } from "@/components/ui/breadcrumb";
 import { getTranslations } from "next-intl/server";
 import db from "@/lib/db";
+import { readableMission } from "@/lib/game-text";
 import { ACTIVE_MISSION } from "@/lib/data/missions";
 import { ObjectId } from "bson";
 import { FactionDb } from "@/lib/data/factions";
@@ -116,7 +117,7 @@ async function getFactionData(factionId: string, userId?: string): Promise<Facti
 
   return {
     ...faction,
-    missions,
+    missions: missions.map(readableMission),
     blueprints: Array.from(bpMap.values()),
   };
 }

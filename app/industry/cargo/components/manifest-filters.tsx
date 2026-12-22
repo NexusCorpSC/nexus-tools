@@ -118,7 +118,7 @@ export default function ManifestFiltersBar({
         ))}
       </div>
 
-      <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[#9ED0FF]/70">
+      <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[#9ED0FF]/80">
         <span>
           {isFiltered
             ? t("filteredCount", { matchCount, totalCount })

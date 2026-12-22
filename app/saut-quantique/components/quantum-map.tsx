@@ -103,7 +103,7 @@ export default function QuantumMap({
           <circle {...aim} r={unit * 0.5} fill="#FF9F7A" />
         </g>
       </svg>
-      <figcaption className="flex flex-wrap gap-x-4 gap-y-1 px-3 pb-2 text-[11px] text-[#9ED0FF]/70">
+      <figcaption className="flex flex-wrap gap-x-4 gap-y-1 px-3 pb-2 text-[11px] text-[#9ED0FF]/80">
         <span>
           <span className="mr-1 inline-block size-2 rounded-full bg-[#FF9F7A]" />
           {t("legend.target")}

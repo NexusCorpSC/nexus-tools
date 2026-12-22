@@ -40,7 +40,7 @@ export function PrivatePlaceActions({ place }: { place: PrivatePlace }) {
   return (
     <div className="flex flex-wrap gap-2">
       <Button asChild variant="ghost" size="sm">
-        <Link href={`/lieux/${place.slug}/modifier`}>
+        <Link prefetch={false} rel="nofollow" href={`/lieux/${place.slug}/modifier`}>
           <PencilSquareIcon className="size-4" />
           {t("edit")}
         </Link>

@@ -4,6 +4,8 @@ import type { ClientSession } from "mongodb";
 import db from "@/lib/db";
 import { roundQty } from "@/lib/utils";
 import { addInventoryRows } from "@/lib/inventory-quick-add";
+import { lockLots, lotReservations, totalReserved } from "@/lib/lot-reservations";
+import { inTransaction } from "@/lib/transaction";
 
 /**
  * Parcels: lots handed from one player's inventory to another's by a code.
@@ -183,28 +185,19 @@ function toView(parcel: DbParcel, viewerId: string): ParcelView {
 }
 
 /**
- * What the sender's parcels still waiting hold, by lot: the part of each lot
- * already promised, which a new parcel cannot promise again.
+ * What is already promised of each of a player's lots — by their parcels still
+ * waiting and by the orders their shops confirmed — which a new parcel cannot
+ * promise again.
  */
 export async function reservedQuantities(
-  userId: string,
+  lotIds: string[],
   session?: ClientSession,
 ): Promise<Map<string, number>> {
-  const pending = await parcels()
-    .find(
-      { senderId: userId, status: "pending", expiresAt: { $gt: new Date() } },
-      { projection: { items: 1 }, session },
-    )
-    .toArray();
-
+  const reservations = await lotReservations(lotIds, session);
   const reserved = new Map<string, number>();
-  for (const parcel of pending) {
-    for (const item of parcel.items) {
-      reserved.set(
-        item.itemId,
-        roundQty((reserved.get(item.itemId) ?? 0) + item.quantity),
-      );
-    }
+  for (const [lotId, reservation] of reservations) {
+    const total = totalReserved(reservation);
+    if (total > 0) reserved.set(lotId, total);
   }
   return reserved;
 }
@@ -229,7 +222,7 @@ async function locationNames(ids: string[]): Promise<Map<string, string>> {
 /**
  * Seals a parcel from the sender's lots: `entries` is `{ itemId, quantity }[]`,
  * one per lot, quantities in the lot's own unit. Each must be the sender's and
- * hold that much beyond what earlier parcels still waiting already promise.
+ * hold that much beyond what is already promised, to a parcel or an order.
  */
 export async function createParcel(
   sender: { id: string; name?: string },
@@ -260,16 +253,42 @@ export async function createParcel(
     wanted.set(key, roundQty((wanted.get(key) ?? 0) + quantity));
   }
 
+  // A taken code is tried again with another; five collisions in a row in a
+  // space this size would be something else than bad luck.
+  for (let attempt = 0; attempt < 5; attempt++) {
+    try {
+      const parcel = await inTransaction((session) =>
+        sealParcel(sender, wanted, session),
+      );
+      return toView(parcel, sender.id);
+    } catch (error) {
+      if ((error as { code?: number })?.code !== 11000) throw error;
+    }
+  }
+  throw new Error("No free parcel code found");
+}
+
+/** Checks what is left of each lot and writes the parcel, in one transaction. */
+async function sealParcel(
+  sender: { id: string; name?: string },
+  wanted: Map<string, number>,
+  session: ClientSession,
+): Promise<DbParcel> {
+  const lotIds = [...wanted.keys()];
+  await lockLots(lotIds, session);
   const lots = await db
     .db()
     .collection("inventoryItems")
-    .find({
-      _id: { $in: [...wanted.keys()].map((id) => new ObjectId(id)) },
-      userId: sender.id,
-    })
+    .find(
+      {
+        _id: { $in: lotIds.map((id) => new ObjectId(id)) },
+        userId: sender.id,
+      },
+      { session },
+    )
     .toArray();
   const byId = new Map(lots.map((lot) => [lot._id.toString(), lot]));
-  const reserved = await reservedQuantities(sender.id);
+  const reserved = await reservedQuantities(lotIds, session);
   const places = await locationNames(
     lots.map((lot) => lot.locationId as string),
   );
@@ -298,27 +317,18 @@ export async function createParcel(
   }
 
   const now = new Date();
-  // A taken code is tried again with another; five collisions in a row in a
-  // space this size would be something else than bad luck.
-  for (let attempt = 0; attempt < 5; attempt++) {
-    const parcel: DbParcel = {
-      _id: new ObjectId(),
-      code: newCode(),
-      senderId: sender.id,
-      senderName: sender.name,
-      status: "pending",
-      items,
-      createdAt: now,
-      expiresAt: new Date(now.getTime() + PARCEL_LIFETIME_MS),
-    };
-    try {
-      await parcels().insertOne(parcel);
-      return toView(parcel, sender.id);
-    } catch (error) {
-      if ((error as { code?: number })?.code !== 11000) throw error;
-    }
-  }
-  throw new Error("No free parcel code found");
+  const parcel: DbParcel = {
+    _id: new ObjectId(),
+    code: newCode(),
+    senderId: sender.id,
+    senderName: sender.name,
+    status: "pending",
+    items,
+    createdAt: now,
+    expiresAt: new Date(now.getTime() + PARCEL_LIFETIME_MS),
+  };
+  await parcels().insertOne(parcel, { session });
+  return parcel;
 }
 
 /** The parcels a player sent or received over the last 30 days, newest first. */

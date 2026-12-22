@@ -59,7 +59,7 @@ export default async function ContributorsPage({
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
             <h1 className="text-2xl font-bold text-[#CCE7FF]">{t("title")}</h1>
-            <p className="mt-1 text-[#9ED0FF]/70">{t("intro")}</p>
+            <p className="mt-1 text-[#9ED0FF]/80">{t("intro")}</p>
           </div>
           <form
             className="flex gap-2"

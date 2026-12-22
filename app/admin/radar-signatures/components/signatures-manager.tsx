@@ -232,7 +232,7 @@ export default function SignaturesManager({
         )}
 
         {signatures.length === 0 ? (
-          <p className="py-6 text-center text-sm text-[#9ED0FF]/70">
+          <p className="py-6 text-center text-sm text-[#9ED0FF]/80">
             Aucune signature enregistrée pour le moment.
           </p>
         ) : (
@@ -246,7 +246,7 @@ export default function SignaturesManager({
                   <p className="truncate font-medium text-[#CCE7FF]">
                     {signature.name}
                   </p>
-                  <p className="text-xs text-[#9ED0FF]/60">
+                  <p className="text-xs text-[#9ED0FF]/75">
                     {signature.value} · {CATEGORY_LABELS[signature.category]} ·
                     id {signature.id}
                   </p>

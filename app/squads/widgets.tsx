@@ -40,7 +40,7 @@ export function CodeChip({ code, tone }: { code: string; tone?: "raid" }) {
       {copied ? (
         <Check className="size-3.5 text-emerald-300" aria-hidden="true" />
       ) : (
-        <Copy className="size-3.5 text-[#9ED0FF]/60" aria-hidden="true" />
+        <Copy className="size-3.5 text-[#9ED0FF]/75" aria-hidden="true" />
       )}
     </button>
   );

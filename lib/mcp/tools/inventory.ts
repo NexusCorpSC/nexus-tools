@@ -12,6 +12,7 @@ import {
   type InventoryLot,
   type LotChanges,
 } from "@/lib/inventory";
+import { adjustLot, operateOnLots } from "@/lib/inventory-lots";
 import { addInventoryRows } from "@/lib/inventory-quick-add";
 import { roundQty } from "@/lib/utils";
 import { currentUser, personalTool } from "../auth";
@@ -111,7 +112,7 @@ function lotLine(lot: z.infer<typeof lotSchema>): string {
     quantityText(lot.quantity, lot.unit),
     lot.quality !== undefined ? `quality ${lot.quality}` : undefined,
     lot.location ? `at ${lot.location}` : undefined,
-    lot.reserved ? `${lot.reserved} reserved for parcels` : undefined,
+    lot.reserved ? `${lot.reserved} reserved for parcels or orders` : undefined,
     lot.onSale
       ? `on sale at ${lot.onSale.map((s) => s.shopName).join(", ")}`
       : undefined,
@@ -361,22 +362,11 @@ export function registerInventoryTools(server: McpServer) {
           `Done: ${lot.name} is now at ${place.name}.`,
         );
       }
-      // Une partie : le lot d'origine garde le reste, la part rejoint (ou crée)
-      // le lot identique du lieu d'arrivée.
-      const added = await addInventoryRows(user.id, [
-        {
-          name: lot.name as string,
-          quantity: part,
-          unit: (lot.unit as string) || undefined,
-          quality: (lot.quality as number) ?? undefined,
-          description: (lot.description as string) || undefined,
-          locationId: place.id,
-          orgVisible: lot.orgVisible === true,
-        },
-      ]);
-      if (!added.ok) return toolError(`Nothing was moved: ${added.error}.`);
-      await updateInventoryLot(user.id, lotId, {
-        quantity: roundQty(total - part),
+      // Une partie : le lot d'origine garde le reste, la part devient un lot du
+      // lieu d'arrivée, comme sur le site.
+      await operateOnLots(user.id, [{ itemId: lotId, quantity: part }], {
+        type: "move",
+        locationId: place.id,
       });
       return toolResult(
         { status: "done", summary, lotId, location: place.name },
@@ -446,7 +436,8 @@ export function registerInventoryTools(server: McpServer) {
             `The lot only holds ${quantityText(current, unit)}.`,
           );
         }
-        changes.quantity = next;
+        // Un ajustement se fait dans la base, sur la quantité du moment.
+        if (args.quantity !== undefined) changes.quantity = next;
         lines.push(
           `quantity ${quantityText(current, unit)} → ${quantityText(next, args.unit ?? unit)}`,
         );
@@ -487,6 +478,12 @@ export function registerInventoryTools(server: McpServer) {
 
       let updated;
       try {
+        if (
+          args.adjust &&
+          (await adjustLot(user.id, args.lotId, args.adjust)) === null
+        ) {
+          return toolError("Nothing was changed: the lot does not hold that much.");
+        }
         updated = await updateInventoryLot(user.id, args.lotId, changes);
       } catch (error) {
         return toolError(`Nothing was changed: ${(error as Error).message}.`);

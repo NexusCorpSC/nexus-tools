@@ -159,10 +159,13 @@ export async function linkLotAction(
   return result;
 }
 
-export async function unlinkLotAction(itemId: string): Promise<void> {
+export async function unlinkLotAction(
+  itemId: string,
+): Promise<{ error?: StockError }> {
   const { listing, byName } = await requireListingSeller(itemId);
-  await unlinkLot(listing, { byName });
-  revalidateListing(listing);
+  const result = await unlinkLot(listing, { byName });
+  if (!result.error) revalidateListing(listing);
+  return result;
 }
 
 /** Le plafond du lot suivi, ou `null` pour proposer tout le lot. */

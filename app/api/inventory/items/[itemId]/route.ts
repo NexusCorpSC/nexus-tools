@@ -3,7 +3,7 @@ import { auth } from "@/lib/auth";
 import { headers } from "next/headers";
 import db from "@/lib/db";
 import { ObjectId } from "bson";
-import { roundQty } from "@/lib/utils";
+import { adjustLot } from "@/lib/inventory-lots";
 
 type Params = { params: Promise<{ itemId: string }> };
 
@@ -72,26 +72,19 @@ export async function PATCH(request: NextRequest, { params }: Params) {
 
   if (op === "adjust") {
     const { delta } = body as Record<string, unknown>;
-    if (typeof delta !== "number" || isNaN(delta)) {
+    if (typeof delta !== "number" || !Number.isFinite(delta)) {
       return NextResponse.json(
         { error: "delta must be a number" },
         { status: 400 }
       );
     }
-    const newQty = roundQty((item.quantity as number) + delta);
-    if (newQty < 0) {
+    const newQty = await adjustLot(session.user.id, itemId, delta);
+    if (newQty === null) {
       return NextResponse.json(
         { error: "quantity cannot be negative" },
         { status: 400 }
       );
     }
-    await db
-      .db()
-      .collection("inventoryItems")
-      .updateOne(
-        { _id: item._id },
-        { $set: { quantity: newQty, updatedAt: now } }
-      );
     return NextResponse.json({ quantity: newQty });
   }
 
@@ -120,9 +113,15 @@ export async function PATCH(request: NextRequest, { params }: Params) {
     if (typeof name !== "string" || !name.trim()) {
       return NextResponse.json({ error: "name is required" }, { status: 400 });
     }
-    if (typeof quantity !== "number" || isNaN(quantity)) {
+    if (typeof quantity !== "number" || !Number.isFinite(quantity)) {
       return NextResponse.json(
         { error: "quantity must be a number" },
+        { status: 400 }
+      );
+    }
+    if (quantity < 0) {
+      return NextResponse.json(
+        { error: "quantity cannot be negative" },
         { status: 400 }
       );
     }

@@ -119,7 +119,7 @@ function JoinRequestRow({
     <li className="flex justify-between items-center gap-x-4 py-3">
       <div className="flex flex-col">
         <span className="text-sm font-medium">{request.name}</span>
-        <span className="text-xs text-gray-400">
+        <span className="text-xs text-[#9ED0FF]/75">
           {request.status === "BLOCKED" ? "Bloquée" : "En attente"}
         </span>
       </div>

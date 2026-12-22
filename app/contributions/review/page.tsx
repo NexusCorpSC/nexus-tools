@@ -57,13 +57,13 @@ export default async function ReviewPage() {
         <p className="text-sm text-muted-foreground">
           {t("intro")} <PointsChip points={POINTS.review} />
         </p>
-        <p className="text-sm text-[#9ED0FF]/70">
+        <p className="text-sm text-[#9ED0FF]/80">
           {total > 0
             ? tAdmin("header", { count: total })
             : tAdmin("headerEmpty")}
         </p>
         {total > 0 && (
-          <p className="text-xs text-[#9ED0FF]/55">{tAdmin("shortcuts")}</p>
+          <p className="text-xs text-[#9ED0FF]/75">{tAdmin("shortcuts")}</p>
         )}
       </div>
 

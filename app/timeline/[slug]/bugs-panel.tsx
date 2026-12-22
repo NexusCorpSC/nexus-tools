@@ -165,7 +165,7 @@ export function BugsPanel({
             <button
               type="button"
               onClick={() => setAdding(true)}
-              className="ml-auto h-8 rounded-lg bg-[#2C7BE5] px-3 text-[13px] font-semibold text-white hover:bg-[#2569C4]"
+              className="ml-auto h-8 rounded-lg bg-[#2670D3] px-3 text-[13px] font-semibold text-white hover:bg-[#2569C4]"
             >
               {t("report")}
             </button>

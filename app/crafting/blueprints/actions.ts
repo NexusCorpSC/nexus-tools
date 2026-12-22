@@ -9,13 +9,12 @@ import {
   createBlueprint,
 } from "@/lib/crafting";
 import { revalidatePath } from "next/cache";
-import { roundQty } from "@/lib/utils";
+import { craftFromLots } from "@/lib/inventory-lots";
 import { redirect } from "next/navigation";
 import { auth } from "@/lib/auth";
 import { headers } from "next/headers";
 import { requireAdmin } from "@/lib/permissions";
 import db from "@/lib/db";
-import { ObjectId } from "bson";
 import { BlueprintRecipe } from "@/types/crafting";
 
 // ─── Types ────────────────────────────────────────────────────────────────────
@@ -261,44 +260,17 @@ export async function craftFromInventory(
     if (output.quantity !== undefined) assertNumber(output.quantity);
   }
 
-  const userId = session.user.id;
-  const collection = db.db().collection("inventoryItems");
-  const now = new Date().toISOString();
-
-  for (const { itemId, quantity } of entries) {
-    if (!quantity || quantity <= 0) continue;
-
-    let oid: ObjectId;
-    try {
-      oid = new ObjectId(itemId);
-    } catch {
-      continue;
-    }
-
-    const item = await collection.findOne({ _id: oid, userId });
-    if (!item) continue;
-
-    const remaining = roundQty((item.quantity as number) - quantity);
-    if (remaining <= 0) {
-      await collection.deleteOne({ _id: oid });
-    } else {
-      await collection.updateOne(
-        { _id: oid },
-        { $set: { quantity: remaining, updatedAt: now } },
-      );
-    }
-  }
-
-  // Si un lieu de stockage est précisé, ajouter l'objet fabriqué à l'inventaire
-  if (output?.locationId && output?.name) {
-    await collection.insertOne({
-      name: output.name,
-      quantity: output.quantity ?? 1,
-      locationId: output.locationId,
-      userId,
-      updatedAt: now,
-    });
-  }
+  // Si un lieu de stockage est précisé, l'objet fabriqué rejoint l'inventaire.
+  const crafted =
+    output?.locationId && output?.name
+      ? {
+          name: output.name,
+          quantity: output.quantity ?? 1,
+          locationId: output.locationId,
+        }
+      : undefined;
+  if (crafted && !(crafted.quantity > 0)) throw new ActionArgumentError();
+  await craftFromLots(session.user.id, entries, crafted);
 
   return { ok: true };
 }

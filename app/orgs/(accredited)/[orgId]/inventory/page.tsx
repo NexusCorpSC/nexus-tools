@@ -35,6 +35,8 @@ export default async function OrgInventoryPage({
 
   const t = await getTranslations("Inventory");
 
+  const tNav = await getTranslations("Organizations");
+
   // Fetch org metadata for the breadcrumb + access check
   const org = await db
     .db()
@@ -58,7 +60,7 @@ export default async function OrgInventoryPage({
       <Breadcrumb>
         <BreadcrumbList>
           <BreadcrumbItem>
-            <BreadcrumbLink href="/">Home</BreadcrumbLink>
+            <BreadcrumbLink href="/">{tNav("home")}</BreadcrumbLink>
           </BreadcrumbItem>
           <BreadcrumbSeparator />
           <BreadcrumbItem>

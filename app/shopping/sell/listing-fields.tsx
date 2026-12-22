@@ -50,7 +50,7 @@ export function CatalogueFields({
           <div className="flex items-center justify-between gap-3 rounded-xl border border-[#9ED0FF]/25 bg-[#092F49]/50 px-3 py-2">
             <div className="min-w-0">
               <p className="font-semibold text-[#CCE7FF]">{picked.name}</p>
-              <p className="text-xs text-[#9ED0FF]/70">
+              <p className="text-xs text-[#9ED0FF]/80">
                 {[picked.category, picked.manufacturer]
                   .filter(Boolean)
                   .join(" · ")}
@@ -91,7 +91,7 @@ export function CatalogueFields({
                       }}
                     >
                       <span className="text-[#CCE7FF]">{item.name}</span>
-                      <span className="text-xs text-[#9ED0FF]/70">
+                      <span className="text-xs text-[#9ED0FF]/80">
                         {[item.category, item.manufacturer]
                           .filter(Boolean)
                           .join(" · ")}
@@ -100,7 +100,7 @@ export function CatalogueFields({
                   </li>
                 ))}
                 {!isLoading && results.length === 0 && (
-                  <li className="px-3 py-2 text-sm text-[#9ED0FF]/70">
+                  <li className="px-3 py-2 text-sm text-[#9ED0FF]/80">
                     {t("catalogueNone")}
                   </li>
                 )}
@@ -108,7 +108,7 @@ export function CatalogueFields({
             )}
           </div>
         )}
-        <p className="text-sm/6 text-[#9ED0FF]/70">{t("catalogueHelp")}</p>
+        <p className="text-sm/6 text-[#9ED0FF]/80">{t("catalogueHelp")}</p>
       </div>
 
       <div>
@@ -159,7 +159,7 @@ export function PickupField({
         placeholder={t("pickupPlaceholder")}
         aria-label={t("pickup")}
       />
-      <p className="text-sm/6 text-[#9ED0FF]/70">{t("pickupHelp")}</p>
+      <p className="text-sm/6 text-[#9ED0FF]/80">{t("pickupHelp")}</p>
     </div>
   );
 }

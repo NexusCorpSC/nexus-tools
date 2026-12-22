@@ -22,7 +22,7 @@ export default async function AdminItemsPage() {
             <h1 className="text-2xl font-bold text-[#CCE7FF]">
               {t("managerTitle")}
             </h1>
-            <p className="mt-1 text-[#9ED0FF]/70">{t("managerHeader")}</p>
+            <p className="mt-1 text-[#9ED0FF]/80">{t("managerHeader")}</p>
           </div>
           <Button asChild>
             <Link href="/admin/items/new">

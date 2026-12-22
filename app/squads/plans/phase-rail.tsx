@@ -69,7 +69,7 @@ export function PhaseRail({
       )}
     >
       <div className="hidden w-32 shrink-0 lg:block">
-        <p className="text-[10px] font-medium uppercase tracking-wider text-[#9ED0FF]/50">
+        <p className="text-[10px] font-medium uppercase tracking-wider text-[#9ED0FF]/75">
           {t("phases")}
         </p>
         <p className="mt-0.5 text-[13px] text-[#9ED0FF]/85">
@@ -98,7 +98,7 @@ export function PhaseRail({
                   "flex size-6 shrink-0 items-center justify-center rounded-md font-mono text-xs",
                   active
                     ? "bg-[#9ED0FF]/20 text-[#CCE7FF]"
-                    : "bg-[#9ED0FF]/10 text-[#9ED0FF]/70",
+                    : "bg-[#9ED0FF]/10 text-[#9ED0FF]/80",
                 )}
               >
                 {index + 1}
@@ -119,7 +119,7 @@ export function PhaseRail({
                     />
                   ) : null}
                 </span>
-                <span className="font-mono text-[10px] text-[#9ED0FF]/55">
+                <span className="font-mono text-[10px] text-[#9ED0FF]/75">
                   {formatClock(phaseStartSec(ordered, phase.id))}
                 </span>
               </span>
@@ -133,7 +133,7 @@ export function PhaseRail({
             disabled={busy}
             onClick={() => onAdd(ordered.at(-1)?.id ?? null)}
             title={t("addPhaseHint")}
-            className="flex h-14 w-24 shrink-0 flex-col items-center justify-center gap-0.5 rounded-lg border border-dashed border-[#9ED0FF]/28 text-[11px] text-[#9ED0FF]/60 transition hover:border-[#9ED0FF]/45 hover:text-[#CCE7FF]"
+            className="flex h-14 w-24 shrink-0 flex-col items-center justify-center gap-0.5 rounded-lg border border-dashed border-[#9ED0FF]/28 text-[11px] text-[#9ED0FF]/75 transition hover:border-[#9ED0FF]/45 hover:text-[#CCE7FF]"
           >
             <Plus className="size-4" aria-hidden="true" />
             {t("addPhase")}
@@ -173,7 +173,7 @@ export function PhaseRail({
               </MenuItem>
 
               <MenuItem
-                icon={<Copy className="size-4 text-[#9ED0FF]/70" />}
+                icon={<Copy className="size-4 text-[#9ED0FF]/80" />}
                 onClick={() => onAdd(current.id)}
               >
                 {t("duplicatePhase")}

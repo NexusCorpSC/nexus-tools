@@ -19,7 +19,7 @@ const CHIP =
 const CHIP_ON = "border-[#CCE7FF] bg-[#CCE7FF] font-semibold text-[#062338]";
 const CHIP_OFF = "border-[#9ED0FF]/20 text-[#C9E4FF] hover:border-[#9ED0FF]/50";
 const EYEBROW =
-  "text-xs font-semibold tracking-wider text-[#9ED0FF]/70 uppercase";
+  "text-xs font-semibold tracking-wider text-[#9ED0FF]/80 uppercase";
 
 /**
  * Les filtres vivent dans l'adresse : la page serveur les relit, et un
@@ -77,7 +77,7 @@ export function ListingSearchBar() {
       <div className="relative min-w-[220px] flex-[1_1_280px]">
         <MagnifyingGlassIcon
           aria-hidden="true"
-          className="pointer-events-none absolute top-1/2 left-2.5 size-4 -translate-y-1/2 text-[#9ED0FF]/60"
+          className="pointer-events-none absolute top-1/2 left-2.5 size-4 -translate-y-1/2 text-[#9ED0FF]/75"
         />
         <Input
           type="search"
@@ -183,7 +183,7 @@ export function CategoryTiles({
             <span className="block text-sm font-semibold text-[#C9E4FF]">
               {tile.label}
             </span>
-            <span className="block font-mono text-xs text-[#9ED0FF]/60">
+            <span className="block font-mono text-xs text-[#9ED0FF]/75">
               {tile.count}
             </span>
           </span>

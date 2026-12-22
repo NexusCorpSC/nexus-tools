@@ -113,7 +113,7 @@ export function ScratchPadPanel() {
                 </DialogTitle>
 
                 <div className="flex items-center gap-1">
-                  <span className="hidden text-xs text-[#9ED0FF]/50 sm:inline">
+                  <span className="hidden text-xs text-[#9ED0FF]/75 sm:inline">
                     {t("shortcut")}
                   </span>
 
@@ -144,7 +144,7 @@ export function ScratchPadPanel() {
 
               <div className="flex min-h-0 flex-1 flex-col p-4">
                 {isLoading || !note ? (
-                  <p className="text-sm text-[#9ED0FF]/60">{t("loading")}</p>
+                  <p className="text-sm text-[#9ED0FF]/75">{t("loading")}</p>
                 ) : (
                   <NoteEditor
                     initialNote={note}

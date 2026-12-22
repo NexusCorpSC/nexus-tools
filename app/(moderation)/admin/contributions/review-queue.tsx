@@ -300,7 +300,7 @@ export function ReviewQueue({
 
   if (items.length === 0) {
     return (
-      <p className="rounded-xl border border-dashed border-[#9ED0FF]/25 px-6 py-12 text-center text-[#9ED0FF]/70">
+      <p className="rounded-xl border border-dashed border-[#9ED0FF]/25 px-6 py-12 text-center text-[#9ED0FF]/80">
         {t("empty")}
       </p>
     );
@@ -358,7 +358,7 @@ export function ReviewQueue({
                   "h-8 rounded-md px-3 text-sm",
                   grouping === entry
                     ? "bg-[#123E60] text-[#F2F7FC]"
-                    : "text-[#9ED0FF]/70 hover:text-[#CCE7FF]",
+                    : "text-[#9ED0FF]/80 hover:text-[#CCE7FF]",
                 )}
               >
                 {t(`groupings.${entry}`)}
@@ -419,7 +419,7 @@ export function ReviewQueue({
                       </span>
                     )}
                   </div>
-                  <p className="text-sm text-[#9ED0FF]/70">
+                  <p className="text-sm text-[#9ED0FF]/80">
                     {t("groupSummary", {
                       contributions: group.items.length,
                       images: mediaCount,
@@ -429,7 +429,7 @@ export function ReviewQueue({
                 <span
                   className={cn(
                     "font-mono text-xs",
-                    isLate ? "text-amber-200" : "text-[#9ED0FF]/60",
+                    isLate ? "text-amber-200" : "text-[#9ED0FF]/75",
                   )}
                 >
                   {now !== null && format.relativeTime(group.oldest, now)}
@@ -497,14 +497,14 @@ export function ReviewQueue({
                           </Link>
                           {item.kind === "placeCreate" &&
                             item.target.parent && (
-                              <span className="text-xs text-[#9ED0FF]/60">
+                              <span className="text-xs text-[#9ED0FF]/75">
                                 {" "}
                                 {t("inParent", {
                                   name: item.target.parent.name,
                                 })}
                               </span>
                             )}
-                          <p className="text-xs text-[#9ED0FF]/65">
+                          <p className="text-xs text-[#9ED0FF]/75">
                             {[
                               item.userName,
                               now !== null &&
@@ -677,7 +677,7 @@ function Kpi({
       >
         {value}
       </div>
-      <div className="text-sm text-[#9ED0FF]/70">{label}</div>
+      <div className="text-sm text-[#9ED0FF]/80">{label}</div>
     </div>
   );
 }

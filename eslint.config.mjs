@@ -1,11 +1,6 @@
 import { defineConfig } from "eslint/config";
 import nextCoreWebVitals from "eslint-config-next/core-web-vitals";
 import nextTypescript from "eslint-config-next/typescript";
-import path from "node:path";
-import { fileURLToPath } from "node:url";
-
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = path.dirname(__filename);
 
 export default defineConfig([
   {
@@ -15,6 +10,13 @@ export default defineConfig([
   },
   {
     extends: [...nextCoreWebVitals, ...nextTypescript],
+  },
+  {
+    // Un `setState` dans un effet coûte un rendu de plus, sans rien casser :
+    // vingt-cinq composants chargent encore leurs données ou se recalent
+    // ainsi. À reprendre un par un, en passant dessus ; en avertissement pour
+    // que le reste du contrôle puisse bloquer une PR.
+    rules: { "react-hooks/set-state-in-effect": "warn" },
   },
   {
     // Les vues MCP Apps ne sont pas des pages Next : pas de `next/image`.

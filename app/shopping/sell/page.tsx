@@ -66,7 +66,7 @@ export default async function SellPage({
         <p>{t("noShop.explanation")}</p>
 
         <Button asChild>
-          <Link href="/shops/new">{t("noShop.open")}</Link>
+          <Link prefetch={false} rel="nofollow" href="/shops/new">{t("noShop.open")}</Link>
         </Button>
       </div>
     );

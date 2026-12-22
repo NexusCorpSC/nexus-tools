@@ -1,7 +1,7 @@
+import { cache } from "react";
 import type { Metadata } from "next";
-import { ListLink } from "@/components/list-link";
+import { notFound } from "next/navigation";
 import { getTranslations } from "next-intl/server";
-import { Button } from "@/components/ui/button";
 import { getItemDetails } from "@/lib/items";
 import { hasPermission } from "@/lib/permissions";
 import { ITEMS_EDIT_PERMISSION, type ItemDetails } from "@/types/items";
@@ -15,13 +15,16 @@ import { StandardView } from "./views/standard-view";
 import { VehicleView } from "./views/vehicle-view";
 import { WeaponView } from "./views/weapon-view";
 
+/** Lu une fois par requête, pour les métadonnées et pour la page. */
+const loadItem = cache(getItemDetails);
+
 export async function generateMetadata({
   params,
 }: {
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
-  const item = await getItemDetails(slug);
+  const item = await loadItem(slug);
 
   if (!item) {
     return { title: "Objet introuvable" };
@@ -61,19 +64,9 @@ export default async function ItemDetailPage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const item = await getItemDetails(slug);
+  const item = await loadItem(slug);
 
-  if (!item) {
-    const t = await getTranslations("Items");
-    return (
-      <div className="m-2 mx-auto max-w-7xl space-y-4 rounded-2xl border border-[#9ED0FF]/15 bg-[#0B3A5A]/60 p-6 shadow-xl shadow-black/20 backdrop-blur-sm">
-        <h1 className="mb-4 text-2xl font-bold">{t("notFound")}</h1>
-        <Button asChild variant="outline">
-          <ListLink href="/items">{t("backToItems")}</ListLink>
-        </Button>
-      </div>
-    );
-  }
+  if (!item) notFound();
 
   await recordView("item", item.slug);
   const [canEdit, contested, tr] = await Promise.all([

@@ -106,7 +106,7 @@ export function OrderControls({
             onChange={(event) => setQuote(event.target.value)}
             disabled={isPending}
           />
-          <span className="text-sm text-[#9ED0FF]/70">aUEC</span>
+          <span className="text-sm text-[#9ED0FF]/80">aUEC</span>
           <Button
             type="button"
             variant="outline"
@@ -116,7 +116,7 @@ export function OrderControls({
             {t("actions.quote")}
           </Button>
           {kind === "DIRECT" && (
-            <p className="w-full text-xs text-[#9ED0FF]/70">
+            <p className="w-full text-xs text-[#9ED0FF]/80">
               {t("quoteHelpDirect")}
             </p>
           )}

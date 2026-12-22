@@ -364,7 +364,7 @@ export default function CargoManifest({ transports }: CargoManifestProps) {
 
         {destinations.length > 0 && (
           <div className="flex flex-wrap items-center gap-2 text-xs">
-            <span className="text-[#9ED0FF]/70">
+            <span className="text-[#9ED0FF]/80">
               {t("removeByDestination")}
             </span>
             {destinations.map((destination) => (
@@ -385,7 +385,7 @@ export default function CargoManifest({ transports }: CargoManifestProps) {
 
         {locations.length > 0 && (
           <div className="flex flex-wrap items-center gap-2 text-xs">
-            <span className="text-[#9ED0FF]/70">{t("removeByLocation")}</span>
+            <span className="text-[#9ED0FF]/80">{t("removeByLocation")}</span>
             {locations.map((location) => (
               <button
                 key={location}
@@ -404,7 +404,7 @@ export default function CargoManifest({ transports }: CargoManifestProps) {
 
         {missions.length > 0 && (
           <div className="flex flex-wrap items-center gap-2 text-xs">
-            <span className="text-[#9ED0FF]/70">{t("removeByMission")}</span>
+            <span className="text-[#9ED0FF]/80">{t("removeByMission")}</span>
             {missions.map((mission) => (
               <button
                 key={mission}

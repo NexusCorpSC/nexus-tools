@@ -65,7 +65,7 @@ export default async function ContributionsJournalPage({
       "inline-flex h-8 items-center rounded-md border px-3 text-sm",
       active
         ? "border-[#9ED0FF] bg-[#123E60] text-[#F2F7FC]"
-        : "border-[#9ED0FF]/15 text-[#9ED0FF]/70 hover:text-[#CCE7FF]",
+        : "border-[#9ED0FF]/15 text-[#9ED0FF]/80 hover:text-[#CCE7FF]",
     );
 
   return (
@@ -78,7 +78,7 @@ export default async function ContributionsJournalPage({
             <h1 className="text-2xl font-bold text-[#CCE7FF]">
               {t("journalTitle")}
             </h1>
-            <p className="mt-1 text-[#9ED0FF]/70">{t("journalHeader")}</p>
+            <p className="mt-1 text-[#9ED0FF]/80">{t("journalHeader")}</p>
           </div>
         </div>
 

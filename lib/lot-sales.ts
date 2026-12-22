@@ -5,6 +5,7 @@ import { ObjectId } from "mongodb";
 import db from "@/lib/db";
 import type { ShopDbModel, ShopItemDbModel } from "@/lib/shop-items";
 import {
+  getLot,
   isLotOnSaleInShop,
   isValidLotLimit,
   recordMovement,
@@ -112,11 +113,6 @@ export type SellLotInput = {
   publish: boolean;
 };
 
-/** Ce que le lot peut vendre : ni fractions, ni ce que des colis ont promis. */
-function sellable(lot: { quantity: number; reserved?: number }): number {
-  return Math.max(0, Math.floor(lot.quantity - (lot.reserved ?? 0)));
-}
-
 /** La fiche du catalogue qui porte exactement le nom du lot, s'il y en a une. */
 async function findCatalogueItem(name: string) {
   return db
@@ -177,12 +173,12 @@ export async function sellLot(
       _id: ObjectId;
       name: string;
       quantity: number;
-      reserved?: number;
       userId: string;
     }>("inventoryItems")
     .findOne({ _id: new ObjectId(input.lotId), userId: user.id });
   if (!lot) return { error: "LOT_NOT_FOUND" };
-  if (sellable(lot) < 1) return { error: "LOT_EMPTY" };
+  // Ni fractions, ni ce que des colis ou des commandes ont déjà promis.
+  if (((await getLot(input.lotId))?.quantity ?? 0) < 1) return { error: "LOT_EMPTY" };
   if (await isLotOnSaleInShop(input.lotId, shop.id)) {
     return { error: "ALREADY_ON_SALE" };
   }

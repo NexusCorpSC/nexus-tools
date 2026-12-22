@@ -3,15 +3,12 @@ import db from "./db";
 import { Blueprint, UserBlueprint } from "@/types/crafting";
 import { ObjectId, Document } from "bson";
 import { Organization } from "@/app/orgs/page";
-import { inspect } from "node:util";
 
 export async function searchBlueprints(
   query: string,
   { userId, fuzzy }: { userId?: string; fuzzy?: boolean } = {},
 ): Promise<(Blueprint & { owned?: boolean })[]> {
   const collection = db.db().collection<Blueprint>("blueprints");
-
-  console.log("Searching blueprints with query:", query, "fuzzy:", fuzzy);
 
   if (fuzzy) {
     const results = await collection
@@ -49,7 +46,7 @@ export async function searchBlueprints(
       .aggregate([
         {
           $match: {
-            name: { $regex: query, $options: "i" },
+            name: { $regex: escapeRegex(query), $options: "i" },
           },
         },
         {
@@ -104,7 +101,7 @@ export async function searchBlueprints(
   } else {
     const results = await collection
       .find({
-        name: { $regex: query, $options: "i" },
+        name: { $regex: escapeRegex(query), $options: "i" },
       })
       .limit(10)
       .toArray();
@@ -153,7 +150,9 @@ export async function filterBlueprints(
   const matchConditions: Record<string, unknown>[] = [];
 
   if (query?.trim()) {
-    matchConditions.push({ name: { $regex: query.trim(), $options: "i" } });
+    matchConditions.push({
+      name: { $regex: escapeRegex(query.trim()), $options: "i" },
+    });
   }
   if (category) {
     matchConditions.push({ category });
@@ -521,7 +520,7 @@ export async function getBlueprintStatNames(query: string): Promise<string[]> {
       },
       {
         $match: {
-          _id: { $regex: query, $options: "i" },
+          _id: { $regex: escapeRegex(query), $options: "i" },
         },
       },
       { $sort: { _id: 1 } },
@@ -547,7 +546,7 @@ export async function getBlueprintComponentNames(
       },
       {
         $match: {
-          _id: { $regex: query, $options: "i" },
+          _id: { $regex: escapeRegex(query), $options: "i" },
         },
       },
       { $sort: { _id: 1 } },

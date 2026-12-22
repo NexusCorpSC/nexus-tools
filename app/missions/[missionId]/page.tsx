@@ -23,6 +23,7 @@ import {
 } from "@heroicons/react/24/outline";
 import { auth } from "@/lib/auth";
 import { headers } from "next/headers";
+import { readableMission } from "@/lib/game-text";
 import { getPlacesBySlugs } from "@/lib/places";
 import { missionBlueprintsLookup } from "@/lib/missions";
 import { placeTrail } from "@/lib/place-icons";
@@ -64,7 +65,7 @@ async function getMission(
     ])
     .toArray();
 
-  return mission as unknown as Mission | null;
+  return mission ? readableMission(mission as unknown as Mission) : null;
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
@@ -120,7 +121,7 @@ export default async function MissionDetailPage({ params }: Props) {
       {/* Mission header */}
       <div className="space-y-2">
         <div className="flex flex-wrap items-center gap-2">
-          <span className="text-xs font-medium text-blue-400/70 uppercase tracking-wider">
+          <span className="text-xs font-medium text-blue-300 uppercase tracking-wider">
             {mission.missionType}
           </span>
           <span className="text-xs text-muted-foreground">·</span>
@@ -169,11 +170,13 @@ export default async function MissionDetailPage({ params }: Props) {
       )}
 
       {/* Description */}
-      <div className="rounded-xl border border-white/5 bg-white/5 p-4">
-        <p className="text-sm leading-relaxed text-muted-foreground whitespace-pre-wrap">
-          {mission.description}
-        </p>
-      </div>
+      {mission.description && (
+        <div className="rounded-xl border border-white/5 bg-white/5 p-4">
+          <p className="text-sm leading-relaxed text-muted-foreground whitespace-pre-wrap">
+            {mission.description}
+          </p>
+        </div>
+      )}
 
       <OpenContributionsBanner type="mission" slug={missionId} />
 
@@ -186,6 +189,8 @@ export default async function MissionDetailPage({ params }: Props) {
           </h2>
           {session?.user && (
             <Link
+              prefetch={false}
+              rel="nofollow"
               href={`/missions/${missionId}/contribuer`}
               className="inline-flex items-center gap-1.5 text-sm text-primary hover:underline"
             >

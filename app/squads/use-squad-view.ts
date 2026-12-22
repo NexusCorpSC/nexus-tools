@@ -170,7 +170,9 @@ export function useSquadView(
     },
     [commit, merge, noticeReadyCheck],
   );
-  applyRef.current = apply;
+  useEffect(() => {
+    applyRef.current = apply;
+  }, [apply]);
 
   /**
    * One write. Errors are shown and swallowed: the row keeps its shape, and
@@ -204,7 +206,9 @@ export function useSquadView(
     },
     [commit, merge, t],
   );
-  runRef.current = run;
+  useEffect(() => {
+    runRef.current = run;
+  }, [run]);
 
   /**
    * The squad's plans de vol, which the board shows a card for.

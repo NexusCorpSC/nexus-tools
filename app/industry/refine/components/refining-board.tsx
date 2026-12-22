@@ -130,7 +130,7 @@ export default function RefiningBoard({
 
       {jobs.length === 0 ? (
         <div className="rounded-xl border border-dashed border-[#9ED0FF]/25 px-6 py-10 text-center">
-          <BeakerIcon className="mx-auto size-8 text-[#9ED0FF]/70" />
+          <BeakerIcon className="mx-auto size-8 text-[#9ED0FF]/80" />
           <p className="mt-3 font-medium text-[#CCE7FF]">{t("emptyTitle")}</p>
           <p className="mt-1 text-sm text-[#7E9FB7]">{t("emptyDescription")}</p>
         </div>

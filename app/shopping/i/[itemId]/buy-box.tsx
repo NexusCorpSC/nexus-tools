@@ -78,9 +78,14 @@ export function BuyBox({
             quantity,
             proposedPickup: proposeOther ? proposed : undefined,
             note,
+            expectedPrice: unitPrice,
           });
           // Sans erreur, l'action redirige vers la commande.
-          if (result?.error) setError(t(`orderErrors.${result.error}`));
+          if (result?.error) {
+            setError(t(`orderErrors.${result.error}`));
+            // Le prix ou le stock affichés ne sont plus les bons.
+            router.refresh();
+          }
         });
       }}
     >
@@ -141,7 +146,7 @@ export function BuyBox({
               />
               <span>
                 <span className="block">{pickupName}</span>
-                <span className="text-xs text-[#9ED0FF]/70">
+                <span className="text-xs text-[#9ED0FF]/80">
                   {t("pickupListing")}
                 </span>
               </span>
@@ -164,7 +169,7 @@ export function BuyBox({
             />
             <span className="flex-1 space-y-2">
               <span className="block">{t("pickupOther")}</span>
-              <span className="block text-xs text-[#9ED0FF]/70">
+              <span className="block text-xs text-[#9ED0FF]/80">
                 {t("pickupOtherHelp")}
               </span>
               {proposeOther && (
@@ -238,7 +243,7 @@ export function BuyBox({
           >
             {t("orderNowBack")}
           </Button>
-          <p className="text-xs text-[#9ED0FF]/70">{t("orderHelp")}</p>
+          <p className="text-xs text-[#9ED0FF]/80">{t("orderHelp")}</p>
         </>
       ) : (
         <>
@@ -262,7 +267,7 @@ export function BuyBox({
           >
             {isPending ? t("adding") : t("addToCart")}
           </Button>
-          <p className="text-xs text-[#9ED0FF]/70">{t("orderNowHelp")}</p>
+          <p className="text-xs text-[#9ED0FF]/80">{t("orderNowHelp")}</p>
         </>
       )}
     </form>

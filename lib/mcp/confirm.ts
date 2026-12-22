@@ -45,6 +45,14 @@ export const confirmParam = z
     "Only for clients that cannot show a confirmation form: set to true after the user approved the summary this tool returned. Ignored when the client supports elicitation.",
   );
 
+/** Le paramètre `approvedTotal` des outils qui achètent. */
+export const approvedTotalParam = z
+  .number()
+  .optional()
+  .describe(
+    "With confirm: true, the total in aUEC the user approved, as returned with the summary. If the price changed since, nothing is ordered and the new summary comes back.",
+  );
+
 const confirmationSchema = z.object({
   confirm: z
     .boolean()
@@ -73,15 +81,26 @@ export type Confirmation =
  * Demande au joueur de confirmer `summary` — une phrase qui dit exactement ce
  * qui va changer. `{ confirmed: true }` : l'outil peut écrire. Sinon, l'outil
  * rend `result` tel quel.
+ *
+ * `price` pour un achat : le total de `summary`, et celui que l'assistant dit
+ * avoir fait approuver. L'outil est rappelé pour confirmer et relit alors les
+ * prix : sans cette comparaison, un prix changé entre-temps passerait.
  */
 export function confirmWrite(
   ctx: ServerContext,
   summary: string,
   confirm: boolean | undefined,
+  price?: { total: number; approved: number | undefined },
 ): Confirmation {
   if (supportsElicitation(ctx)) {
     const response = inputResponse(ctx.mcpReq.inputResponses, "confirm");
-    if (response.kind === "missing") {
+    const accepted =
+      response.kind === "elicit" && response.action === "accept";
+    // Le total montré revient avec la réponse : s'il a changé, on redemande.
+    const outdated =
+      price !== undefined &&
+      ctx.mcpReq.requestState<string>() !== String(price.total);
+    if (response.kind === "missing" || (accepted && outdated)) {
       return {
         confirmed: false,
         result: inputRequired({
@@ -91,6 +110,7 @@ export function confirmWrite(
               requestedSchema: confirmationSchema,
             }),
           },
+          ...(price && { requestState: String(price.total) }),
         }),
       };
     }
@@ -110,12 +130,18 @@ export function confirmWrite(
     };
   }
 
-  if (confirm === true) return { confirmed: true };
+  if (confirm === true && (!price || price.approved === price.total)) {
+    return { confirmed: true };
+  }
   return {
     confirmed: false,
     result: toolResult(
-      { status: "confirmation_required", summary },
-      `${summary}\n\nNothing was changed yet. Show this to the user and ask them to confirm; once they agree, call this tool again with the same arguments and confirm: true.`,
+      {
+        status: "confirmation_required",
+        summary,
+        ...(price && { approvedTotal: price.total }),
+      },
+      `${summary}\n\nNothing was changed yet. Show this to the user and ask them to confirm; once they agree, call this tool again with the same arguments and confirm: true${price ? `, approvedTotal: ${price.total}` : ""}.`,
     ),
   };
 }

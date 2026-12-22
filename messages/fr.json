@@ -166,7 +166,7 @@
   "HomePage": {
     "title": "Bienvenue !",
     "intro1": "Nexus Tools est un ensemble d'outils à votre disposition pour organiser votre activité dans le Verse.",
-    "intro2": "La boîte à outils est en période de développement et certaines fonctionnalités sont réservées à un ensemble de courageux testeurs. Si vous souhaitez participer à l'aventure, contactez la Nexus Corporation ! Dans tous les cas, vos retours sur les fonctionnalités publiques sont les bienvenus !",
+    "intro2": "Le site évolue chaque semaine : dites-nous ce qui vous manque ou ce qui ne marche pas, vos retours décident de la suite.",
     "features": {
       "title": "Organisez-vous !",
       "subtitle": "Des outils pour faciliter la vie en communauté.",
@@ -404,12 +404,13 @@
       "ownershipRemove": "Retirer de mes plans",
       "orgOwnersTitle": "Qui possède ce plan dans mon organisation ?",
       "orgOwnersLoginPrompt": "Connectez-vous pour voir les membres de votre organisation qui possèdent ce plan.",
-      "orgOwnersSelectPlaceholder": "Sélectionner une organisation...",
       "orgOwnersEmpty": "Aucun membre de cette organisation ne possède ce plan.",
       "orgOwnersLoading": "Chargement des membres...",
       "orgOwnersNoOrgs": "Vous n'êtes membre d'aucune organisation.",
       "owned": "Possédé",
       "filterTitle": "Filtres",
+      "filterCategory": "Catégorie",
+      "filterSubcategory": "Sous-catégorie",
       "filterAllCategories": "Toutes les catégories",
       "filterAllSubcategories": "Toutes les sous-catégories",
       "filterOwnedAll": "Tous",
@@ -570,7 +571,8 @@
           "weapon_hullscraping_radius": "Rayon de récupération",
           "weapon_hullscraping_efficiency": "Efficacité d'extraction"
         }
-      }
+      },
+      "filterRemove": "Retirer {name}"
     }
   },
   "Items": {
@@ -1454,7 +1456,8 @@
       "latitude": "Latitude",
       "longitude": "Longitude",
       "altitude": "Altitude"
-    }
+    },
+    "sortLabel": "Trier"
   },
   "PlanetMap": {
     "show": "Afficher",
@@ -1617,6 +1620,7 @@
       "OWN_SHOP": "Vous ne pouvez pas commander dans votre propre magasin.",
       "INVALID_QUANTITY": "Choisissez une quantité d’au moins 1.",
       "NOT_ENOUGH_STOCK": "Il ne reste pas assez de stock pour cette quantité.",
+      "PRICE_CHANGED": "Le prix a changé entre-temps : vérifiez-le avant de commander.",
       "PICKUP_REQUIRED": "Indiquez un lieu de remise."
     },
     "addToCart": "Ajouter au panier",
@@ -2308,7 +2312,8 @@
     "requiredRep": "réputation requise",
     "startingRank": "au départ",
     "savedHint": "Le rang choisi est enregistré tout de suite et visible par les membres de vos organisations.",
-    "saveFailed": "La réputation n'a pas pu être enregistrée. Réessayez."
+    "saveFailed": "La réputation n'a pas pu être enregistrée. Réessayez.",
+    "signIn": "Se connecter"
   },
   "OrganizationReputations": {
     "title": "Réputation des membres",
@@ -2675,7 +2680,7 @@
     "quickAddDone": "{created, plural, =0 {Aucun objet créé} one {# objet créé} other {# objets créés}}, {merged, plural, =0 {aucune fusion} one {# fusion} other {# fusions}}.",
     "receiveParcel": "Recevoir un colis",
     "parcelsLink": "Mes colis",
-    "reservedInParcel": "{quantity} réservés dans un colis en attente",
+    "reservedInParcel": "{quantity} réservés (colis en attente ou commandes)",
     "errorQuantityExceedsAvailable": "Seuls {available} sont disponibles : le reste est réservé dans un colis.",
     "sell": {
       "action": "Mettre en vente",
@@ -2749,6 +2754,7 @@
     "home": "Accueil",
     "header": "Explorer toutes les missions du 'Verse.",
     "searchPlaceholder": "Rechercher une mission...",
+    "filterFaction": "Faction",
     "filterAllFactions": "Toutes les factions",
     "filterWithBlueprints": "Avec blueprints",
     "filterReset": "Réinitialiser",
@@ -3921,6 +3927,7 @@
     "errors": {
       "EMPTY_CART": "Votre panier est vide.",
       "CART_CHANGED": "Le panier a changé entre-temps : vérifiez-le puis validez à nouveau.",
+      "PRICE_CHANGED": "Un prix a changé chez {shop} : vérifiez le panier puis validez à nouveau.",
       "PICKUP_REQUIRED": "Indiquez un lieu de remise pour {shop}.",
       "INVALID_QUANTITY": "Choisissez une quantité d’au moins 1."
     },
@@ -4122,7 +4129,8 @@
         "OPEN_ORDERS": "Cette annonce est engagée dans une commande en cours : retirez-la de la vente en attendant.",
         "INVALID_LIMIT": "La quantité maximale doit être un nombre entier d'au moins 1.",
         "ALREADY_ON_SALE": "Ce lot est déjà suivi par une autre annonce de ce magasin.",
-        "NOT_LINKED": "Cette annonce ne suit pas de lot."
+        "NOT_LINKED": "Cette annonce ne suit pas de lot.",
+        "RESERVED": "Des commandes ont réservé des unités de cette annonce : remettez-les ou annulez-les d'abord."
       }
     },
     "sellers": {
@@ -4651,6 +4659,7 @@
     "source": "Source : Galactapedia et starmap de RSI, via l'API du Star Citizen Wiki.",
     "searchPlaceholder": "Chercher en anglais : Vanduul, Kellar, Banu…",
     "searchButton": "Chercher",
+    "category": "Catégorie",
     "allCategories": "Toutes les catégories",
     "resultsCount": "{count, plural, =0 {Aucun article} one {# article} other {# articles}}",
     "noResults": "Aucun article ne correspond. Les articles sont en anglais : essayez des mots anglais.",
@@ -5958,5 +5967,46 @@
       "paid": "<b>{name}</b> vous a payé · {summary}",
       "alerts": "Me prévenir des nouveaux contrats de mes orgas"
     }
+  },
+  "ErrorPage": {
+    "title": "Une erreur est survenue",
+    "text": "La page n'a pas pu s'afficher. Réessayez ; si l'erreur revient, signalez-la-nous avec le code ci-dessous.",
+    "code": "Code : {digest}",
+    "retry": "Réessayer",
+    "home": "Retour à l'accueil"
+  },
+  "Login": {
+    "title": "Connexion",
+    "email": "E-mail",
+    "code": "Code reçu par e-mail",
+    "privacy": "Votre adresse e-mail ne sert qu'à vous connecter à ce site et n'est pas partagée avec des tiers. Vous pouvez demander la suppression de vos données à tout moment.",
+    "submitCode": "Valider le code",
+    "resend": "Renvoyer un code",
+    "resent": "Un nouveau code est parti.",
+    "sendCode": "Envoyer le code de connexion",
+    "discord": "Se connecter avec Discord",
+    "passkey": "Utiliser une clé d'accès (passkey)",
+    "badCode": "Ce code n'est pas valide ou a expiré. Vérifiez-le ou demandez-en un nouveau.",
+    "sendFailed": "Le code n'a pas pu être envoyé. Réessayez dans un instant.",
+    "failed": "La connexion a échoué. Réessayez."
+  },
+  "AccountData": {
+    "title": "Vos données",
+    "exportIntro": "Un fichier JSON avec tout ce que le site garde sur vous : profil, inventaire, notes, commandes, contributions, conversations…",
+    "export": "Télécharger mes données",
+    "deleteIntro": "La suppression du compte est immédiate et sans retour. Téléchargez vos données avant, si vous y tenez.",
+    "delete": "Supprimer mon compte",
+    "confirmTitle": "Supprimer votre compte ?",
+    "confirmIntro": "Cette action est définitive : personne ne pourra restaurer votre compte.",
+    "erased": "Effacés : profil, connexions, inventaire, notes, lieux privés, marqueurs, amis, magasin et annonces, conversations.",
+    "kept": "Gardés sans votre nom : commandes terminées, colis remis, contrats d'organisation et contributions publiées.",
+    "typeEmail": "Pour confirmer, recopiez votre adresse : {email}",
+    "deleteForever": "Supprimer définitivement",
+    "deleting": "Suppression…",
+    "mismatch": "L'adresse ne correspond pas à celle du compte.",
+    "stale": "Par sécurité, déconnectez-vous puis reconnectez-vous avant de supprimer votre compte.",
+    "blockedOrders": "{count, plural, one {Une commande est encore en cours} other {# commandes sont encore en cours}} : terminez-les ou annulez-les d'abord.",
+    "blockedOrganization": "Vous êtes le seul éditeur de {name} : nommez-en un autre d'abord.",
+    "failed": "La suppression n'est pas allée au bout. Réessayez."
   }
 }

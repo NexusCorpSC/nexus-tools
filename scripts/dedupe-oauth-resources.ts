@@ -12,8 +12,8 @@
  *
  * Les autres collections désignent une ressource par son `identifier`, pas
  * par son `_id` : garder la plus ancienne ligne de chaque groupe et retirer
- * les autres ne casse aucun lien. Une fois les doublons partis, l'index se
- * pose de lui-même au démarrage suivant.
+ * les autres ne casse aucun lien. Une fois les doublons partis,
+ * `npm run ensure:indexes` pose l'index.
  */
 
 import db from "@/lib/db";

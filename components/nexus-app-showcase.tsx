@@ -50,7 +50,7 @@ export default function NexusAppShowcase() {
             <h2 className="mt-6 text-3xl font-bold tracking-tight text-[#C9E4FF] sm:text-4xl">
               {t("title")}
             </h2>
-            <p className="mt-4 text-base leading-relaxed text-[#9ED0FF]/70">
+            <p className="mt-4 text-base leading-relaxed text-[#9ED0FF]/80">
               {t("description")}
             </p>
 
@@ -64,7 +64,7 @@ export default function NexusAppShowcase() {
                     <p className="text-sm font-semibold text-[#C9E4FF]">
                       {t(`highlights.${key}.title`)}
                     </p>
-                    <p className="mt-1 text-xs leading-5 text-[#9ED0FF]/55">
+                    <p className="mt-1 text-xs leading-5 text-[#9ED0FF]/75">
                       {t(`highlights.${key}.description`)}
                     </p>
                   </div>
@@ -88,7 +88,7 @@ export default function NexusAppShowcase() {
                 {t("source")}
               </Link>
             </div>
-            <p className="mt-4 text-xs text-[#9ED0FF]/45">{t("platforms")}</p>
+            <p className="mt-4 text-xs text-[#9ED0FF]/75">{t("platforms")}</p>
           </div>
 
           {/* Mock de l'application */}
@@ -101,7 +101,7 @@ export default function NexusAppShowcase() {
                 <span className="h-2.5 w-2.5 rounded-full bg-[#FF5F57]" />
                 <span className="h-2.5 w-2.5 rounded-full bg-[#FFBD2E]" />
                 <span className="h-2.5 w-2.5 rounded-full bg-[#28C840]" />
-                <span className="ml-3 text-[11px] font-medium text-[#9ED0FF]/50">
+                <span className="ml-3 text-[11px] font-medium text-[#9ED0FF]/75">
                   Nexus App
                 </span>
               </div>
@@ -120,7 +120,7 @@ export default function NexusAppShowcase() {
                       className={`rounded-lg px-3 py-2 text-[11px] ${
                         index === 0
                           ? "bg-[#9ED0FF]/15 font-medium text-[#C9E4FF]"
-                          : "text-[#9ED0FF]/45"
+                          : "text-[#9ED0FF]/75"
                       }`}
                     >
                       {item}
@@ -151,8 +151,8 @@ export default function NexusAppShowcase() {
               className="absolute -bottom-6 -left-4 w-[85%] rounded-xl border border-[#9ED0FF]/25 bg-[#092F49]/95 p-3 shadow-2xl shadow-black/50 backdrop-blur-md sm:-left-8"
             >
               <div className="flex items-center gap-2 border-b border-[#9ED0FF]/10 pb-2.5">
-                <MagnifyingGlassIcon className="h-4 w-4 text-[#9ED0FF]/60" />
-                <span className="text-xs text-[#9ED0FF]/70">
+                <MagnifyingGlassIcon className="h-4 w-4 text-[#9ED0FF]/75" />
+                <span className="text-xs text-[#9ED0FF]/80">
                   {t("mock.searchPlaceholder")}
                 </span>
               </div>
@@ -161,10 +161,10 @@ export default function NexusAppShowcase() {
                   <span className="text-[11px] text-[#C9E4FF]">
                     {t("mock.resultPrimary")}
                   </span>
-                  <span className="text-[10px] text-[#9ED0FF]/40">↵</span>
+                  <span className="text-[10px] text-[#9ED0FF]/75">↵</span>
                 </div>
                 <div className="flex items-center justify-between px-2.5 py-2">
-                  <span className="text-[11px] text-[#9ED0FF]/45">
+                  <span className="text-[11px] text-[#9ED0FF]/75">
                     {t("mock.resultSecondary")}
                   </span>
                 </div>
@@ -175,7 +175,7 @@ export default function NexusAppShowcase() {
 
         {/* Raccourcis globaux */}
         <div className="relative mt-16 border-t border-[#9ED0FF]/10 pt-8">
-          <p className="text-xs font-semibold uppercase tracking-widest text-[#9ED0FF]/50">
+          <p className="text-xs font-semibold uppercase tracking-widest text-[#9ED0FF]/75">
             {t("shortcutsTitle")}
           </p>
           <dl className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
@@ -187,13 +187,13 @@ export default function NexusAppShowcase() {
                 <dt className="font-mono text-xs font-semibold text-[#C9E4FF]">
                   {t(`shortcuts.${shortcut}.keys`)}
                 </dt>
-                <dd className="mt-1.5 text-xs text-[#9ED0FF]/55">
+                <dd className="mt-1.5 text-xs text-[#9ED0FF]/75">
                   {t(`shortcuts.${shortcut}.label`)}
                 </dd>
               </div>
             ))}
           </dl>
-          <p className="mt-5 text-xs text-[#9ED0FF]/45">{t("shortcutsHint")}</p>
+          <p className="mt-5 text-xs text-[#9ED0FF]/75">{t("shortcutsHint")}</p>
         </div>
       </div>
     </section>

@@ -3,9 +3,7 @@
 import { ActionArgumentError, assertNumber, assertRecord, assertText } from "@/lib/action-args";
 import { auth } from "@/lib/auth";
 import { headers } from "next/headers";
-import db from "@/lib/db";
-import { ObjectId } from "bson";
-import { roundQty } from "@/lib/utils";
+import { operateOnLots } from "@/lib/inventory-lots";
 import {
   addInventoryRows,
   type QuickAddResult,
@@ -51,66 +49,9 @@ export async function packageOperate(
   if (op.type === "move") assertText(op.locationId, 200);
   else if (op.type !== "delete") throw new ActionArgumentError();
 
-  const userId = session.user.id;
-  const collection = db.db().collection("inventoryItems");
-  const now = new Date().toISOString();
-
-  for (const { itemId, quantity } of entries) {
-    if (!quantity || quantity <= 0) continue;
-
-    let oid: ObjectId;
-    try {
-      oid = new ObjectId(itemId);
-    } catch {
-      continue;
-    }
-
-    const item = await collection.findOne({ _id: oid, userId });
-    if (!item) continue;
-
-    if (op.type === "delete") {
-      const remaining = roundQty((item.quantity as number) - quantity);
-      if (remaining <= 0) {
-        await collection.deleteOne({ _id: oid });
-      } else {
-        await collection.updateOne(
-          { _id: oid },
-          { $set: { quantity: remaining, updatedAt: now } }
-        );
-      }
-    } else if (op.type === "move") {
-      // Skip if source and target are the same location
-      if (item.locationId === op.locationId) continue;
-
-      // Subtract from source
-      const remaining = roundQty((item.quantity as number) - quantity);
-      if (remaining <= 0) {
-        await collection.deleteOne({ _id: oid });
-      } else {
-        await collection.updateOne(
-          { _id: oid },
-          { $set: { quantity: remaining, updatedAt: now } }
-        );
-      }
-
-      // Create new entry at target location (no auto-merge for predictability)
-      await collection.insertOne({
-        _id: new ObjectId(),
-        name: item.name,
-        description: item.description,
-        quality: item.quality,
-        quantity,
-        unit: item.unit,
-        locationId: op.locationId,
-        userId,
-        updatedAt: now,
-      });
-    }
-  }
-
+  await operateOnLots(session.user.id, entries, op);
   return { ok: true };
 }
-
 
 /** The quick-add table's rows, for the reader: see `addInventoryRows`. */
 export async function quickAddItems(

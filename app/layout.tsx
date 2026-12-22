@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
 import "./globals.css";
+import { getLocale } from "next-intl/server";
 import Footer from "@/components/footer";
 import Topbar from "@/components/topbar";
 import { ClientMessages } from "@/i18n/client-messages";
@@ -74,7 +75,7 @@ export default async function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="fr">
+    <html lang={await getLocale()}>
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >

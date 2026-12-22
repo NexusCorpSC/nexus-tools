@@ -47,6 +47,7 @@ export default async function LoreArticlePage({ params }: Props) {
       <div className="flex flex-col gap-5 md:flex-row">
         <LoreThumbnail
           src={article.thumbnailUrl}
+          size={640}
           className="w-full rounded-xl border border-[#9ED0FF]/15 object-cover md:w-72"
         />
         <div className="min-w-0 flex-1 space-y-3">

@@ -174,7 +174,7 @@
   "HomePage": {
     "title": "Welcome!",
     "intro1": "Nexus Tools is a set of tools at your disposal to organize your activity in the Verse.",
-    "intro2": "The toolbox is under development and some features are reserved for a group of brave testers. If you want to join the adventure, contact the Nexus Corporation! In any case, your feedback on public features is welcome!",
+    "intro2": "The site changes every week: tell us what you miss or what does not work, your feedback decides what comes next.",
     "features": {
       "title": "Get Organized!",
       "subtitle": "Tools to make community life easier.",
@@ -407,12 +407,13 @@
       "ownershipRemove": "Remove from my blueprints",
       "orgOwnersTitle": "Who owns this blueprint in my organization?",
       "orgOwnersLoginPrompt": "Sign in to see organization members who own this blueprint.",
-      "orgOwnersSelectPlaceholder": "Select an organization...",
       "orgOwnersEmpty": "No member of this organization owns this blueprint.",
       "orgOwnersLoading": "Loading members...",
       "orgOwnersNoOrgs": "You are not a member of any organization.",
       "owned": "Owned",
       "filterTitle": "Filters",
+      "filterCategory": "Category",
+      "filterSubcategory": "Subcategory",
       "filterAllCategories": "All categories",
       "filterAllSubcategories": "All subcategories",
       "filterOwnedAll": "All",
@@ -573,11 +574,13 @@
           "weapon_hullscraping_radius": "Salvage radius",
           "weapon_hullscraping_efficiency": "Extraction efficiency"
         }
-      }
+      },
+      "filterRemove": "Remove {name}"
     },
     "Inventory": {
       "title": "Inventory",
-      "header": "Keep your inventory of materials and items up to date to facilitate the management of your crafting recipes."
+      "header": "Keep your inventory of materials and items up to date to facilitate the management of your crafting recipes.",
+      "home": "Home"
     }
   },
   "Items": {
@@ -1461,7 +1464,8 @@
       "latitude": "Latitude",
       "longitude": "Longitude",
       "altitude": "Altitude"
-    }
+    },
+    "sortLabel": "Sort"
   },
   "PlanetMap": {
     "show": "Show",
@@ -1616,6 +1620,7 @@
       "OWN_SHOP": "You cannot order from your own shop.",
       "INVALID_QUANTITY": "Choose a quantity of at least 1.",
       "NOT_ENOUGH_STOCK": "There is not enough stock left for this quantity.",
+      "PRICE_CHANGED": "The price changed in the meantime: check it before ordering.",
       "PICKUP_REQUIRED": "Enter a handover location."
     },
     "addToCart": "Add to cart",
@@ -1680,8 +1685,6 @@
     "itemImageFormats": "PNG or JPG, max 2MB",
     "cancel": "Cancel",
     "addArticle": "Add the item to the shop",
-    "noFeaturedItems": "No featured items at the moment.",
-    "noShops": "No shops available at the moment.",
     "catalogueItem": "Catalogue item (optional)",
     "catalogueSearchPlaceholder": "Search a game item…",
     "catalogueNone": "No item found.",
@@ -2309,7 +2312,8 @@
     "requiredRep": "required reputation",
     "startingRank": "starting rank",
     "savedHint": "Your rank is saved immediately and visible to the members of your organizations.",
-    "saveFailed": "Your reputation could not be saved. Please try again."
+    "saveFailed": "Your reputation could not be saved. Please try again.",
+    "signIn": "Sign in"
   },
   "OrganizationReputations": {
     "title": "Members reputations",
@@ -2676,7 +2680,7 @@
     "quickAddDone": "{created, plural, =0 {No item created} one {# item created} other {# items created}}, {merged, plural, =0 {no merge} one {# merge} other {# merges}}.",
     "receiveParcel": "Receive a parcel",
     "parcelsLink": "My parcels",
-    "reservedInParcel": "{quantity} reserved in a waiting parcel",
+    "reservedInParcel": "{quantity} reserved (pending parcels or orders)",
     "errorQuantityExceedsAvailable": "Only {available} available: the rest is reserved in a parcel.",
     "sell": {
       "action": "Put up for sale",
@@ -2750,6 +2754,7 @@
     "home": "Home",
     "header": "Explore all missions within the 'Verse.",
     "searchPlaceholder": "Search for a mission...",
+    "filterFaction": "Faction",
     "filterAllFactions": "All factions",
     "filterWithBlueprints": "With blueprints",
     "filterReset": "Reset filters",
@@ -3922,6 +3927,7 @@
     "errors": {
       "EMPTY_CART": "Your cart is empty.",
       "CART_CHANGED": "The cart changed in the meantime: check it, then check out again.",
+      "PRICE_CHANGED": "A price changed at {shop}: check your cart, then check out again.",
       "PICKUP_REQUIRED": "Give a handover location for {shop}.",
       "INVALID_QUANTITY": "Choose a quantity of at least 1."
     },
@@ -4123,7 +4129,8 @@
         "OPEN_ORDERS": "This listing is part of an ongoing order: take it off sale in the meantime.",
         "INVALID_LIMIT": "The maximum quantity must be a whole number of at least 1.",
         "ALREADY_ON_SALE": "This lot is already followed by another listing of this shop.",
-        "NOT_LINKED": "This listing does not follow a lot."
+        "NOT_LINKED": "This listing does not follow a lot.",
+        "RESERVED": "Orders have reserved units of this listing: hand them over or cancel them first."
       }
     },
     "sellers": {
@@ -4652,6 +4659,7 @@
     "source": "Source: RSI's Galactapedia and starmap, via the Star Citizen Wiki API.",
     "searchPlaceholder": "Search: Vanduul, Kellar, Banu…",
     "searchButton": "Search",
+    "category": "Category",
     "allCategories": "All categories",
     "resultsCount": "{count, plural, =0 {No article} one {# article} other {# articles}}",
     "noResults": "No article matches.",
@@ -5959,5 +5967,46 @@
       "paid": "<b>{name}</b> paid you · {summary}",
       "alerts": "Notify me of new contracts from my organizations"
     }
+  },
+  "ErrorPage": {
+    "title": "Something went wrong",
+    "text": "The page could not be displayed. Try again; if the error comes back, report it to us with the code below.",
+    "code": "Code: {digest}",
+    "retry": "Try again",
+    "home": "Back to home"
+  },
+  "Login": {
+    "title": "Sign in",
+    "email": "Email",
+    "code": "Code received by email",
+    "privacy": "Your email address is only used to sign you in to this site and is not shared with third parties. You can ask for your data to be deleted at any time.",
+    "submitCode": "Confirm the code",
+    "resend": "Send a new code",
+    "resent": "A new code is on its way.",
+    "sendCode": "Send the sign-in code",
+    "discord": "Sign in with Discord",
+    "passkey": "Use a passkey",
+    "badCode": "This code is not valid or has expired. Check it or ask for a new one.",
+    "sendFailed": "The code could not be sent. Try again in a moment.",
+    "failed": "Sign-in failed. Try again."
+  },
+  "AccountData": {
+    "title": "Your data",
+    "exportIntro": "A JSON file with everything the site keeps about you: profile, inventory, notes, orders, contributions, conversations…",
+    "export": "Download my data",
+    "deleteIntro": "Deleting your account is immediate and cannot be undone. Download your data first if you want to keep it.",
+    "delete": "Delete my account",
+    "confirmTitle": "Delete your account?",
+    "confirmIntro": "This is permanent: nobody will be able to restore your account.",
+    "erased": "Erased: profile, sign-ins, inventory, notes, private places, markers, friends, shop and listings, conversations.",
+    "kept": "Kept without your name: completed orders, delivered parcels, organization contracts and published contributions.",
+    "typeEmail": "To confirm, type your address: {email}",
+    "deleteForever": "Delete permanently",
+    "deleting": "Deleting…",
+    "mismatch": "The address does not match the one on the account.",
+    "stale": "For your security, sign out and sign in again before deleting your account.",
+    "blockedOrders": "{count, plural, one {One order is still in progress} other {# orders are still in progress}}: complete or cancel them first.",
+    "blockedOrganization": "You are the only editor of {name}: appoint another one first.",
+    "failed": "The deletion did not complete. Try again."
   }
 }

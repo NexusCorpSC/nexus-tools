@@ -40,7 +40,7 @@ function MissionCard({ mission }: { mission: Mission }) {
       {/* Header */}
       <div className="flex items-start justify-between gap-2">
         <div className="flex-1 min-w-0">
-          <p className="text-xs font-medium text-blue-400/70 uppercase tracking-wider mb-1">
+          <p className="text-xs font-medium text-blue-300 uppercase tracking-wider mb-1">
             {mission.missionType}
           </p>
           <h3 className="font-semibold text-sm leading-snug group-hover:text-blue-200 transition-colors line-clamp-2">
@@ -182,13 +182,14 @@ export function MissionsExplorer({
           <Input
             className="pl-9"
             placeholder={t("searchPlaceholder")}
+            aria-label={t("searchPlaceholder")}
             value={query}
             onChange={(e) => handleSearch(e.target.value)}
           />
         </div>
 
         <Select value={factionId || "all"} onValueChange={handleFaction}>
-          <SelectTrigger className="w-48">
+          <SelectTrigger className="w-48" aria-label={t("filterFaction")}>
             <SelectValue placeholder={t("filterAllFactions")} />
           </SelectTrigger>
           <SelectContent>

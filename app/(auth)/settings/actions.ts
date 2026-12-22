@@ -4,6 +4,11 @@ import { assertText } from "@/lib/action-args";
 import { headers } from "next/headers";
 import { revalidatePath } from "next/cache";
 import { ObjectId } from "mongodb";
+import {
+  AccountDeletionBlocked,
+  deleteAccount,
+  type DeletionBlocker,
+} from "@/lib/account-data";
 import { auth } from "@/lib/auth";
 import { setLeaderboardVisibility } from "@/lib/gamification";
 import db from "@/lib/db";
@@ -52,4 +57,46 @@ export async function revokeConnectedAppAction(consentId: string) {
       { $set: { revoked: new Date() } },
     );
   revalidatePath("/settings");
+}
+
+/** Une session plus ancienne ne suffit pas pour un geste sans retour. */
+const FRESH_SESSION_MS = 60 * 60 * 1000;
+
+export type DeleteAccountResult =
+  | { ok: true }
+  | { ok: false; reason: "stale" | "mismatch" }
+  | { ok: false; reason: "blocked"; blockers: DeletionBlocker[] };
+
+/**
+ * Supprime le compte du joueur connecté, et lui seul. Il recopie son adresse
+ * e-mail et doit s'être connecté dans l'heure : un poste laissé ouvert ne
+ * suffit pas.
+ */
+export async function deleteAccountAction(
+  typedEmail: string,
+): Promise<DeleteAccountResult> {
+  assertText(typedEmail, 320);
+  const session = await auth.api.getSession({
+    headers: await headers(),
+    // La session en base, pas sa copie dans le cookie.
+    query: { disableCookieCache: true },
+  });
+  if (!session?.user) throw new Error("Unauthorized");
+  if (
+    typedEmail.trim().toLowerCase() !== session.user.email.trim().toLowerCase()
+  ) {
+    return { ok: false, reason: "mismatch" };
+  }
+  const age = Date.now() - new Date(session.session.createdAt).getTime();
+  if (age > FRESH_SESSION_MS) return { ok: false, reason: "stale" };
+
+  try {
+    await deleteAccount(session.user.id);
+  } catch (error) {
+    if (error instanceof AccountDeletionBlocked) {
+      return { ok: false, reason: "blocked", blockers: error.blockers };
+    }
+    throw error;
+  }
+  return { ok: true };
 }

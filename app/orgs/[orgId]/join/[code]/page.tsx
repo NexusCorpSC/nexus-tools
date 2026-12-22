@@ -5,6 +5,7 @@ import Image from "next/image";
 import type { Metadata } from "next";
 import { auth } from "@/lib/auth";
 import { headers } from "next/headers";
+import { getTranslations } from "next-intl/server";
 import { notFound } from "next/navigation";
 import {
   Breadcrumb,
@@ -49,6 +50,7 @@ export default async function JoinOrgPage({
     .findOne({ _id: orgId, joinCode: code });
 
   if (!organization) return notFound();
+  const tNav = await getTranslations("Organizations");
 
   const session = await auth.api.getSession({
     headers: await headers(),
@@ -78,11 +80,11 @@ export default async function JoinOrgPage({
       <Breadcrumb>
         <BreadcrumbList>
           <BreadcrumbItem>
-            <BreadcrumbLink href="/">Home</BreadcrumbLink>
+            <BreadcrumbLink href="/">{tNav("home")}</BreadcrumbLink>
           </BreadcrumbItem>
           <BreadcrumbSeparator />
           <BreadcrumbItem>
-            <BreadcrumbLink href="/orgs">Organisations</BreadcrumbLink>
+            <BreadcrumbLink href="/orgs">{tNav("title")}</BreadcrumbLink>
           </BreadcrumbItem>
           <BreadcrumbSeparator />
           <BreadcrumbItem>
@@ -108,10 +110,10 @@ export default async function JoinOrgPage({
         />
         <h1 className="text-2xl font-bold">
           {organization.name}{" "}
-          <span className="text-gray-400 font-normal">[{organization.tag}]</span>
+          <span className="text-[#9ED0FF]/75 font-normal">[{organization.tag}]</span>
         </h1>
         {organization.description && (
-          <p className="text-gray-500 text-sm">{organization.description}</p>
+          <p className="text-[#9ED0FF]/75 text-sm">{organization.description}</p>
         )}
       </div>
 

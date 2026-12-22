@@ -73,7 +73,7 @@ export function JournalList({ entries }: { entries: PendingContribution[] }) {
 
   if (entries.length === 0) {
     return (
-      <p className="rounded-xl border border-dashed border-[#9ED0FF]/25 px-6 py-12 text-center text-[#9ED0FF]/70">
+      <p className="rounded-xl border border-dashed border-[#9ED0FF]/25 px-6 py-12 text-center text-[#9ED0FF]/80">
         {t("journalEmpty")}
       </p>
     );
@@ -113,7 +113,7 @@ export function JournalList({ entries }: { entries: PendingContribution[] }) {
                 >
                   {entry.target.name}
                 </Link>
-                <span className="text-xs text-[#9ED0FF]/65">
+                <span className="text-xs text-[#9ED0FF]/75">
                   {[
                     entry.userName,
                     decidedBy && t("decidedBy", { name: decidedBy }),

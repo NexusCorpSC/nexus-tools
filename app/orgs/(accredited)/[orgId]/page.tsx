@@ -169,15 +169,13 @@ export default async function OrganizationPage({
         .toArray()
     : [];
 
-  console.log(joinRequests);
-
   if (!organization) {
     return (
       <div className="m-2 mx-auto max-w-7xl space-y-4 rounded-2xl border border-[#9ED0FF]/15 bg-[#0B3A5A]/60 p-6 shadow-xl shadow-black/20 backdrop-blur-sm">
         <Breadcrumb>
           <BreadcrumbList>
             <BreadcrumbItem>
-              <BreadcrumbLink href="/">Home</BreadcrumbLink>
+              <BreadcrumbLink href="/">{t("home")}</BreadcrumbLink>
             </BreadcrumbItem>
             <BreadcrumbSeparator />
             <BreadcrumbItem>
@@ -200,7 +198,7 @@ export default async function OrganizationPage({
       <Breadcrumb>
         <BreadcrumbList>
           <BreadcrumbItem>
-            <BreadcrumbLink href="/">Home</BreadcrumbLink>
+            <BreadcrumbLink href="/">{t("home")}</BreadcrumbLink>
           </BreadcrumbItem>
           <BreadcrumbSeparator />
           <BreadcrumbItem>
@@ -279,7 +277,9 @@ export default async function OrganizationPage({
           <Link href={`/orgs/${orgId}/events`}>{t("events")}</Link>
         </Button>
         {session?.user &&
-          organization.members.some((member) => member.userId.equals(session.user?.id)) && (
+          organization.members.some((member) =>
+            member.userId.equals(session.user?.id),
+          ) && (
             <Button asChild>
               <Link href={`/orgs/${orgId}/job-board`}>Job Board</Link>
             </Button>
@@ -310,7 +310,7 @@ export default async function OrganizationPage({
                     <Image
                       alt=""
                       src={member.avatar}
-                      className="size-12 flex-none rounded-full bg-gray-50"
+                      className="size-12 flex-none rounded-full bg-white/5"
                       height={50}
                       width={50}
                     />

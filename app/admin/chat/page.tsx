@@ -44,7 +44,7 @@ export default async function AdminChatPage() {
       <div className="w-full max-w-5xl space-y-8 rounded-2xl border border-[#9ED0FF]/20 bg-[#0B3A5A]/70 p-6 shadow-xl shadow-black/20 backdrop-blur-sm sm:p-8">
         <div>
           <h1 className="text-2xl font-bold text-[#CCE7FF]">{t("title")}</h1>
-          <p className="mt-1 text-[#9ED0FF]/70">{t("intro")}</p>
+          <p className="mt-1 text-[#9ED0FF]/80">{t("intro")}</p>
         </div>
 
         <ChatSettingsForm

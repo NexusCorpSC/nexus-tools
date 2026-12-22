@@ -9,6 +9,7 @@ import { mongodbAdapter } from "better-auth/adapters/mongodb";
 
 import { Resend } from "resend";
 import db from "@/lib/db";
+import { authDatabase } from "@/lib/auth-database";
 import { desktopAuth } from "@/lib/desktop-auth";
 import { MCP_SCOPES, OIDC_SCOPES, mcpResource } from "@/lib/mcp/oauth-config";
 
@@ -70,7 +71,7 @@ function isNativeRedirectUri(uri: string): boolean {
 }
 
 export const auth = betterAuth({
-  database: mongodbAdapter(db.db(), {
+  database: mongodbAdapter(authDatabase(), {
     usePlural: true,
   }),
   socialProviders: {
@@ -174,7 +175,7 @@ export const auth = betterAuth({
   databaseHooks: {
     user: {
       create: {
-        before: async (user, ctx) => {
+        before: async (user) => {
           return {
             data: {
               // Enforce user name to be defined, use random if needed

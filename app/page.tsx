@@ -74,10 +74,10 @@ export default function Home() {
         <h1 className="text-5xl font-bold tracking-tight text-[#C9E4FF] sm:text-6xl lg:text-7xl">
           {t("title")}
         </h1>
-        <p className="mx-auto mt-6 max-w-2xl text-lg text-[#9ED0FF]/80 leading-relaxed">
+        <p className="mx-auto mt-6 max-w-2xl text-lg text-[#9ED0FF] leading-relaxed">
           {t("intro1")}
         </p>
-        <p className="mx-auto mt-4 max-w-2xl text-sm text-[#9ED0FF]/50 leading-relaxed">
+        <p className="mx-auto mt-4 max-w-2xl text-sm text-[#9ED0FF]/90 leading-relaxed">
           {t("intro2")}
         </p>
         <div className="mt-10 flex flex-wrap items-center justify-center gap-4">
@@ -92,7 +92,7 @@ export default function Home() {
 
       {/* Features grid */}
       <div className="mx-auto max-w-7xl px-6 lg:px-8">
-        <p className="text-center text-xs font-semibold uppercase tracking-widest text-[#9ED0FF]/50 mb-4">
+        <p className="text-center text-xs font-semibold uppercase tracking-widest text-[#9ED0FF]/75 mb-4">
           {t("features.subtitle")}
         </p>
 
@@ -173,7 +173,7 @@ export default function Home() {
                   <span className="h-2.5 w-2.5 rounded-full bg-[#28C840]" />
                 </div>
                 <pre className="p-4 text-xs leading-relaxed font-mono text-[#9ED0FF]/80 overflow-hidden">
-                  <span className="text-[#9ED0FF]/40">
+                  <span className="text-[#9ED0FF]/75">
                     {"// Fetch player reputations"}
                   </span>
                   {"\n"}
@@ -183,10 +183,10 @@ export default function Home() {
                   {"\n"}
                   {"  "}
                   <span className="text-[#CCE7FF]">{"fetch("}</span>
-                  <span className="text-[#9ED0FF]/70">
+                  <span className="text-[#9ED0FF]/80">
                     {"\n    'https://tools.services"}
                   </span>
-                  <span className="text-[#9ED0FF]/70">
+                  <span className="text-[#9ED0FF]/80">
                     {".nexus/api/reps'"}
                   </span>
                   <span className="text-[#CCE7FF]">{"\n  );"}</span>
@@ -211,13 +211,13 @@ export default function Home() {
         className="relative mx-auto max-w-7xl scroll-mt-24 px-6 py-20 lg:px-8"
       >
         <div className="mx-auto max-w-2xl text-center">
-          <p className="text-xs font-semibold uppercase tracking-widest text-[#9ED0FF]/50">
+          <p className="text-xs font-semibold uppercase tracking-widest text-[#9ED0FF]/75">
             {t("tools.eyebrow")}
           </p>
           <h2 className="mt-4 text-3xl font-bold tracking-tight text-[#C9E4FF] sm:text-4xl">
             {t("tools.title")}
           </h2>
-          <p className="mt-4 text-base leading-relaxed text-[#9ED0FF]/70">
+          <p className="mt-4 text-base leading-relaxed text-[#9ED0FF]/80">
             {t("tools.subtitle")}
           </p>
         </div>

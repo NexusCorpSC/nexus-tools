@@ -30,7 +30,7 @@ export default async function SharedPlansPage() {
           <h1 className="text-2xl font-bold text-[#CCE7FF]">
             {t("sharedTitle")}
           </h1>
-          <p className="mt-1 text-[#9ED0FF]/70">{t("sharedHeader")}</p>
+          <p className="mt-1 text-[#9ED0FF]/80">{t("sharedHeader")}</p>
         </div>
 
         <PlanGroups groups={groups} lendable={lendable} />

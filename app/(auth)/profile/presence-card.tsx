@@ -123,6 +123,8 @@ export function PresenceCard({ initial }: { initial: MyPresence }) {
         if (next.planned) setPlannedTime(toTimeField(next.planned.at));
         setMode(modeOf(next));
       }
+      // Called from the buttons only, never while rendering.
+      // eslint-disable-next-line react-hooks/purity
       setNow(Date.now());
     } catch {
       setError(t("error"));
