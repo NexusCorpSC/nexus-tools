@@ -6,6 +6,17 @@ updates:
     directory: "/"
     schedule:
       interval: weekly
+    # Versions majeures bloquées, à retirer quand la raison tombe :
+    # - typescript 7 : refusé par typescript-eslint (eslint-config-next) ;
+    # - mongodb 8 : refusé par better-auth ;
+    # - @types/node : suit la version de Node de la CI (24).
+    ignore:
+      - dependency-name: "typescript"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "mongodb"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "@types/node"
+        update-types: ["version-update:semver-major"]
     open-pull-requests-limit: 5
     groups:
       mineures:

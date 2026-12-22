@@ -26,7 +26,7 @@ const options: MongoClientOptions = {
   // à la fois, et le flux d'évènements en garde une).
   maxPoolSize: 20,
   // Pas de délai d'inactivité (0, la valeur du pilote). `attachDatabasePool`
-  // garde l'instance éveillée, et facturée, `maxIdleTimeMS` + 100 ms après
+  // garde l'instance éveillée, et facturée, `maxIdleTimeMS` + 200 ms après
   // chaque lecture : à 5 s (du 2026-11-29 au 2026-12-21), chaque page durait
   // 5,3 s au lieu de 0,3 s pour Vercel (mémoire des fonctions : 4,47 $ en
   // 17 jours). Une connexion coupée pendant que l'instance dort est retentée
