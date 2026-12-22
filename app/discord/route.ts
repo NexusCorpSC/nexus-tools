@@ -42,6 +42,9 @@ export async function POST(req: Request) {
     timestamp,
     process.env.DISCORD_PUBLIC_KEY ?? "",
     crypto.webcrypto.subtle,
+    undefined,
+    // En secondes ; la valeur de la bibliothèque laisse passer dix jours.
+    15 * 60,
   );
 
   if (!isValid) {
