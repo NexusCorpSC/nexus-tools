@@ -1,5 +1,6 @@
 import type { NextConfig } from "next";
 import createNextIntlPlugin from "next-intl/plugin";
+import { BASE_POLICY } from "./lib/content-security-policy";
 
 /**
  * En-têtes de sécurité, sur toutes les réponses. Les pages du site ne sont
@@ -14,7 +15,8 @@ const SECURITY_HEADERS = [
   { key: "X-Frame-Options", value: "DENY" },
   {
     key: "Content-Security-Policy",
-    value: "frame-ancestors 'none'; base-uri 'self'; object-src 'none'",
+    // Les pages reçoivent en plus la règle des scripts (`proxy.ts`).
+    value: BASE_POLICY,
   },
   {
     key: "Permissions-Policy",

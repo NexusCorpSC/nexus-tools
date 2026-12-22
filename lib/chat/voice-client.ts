@@ -13,16 +13,7 @@ import {
  */
 
 /** Le processeur audio qui passe les échantillons du micro au script. */
-const WORKLET = `
-class NexusChatCapture extends AudioWorkletProcessor {
-  process(inputs) {
-    const channel = inputs[0] && inputs[0][0];
-    if (channel) this.port.postMessage(channel.slice(0));
-    return true;
-  }
-}
-registerProcessor("nexus-chat-capture", NexusChatCapture);
-`;
+const WORKLET = "/chat-capture.js";
 
 export type RecorderError = "unsupported" | "denied" | "failed";
 
@@ -118,14 +109,7 @@ export class VoiceRecorder {
     if (this.closed) return this.release();
     try {
       this.context = new AudioContext();
-      const url = URL.createObjectURL(
-        new Blob([WORKLET], { type: "text/javascript" }),
-      );
-      try {
-        await this.context.audioWorklet.addModule(url);
-      } finally {
-        URL.revokeObjectURL(url);
-      }
+      await this.context.audioWorklet.addModule(WORKLET);
       if (this.closed) return this.release();
       // Créé après des `await`, hors du geste du joueur : Safari le laisse
       // suspendu tant qu'on ne le relance pas.
