@@ -4741,11 +4741,12 @@
       "station": "Stations",
       "outpost": "Avant-postes",
       "district": "Quartiers",
-      "region": "Régions",
       "building": "Bâtiments",
       "shop": "Magasins",
       "star": "Systèmes",
-      "marker": "Marqueurs"
+      "marker": "Marqueurs",
+      "sector": "Secteurs et régions",
+      "cluster": "Groupes d'avant-postes"
     },
     "legend": {
       "bodies": "Planète, lune",
@@ -4753,7 +4754,7 @@
       "stations": "Station",
       "outposts": "Avant-poste",
       "items": "Vos objets",
-      "hint": "Cliquer pour zoomer · Glisser pour tourner · Clic droit pour déplacer · Molette pour zoomer · Échap pour remonter",
+      "hint": "Cliquer pour zoomer · Glisser pour tourner · Molette pour zoomer vers le pointeur · ← → pour passer au lieu voisin · Échap pour remonter",
       "private": "Lieu privé",
       "marker": "Marqueur",
       "player": "Joueur en jeu"
@@ -4810,6 +4811,41 @@
       "positionInvalid": "Cette position est incomplète.",
       "positionRequired": "Indiquez votre position pour la partager.",
       "failed": "L'enregistrement a échoué. Réessayez."
+    },
+    "sector": "Secteur",
+    "cluster": "Groupe d'avant-postes",
+    "markersCount": "{count, plural, one {# marqueur} other {# marqueurs}}",
+    "factOutposts": "{count, plural, one {avant-poste} other {avant-postes}}",
+    "factPosition": "position",
+    "factBiome": "climat",
+    "nearby": "À proximité",
+    "markersHere": "Vos marqueurs ici",
+    "heading": "Cap {heading}°",
+    "siblings": "Lieux voisins dans la liste",
+    "zoomIn": "Se rapprocher",
+    "zoomOut": "S'éloigner",
+    "recenter": "Recadrer",
+    "fold": "Réduire",
+    "unfold": "Afficher",
+    "nothingInBiome": "Aucun avant-poste de ce climat ici.",
+    "search": {
+      "label": "Chercher un lieu ou un marqueur",
+      "placeholder": "Chercher un lieu, un marqueur…  /",
+      "none": "Aucun lieu de ce nom sur la carte.",
+      "more": "{count, plural, one {# autre résultat} other {# autres résultats}} : précisez le nom."
+    },
+    "layers": {
+      "title": "Calques",
+      "hidden": "{count, plural, one {# masqué} other {# masqués}}"
+    },
+    "biomes": {
+      "title": "Climats",
+      "hint": "Choisissez un climat pour le mettre en avant sur le globe et dans la liste.",
+      "ocean": "Océan et côtes",
+      "humid": "Humide",
+      "temperate": "Tempéré",
+      "arid": "Aride",
+      "highland": "Hauts plateaux"
     }
   },
   "PrivatePlaces": {

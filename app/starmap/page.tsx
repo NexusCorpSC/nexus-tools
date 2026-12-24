@@ -44,9 +44,17 @@ export default async function StarMapPage({
       listPlanetMapTextures(),
     ]);
 
+  // Un corps dont seule sa carte de surface donne le rayon (Nyx I) se
+  // dessinerait sinon comme un astéroïde.
+  const sized = places.map((place) =>
+    place.radius || !maps[place.slug]
+      ? place
+      : { ...place, radius: maps[place.slug].radius },
+  );
+
   return (
     <StarMap
-      places={[...places, ...privatePlaces, ...markers]}
+      places={[...sized, ...privatePlaces, ...markers]}
       inventory={inventory}
       initialPlace={place}
       players={players}

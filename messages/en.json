@@ -4741,11 +4741,12 @@
       "station": "Stations",
       "outpost": "Outposts",
       "district": "Districts",
-      "region": "Regions",
       "building": "Buildings",
       "shop": "Shops",
       "star": "Systems",
-      "marker": "Markers"
+      "marker": "Markers",
+      "sector": "Sectors and regions",
+      "cluster": "Outpost clusters"
     },
     "legend": {
       "bodies": "Planet, moon",
@@ -4753,7 +4754,7 @@
       "stations": "Station",
       "outposts": "Outpost",
       "items": "Your items",
-      "hint": "Click to zoom · Drag to turn · Right-drag to move · Scroll to zoom · Esc to go up",
+      "hint": "Click to zoom · Drag to turn · Scroll to zoom towards the pointer · ← → for the next place · Esc to go up",
       "private": "Private place",
       "marker": "Marker",
       "player": "Player in game"
@@ -4810,6 +4811,41 @@
       "positionInvalid": "This position is incomplete.",
       "positionRequired": "Enter your position to share it.",
       "failed": "Saving failed. Try again."
+    },
+    "sector": "Sector",
+    "cluster": "Outpost cluster",
+    "markersCount": "{count, plural, one {# marker} other {# markers}}",
+    "factOutposts": "{count, plural, one {outpost} other {outposts}}",
+    "factPosition": "position",
+    "factBiome": "climate",
+    "nearby": "Nearby",
+    "markersHere": "Your markers here",
+    "heading": "Heading {heading}°",
+    "siblings": "Neighbouring places in the list",
+    "zoomIn": "Zoom in",
+    "zoomOut": "Zoom out",
+    "recenter": "Recenter",
+    "fold": "Collapse",
+    "unfold": "Show",
+    "nothingInBiome": "No outpost in this climate here.",
+    "search": {
+      "label": "Search for a place or a marker",
+      "placeholder": "Search for a place, a marker…  /",
+      "none": "No place by that name on the map.",
+      "more": "{count, plural, one {# more result} other {# more results}}: refine the name."
+    },
+    "layers": {
+      "title": "Layers",
+      "hidden": "{count, plural, one {# hidden} other {# hidden}}"
+    },
+    "biomes": {
+      "title": "Climates",
+      "hint": "Pick a climate to highlight it on the globe and in the list.",
+      "ocean": "Ocean and coasts",
+      "humid": "Humid",
+      "temperate": "Temperate",
+      "arid": "Arid",
+      "highland": "High plateaus"
     }
   },
   "PrivatePlaces": {

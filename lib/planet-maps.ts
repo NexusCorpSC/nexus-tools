@@ -4,7 +4,7 @@ import db from "@/lib/db";
 import { MARKER_COLOR, PRIVATE_MARKER_COLOR } from "@/lib/star-map-layout";
 import { getStarMapMarkers, getStarMapPrivatePlaces } from "@/lib/star-map";
 import { geoOfPoint, planetMapUrl } from "@/lib/planet-map-geometry";
-import type { StarMapPlace } from "@/lib/star-map-layout";
+import type { StarMapPlace, StarMapSurface } from "@/lib/star-map-layout";
 import type { Place, PlacePosition } from "@/types/places";
 import type {
   PlanetMap,
@@ -38,21 +38,35 @@ export async function getPlanetMap(slug: string): Promise<PlanetMap | null> {
 /**
  * La texture de chaque corps qui a une carte, par slug : la Star Map la pose
  * sur la sphère quand on s'en approche, et n'offre le bouton « Carte » que là
- * où il mène.
+ * où il mène. Avec le rayon du corps, que starmap.space n'a pas toujours
+ * (Nyx I).
  */
-export async function listPlanetMapTextures(): Promise<Record<string, string>> {
+export async function listPlanetMapTextures(): Promise<
+  Record<string, StarMapSurface>
+> {
   const docs = await db
     .db()
     .collection<PlanetMapDoc>(COLLECTION)
     .find(
       {},
-      { projection: { _id: 0, slug: 1, baseUrl: 1, "manifest.texture": 1 } },
+      {
+        projection: {
+          _id: 0,
+          slug: 1,
+          baseUrl: 1,
+          "manifest.texture": 1,
+          "manifest.radius": 1,
+        },
+      },
     )
     .toArray();
   return Object.fromEntries(
     docs.map((doc) => [
       doc.slug,
-      planetMapUrl(doc.baseUrl, doc.manifest.texture),
+      {
+        texture: planetMapUrl(doc.baseUrl, doc.manifest.texture),
+        radius: doc.manifest.radius,
+      },
     ]),
   );
 }
