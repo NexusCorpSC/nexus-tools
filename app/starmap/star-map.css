@@ -43,17 +43,105 @@
   text-transform: uppercase;
 }
 .star-map-label.minor {
+  font-size: 11.5px;
+  color: #d3e6f7;
+  text-shadow:
+    0 0 2px #000,
+    0 1px 3px #000,
+    0 0 8px #000;
+}
+/* Faute de place, le repère seul ; le nom revient au survol. */
+.star-map-label.collapsed .star-map-text,
+.star-map-label.collapsed .star-map-count {
+  display: none;
+}
+.star-map-label.collapsed:hover,
+.star-map-label.collapsed:focus-visible {
+  z-index: 3;
+}
+.star-map-label.collapsed:hover .star-map-text,
+.star-map-label.collapsed:focus-visible .star-map-text {
+  display: inline;
+}
+/* Le nom à gauche du repère, quand la droite est prise. */
+.star-map-label.flip {
+  flex-direction: row-reverse;
+  padding: 2px 0 2px 4px;
+}
+.star-map-label.flip .star-map-marker {
+  margin-left: 0;
+  margin-right: -4.5px;
+}
+/* Le lieu regardé et celui qu'on désigne : entourés, au-dessus des autres. */
+.star-map-label.focused,
+.star-map-label.hot {
+  z-index: 2;
+}
+.star-map-label.focused .star-map-text,
+.star-map-label.hot .star-map-text {
+  color: #fff;
+}
+.star-map-label.focused .star-map-marker,
+.star-map-label.hot .star-map-marker {
+  outline: 1.5px solid #fff;
+  outline-offset: 3px;
+}
+/* Un secteur, un groupe d'avant-postes : son nom et combien il en contient. */
+.star-map-label.sector {
+  font-size: 13.5px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+}
+.star-map-count {
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
+  font-size: 10.5px;
+  color: #b9d8f2;
+  border: 1px solid rgba(158, 208, 255, 0.4);
+  border-radius: 8px;
+  padding: 0 5px;
+  background: rgba(6, 26, 43, 0.55);
+}
+/* Des marqueurs trop serrés : leur nombre, cerclé des couleurs de leurs collections. */
+.star-map-label.bubble {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  padding: 3px;
+  border-radius: 50%;
+  background: var(--slices, #7ff0d0);
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.6);
+}
+.star-map-label.bubble b {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: #061a2b;
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
   font-size: 11px;
-  color: #86a9c8;
+  font-weight: 600;
+  text-shadow: none;
 }
-.star-map-label.minor .star-map-text {
-  opacity: 0;
-  transition: opacity 0.15s;
+.star-map-label.bubble:hover b {
+  background: #0f3a5a;
 }
-.star-map-label.minor:hover .star-map-text,
-.star-map-label.minor:focus-visible .star-map-text {
-  opacity: 1;
+
+.star-map-scale {
+  box-sizing: border-box;
+  border: 1.5px solid #c9e4ff;
+  border-top: 0;
+  padding: 0 4px 1px;
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
+  font-size: 11px;
+  line-height: 14px;
+  text-align: center;
+  white-space: nowrap;
+  color: #c9e4ff;
+  text-shadow: 0 1px 3px #000;
 }
+
 .star-map-label .star-map-marker {
   margin-left: -4.5px;
 }
@@ -125,8 +213,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .star-map-label,
-  .star-map-label.minor .star-map-text {
+  .star-map-label {
     transition: none;
   }
 }

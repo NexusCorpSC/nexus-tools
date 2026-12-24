@@ -3,27 +3,40 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import Link from "next/link";
-import { useFormatter, useNow, useTranslations } from "next-intl";
-import { useUrlFilters } from "@/lib/list-url";
+import { useFormatter, useLocale, useNow, useTranslations } from "next-intl";
+import { pushQuery, replaceQuery } from "@/lib/list-url";
+import { formatDistance, formatLatLon } from "@/lib/planet-map-geometry";
+import type { Biome } from "@/lib/star-map-biomes";
 import {
   BODY_TYPES,
-  MARKER_COLOR,
   PRIVATE_MARKER_COLOR,
   STAR_MAP_SYSTEMS,
   SYSTEM_LOOK,
+  bodyOf,
+  geoOfNormal,
   isStarMapSystem,
-  locatePoint,
-  markerShape,
   layoutStarMap,
+  locatePoint,
+  nearbyPlaces,
   type LaidOutPlace,
   type StarMapPlace,
   type StarMapPlayer,
+  type StarMapSurface,
 } from "@/lib/star-map-layout";
 import type { StarMapInventory, StarMapLot } from "@/lib/star-map";
 import { displayUnit, lotGroupKey, toDisplayQty } from "@/lib/units";
 import { roundQty } from "@/lib/utils";
 import type { MyPositionSharing, PlayerInGame } from "@/types/player-positions";
+import {
+  BiomeSection,
+  NearbySection,
+  useBiomeCounts,
+  useBiomes,
+} from "./explore";
+import { LayersMenu, type MapLayer } from "./layers";
+import { PlaceMarker } from "./place-marker";
 import type { StarMapScene } from "./scene";
+import { StarMapSearch, isTyping } from "./search";
 import {
   MyPositionDialog,
   PlayerCard,
@@ -52,6 +65,12 @@ const GROUP_ORDER = [
 
 /** Au-delà, un groupe se replie derrière « Afficher les N autres ». */
 const GROUP_PREVIEW = 8;
+
+/** Les voisins listés autour d'un lieu au sol, et jusqu'où, en radians. */
+const NEARBY = { limit: 6, within: 0.6 };
+
+/** Le plus loin d'une région où ses marqueurs comptent encore, en radians. */
+const REGION_MARGIN = 0.004;
 
 /** Objets par page dans « Vos objets ici ». */
 const LOTS_PER_PAGE = 20;
@@ -116,39 +135,46 @@ function Pager({
   );
 }
 
-function Marker({ place }: { place: StarMapPlace }) {
-  if (place.marker) {
-    return (
-      <i
-        aria-hidden
-        className="star-map-marker pin"
-        style={{ "--c": place.marker.color } as React.CSSProperties}
-      />
-    );
-  }
-  const color = place.private
-    ? PRIVATE_MARKER_COLOR
-    : isStarMapSystem(place.slug)
-      ? SYSTEM_LOOK[place.slug].color
-      : (MARKER_COLOR[place.type] ?? MARKER_COLOR.planet);
-  return (
-    <i
-      aria-hidden
-      className={
-        place.private
-          ? "star-map-marker private"
-          : `star-map-marker ${markerShape(place.type)}`
-      }
-      style={{ "--c": color } as React.CSSProperties}
-    />
-  );
-}
-
 function Chip({ count }: { count: number }) {
   return (
     <span className="rounded-full bg-[#ffc76a] px-1.5 font-mono text-[10.5px] font-semibold text-[#2a1a00] tabular-nums">
       {count}
     </span>
+  );
+}
+
+/** Une ligne de « Contient » ; la survoler désigne le lieu sur la carte. */
+function ChildRow({
+  place,
+  lots,
+  meta,
+  onSelect,
+  onPreview,
+}: {
+  place: LaidOutPlace;
+  lots: number;
+  /** Combien il contient, à droite. */
+  meta: string | null;
+  onSelect: (slug: string) => void;
+  onPreview: (slug: string | null) => void;
+}) {
+  return (
+    <button
+      type="button"
+      onClick={() => onSelect(place.slug)}
+      onPointerEnter={() => onPreview(place.slug)}
+      onPointerLeave={() => onPreview(null)}
+      onFocus={() => onPreview(place.slug)}
+      onBlur={() => onPreview(null)}
+      className="-mx-2 flex min-w-0 items-center gap-2 rounded-md px-2 py-1.5 text-left text-[13.5px] hover:bg-[#9ED0FF]/10"
+    >
+      <PlaceMarker place={place} />
+      <span className="min-w-0 flex-1 truncate">{place.name}</span>
+      {lots > 0 && <Chip count={lots} />}
+      {meta && (
+        <span className="font-mono text-[11.5px] text-[#86a9c8]">{meta}</span>
+      )}
+    </button>
   );
 }
 
@@ -168,12 +194,13 @@ export function StarMap({
   players: PlayerInGame[] | null;
   sharing: MyPositionSharing | null;
   /** La texture de chaque corps qui a une carte de surface, par slug. */
-  planetMaps: Record<string, string>;
+  planetMaps: Record<string, StarMapSurface>;
 }) {
   const t = useTranslations("StarMap");
   const tPlaces = useTranslations("Places");
   const tMarkers = useTranslations("Markers");
   const tPlayers = useTranslations("StarMap.players");
+  const locale = useLocale();
   const format = useFormatter();
   const now = useNow({ updateInterval: 60_000 });
   const playersNow = useNow({ updateInterval: 10_000 });
@@ -208,29 +235,37 @@ export function StarMap({
   const [hiddenCollections, setHiddenCollections] = useState<Set<string>>(
     new Set(),
   );
-  // Ses lieux privés, que l'on peut masquer : la carte se refait sans eux.
   const hasPrivate = useMemo(
     () => input.some((place) => place.private),
     [input],
   );
   const [showPrivate, setShowPrivate] = useState(true);
-  const places = useMemo(
-    () =>
-      layoutStarMap(
-        input.filter(
-          (place) =>
-            (showPrivate || !place.private) &&
-            !(
-              place.marker && hiddenCollections.has(place.marker.collectionKey)
-            ),
-        ),
-      ),
-    [input, showPrivate, hiddenCollections],
-  );
+  const [showMarkers, setShowMarkers] = useState(true);
+  const [outposts, setOutposts] = useState(true);
+  const places = useMemo(() => layoutStarMap(input), [input]);
+  // Ce que les calques masquent. La carte ne se refait pas : masquer une
+  // collection laisse la vue où elle est.
+  const hidden = useMemo(() => {
+    const slugs = new Set<string>();
+    for (const place of input) {
+      const off = place.marker
+        ? !showMarkers || hiddenCollections.has(place.marker.collectionKey)
+        : place.private
+          ? !showPrivate
+          : place.type === "outpost" && !outposts;
+      if (off) slugs.add(place.slug);
+    }
+    return slugs;
+  }, [input, outposts, showMarkers, showPrivate, hiddenCollections]);
   const [focus, setFocus] = useState<string | null>(
     initialPlace && places.has(initialPlace) ? initialPlace : null,
   );
-  const [outposts, setOutposts] = useState(true);
+  const [biomeChoice, setBiomeChoice] = useState<{
+    body: string;
+    biome: Biome;
+  } | null>(null);
+  // Sur mobile, le panneau se replie pour laisser la carte.
+  const [folded, setFolded] = useState(false);
   const [expanded, setExpanded] = useState<Set<string>>(new Set());
   // La page de « Vos objets ici », pour le lieu regardé : en changer revient
   // à la première.
@@ -241,20 +276,55 @@ export function StarMap({
   const canvas = useRef<HTMLCanvasElement>(null);
   const labels = useRef<HTMLDivElement>(null);
   const panel = useRef<HTMLElement>(null);
+  const scaleBar = useRef<HTMLDivElement>(null);
   const scene = useRef<StarMapScene | null>(null);
 
-  useUrlFilters({ place: focus });
+  // Aller quelque part est une étape de l'historique : « retour » ramène au
+  // lieu d'avant au lieu de quitter la carte.
+  const opened = useRef(false);
+  useEffect(() => {
+    if (opened.current) pushQuery({ place: focus });
+    else replaceQuery({ place: focus });
+    opened.current = true;
+  }, [focus]);
+  useEffect(() => {
+    const onPop = () => {
+      const slug = new URLSearchParams(window.location.search).get("place");
+      setPlayerId(null);
+      setFocus(slug && places.has(slug) ? slug : null);
+    };
+    window.addEventListener("popstate", onPop);
+    return () => window.removeEventListener("popstate", onPop);
+  }, [places]);
 
   const get = useCallback(
     (slug?: string) => (slug ? places.get(slug) : undefined),
     [places],
   );
   const typeLabel = useCallback(
-    (place: LaidOutPlace) =>
-      place.marker
-        ? t("markerType", { kind: tMarkers(`kinds.${place.marker.kind}`) })
-        : tPlaces(`types.${place.type}`),
-    [t, tMarkers, tPlaces],
+    (place: LaidOutPlace) => {
+      if (place.marker)
+        return t("markerType", {
+          kind: tMarkers(`kinds.${place.marker.kind}`),
+        });
+      if (place.type === "region" && place.children.length > 0) {
+        // Un secteur contient des groupes, un groupe ses avant-postes.
+        if (place.children.some((slug) => places.get(slug)?.type === "region"))
+          return t("sector");
+        if (places.get(place.parentSlug ?? "")?.type === "region")
+          return t("cluster");
+      }
+      return tPlaces(`types.${place.type}`);
+    },
+    [places, t, tMarkers, tPlaces],
+  );
+  const markersLabel = useCallback(
+    (count: number) => t("markersCount", { count }),
+    [t],
+  );
+  const formatMetres = useCallback(
+    (metres: number) => formatDistance(metres, locale),
+    [locale],
   );
 
   // Les lots sous chaque lieu, ancêtres compris : ce que disent les pastilles.
@@ -363,11 +433,15 @@ export function StarMap({
     import("./scene")
       .then(({ createStarMap }) => {
         if (disposed || !canvas.current || !labels.current) return;
+        if (!scaleBar.current) return;
         scene.current = createStarMap({
           canvas: canvas.current,
           labels: labels.current,
+          scaleBar: scaleBar.current,
+          formatMetres,
           places,
           typeLabel,
+          markersLabel,
           onSelect: select,
           onPlayer,
           textures: planetMaps,
@@ -381,7 +455,15 @@ export function StarMap({
       scene.current = null;
       setReady(false);
     };
-  }, [places, typeLabel, select, onPlayer, planetMaps]);
+  }, [
+    places,
+    typeLabel,
+    markersLabel,
+    formatMetres,
+    select,
+    onPlayer,
+    planetMaps,
+  ]);
 
   useEffect(() => {
     if (ready) scene.current?.setPlayers(scenePlayers, playerId);
@@ -399,8 +481,19 @@ export function StarMap({
   }, [counts, ready]);
 
   useEffect(() => {
-    scene.current?.setOutposts(outposts);
-  }, [outposts, ready]);
+    if (ready) scene.current?.setHidden(hidden);
+  }, [hidden, ready]);
+
+  const highlight = useCallback((slug: string | null) => {
+    scene.current?.highlight(slug);
+  }, []);
+  // Un autre lieu : le panneau se lit depuis le haut, et ce qu'on désignait a
+  // pu en disparaître.
+  const panelBody = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    highlight(null);
+    panelBody.current?.scrollTo(0, 0);
+  }, [focus, highlight]);
 
   // Le panneau couvre la droite (le bas sur mobile) : la vue se recentre.
   useEffect(() => {
@@ -421,20 +514,43 @@ export function StarMap({
   }, [ready]);
 
   const current = focus ? places.get(focus) : undefined;
+  const body =
+    current &&
+    (BODY_TYPES.has(current.type) ? current : bodyOf(places, current));
 
+  // Les climats du corps regardé, quand sa carte est peinte par climat.
+  const biomes = useBiomes(places, body?.slug, planetMaps);
+  const biome =
+    biomes && biomeChoice?.body === body?.slug ? biomeChoice!.biome : null;
+  const biomeCounts = useBiomeCounts(
+    places,
+    biomes,
+    current && (current === body || current.type === "region")
+      ? current
+      : undefined,
+  );
+  /** Les avant-postes du climat choisi, et combien chaque région en contient. */
+  const matching = useMemo(() => {
+    if (!biome || !biomes) return null;
+    const found = new Map<string, number>();
+    for (const [slug, one] of biomes) {
+      if (one !== biome) continue;
+      let place = places.get(slug);
+      if (place?.marker) continue;
+      for (let depth = 0; place && depth < 12; depth++) {
+        found.set(place.slug, (found.get(place.slug) ?? 0) + 1);
+        place = places.get(place.parentSlug ?? "");
+      }
+    }
+    return found;
+  }, [biome, biomes, places]);
   useEffect(() => {
-    const onKey = (event: KeyboardEvent) => {
-      if (event.key === "Escape" && playerId) setPlayerId(null);
-      else if (event.key === "Escape" && current)
-        setFocus(
-          current.parentSlug && places.has(current.parentSlug)
-            ? current.parentSlug
-            : null,
-        );
-    };
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, [current, places, playerId]);
+    if (ready)
+      scene.current?.setEmphasis(
+        biome,
+        matching ? new Set(matching.keys()) : null,
+      );
+  }, [biome, matching, ready]);
 
   const trail = useMemo(() => {
     const chain: LaidOutPlace[] = [];
@@ -446,13 +562,95 @@ export function StarMap({
     return chain;
   }, [current, get]);
 
-  const children = (
-    current
-      ? current.children
-      : STAR_MAP_SYSTEMS.filter((slug) => places.has(slug))
-  )
-    .map((slug) => places.get(slug)!)
-    .filter(Boolean);
+  /** Les avant-postes sous un lieu, ceux du climat choisi s'il y en a un. */
+  const outpostsIn = useCallback(
+    (place: LaidOutPlace) =>
+      matching ? (matching.get(place.slug) ?? 0) : (place.groundCount ?? 0),
+    [matching],
+  );
+  // Ce que contient un lieu, dans l'ordre où le panneau le liste : là où l'on
+  // a des objets, puis les plus gros groupes, puis par nom.
+  const childrenOf = useCallback(
+    (place: LaidOutPlace | undefined) =>
+      (place
+        ? place.children
+        : STAR_MAP_SYSTEMS.filter((slug) => places.has(slug))
+      )
+        .map((slug) => places.get(slug)!)
+        .filter(
+          (child) =>
+            !hidden.has(child.slug) &&
+            // Un climat choisi ne garde que ses avant-postes et leurs régions.
+            !(
+              matching &&
+              child.normal &&
+              !child.marker &&
+              !matching.has(child.slug)
+            ),
+        )
+        .sort(
+          (a, b) =>
+            (counts.get(b.slug) ?? 0) - (counts.get(a.slug) ?? 0) ||
+            outpostsIn(b) - outpostsIn(a) ||
+            a.name.localeCompare(b.name, undefined, { numeric: true }),
+        ),
+    [counts, hidden, matching, outpostsIn, places],
+  );
+  const children = childrenOf(current);
+
+  // Les voisins de liste, pour parcourir un secteur sans repasser par lui.
+  const siblings = useMemo(() => {
+    if (!current?.parentSlug) return [];
+    const kind = current.marker ? "marker" : current.type;
+    return childrenOf(places.get(current.parentSlug ?? "")).filter(
+      (place) => (place.marker ? "marker" : place.type) === kind,
+    );
+  }, [childrenOf, current, places]);
+  const rank = siblings.findIndex((place) => place === current);
+  const sibling = useCallback(
+    (offset: number) =>
+      rank < 0 || siblings.length < 2
+        ? undefined
+        : siblings[(rank + offset + siblings.length) % siblings.length],
+    [rank, siblings],
+  );
+
+  useEffect(() => {
+    const onKey = (event: KeyboardEvent) => {
+      if (isTyping(event.target) || event.ctrlKey || event.metaKey) return;
+      // Une fenêtre ou un menu ouvert garde ses propres touches.
+      if (event.defaultPrevented || event.altKey) return;
+      if (event.key === "Escape") {
+        if (playerId) setPlayerId(null);
+        else if (current)
+          setFocus(
+            current.parentSlug && places.has(current.parentSlug)
+              ? current.parentSlug
+              : null,
+          );
+      } else if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
+        const next = sibling(event.key === "ArrowLeft" ? -1 : 1);
+        if (next) select(next.slug);
+      } else if (event.key === "+" || event.key === "-") {
+        scene.current?.zoomBy(event.key === "+" ? 0.6 : 1 / 0.6);
+      }
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [current, places, playerId, select, sibling]);
+
+  // Autour d'un lieu au sol : ses voisins. Dans une région : ses marqueurs,
+  // que rien d'autre n'y rattache.
+  const nearby = useMemo(() => {
+    if (!current?.normal) return [];
+    const isRegion = current.type === "region";
+    return nearbyPlaces(places, current, {
+      limit: isRegion ? 20 : NEARBY.limit,
+      within: isRegion ? (current.extent ?? 0) + REGION_MARGIN : NEARBY.within,
+      admit: (place) =>
+        !hidden.has(place.slug) && (!isRegion || Boolean(place.marker)),
+    });
+  }, [current, hidden, places]);
 
   // Les lots du sous-arbre, lieu par lieu.
   const lots = useMemo(() => {
@@ -571,10 +769,89 @@ export function StarMap({
     ]);
   }
 
+  if (current?.groundCount) {
+    facts.push([
+      format.number(current.groundCount),
+      t("factOutposts", { count: current.groundCount }),
+    ]);
+  }
+  const geo = current?.normal ? geoOfNormal(current.normal) : null;
+  if (current && geo && current.type !== "region") {
+    facts.push([formatLatLon(geo, locale), t("factPosition")]);
+    const here = biomes?.get(current.slug);
+    if (here) facts.push([t(`biomes.${here}`), t("factBiome")]);
+  }
+  // La carte de surface, ouverte là où l'on est.
+  const surfaceHref =
+    body && planetMaps[body.slug]
+      ? `/lieux/${body.slug}?onglet=carte` +
+        (geo
+          ? `&lat=${geo.lat.toFixed(3)}&lon=${geo.lon.toFixed(3)}&z=${current?.type === "region" ? 4 : 6}`
+          : "")
+      : null;
+
   const parent = get(current?.parentSlug);
   const systemColor = current?.system
     ? SYSTEM_LOOK[current.system].color
     : "#9ed0ff";
+
+  const toggled = (set: ReadonlySet<string>, key: string) => {
+    const next = new Set(set);
+    if (!next.delete(key)) next.add(key);
+    return next;
+  };
+  const layers: MapLayer[] = [
+    {
+      key: "outposts",
+      label: t("showOutposts"),
+      color: "#c9e4ff",
+      shown: outposts,
+      onToggle: setOutposts,
+    },
+  ];
+  if (hasPrivate)
+    layers.push({
+      key: "private",
+      label: t("showPrivate"),
+      color: PRIVATE_MARKER_COLOR,
+      shown: showPrivate,
+      onToggle: setShowPrivate,
+    });
+  if (markerCollections.length > 0)
+    layers.push({
+      key: "markers",
+      label: t("markers"),
+      color: "#7ff0d0",
+      shown: showMarkers,
+      onToggle: setShowMarkers,
+      groups: markerCollections.map((collection) => ({
+        key: collection.key,
+        label: collection.name ?? tMarkers("none"),
+        color: collection.color,
+        shown: !hiddenCollections.has(collection.key),
+        onToggle: () =>
+          setHiddenCollections(toggled(hiddenCollections, collection.key)),
+      })),
+    });
+  if (allPlayers)
+    layers.push({
+      key: "players",
+      label: t("players.toggle"),
+      color: "#ff9f7a",
+      shown: showPlayers,
+      onToggle: (shown) => {
+        setShowPlayers(shown);
+        if (!shown) setPlayerId(null);
+      },
+      groups: playerGroups.map((group) => ({
+        key: group.key,
+        label: group.label,
+        shown: !hiddenGroups.has(group.key),
+        onToggle: () => setHiddenGroups(toggled(hiddenGroups, group.key)),
+      })),
+    });
+  const mapButton =
+    "grid size-9 place-items-center text-lg hover:bg-[#9ED0FF]/15";
 
   return (
     <div className="star-map-root relative h-[calc(100dvh-4rem-1px)] min-h-[520px] overflow-hidden overscroll-none bg-[#030912] text-[#c9e4ff]">
@@ -594,180 +871,86 @@ export function StarMap({
         </div>
       )}
 
-      {/* En-tête : où l'on est, les systèmes, les avant-postes */}
-      <div className="pointer-events-none absolute inset-x-3 top-3 flex flex-col gap-2 md:right-auto md:max-w-[calc(100%-24rem)]">
-        <div className="pointer-events-auto rounded-xl border border-[#9ED0FF]/20 bg-[#092f49]/75 px-3 py-2.5 backdrop-blur-md">
-          <h1 className="text-[15px] font-semibold tracking-wide">
-            {t("title")}
-          </h1>
+      {/* En-tête : chercher, où l'on est, les systèmes, les calques */}
+      <div className="pointer-events-none absolute inset-x-3 top-3 z-10 md:right-auto md:w-[25rem]">
+        <div className="pointer-events-auto grid gap-2 rounded-xl border border-[#9ED0FF]/20 bg-[#092f49]/80 px-3 py-2.5 backdrop-blur-md">
+          <div className="flex items-center gap-3">
+            <h1 className="shrink-0 text-[15px] font-semibold tracking-wide">
+              {t("title")}
+            </h1>
+            <div className="min-w-0 flex-1">
+              <StarMapSearch
+                places={places}
+                onPick={select}
+                onPreview={highlight}
+              />
+            </div>
+          </div>
           <nav
             aria-label={t("trail")}
-            className="mt-1 flex flex-wrap items-center gap-0.5 text-[13px] text-[#86a9c8]"
+            className="-mx-1.5 flex flex-wrap items-center text-[13px] text-[#86a9c8]"
           >
             <button
               type="button"
-              onClick={() => setFocus(null)}
+              onClick={() => select(null)}
               aria-current={!current || undefined}
               className="rounded px-1.5 py-0.5 hover:bg-[#9ED0FF]/10 hover:text-[#c9e4ff] aria-[current]:font-semibold aria-[current]:text-[#c9e4ff]"
             >
               {t("verse")}
             </button>
             {trail.map((place, index) => (
-              <span key={place.slug} className="flex items-center gap-0.5">
+              <span key={place.slug} className="flex items-center">
                 <span aria-hidden className="text-[11px] text-[#5c7b96]">
                   ›
                 </span>
                 <button
                   type="button"
-                  onClick={() => setFocus(place.slug)}
+                  onClick={() => select(place.slug)}
                   aria-current={index === trail.length - 1 || undefined}
-                  className="rounded px-1.5 py-0.5 hover:bg-[#9ED0FF]/10 hover:text-[#c9e4ff] aria-[current]:font-semibold aria-[current]:text-[#c9e4ff]"
+                  className="rounded px-1.5 py-0.5 text-left hover:bg-[#9ED0FF]/10 hover:text-[#c9e4ff] aria-[current]:font-semibold aria-[current]:text-[#c9e4ff]"
                 >
                   {place.name}
                 </button>
               </span>
             ))}
           </nav>
-        </div>
-        <div className="pointer-events-auto flex flex-wrap items-center gap-x-3 gap-y-2 self-start rounded-xl border border-[#9ED0FF]/20 bg-[#092f49]/75 px-2.5 py-2 backdrop-blur-md">
-          <div className="flex gap-1" role="group" aria-label={t("systems")}>
-            {STAR_MAP_SYSTEMS.filter((slug) => places.has(slug)).map((slug) => (
-              <button
-                key={slug}
-                type="button"
-                onClick={() => setFocus(slug)}
-                aria-pressed={current?.system === slug}
-                className="flex items-center gap-1.5 rounded-md border border-transparent px-2.5 py-1 text-[12.5px] font-medium text-[#86a9c8] hover:border-[#9ED0FF]/20 hover:text-[#c9e4ff] aria-pressed:border-[#9ED0FF]/50 aria-pressed:bg-[#9ED0FF]/15 aria-pressed:text-[#c9e4ff]"
-              >
-                <i
-                  aria-hidden
-                  className="size-2 rounded-full"
-                  style={{
-                    background: SYSTEM_LOOK[slug].color,
-                    boxShadow: `0 0 8px ${SYSTEM_LOOK[slug].color}`,
-                  }}
-                />
-                {places.get(slug)!.name}
-              </button>
-            ))}
-          </div>
-          <label className="flex cursor-pointer items-center gap-2 text-[12.5px] text-[#86a9c8]">
-            <input
-              type="checkbox"
-              checked={outposts}
-              onChange={(event) => setOutposts(event.target.checked)}
-              className="size-3.5 accent-[#9ed0ff]"
-            />
-            {t("showOutposts")}
-          </label>
-          {hasPrivate && (
-            <label className="flex cursor-pointer items-center gap-2 text-[12.5px] text-[#c4b2ff]">
-              <input
-                type="checkbox"
-                checked={showPrivate}
-                onChange={(event) => {
-                  setShowPrivate(event.target.checked);
-                  if (!event.target.checked && current?.private) setFocus(null);
-                }}
-                className="size-3.5 accent-[#c4b2ff]"
-              />
-              {t("showPrivate")}
-            </label>
-          )}
-          {markerCollections.length > 0 && (
-            <div
-              role="group"
-              aria-label={t("markers")}
-              className="flex flex-wrap items-center gap-1"
-            >
-              <span className="text-[12.5px] text-[#7ff0d0]">
-                {t("markers")}
-              </span>
-              {markerCollections.map((collection) => {
-                const hidden = hiddenCollections.has(collection.key);
-                return (
+          <div className="flex flex-wrap items-center gap-1.5">
+            <div className="flex gap-1" role="group" aria-label={t("systems")}>
+              {STAR_MAP_SYSTEMS.filter((slug) => places.has(slug)).map(
+                (slug) => (
                   <button
-                    key={collection.key}
+                    key={slug}
                     type="button"
-                    aria-pressed={!hidden}
-                    onClick={() => {
-                      const next = new Set(hiddenCollections);
-                      if (hidden) next.delete(collection.key);
-                      else next.add(collection.key);
-                      setHiddenCollections(next);
-                      if (
-                        !hidden &&
-                        current?.marker?.collectionKey === collection.key
-                      )
-                        setFocus(current.parentSlug ?? null);
-                    }}
-                    className="flex items-center gap-1.5 rounded-full border border-[#9ED0FF]/20 px-2 py-0.5 text-[11.5px] text-[#c9e4ff] aria-[pressed=false]:text-[#5c7b96] aria-[pressed=false]:line-through"
+                    onClick={() => select(slug)}
+                    aria-pressed={current?.system === slug}
+                    className="flex items-center gap-1.5 rounded-md border border-transparent px-2 py-1 text-[12.5px] font-medium text-[#86a9c8] hover:border-[#9ED0FF]/20 hover:text-[#c9e4ff] aria-pressed:border-[#9ED0FF]/50 aria-pressed:bg-[#9ED0FF]/15 aria-pressed:text-[#c9e4ff]"
                   >
                     <i
                       aria-hidden
                       className="size-2 rounded-full"
                       style={{
-                        background: collection.color,
-                        opacity: hidden ? 0.4 : 1,
+                        background: SYSTEM_LOOK[slug].color,
+                        boxShadow: `0 0 8px ${SYSTEM_LOOK[slug].color}`,
                       }}
                     />
-                    {collection.name ?? tMarkers("none")}
+                    {places.get(slug)!.name}
                   </button>
-                );
-              })}
-            </div>
-          )}
-          {allPlayers && (
-            <div
-              role="group"
-              aria-label={t("players.toggle")}
-              className="flex flex-wrap items-center gap-1"
-            >
-              <label className="flex cursor-pointer items-center gap-2 text-[12.5px] text-[#ff9f7a]">
-                <input
-                  type="checkbox"
-                  checked={showPlayers}
-                  onChange={(event) => {
-                    setShowPlayers(event.target.checked);
-                    if (!event.target.checked) setPlayerId(null);
-                  }}
-                  className="size-3.5 accent-[#ff9f7a]"
-                />
-                {t("players.toggle")}
-              </label>
-              {showPlayers &&
-                playerGroups.map((group) => {
-                  const hidden = hiddenGroups.has(group.key);
-                  return (
-                    <button
-                      key={group.key}
-                      type="button"
-                      aria-pressed={!hidden}
-                      onClick={() => {
-                        const next = new Set(hiddenGroups);
-                        if (hidden) next.delete(group.key);
-                        else next.add(group.key);
-                        setHiddenGroups(next);
-                      }}
-                      className="rounded-full border border-[#ff9f7a]/30 px-2 py-0.5 text-[11.5px] text-[#c9e4ff] aria-[pressed=false]:text-[#5c7b96] aria-[pressed=false]:line-through"
-                    >
-                      {group.label}
-                    </button>
-                  );
-                })}
-              {sharing && (
-                <button
-                  type="button"
-                  onClick={() => setPositionOpen(true)}
-                  className="rounded-md border border-[#ff9f7a]/45 bg-[#ff9f7a]/10 px-2.5 py-1 text-[12px] font-medium text-[#ff9f7a] hover:bg-[#ff9f7a]/20"
-                >
-                  {sharing.sharing.enabled && sharing.position
-                    ? t("players.mySharing")
-                    : t("players.myPosition")}
-                </button>
+                ),
               )}
             </div>
-          )}
+            <LayersMenu layers={layers} />
+            {sharing && (
+              <button
+                type="button"
+                onClick={() => setPositionOpen(true)}
+                className="rounded-md border border-[#ff9f7a]/45 bg-[#ff9f7a]/10 px-2.5 py-1 text-[12px] font-medium text-[#ff9f7a] hover:bg-[#ff9f7a]/20"
+              >
+                {sharing.sharing.enabled && sharing.position
+                  ? t("players.mySharing")
+                  : t("players.myPosition")}
+              </button>
+            )}
+          </div>
         </div>
       </div>
       {positionOpen && sharing && (
@@ -784,6 +967,49 @@ export function StarMap({
         />
       )}
 
+      {/* Zoom, recadrage et échelle, à côté du panneau */}
+      <div className="pointer-events-none absolute right-3 bottom-[calc(42%+1.5rem)] flex flex-col items-end gap-2 md:top-3 md:right-[21.5rem] md:bottom-3 md:justify-between">
+        <div className="pointer-events-auto grid overflow-hidden rounded-xl border border-[#9ED0FF]/20 bg-[#092f49]/80 backdrop-blur-md">
+          <button
+            type="button"
+            aria-label={t("zoomIn")}
+            title={t("zoomIn")}
+            onClick={() => scene.current?.zoomBy(0.6)}
+            className={mapButton}
+          >
+            +
+          </button>
+          <button
+            type="button"
+            aria-label={t("zoomOut")}
+            title={t("zoomOut")}
+            onClick={() => scene.current?.zoomBy(1 / 0.6)}
+            className={`${mapButton} border-t border-[#9ED0FF]/20`}
+          >
+            −
+          </button>
+          <button
+            type="button"
+            aria-label={t("recenter")}
+            title={t("recenter")}
+            onClick={() => scene.current?.recenter()}
+            className={`${mapButton} border-t border-[#9ED0FF]/20`}
+          >
+            <svg
+              viewBox="0 0 16 16"
+              className="size-3.5"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.5"
+              aria-hidden
+            >
+              <path d="M2 6V2h4M10 2h4v4M14 10v4h-4M6 14H2v-4" />
+            </svg>
+          </button>
+        </div>
+        <div ref={scaleBar} hidden className="star-map-scale" />
+      </div>
+
       {/* Panneau du lieu regardé */}
       <aside
         ref={panel}
@@ -797,8 +1023,16 @@ export function StarMap({
             onClose={() => setPlayerId(null)}
           />
         ) : (
-          <div className="grid gap-1.5 border-b border-[#9ED0FF]/20 px-4 pt-4 pb-3">
-            <p className="flex items-center gap-2 font-mono text-[10.5px] tracking-[0.12em] text-[#86a9c8] uppercase">
+          <div className="relative grid grid-cols-[minmax(0,1fr)] gap-1.5 border-b border-[#9ED0FF]/20 px-4 pt-4 pb-3">
+            <button
+              type="button"
+              aria-expanded={!folded}
+              onClick={() => setFolded(!folded)}
+              className="absolute top-2.5 right-3 rounded-md border border-[#9ED0FF]/25 px-2 py-1 text-xs text-[#86a9c8] md:hidden"
+            >
+              {folded ? t("unfold") : t("fold")}
+            </button>
+            <p className="flex items-center gap-2 pr-16 font-mono text-[10.5px] tracking-[0.12em] text-[#86a9c8] uppercase">
               <i
                 aria-hidden
                 className="size-2 rounded-full"
@@ -810,7 +1044,7 @@ export function StarMap({
               {current ? typeLabel(current) : t("verseType")}
               {parent ? ` · ${parent.name}` : ""}
             </p>
-            <h2 className="text-2xl font-semibold text-balance">
+            <h2 className="text-2xl font-semibold text-balance break-words">
               {current ? current.name : t("verse")}
             </h2>
             {facts.length > 0 && (
@@ -883,7 +1117,7 @@ export function StarMap({
                 <button
                   type="button"
                   onClick={() =>
-                    setFocus(
+                    select(
                       current.parentSlug && places.has(current.parentSlug)
                         ? current.parentSlug
                         : null,
@@ -901,9 +1135,9 @@ export function StarMap({
                 >
                   {current.marker ? t("openMarkers") : t("openPlace")}
                 </Link>
-                {planetMaps[current.slug] && (
+                {surfaceHref && (current === body || current.normal) && (
                   <Link
-                    href={`/lieux/${current.slug}?onglet=carte`}
+                    href={surfaceHref}
                     className="rounded-md border border-[#9ED0FF]/50 bg-[#9ED0FF]/15 px-2.5 py-1 text-xs font-semibold hover:bg-[#9ED0FF]/25"
                   >
                     {t("surfaceMap")}
@@ -911,13 +1145,37 @@ export function StarMap({
                 )}
               </div>
             )}
+            {current && rank >= 0 && siblings.length > 1 && (
+              <nav
+                aria-label={t("siblings")}
+                className="mt-1 flex items-center justify-between gap-2 text-xs text-[#86a9c8]"
+              >
+                {([-1, 1] as const).map((offset) => (
+                  <button
+                    key={offset}
+                    type="button"
+                    onClick={() => select(sibling(offset)!.slug)}
+                    onPointerEnter={() => highlight(sibling(offset)!.slug)}
+                    onPointerLeave={() => highlight(null)}
+                    className={`flex min-w-0 flex-1 items-center gap-1 rounded-md px-1.5 py-1 hover:bg-[#9ED0FF]/10 hover:text-[#c9e4ff] ${offset < 0 ? "-ml-1.5" : "order-3 -mr-1.5 flex-row-reverse"}`}
+                    title={sibling(offset)!.name}
+                  >
+                    <span aria-hidden>{offset < 0 ? "‹" : "›"}</span>
+                    <span className="truncate">{sibling(offset)!.name}</span>
+                  </button>
+                ))}
+                <span className="order-2 shrink-0 font-mono text-[11px] tabular-nums">
+                  {rank + 1} / {siblings.length}
+                </span>
+              </nav>
+            )}
           </div>
         )}
 
-        {/* Un marqueur ne contient rien, et on n'y range pas d'objets. */}
-        {(!current?.marker || followed) && (
+        {(!folded || followed) && (
           <div
-            className="min-h-0 flex-1 overflow-y-auto overscroll-contain pb-3"
+            ref={panelBody}
+            className="min-h-0 flex-1 overflow-y-auto overscroll-contain pb-16"
             onScroll={() => setTip(null)}
           >
             {shownPlayers.length > 0 && (
@@ -927,7 +1185,25 @@ export function StarMap({
                 onSelect={followPlayer}
               />
             )}
-            {!followed && (
+            {!followed && body && (
+              <BiomeSection
+                counts={biomeCounts}
+                selected={biome}
+                onSelect={(next) =>
+                  setBiomeChoice(next && { body: body.slug, biome: next })
+                }
+              />
+            )}
+            {!followed && current?.type !== "region" && (
+              <NearbySection
+                title={t("nearby")}
+                nearby={nearby}
+                onSelect={select}
+                onPreview={highlight}
+              />
+            )}
+            {/* Un marqueur ne contient rien, et on n'y range pas d'objets. */}
+            {!followed && !current?.marker && (
               <>
                 <section className="px-4 pt-3">
                   <h3 className="mb-2 flex items-baseline justify-between text-[11px] font-semibold tracking-[0.1em] text-[#ffc76a] uppercase">
@@ -1050,6 +1326,15 @@ export function StarMap({
                   )}
                 </section>
 
+                {current?.type === "region" && (
+                  <NearbySection
+                    title={t("markersHere")}
+                    nearby={nearby}
+                    onSelect={select}
+                    onPreview={highlight}
+                  />
+                )}
+
                 <section className="px-4 pt-4">
                   <h3 className="mb-1 flex items-baseline justify-between text-[11px] font-semibold tracking-[0.1em] text-[#86a9c8] uppercase">
                     {t("contains")}
@@ -1059,21 +1344,14 @@ export function StarMap({
                   </h3>
                   {children.length === 0 ? (
                     <p className="text-[13px] leading-relaxed text-[#86a9c8]">
-                      {t("nothingInside")}
+                      {biome ? t("nothingInBiome") : t("nothingInside")}
                     </p>
                   ) : (
                     [...GROUP_ORDER, "star"].map((type) => {
-                      const group = children
-                        .filter(
-                          (child) =>
-                            (child.marker ? "marker" : child.type) === type,
-                        )
-                        .sort(
-                          (a, b) =>
-                            (counts.get(b.slug) ?? 0) -
-                              (counts.get(a.slug) ?? 0) ||
-                            a.name.localeCompare(b.name),
-                        );
+                      const group = children.filter(
+                        (child) =>
+                          (child.marker ? "marker" : child.type) === type,
+                      );
                       if (group.length === 0) return null;
                       const key = `${current?.slug ?? ""}:${type}`;
                       const shown = expanded.has(key)
@@ -1082,32 +1360,35 @@ export function StarMap({
                       return (
                         <div key={type}>
                           <p className="mt-2.5 mb-1 flex justify-between text-[11.5px] text-[#5c7b96]">
-                            <span>{t(`groups.${type}`)}</span>
+                            <span>
+                              {type !== "region"
+                                ? t(`groups.${type}`)
+                                : current?.type === "region"
+                                  ? t("groups.cluster")
+                                  : t("groups.sector")}
+                            </span>
                             <span>{group.length}</span>
                           </p>
                           <div className="grid gap-px">
                             {shown.map((child) => {
                               const count = counts.get(child.slug) ?? 0;
                               return (
-                                <button
+                                <ChildRow
                                   key={child.slug}
-                                  type="button"
-                                  onClick={() => setFocus(child.slug)}
-                                  className="-mx-2 flex min-w-0 items-center gap-2 rounded-md px-2 py-1.5 text-left text-[13.5px] hover:bg-[#9ED0FF]/10"
-                                >
-                                  <Marker place={child} />
-                                  <span className="min-w-0 flex-1 truncate">
-                                    {child.name}
-                                  </span>
-                                  {count > 0 && <Chip count={count} />}
-                                  {child.children.length > 0 && (
-                                    <span className="font-mono text-[11.5px] text-[#5c7b96]">
-                                      {t("placesCount", {
-                                        count: child.children.length,
-                                      })}
-                                    </span>
-                                  )}
-                                </button>
+                                  place={child}
+                                  lots={count}
+                                  meta={
+                                    child.type === "region"
+                                      ? format.number(outpostsIn(child))
+                                      : child.children.length > 0
+                                        ? t("placesCount", {
+                                            count: child.children.length,
+                                          })
+                                        : null
+                                  }
+                                  onSelect={select}
+                                  onPreview={highlight}
+                                />
                               );
                             })}
                           </div>

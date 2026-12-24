@@ -15,6 +15,12 @@
  * Pur et sans Three.js : se teste et se relit sans navigateur.
  */
 
+import {
+  geoOfPoint,
+  groundDistance,
+  headingTo,
+  type LatLon,
+} from "@/lib/planet-map-geometry";
 import type { MarkerKind } from "@/types/markers";
 import type { PlaceType } from "@/types/places";
 
@@ -111,6 +117,14 @@ export type StarMapPlace = {
   marker?: StarMapMarker;
 };
 
+/** Ce que la carte de surface d'un corps apporte à la Star Map. */
+export type StarMapSurface = {
+  /** L'image à poser sur la sphère, longitude −180° à gauche. */
+  texture: string;
+  /** Le rayon du sol, en mètres. */
+  radius: number;
+};
+
 /** Ce que la carte montre d'un marqueur. */
 export type StarMapMarker = {
   id: string;
@@ -157,6 +171,14 @@ export type LaidOutPlace = StarMapPlace & {
   normal?: Vec3;
   /** Placé faute de mieux : aucune position connue pour un corps. */
   approx?: boolean;
+  /**
+   * Une région sans position à elle : posée au milieu de ce qu'elle contient.
+   */
+  derived?: boolean;
+  /** Une région : jusqu'où vont ses lieux depuis son centre, en radians. */
+  extent?: number;
+  /** Une région : les lieux au sol qu'elle contient, à toute profondeur. */
+  groundCount?: number;
 };
 
 export const BODY_TYPES: ReadonlySet<PlaceType> = new Set(["planet", "moon"]);
@@ -169,6 +191,13 @@ const ORBIT_RADII = 15;
 
 /** Sous 2 % du rayon d'altitude, un lieu est au sol. */
 const GROUND_ALTITUDE = 0.02;
+
+/**
+ * Un repère au sol flotte juste au-dessus de la sphère : assez pour ne pas
+ * s'y enfoncer entre deux facettes, trop peu pour glisser sur la texture
+ * quand on la regarde de près.
+ */
+const GROUND_LIFT = 1.0015;
 
 /** Deux planètes plus proches que ça dans la scène se gêneraient : on écarte. */
 const MIN_PLANET_GAP = 6;
@@ -200,7 +229,7 @@ function moonDistance(metres: number, parentR: number): number {
 
 /** La distance d'un lieu au centre de son corps, dans la scène. */
 function altitudeDistance(altitude: number, radius: number, r: number): number {
-  if (altitude < radius * GROUND_ALTITUDE) return r * 1.004;
+  if (altitude < radius * GROUND_ALTITUDE) return r * GROUND_LIFT;
   return r * (1.15 + 0.5 * Math.log2(1 + altitude / radius));
 }
 
@@ -357,7 +386,131 @@ export function layoutStarMap(
     }
   }
 
+  placeRegions(out);
   return out;
+}
+
+/** Le corps d'un lieu : le premier au-dessus de lui dans l'arbre. */
+export function bodyOf(
+  places: Map<string, LaidOutPlace>,
+  place: LaidOutPlace,
+): LaidOutPlace | undefined {
+  let current = place.parentSlug ? places.get(place.parentSlug) : undefined;
+  for (let depth = 0; current && depth < 12; depth++) {
+    if (BODY_TYPES.has(current.type)) return current;
+    current = current.parentSlug ? places.get(current.parentSlug) : undefined;
+  }
+  return undefined;
+}
+
+/** L'angle entre deux directions unitaires, en radians. */
+export function angleBetween(a: Vec3, b: Vec3): number {
+  const dot = a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+  return Math.acos(Math.max(-1, Math.min(1, dot)));
+}
+
+/**
+ * Les régions (secteurs, groupes d'avant-postes) d'après ce qu'elles
+ * contiennent : leur étendue, pour les cadrer et les entourer, et leur centre
+ * quand la base ne leur en donne pas. Sur Nyx I, c'est le cas de tous les
+ * grands groupes : sans cela, on ne pourrait ni les voir ni y aller.
+ */
+function placeRegions(places: Map<string, LaidOutPlace>) {
+  const inside = new Map<LaidOutPlace, Vec3[]>();
+  for (const place of places.values()) {
+    if (!place.normal || place.type === "region" || place.marker) continue;
+    const body = bodyOf(places, place);
+    let current = place.parentSlug ? places.get(place.parentSlug) : undefined;
+    while (current && current !== body) {
+      if (current.type === "region") {
+        const list = inside.get(current);
+        if (list) list.push(place.normal);
+        else inside.set(current, [place.normal]);
+      }
+      current = current.parentSlug ? places.get(current.parentSlug) : undefined;
+    }
+  }
+  for (const [region, normals] of inside) {
+    region.groundCount = normals.length;
+    if (!region.world) {
+      const body = bodyOf(places, region);
+      const sum = normals.reduce(add, [0, 0, 0]);
+      // Répartis tout autour du corps, ses lieux n'ont pas de milieu.
+      if (!body?.world || length(sum) < 1e-3 * normals.length) continue;
+      region.normal = unit(sum);
+      region.world = add(
+        body.world,
+        scale(region.normal, body.r * GROUND_LIFT),
+      );
+      region.derived = true;
+    }
+    const center = region.normal;
+    if (center) {
+      region.extent = Math.max(
+        ...normals.map((normal) => angleBetween(center, normal)),
+      );
+    }
+  }
+}
+
+/** La latitude et la longitude d'un point au sol, depuis sa normale. */
+export function geoOfNormal(normal: Vec3): LatLon {
+  // L'inverse de `toScene`.
+  const [x, y, z] = normal;
+  const { lat, lon } = geoOfPoint({ x, y: -z, z: y }, 1);
+  return { lat, lon };
+}
+
+/** Un lieu voisin d'un autre au sol du même corps : à quelle distance, vers où. */
+export type NearbyPlace = {
+  place: LaidOutPlace;
+  /** Mètres au sol, sur le grand cercle. */
+  distance: number;
+  /** Degrés, nord 0°, est 90°. */
+  heading: number;
+};
+
+/**
+ * Les lieux et marqueurs les plus proches d'un point au sol, sans les régions.
+ * `within` : la distance au-delà de laquelle on ne cherche plus, en radians.
+ */
+export function nearbyPlaces(
+  places: Map<string, LaidOutPlace>,
+  from: LaidOutPlace,
+  {
+    limit,
+    within = Math.PI,
+    admit = () => true,
+  }: {
+    limit: number;
+    within?: number;
+    admit?: (place: LaidOutPlace) => boolean;
+  },
+): NearbyPlace[] {
+  const body = bodyOf(places, from);
+  if (!body || !from.normal) return [];
+  const radius = body.radius ?? 1e6;
+  const origin = geoOfNormal(from.normal);
+  const found: NearbyPlace[] = [];
+  for (const place of places.values()) {
+    if (
+      place === from ||
+      !place.normal ||
+      place.type === "region" ||
+      place.system !== from.system ||
+      angleBetween(place.normal, from.normal) > within ||
+      bodyOf(places, place) !== body ||
+      !admit(place)
+    )
+      continue;
+    const geo = geoOfNormal(place.normal);
+    found.push({
+      place,
+      distance: groundDistance(origin, geo, radius),
+      heading: headingTo(origin, geo),
+    });
+  }
+  return found.sort((a, b) => a.distance - b.distance).slice(0, limit);
 }
 
 /**

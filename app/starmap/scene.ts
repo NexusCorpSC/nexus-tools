@@ -14,19 +14,52 @@ import {
   STAR_MAP_LANES,
   STAR_MAP_SYSTEMS,
   SYSTEM_LOOK,
+  bodyOf,
   markerShape,
   type LaidOutPlace,
   type StarMapPlayer,
+  type StarMapSurface,
   type StarMapSystem,
+  type Vec3,
 } from "@/lib/star-map-layout";
+import { BIOMES, type Biome } from "@/lib/star-map-biomes";
 import { bodyLook, hashOf } from "@/lib/star-map-bodies";
+import {
+  buildGrounds,
+  paintGround,
+  regionAt,
+  type Ground,
+  type GroundRegion,
+} from "./scene-ground";
+import { arrangeLabels, groupPoints, type LabelBox } from "./scene-labels";
+import {
+  BODY_FRAGMENT,
+  BODY_VERTEX,
+  RING_FRAGMENT,
+  RING_VERTEX,
+  SKY_FRAGMENT,
+  TEXTURED_FRAGMENT,
+  TEXTURED_VERTEX,
+} from "./scene-shaders";
 
 export type StarMapScene = {
   /** Regarder un lieu ; `null` : les trois systèmes. */
   focus(slug: string | null, instant?: boolean): void;
   /** Le nombre de lots sous chaque lieu, pour les pastilles. */
   setCounts(counts: Map<string, number>): void;
-  setOutposts(visible: boolean): void;
+  /** Les lieux que les calques masquent ; celui qu'on regarde se montre toujours. */
+  setHidden(hidden: ReadonlySet<string>): void;
+  /**
+   * Met un climat en avant sur le globe regardé : le reste du sol s'éteint,
+   * et seuls les lieux de `slugs` (régions comprises) ressortent.
+   */
+  setEmphasis(biome: Biome | null, slugs: ReadonlySet<string> | null): void;
+  /** Désigne un lieu depuis le panneau, sans y aller. */
+  highlight(slug: string | null): void;
+  /** Se rapprocher (moins de 1) ou s'éloigner (plus de 1). */
+  zoomBy(factor: number): void;
+  /** Revenir au cadrage du lieu regardé. */
+  recenter(): void;
   /** Les joueurs en jeu, à leur dernière position ; remplace les précédents. */
   setPlayers(players: StarMapPlayer[], selected: string | null): void;
   /** La place que le panneau prend à droite et en bas, en pixels. */
@@ -38,7 +71,12 @@ type Options = {
   canvas: HTMLCanvasElement;
   labels: HTMLElement;
   places: Map<string, LaidOutPlace>;
+  /** La barre d'échelle, que la scène remplit et cache. */
+  scaleBar: HTMLElement;
+  formatMetres: (metres: number) => string;
   typeLabel: (place: LaidOutPlace) => string;
+  /** « 14 marqueurs », pour une bulle. */
+  markersLabel: (count: number) => string;
   onSelect: (slug: string | null) => void;
   /** Un clic sur un joueur, par son id. */
   onPlayer: (id: string) => void;
@@ -46,144 +84,12 @@ type Options = {
    * La texture réelle des corps qui ont une carte de surface, par slug :
    * longitude −180° à gauche, dans le repère du NPS.
    */
-  textures?: Record<string, string>;
+  textures?: Record<string, StarMapSurface>;
 };
 
 /** Une couleur prise telle quelle, sans conversion : les shaders écrivent en sRGB. */
 const raw = (hex: string) =>
   new THREE.Color().setStyle(hex, THREE.LinearSRGBColorSpace);
-
-const NOISE = /* glsl */ `
-float hash(vec3 p){ p = fract(p*0.3183099+.1); p *= 17.0; return fract(p.x*p.y*p.z*(p.x+p.y+p.z)); }
-float noise(vec3 x){ vec3 i=floor(x); vec3 f=fract(x); f=f*f*(3.0-2.0*f);
-  return mix(mix(mix(hash(i+vec3(0,0,0)),hash(i+vec3(1,0,0)),f.x),mix(hash(i+vec3(0,1,0)),hash(i+vec3(1,1,0)),f.x),f.y),
-             mix(mix(hash(i+vec3(0,0,1)),hash(i+vec3(1,0,1)),f.x),mix(hash(i+vec3(0,1,1)),hash(i+vec3(1,1,1)),f.x),f.y),f.z); }
-float fbm(vec3 p){ float v=0.0; float a=0.5; for(int i=0;i<5;i++){ v+=a*noise(p); p*=2.03; a*=0.5; } return v; }
-`;
-
-const SKY_FRAGMENT =
-  NOISE +
-  /* glsl */ `
-varying vec3 vDir; uniform vec3 uA; uniform vec3 uB; uniform vec3 uC;
-float stars(vec3 d, float scale, float thr){ vec3 c = floor(d*scale); float h = hash(c+11.0); if(h<thr) return 0.0;
-  vec3 p = (c+0.5+0.35*(vec3(hash(c+1.0),hash(c+2.0),hash(c+3.0))-0.5))/scale; float dd = length(d-p)*scale; return smoothstep(0.5,0.0,dd)*(h-thr)/(1.0-thr); }
-void main(){
-  vec3 d = normalize(vDir);
-  float band = exp(-pow(d.y*2.2 + 0.35*sin(d.x*2.0), 2.0));
-  float n1 = fbm(d*2.2 + vec3(3.1,0.0,1.7));
-  float n2 = fbm(d*4.5 + vec3(n1*1.6));
-  float n3 = fbm(d*9.0 + n2);
-  float neb = smoothstep(0.35, 0.95, n2) * (0.35 + 0.9*band);
-  vec3 col = vec3(0.004,0.010,0.022);
-  col += uA * neb * 0.55;
-  col += uB * smoothstep(0.5, 1.0, n1*n2*1.9) * 0.55 * (0.4+band);
-  col += uC * smoothstep(0.55, 0.9, n3) * neb * 0.7;
-  float dust = smoothstep(0.45, 0.75, fbm(d*7.0+5.0));
-  col *= 1.0 - 0.55*dust*band;
-  col += vec3(0.75,0.85,1.0) * band * 0.035;
-  float s = stars(d, 180.0, 0.985) + stars(d, 420.0, 0.992)*0.7 + stars(d, 900.0, 0.996)*0.5;
-  col += vec3(0.9,0.95,1.0) * s * (1.0 - 0.6*dust*band);
-  gl_FragColor = vec4(col, 1.0);
-}`;
-
-const BODY_VERTEX = /* glsl */ `varying vec3 vN; varying vec3 vP; varying vec3 vW;
-void main(){ vP = position; vN = normalize(mat3(modelMatrix)*normal); vec4 w = modelMatrix*vec4(position,1.0); vW = w.xyz; gl_Position = projectionMatrix*viewMatrix*w; }`;
-
-/**
- * Un corps dont on a extrait le relief : sa texture, éclairée comme les
- * autres. Les UV de `SphereGeometry` tombent juste sur la carte : u = 0 à
- * la longitude −180°, puisque `toScene` envoie (x, y, z) du corps sur
- * (x, z, −y) de la scène.
- */
-const TEXTURED_VERTEX = /* glsl */ `varying vec3 vN; varying vec3 vW; varying vec2 vUv;
-void main(){ vUv = uv; vN = normalize(mat3(modelMatrix)*normal); vec4 w = modelMatrix*vec4(position,1.0); vW = w.xyz; gl_Position = projectionMatrix*viewMatrix*w; }`;
-
-const TEXTURED_FRAGMENT = /* glsl */ `
-uniform sampler2D map; uniform vec3 starPos; uniform vec3 starCol; uniform vec3 atmo;
-varying vec3 vN; varying vec3 vW; varying vec2 vUv;
-void main(){
-  vec3 col = texture2D(map, vUv).rgb;
-  vec3 N = normalize(vN); vec3 L = normalize(starPos - vW); vec3 Vd = normalize(cameraPosition - vW);
-  float d = dot(N,L); float diff = smoothstep(-0.08, 0.6, d);
-  vec3 lit = col * (0.06 + 1.0*diff*starCol + 0.14*max(dot(N,Vd),0.0));
-  float fr = pow(1.0 - max(dot(N,Vd),0.0), 3.0);
-  lit += atmo * fr * (0.15 + 1.1*smoothstep(-0.3,0.5,d));
-  gl_FragColor = vec4(lit, 1.0);
-}`;
-
-const BODY_FRAGMENT =
-  NOISE +
-  /* glsl */ `
-uniform vec3 r0; uniform vec3 r1; uniform vec3 r2; uniform vec3 patchCol; uniform vec3 cloudCol; uniform vec3 atmo;
-uniform float gas; uniform float scale; uniform float swirl; uniform float bands; uniform float patchCover;
-uniform float cloudCover; uniform float ice; uniform float lights; uniform float glow; uniform float seed;
-uniform vec3 starPos; uniform vec3 starCol;
-varying vec3 vN; varying vec3 vP; varying vec3 vW;
-vec3 ramp(float t){ return t < 0.5 ? mix(r0, r1, t*2.0) : mix(r1, r2, t*2.0-1.0); }
-void main(){
-  vec3 s = normalize(vP);
-  // Les bandes : le motif s'écrase le long des parallèles.
-  float stretch = max(gas, bands);
-  vec3 q = vec3(s.x*(1.0-0.75*stretch), s.y*(1.0+5.0*stretch), s.z*(1.0-0.75*stretch))*scale + seed;
-  vec3 w = vec3(fbm(q*0.9+1.7), fbm(q*0.9+8.3), fbm(q*0.9+4.1)) - 0.5;
-  vec3 qq = q + w*swirl*2.5;
-  float h = fbm(qq);
-  float detail = fbm(qq*4.0+3.0);
-  float fine = fbm(qq*14.0+7.0);
-  vec3 col;
-  if (gas > 0.5) {
-    float b = sin(s.y*scale*5.0 + (h-0.5)*(2.0+swirl*12.0))*0.5 + 0.5;
-    float t = clamp(mix(b, (h-0.25)*2.0, 0.4) + (detail-0.5)*0.35, 0.0, 1.0);
-    col = ramp(smoothstep(0.0, 1.0, t));
-  } else {
-    col = ramp(clamp((h-0.3)/0.4 + (detail-0.5)*0.6, 0.0, 1.0));
-  }
-  // Une seconde matière en taches : mers, laves, plaques.
-  float pm = 0.0;
-  if (patchCover > 0.0) {
-    float m = fbm(qq*1.1 + 11.0 + w*swirl) + (detail-0.5)*0.18;
-    float thr = mix(0.62, 0.36, patchCover);
-    pm = smoothstep(thr-0.012, thr+0.012, m);
-    col = mix(col, patchCol*(0.88 + 0.24*detail), pm);
-  }
-  if (ice > 0.0) {
-    float lat = abs(s.y) + (detail-0.5)*0.18;
-    col = mix(col, vec3(0.94,0.96,0.99), smoothstep(ice, ice+0.05, lat));
-  }
-  float cm = 0.0;
-  if (cloudCover > 0.0) {
-    float c = fbm(vec3(s.x*3.0, s.y*6.0, s.z*3.0) + seed*1.3 + w*3.0);
-    float thr = mix(0.72, 0.32, cloudCover);
-    cm = smoothstep(thr-0.05, thr+0.1, c)*0.92;
-    col = mix(col, cloudCol, cm);
-  }
-  col *= 0.9 + 0.2*fine;
-  vec3 N = normalize(vN); vec3 L = normalize(starPos - vW); vec3 Vd = normalize(cameraPosition - vW);
-  float d = dot(N,L); float diff = smoothstep(-0.08, 0.6, d); float dark = 1.0 - smoothstep(-0.2, 0.15, d);
-  vec3 lit = col * (0.045 + 1.05*diff*starCol + 0.16*max(dot(N,Vd),0.0));
-  if (lights > 0.0) {
-    float city = smoothstep(0.58, 0.72, fbm(s*38.0 + seed)) * smoothstep(0.35, 0.6, fbm(s*6.0 + seed*2.0));
-    lit += vec3(1.0,0.78,0.45) * city * lights * (1.0-pm) * (1.0-cm) * dark * 1.4;
-  }
-  lit += patchCol * pm * glow * (0.35 + 0.9*dark) * (0.6 + 0.8*detail);
-  float fr = pow(1.0 - max(dot(N,Vd),0.0), 3.0);
-  lit += atmo * fr * (0.15 + 1.1*smoothstep(-0.3,0.5,d));
-  gl_FragColor = vec4(lit, 1.0);
-}`;
-
-const RING_VERTEX = /* glsl */ `varying vec3 vP; void main(){ vP = position; gl_Position = projectionMatrix*modelViewMatrix*vec4(position,1.0); }`;
-
-const RING_FRAGMENT =
-  NOISE +
-  /* glsl */ `
-uniform vec3 color; uniform vec3 starCol; uniform float inner; uniform float outer; uniform float opacity; uniform float seed;
-varying vec3 vP;
-void main(){
-  float t = (length(vP.xy) - inner) / (outer - inner);
-  float rings = 0.35 + 0.65*noise(vec3(t*48.0, seed, 0.0)) * (0.6 + 0.4*noise(vec3(t*160.0, seed, 3.0)));
-  float edge = smoothstep(0.0, 0.06, t) * smoothstep(1.0, 0.82, t);
-  gl_FragColor = vec4(color * (0.45 + 0.65*starCol) * (0.75 + 0.5*rings), opacity * edge * rings);
-}`;
 
 function glowTexture(stops: [number, string][]): THREE.CanvasTexture {
   const canvas = document.createElement("canvas");
@@ -235,7 +141,10 @@ export function createStarMap({
   canvas,
   labels,
   places,
+  scaleBar,
+  formatMetres,
   typeLabel,
+  markersLabel,
   onSelect,
   onPlayer,
   textures,
@@ -365,6 +274,16 @@ export function createStarMap({
       [1, "rgba(255,255,255,0)"],
     ]),
   );
+  // Au sol, un liseré sombre détache le point des textures claires.
+  const groundDot = track(
+    glowTexture([
+      [0, "rgba(255,255,255,1)"],
+      [0.55, "rgba(255,255,255,1)"],
+      [0.66, "rgba(10,18,28,0.9)"],
+      [0.88, "rgba(10,18,28,0.75)"],
+      [1, "rgba(10,18,28,0)"],
+    ]),
+  );
   const flare = track(flareTexture());
   const sprite = (
     texture: THREE.Texture,
@@ -395,8 +314,15 @@ export function createStarMap({
    * les lieux au sol sont posés dans le repère du corps, la texture aussi.
    */
   const bodies = new Map<string, THREE.Mesh>();
+  /** Ce que l'altitude et le climat choisi changent à l'allure d'un corps. */
+  const closeUps = new Map<
+    string,
+    { closeUp: { value: number }; biome: { value: number } }
+  >();
   let disposed = false;
   const sphere = track(new THREE.SphereGeometry(1, 72, 48));
+  // Un corps dont on parcourt la surface de près montre moins ses facettes.
+  const fineSphere = track(new THREE.SphereGeometry(1, 192, 128));
   for (const system of STAR_MAP_SYSTEMS) {
     const look = SYSTEM_LOOK[system];
     const center = new V(...look.center);
@@ -444,8 +370,10 @@ export function createStarMap({
       tint.b,
       THREE.LinearSRGBColorSpace,
     );
+    const closeUp = { closeUp: { value: 0 }, biome: { value: -1 } };
+    closeUps.set(place.slug, closeUp);
     const mesh = new THREE.Mesh(
-      sphere,
+      textures?.[place.slug] ? fineSphere : sphere,
       track(
         new THREE.ShaderMaterial({
           vertexShader: BODY_VERTEX,
@@ -475,6 +403,7 @@ export function createStarMap({
             starPos: { value: starWorld.get(place.system) },
             starCol: { value: starCol },
             seed: { value: seed },
+            closeUp: closeUp.closeUp,
           },
         }),
       ),
@@ -524,11 +453,11 @@ export function createStarMap({
   const textured = new Set<string>();
   const loader = new THREE.TextureLoader();
   const dressBody = (slug: string | null) => {
-    const url = slug ? textures?.[slug] : undefined;
+    const url = slug ? textures?.[slug]?.texture : undefined;
     const mesh = slug ? bodies.get(slug) : undefined;
     if (!slug || !url || !mesh || textured.has(slug)) return;
     textured.add(slug);
-    loader.load(url, (texture) => {
+    const dress = (texture: THREE.Texture) => {
       if (disposed) {
         texture.dispose();
         return;
@@ -547,10 +476,14 @@ export function createStarMap({
             starPos: previous.uniforms.starPos,
             starCol: previous.uniforms.starCol,
             atmo: previous.uniforms.atmo,
+            ...closeUps.get(slug),
           },
         }),
       );
-    });
+    };
+    // Un échec de réseau ne condamne pas le corps à son allure procédurale :
+    // on réessaie la prochaine fois qu'on le regarde.
+    loader.load(url, dress, undefined, () => textured.delete(slug));
   };
 
   // ── Stations : un octaèdre qui luit ──
@@ -568,60 +501,9 @@ export function createStarMap({
     spinning.push(mesh);
   }
 
-  // ── Lieux au sol : un nuage de points par corps ──
-  const surfaceClouds: THREE.Points[] = [];
-  {
-    const groups = new Map<string, LaidOutPlace[]>();
-    for (const place of places.values()) {
-      if (!place.normal || !place.world) continue;
-      const body = drawnBody(place);
-      if (!body) continue;
-      groups.set(body.slug, [...(groups.get(body.slug) ?? []), place]);
-    }
-    for (const [body, list] of groups) {
-      const positions = new Float32Array(list.length * 3);
-      const colors = new Float32Array(list.length * 3);
-      list.forEach((place, index) => {
-        positions.set(place.world!, index * 3);
-        colors.set(
-          new THREE.Color(
-            place.marker?.color ??
-              MARKER_COLOR[place.type] ??
-              MARKER_COLOR.outpost,
-          ).toArray(),
-          index * 3,
-        );
-      });
-      const geometry = track(new THREE.BufferGeometry());
-      geometry.setAttribute(
-        "position",
-        new THREE.BufferAttribute(positions, 3),
-      );
-      geometry.setAttribute("color", new THREE.BufferAttribute(colors, 3));
-      const cloud = new THREE.Points(
-        geometry,
-        track(
-          new THREE.PointsMaterial({
-            size: 6,
-            map: dot,
-            transparent: true,
-            sizeAttenuation: false,
-            vertexColors: true,
-            depthWrite: false,
-          }),
-        ),
-      );
-      cloud.userData.body = body;
-      scene.add(cloud);
-      surfaceClouds.push(cloud);
-    }
-  }
-  function drawnBody(place: LaidOutPlace): LaidOutPlace | undefined {
-    let current = get(place.parentSlug);
-    while (current && !BODY_TYPES.has(current.type))
-      current = get(current.parentSlug);
-    return current;
-  }
+  // ── Lieux au sol : un nuage de points et des cercles de région par corps ──
+  const grounds = buildGrounds(places, scene, groundDot, track);
+  const drawnBody = (place: LaidOutPlace) => bodyOf(places, place);
 
   // ── Orbites ──
   const circle = (
@@ -709,37 +591,33 @@ export function createStarMap({
     lanes.push(line);
   }
 
-  // ── Étiquettes ──
+  // ── Étiquettes : créées la première fois qu'elles se montrent ──
   type Label = {
     el: HTMLElement;
+    text: HTMLElement;
     chip: HTMLElement;
     place: LaidOutPlace;
-    shown: boolean;
-    x: number;
-    y: number;
-    minor: boolean;
+    /** La largeur du nom, estimée une fois : la mesurer coûterait à chaque image. */
+    width: number;
   };
-  const labelList: Label[] = [];
   const labelBySlug = new Map<string, Label>();
-  for (const place of places.values()) {
-    if (!place.world || !place.system) continue;
+  /** Les étiquettes montrées à l'image précédente. */
+  let shownLabels = new Set<Label>();
+  let counts = new Map<string, number>();
+
+  function labelOf(place: LaidOutPlace): Label {
+    const known = labelBySlug.get(place.slug);
+    if (known) return known;
     const element = document.createElement("button");
     element.type = "button";
-    // Un lieu privé ou un marqueur montre toujours son nom : c'est le sien.
-    const minor =
-      !place.private &&
-      !place.marker &&
-      (place.type === "outpost" ||
-        (place.type === "station" &&
-          !!place.parentSlug &&
-          isSpacePoint(place)));
+    const isSystem = STAR_MAP_SYSTEMS.includes(place.slug as StarMapSystem);
+    const region = regionOf(place);
     element.className =
-      "star-map-label" +
-      (minor ? " minor" : "") +
-      (STAR_MAP_SYSTEMS.includes(place.slug as StarMapSystem)
-        ? " system"
-        : "") +
+      "star-map-label hidden" +
+      (isSystem ? " system" : "") +
       (place.type === "planet" || place.type === "city" ? " major" : "") +
+      (place.type === "outpost" && !place.marker ? " minor" : "") +
+      (region ? (region.nested ? " cluster" : " sector") : "") +
       (place.private ? " private" : "") +
       (place.marker ? " marker" : "");
     element.setAttribute("aria-label", `${typeLabel(place)} ${place.name}`);
@@ -757,8 +635,7 @@ export function createStarMap({
         ? place.marker.color
         : place.private
           ? PRIVATE_MARKER_COLOR
-          : place.system &&
-              STAR_MAP_SYSTEMS.includes(place.slug as StarMapSystem)
+          : isSystem
             ? SYSTEM_LOOK[place.slug as StarMapSystem].color
             : (MARKER_COLOR[place.type] ?? MARKER_COLOR.planet),
     );
@@ -767,17 +644,62 @@ export function createStarMap({
     text.textContent = place.name;
     const chip = document.createElement("span");
     chip.className = "star-map-chip";
-    chip.hidden = true;
-    element.append(marker, text, chip);
+    element.append(marker, text);
+    if (place.groundCount) {
+      const count = document.createElement("span");
+      count.className = "star-map-count";
+      count.textContent = String(place.groundCount);
+      element.append(count);
+    }
+    element.append(chip);
     element.addEventListener("click", (event) => {
       event.stopPropagation();
       onSelect(place.slug);
     });
+    element.addEventListener("pointerenter", () => {
+      hovered = place.slug;
+    });
+    element.addEventListener("pointerleave", () => {
+      if (hovered === place.slug) hovered = null;
+    });
     labels.appendChild(element);
-    const label = { el: element, chip, place, shown: false, x: 0, y: 0, minor };
-    labelList.push(label);
+    const letter = isSystem ? 12.5 : place.type === "planet" ? 8.4 : 7;
+    const label = {
+      el: element,
+      text,
+      chip,
+      place,
+      width: 18 + place.name.length * letter + (place.groundCount ? 26 : 0),
+    };
     labelBySlug.set(place.slug, label);
+    writeCount(label);
+    return label;
   }
+  function writeCount(label: Label) {
+    const count = counts.get(label.place.slug) ?? 0;
+    label.chip.hidden = count === 0;
+    label.chip.textContent = String(count);
+  }
+
+  // Les marqueurs trop serrés pour se lire un à un : une bulle avec leur nombre.
+  type Bubble = { el: HTMLElement; members: LaidOutPlace[] };
+  const bubbles: Bubble[] = [];
+  function bubbleAt(index: number): Bubble {
+    if (bubbles[index]) return bubbles[index];
+    const element = document.createElement("button");
+    element.type = "button";
+    element.className = "star-map-label bubble hidden";
+    element.append(document.createElement("b"));
+    const bubble: Bubble = { el: element, members: [] };
+    element.addEventListener("click", (event) => {
+      event.stopPropagation();
+      openBubble(bubble.members);
+    });
+    labels.appendChild(element);
+    bubbles.push(bubble);
+    return bubble;
+  }
+
   // ── Joueurs : leurs étiquettes vivent à part, remplacées à chaque relevé ──
   type PlayerLabel = {
     el: HTMLElement;
@@ -838,9 +760,56 @@ export function createStarMap({
 
   // ── Navigation ──
   let focusSlug: string | null = null;
-  let showOutposts = true;
+  /** Le lieu survolé, sur la carte ou dans le panneau. */
+  let hovered: string | null = null;
+  let highlighted: string | null = null;
+  let hidden: ReadonlySet<string> = new Set();
+  /** Les lieux du climat mis en avant ; `null` : tous. */
+  let emphasis: ReadonlySet<string> | null = null;
+  let biomeIndex = -1;
   let inset = { right: 0, bottom: 0 };
   let skyTarget = ["#1b3a8a", "#0c6f8a", "#5a1f6e"].map(raw);
+
+  /**
+   * Le corps dont on parcourt la surface. La caméra tourne alors autour de
+   * son centre, comme autour d'un globe : on ne passe jamais sous le sol, et
+   * l'altitude règle seule la vitesse, le zoom et ce qui s'écrit.
+   */
+  let globe: LaidOutPlace | null = null;
+  /** L'altitude la plus basse, en rayons : quelques kilomètres. */
+  const MIN_ALTITUDE = 0.004;
+  let maxAltitude = 20;
+  const HALF_FOV_TAN = Math.tan((camera.fov * Math.PI) / 360);
+  const altitude = () =>
+    globe
+      ? camera.position.distanceTo(controls.target) / globe.r - 1
+      : Infinity;
+
+  function regionOf(place: LaidOutPlace | undefined) {
+    if (!place || place.type !== "region") return undefined;
+    const body = drawnBody(place);
+    return body && grounds.get(body.slug)?.regions.get(place.slug);
+  }
+  /** La région du lieu regardé : lui-même, ou celle qui le contient. */
+  function focusRegion() {
+    let place = get(focusSlug ?? undefined);
+    while (place && !BODY_TYPES.has(place.type)) {
+      const region = regionOf(place);
+      if (region) return region;
+      place = get(place.parentSlug);
+    }
+    return undefined;
+  }
+  function isUnder(place: LaidOutPlace, slug: string) {
+    let current: LaidOutPlace | undefined = place;
+    for (let depth = 0; current && depth < 12; depth++) {
+      if (current.slug === slug) return true;
+      current = get(current.parentSlug);
+    }
+    return false;
+  }
+  const isShown = (place: LaidOutPlace) =>
+    !hidden.has(place.slug) || place.slug === focusSlug;
 
   const maxChildDistance = (place: LaidOutPlace) => {
     let max = 0;
@@ -861,10 +830,35 @@ export function createStarMap({
     return max;
   };
 
+  /** L'altitude, en rayons, d'où un disque de `angle` radians tient dans la vue. */
+  function altitudeToFit(angle: number) {
+    const free = Math.min(
+      (size.width - inset.right) / size.height,
+      (size.height - inset.bottom) / size.height,
+      1,
+    );
+    return Math.min(
+      2.5,
+      (Math.sin(Math.min(angle, 1.2)) * 1.35) /
+        (HALF_FOV_TAN * Math.max(0.35, free)),
+    );
+  }
+
+  /** L'altitude d'où regarder un lieu au sol. */
+  function groundAltitude(place: LaidOutPlace) {
+    const region = regionOf(place);
+    if (region) return altitudeToFit(region.angle);
+    if (place.marker) return 0.08;
+    const parent = regionOf(get(place.parentSlug));
+    if (!parent) return 0.6;
+    // Dans un groupe : d'assez près pour lire ses voisins aussi. On ne
+    // s'éloigne pas de ce qu'on regardait déjà de plus près.
+    return Math.max(0.02, altitudeToFit(parent.angle) * 0.6);
+  }
+
   function viewFor(place: LaidOutPlace | undefined): {
     target: THREE.Vector3;
     distance: number;
-    normal?: THREE.Vector3;
   } {
     if (!place)
       return { target: UNIVERSE_TARGET.clone(), distance: UNIVERSE_DISTANCE };
@@ -877,21 +871,13 @@ export function createStarMap({
     if (place.type === "planet")
       return {
         target: world(place),
-        distance: Math.max(place.r * 7, maxChildDistance(place) * 2.5),
+        distance: Math.max(place.r * 4.6, maxChildDistance(place) * 2.5),
       };
     if (place.type === "moon")
       return {
         target: world(place),
         distance: Math.max(place.r * 4.2, maxChildDistance(place) * 2.4),
       };
-    if (place.normal) {
-      const body = drawnBody(place);
-      return {
-        target: world(place),
-        distance: (body?.r ?? 0.5) * 1.5,
-        normal: new V(...place.normal),
-      };
-    }
     if (place.type === "station")
       return { target: world(place), distance: 1.6 };
     return { target: world(place), distance: 3 };
@@ -906,270 +892,632 @@ export function createStarMap({
     toDistance: number;
     fromDirection: THREE.Vector3;
     toDirection: THREE.Vector3;
+    /** Autour d'un globe : de combien on s'élève à mi-chemin. */
+    hop: number;
   } | null = null;
+  /** Le zoom à la molette, en route vers son altitude, ancré sous le pointeur. */
+  let zoom: { altitude: number; pointer: THREE.Vector2 | null } | null = null;
 
-  function focus(slug: string | null, instant = false) {
-    focusSlug = slug && places.has(slug) ? slug : null;
-    // Regarder un lieu au sol, c'est aussi regarder son corps.
-    let body = focusSlug ? places.get(focusSlug) : undefined;
-    while (body && !BODY_TYPES.has(body.type)) body = get(body.parentSlug);
-    dressBody(body?.slug ?? null);
-    const place = focusSlug ? places.get(focusSlug)! : undefined;
-    const shown = place ? drawn(place) : undefined;
-    const view = viewFor(shown);
-    if (camera.aspect < 1 && shown)
-      view.distance /= Math.max(0.55, camera.aspect * 1.1);
-
-    const fromTarget = controls.target.clone();
-    const offset = camera.position.clone().sub(fromTarget);
-    const fromDistance = offset.length();
-    const fromDirection = offset.normalize();
-    let toDirection = fromDirection.clone().setY(0);
-    if (toDirection.lengthSq() < 1e-4) toDirection.set(0, 0, 1);
-    toDirection
-      .normalize()
-      .multiplyScalar(Math.cos(0.62))
-      .add(new V(0, Math.sin(0.62), 0));
-
-    if (view.normal)
-      toDirection = view.normal
-        .clone()
-        .add(new V(0, 0.5, 0))
-        .normalize();
-    else if (shown && BODY_TYPES.has(shown.type) && shown.system) {
-      // La face où se trouvent les villes d'une lune, sinon la face éclairée.
-      const ground = shown.children
-        .map(get)
-        .filter((child): child is LaidOutPlace => !!child?.normal);
-      const towns = ground.filter(
-        (child) => child.type === "city" || child.type === "spaceport",
-      );
-      const average = new V();
-      (towns.length ? towns : ground).forEach((child) =>
-        average.add(new V(...child.normal!)),
-      );
-      if (
-        shown.type === "moon" &&
-        average.length() > 0.25 * Math.max(1, towns.length || ground.length)
-      ) {
-        toDirection = average
-          .normalize()
-          .add(new V(0, 0.35, 0))
-          .normalize();
-      } else {
-        const toStar = starWorld
-          .get(shown.system)!
-          .clone()
-          .sub(world(shown))
-          .setY(0)
-          .normalize();
-        toDirection = toStar
-          .applyAxisAngle(new V(0, 1, 0), 0.7)
-          .multiplyScalar(Math.cos(0.45))
-          .add(new V(0, Math.sin(0.45), 0))
-          .normalize();
-      }
-    }
-
-    controls.minDistance = shown
-      ? Math.max((shown.r || 0.05) * 1.15, view.distance * 0.08)
-      : 200;
-    controls.maxDistance = shown ? view.distance * 3.5 : 2400;
+  /** Vole jusqu'à cette vue ; d'un coup si l'on préfère moins de mouvement. */
+  function flyTo(
+    target: THREE.Vector3,
+    distance: number,
+    direction: THREE.Vector3,
+    instant = false,
+  ) {
+    zoom = null;
     const reduced = window.matchMedia(
       "(prefers-reduced-motion: reduce)",
     ).matches;
     if (instant || reduced) {
-      controls.target.copy(view.target);
-      camera.position
-        .copy(view.target)
-        .addScaledVector(toDirection, view.distance);
       animation = null;
-    } else {
-      animation = {
-        start: performance.now(),
-        duration: 1500,
-        fromTarget,
-        toTarget: view.target,
-        fromDistance,
-        toDistance: view.distance,
-        fromDirection,
-        toDirection,
-      };
+      controls.target.copy(target);
+      camera.position.copy(target).addScaledVector(direction, distance);
+      camera.lookAt(target);
+      return;
     }
+    const fromTarget = controls.target.clone();
+    const offset = camera.position.clone().sub(fromTarget);
+    const fromDirection = offset.clone().normalize();
+    // Même globe, autre endroit : on prend de la hauteur en chemin, d'autant
+    // plus que c'est loin, pour voir où l'on va.
+    const turn = fromDirection.angleTo(direction);
+    const hop =
+      globe && fromTarget.distanceTo(target) < 1e-6
+        ? Math.min(1.2, turn * 0.7) * globe.r
+        : 0;
+    animation = {
+      start: performance.now(),
+      duration: hop > 0 ? 700 + Math.min(700, turn * 900) : 1300,
+      fromTarget,
+      toTarget: target,
+      fromDistance: offset.length(),
+      toDistance: distance,
+      fromDirection,
+      toDirection: direction,
+      hop,
+    };
+  }
+
+  function focus(slug: string | null, instant = false) {
+    const place = slug ? places.get(slug) : undefined;
+    focusSlug = place?.slug ?? null;
+    const shown = place ? drawn(place) : undefined;
+    // Regarder un lieu au sol, c'est aussi regarder son corps.
+    let body = place;
+    while (body && !BODY_TYPES.has(body.type)) body = get(body.parentSlug);
+    dressBody(body?.slug ?? null);
+
+    const previous = globe;
+    globe =
+      shown && body?.world && (shown === body || shown.normal) ? body : null;
+    controls.enablePan = !globe;
+    controls.mouseButtons.RIGHT = globe ? THREE.MOUSE.ROTATE : THREE.MOUSE.PAN;
+    controls.touches.TWO = globe
+      ? THREE.TOUCH.DOLLY_ROTATE
+      : THREE.TOUCH.DOLLY_PAN;
+    controls.minPolarAngle = globe ? 0.03 : 0.15;
+    controls.maxPolarAngle = Math.PI - controls.minPolarAngle;
+
+    const view = viewFor(globe ?? shown);
+    if (camera.aspect < 1 && shown)
+      view.distance /= Math.max(0.55, camera.aspect * 1.1);
+    controls.minDistance = globe
+      ? globe.r * (1 + MIN_ALTITUDE)
+      : shown
+        ? Math.max((shown.r || 0.05) * 1.15, view.distance * 0.08)
+        : 200;
+    controls.maxDistance = shown ? view.distance * 3.5 : 2400;
+    if (globe) maxAltitude = controls.maxDistance / globe.r - 1;
+
+    const offset = camera.position.clone().sub(controls.target);
+    let toDirection: THREE.Vector3;
+    if (globe && shown?.normal) {
+      toDirection = new V(...shown.normal);
+      let height = groundAltitude(shown);
+      const already = globe === previous && !regionOf(shown);
+      if (already) height = Math.min(height, Math.max(altitude(), 0.004));
+      view.distance = globe.r * (1 + height);
+    } else if (globe && globe === previous) {
+      // On remonte au globe sans quitter la face que l'on parcourait.
+      toDirection = offset.normalize();
+    } else if (globe && shown?.system) {
+      toDirection = facing(shown);
+    } else {
+      toDirection = offset.setY(0);
+      if (toDirection.lengthSq() < 1e-4) toDirection.set(0, 0, 1);
+      toDirection
+        .normalize()
+        .multiplyScalar(Math.cos(0.62))
+        .add(new V(0, Math.sin(0.62), 0));
+    }
+    flyTo(view.target, view.distance, toDirection, instant);
+
     const system = place?.system ?? null;
     skyTarget = (
       system ? SYSTEM_LOOK[system].sky : ["#1b3a8a", "#0c6f8a", "#5a1f6e"]
     ).map(raw);
+    refreshCandidates();
+    repaint();
   }
 
+  /** De quel côté aborder un corps : ses villes pour une lune, sinon le jour. */
+  function facing(body: LaidOutPlace): THREE.Vector3 {
+    const ground = grounds.get(body.slug)?.points ?? [];
+    const towns = ground.filter(
+      (child) => child.type === "city" || child.type === "spaceport",
+    );
+    const faces = towns.length ? towns : ground;
+    const average = new V();
+    faces.forEach((child) => average.add(new V(...child.normal!)));
+    if (
+      body.type === "moon" &&
+      average.length() > 0.25 * Math.max(1, faces.length)
+    )
+      return average
+        .normalize()
+        .add(new V(0, 0.35, 0))
+        .normalize();
+    return starWorld
+      .get(body.system!)!
+      .clone()
+      .sub(world(body))
+      .setY(0)
+      .normalize()
+      .applyAxisAngle(new V(0, 1, 0), 0.7)
+      .multiplyScalar(Math.cos(0.45))
+      .add(new V(0, Math.sin(0.45), 0))
+      .normalize();
+  }
+
+  /** Ouvre une bulle : se rapproche jusqu'à ce que ses marqueurs se séparent. */
+  function openBubble(members: LaidOutPlace[]) {
+    if (members.length === 0) return;
+    const middle = members
+      .reduce((sum, place) => sum.add(world(place)), new V())
+      .multiplyScalar(1 / members.length);
+    if (globe && members.every((place) => place.normal)) {
+      const direction = middle.sub(world(globe)).normalize();
+      const angle = Math.max(
+        ...members.map((place) => direction.angleTo(new V(...place.normal!))),
+      );
+      const height = Math.max(MIN_ALTITUDE * 1.5, altitudeToFit(angle));
+      // Superposés, ils ne se sépareront pas : autant ouvrir le premier, dont
+      // le panneau liste les voisins.
+      if (height > altitude() * 0.85) onSelect(members[0].slug);
+      else flyTo(world(globe), globe.r * (1 + height), direction);
+      return;
+    }
+    const spread = Math.max(
+      ...members.map((place) => world(place).distanceTo(middle)),
+    );
+    const distance = Math.max(0.6, spread * 4);
+    const offset = camera.position.clone().sub(controls.target);
+    if (distance > offset.length() * 0.85) onSelect(members[0].slug);
+    else {
+      controls.minDistance = Math.min(controls.minDistance, distance * 0.3);
+      flyTo(middle, distance, offset.normalize());
+    }
+  }
+
+  const turnAxis = new V();
   function step(now: number) {
     if (!animation) return;
     const t = Math.min(1, (now - animation.start) / animation.duration);
     const e = ease(t);
-    const target = animation.fromTarget.clone().lerp(animation.toTarget, e);
-    const distance = Math.exp(
-      Math.log(animation.fromDistance) * (1 - e) +
-        Math.log(animation.toDistance) * e,
-    );
-    const direction = animation.fromDirection
-      .clone()
-      .lerp(animation.toDirection, e)
-      .normalize();
-    controls.target.copy(target);
-    camera.position.copy(target).addScaledVector(direction, distance);
+    const { fromDirection, toDirection, hop } = animation;
+    controls.target.lerpVectors(animation.fromTarget, animation.toTarget, e);
+    let distance: number;
+    if (globe && hop > 0) {
+      // L'altitude, pas la distance au centre, s'interpole : l'arrivée se
+      // fait en douceur au lieu de tomber sur le sol.
+      const { r } = globe;
+      const from = Math.max(1e-4, animation.fromDistance / r - 1);
+      const to = Math.max(1e-4, animation.toDistance / r - 1);
+      const height = Math.exp(Math.log(from) * (1 - e) + Math.log(to) * e);
+      distance = r * (1 + height) + hop * Math.sin(Math.PI * e);
+    } else {
+      distance = Math.exp(
+        Math.log(animation.fromDistance) * (1 - e) +
+          Math.log(animation.toDistance) * e,
+      );
+    }
+    // On tourne d'une direction à l'autre à vitesse égale, même à l'opposé.
+    const turn = fromDirection.angleTo(toDirection);
+    const direction = fromDirection.clone();
+    turnAxis.crossVectors(fromDirection, toDirection);
+    if (turnAxis.lengthSq() < 1e-10) turnAxis.set(0, 1, 0);
+    direction.applyAxisAngle(turnAxis.normalize(), turn * e).normalize();
+    if (t >= 1) direction.copy(toDirection);
+    camera.position.copy(controls.target).addScaledVector(direction, distance);
+    camera.lookAt(controls.target);
     if (t >= 1) animation = null;
   }
 
+  // ── Le globe sous le pointeur ──
+  const raycaster = new THREE.Raycaster();
+  const ball = new THREE.Sphere();
+  const hit = new V();
+  /** La direction du sol sous un point de l'écran, depuis le centre du globe. */
+  function groundUnder(pointer: THREE.Vector2): THREE.Vector3 | null {
+    if (!globe) return null;
+    camera.updateMatrixWorld();
+    raycaster.setFromCamera(pointer, camera);
+    ball.set(controls.target, globe.r);
+    if (!raycaster.ray.intersectSphere(ball, hit)) return null;
+    return hit.clone().sub(controls.target).normalize();
+  }
+
+  const swing = new THREE.Quaternion();
+  function stepZoom() {
+    if (!zoom || !globe) return;
+    const current = Math.max(altitude(), MIN_ALTITUDE);
+    const ratio = zoom.altitude / current;
+    const next =
+      Math.abs(Math.log(ratio)) < 0.004
+        ? zoom.altitude
+        : current * Math.pow(ratio, 0.22);
+    // Le point sous le pointeur y reste : on zoome vers ce qu'on montre.
+    const before =
+      zoom.pointer && (ratio < 1 || current < 1)
+        ? groundUnder(zoom.pointer)
+        : null;
+    const direction = camera.position.clone().sub(controls.target).normalize();
+    camera.position
+      .copy(controls.target)
+      .addScaledVector(direction, globe.r * (1 + next));
+    camera.lookAt(controls.target);
+    const after = before && groundUnder(zoom.pointer!);
+    if (before && after) {
+      swing.setFromUnitVectors(after, before);
+      camera.position
+        .sub(controls.target)
+        .applyQuaternion(swing)
+        .add(controls.target);
+      camera.lookAt(controls.target);
+    }
+    if (next === zoom.altitude) zoom = null;
+  }
+
+  function zoomTo(height: number, pointer: THREE.Vector2 | null) {
+    animation = null;
+    zoom = {
+      altitude: Math.max(MIN_ALTITUDE, Math.min(maxAltitude, height)),
+      pointer,
+    };
+  }
+
   // ── Ce qui s'étiquette, selon le lieu regardé ──
-  function visibleSet(): Set<string> {
+  /** Hors du sol : corps, stations, systèmes. Recalculé quand on change de lieu. */
+  let candidates: LaidOutPlace[] = [];
+  let anchors = new Set<string>();
+  function refreshCandidates() {
     const visible = new Set<string>();
-    const place = focusSlug ? places.get(focusSlug) : undefined;
-    if (!place) {
-      STAR_MAP_SYSTEMS.forEach((slug) => visible.add(slug));
-      return visible;
-    }
-    const host = drawn(place);
-    if (!host) return visible;
-    if (STAR_MAP_SYSTEMS.includes(host.slug as StarMapSystem)) {
+    const place = get(focusSlug ?? undefined);
+    const host = place && drawn(place);
+    if (!host) {
+      if (!place) STAR_MAP_SYSTEMS.forEach((slug) => visible.add(slug));
+    } else if (STAR_MAP_SYSTEMS.includes(host.slug as StarMapSystem)) {
       host.children.forEach((slug) => visible.add(slug));
-      return visible;
-    }
-    // Un lieu au sol ou une station : on voit ce que porte son corps.
-    let anchor = host;
-    if (host.normal || (!BODY_TYPES.has(host.type) && host.type !== "station"))
-      anchor = drawnBody(host) ?? host;
-    if (
-      host.type === "station" &&
-      !host.children.some((slug) => get(slug)?.world)
-    )
-      anchor = get(host.parentSlug) ?? host;
-    anchor.children.forEach((slug) => visible.add(slug));
-    visible.add(anchor.slug);
-    if (anchor.type === "moon") {
-      const planet = drawnBody(anchor);
-      if (planet) {
-        visible.add(planet.slug);
-        planet.children.forEach((slug) => {
-          if (!get(slug)?.normal) visible.add(slug);
-        });
+    } else {
+      // Un lieu au sol ou une station : on voit ce que porte son corps.
+      let anchor = host;
+      if (
+        host.normal ||
+        (!BODY_TYPES.has(host.type) && host.type !== "station")
+      )
+        anchor = drawnBody(host) ?? host;
+      if (
+        host.type === "station" &&
+        !host.children.some((slug) => get(slug)?.world)
+      )
+        anchor = get(host.parentSlug) ?? host;
+      anchor.children.forEach((slug) => visible.add(slug));
+      visible.add(anchor.slug);
+      if (anchor.type === "moon") {
+        const planet = drawnBody(anchor);
+        if (planet) {
+          visible.add(planet.slug);
+          planet.children.forEach((slug) => visible.add(slug));
+        }
       }
+      ancestors(place!).forEach((ancestor) => {
+        if (!STAR_MAP_SYSTEMS.includes(ancestor.slug as StarMapSystem))
+          visible.add(ancestor.slug);
+      });
+      visible.add(host.slug);
     }
-    ancestors(place).forEach((ancestor) => {
-      if (!STAR_MAP_SYSTEMS.includes(ancestor.slug as StarMapSystem))
-        visible.add(ancestor.slug);
-    });
-    return visible;
+    anchors = visible;
+    // Les lieux au sol du globe regardé viennent de son relevé, à toute
+    // profondeur ; ceux des autres corps ne s'étiquettent pas. Une station en
+    // orbite laisse voir ceux du sien.
+    const near = groundInView();
+    candidates = [...visible]
+      .map((slug) => get(slug)!)
+      .filter((one) => one?.world && one.system && (!one.normal || !near));
+  }
+
+  /** Le relevé du corps qu'on parcourt, ou autour duquel on est en orbite. */
+  function groundInView(): Ground | undefined {
+    if (globe) return grounds.get(globe.slug);
+    const place = get(focusSlug ?? undefined);
+    const body = place && drawnBody(place);
+    return body && anchors.has(body.slug) ? grounds.get(body.slug) : undefined;
+  }
+
+  /** Les nuages de points, aux couleurs du moment. */
+  function repaint() {
+    const inFocus = focusRegion();
+    for (const ground of grounds.values()) {
+      const here = ground.body === globe;
+      paintGround(ground, isShown, (place) => {
+        if (!here) return 0.9;
+        if (emphasis && !place.marker && !emphasis.has(place.slug)) return 0.12;
+        // Le groupe regardé ressort, les autres restent en repère.
+        if (inFocus && !place.marker && !isUnder(place, inFocus.place.slug))
+          return 0.45;
+        return 1;
+      });
+    }
+  }
+
+  /** Les pixels que couvre un radian de sol, droit sous la caméra. */
+  const pixelsPerRadian = (body: LaidOutPlace, center: THREE.Vector3) =>
+    size.height /
+    (2 *
+      HALF_FOV_TAN *
+      Math.max(1e-3, camera.position.distanceTo(center) / body.r - 1));
+
+  /**
+   * Une région s'annonce tant qu'elle ne remplit pas l'écran ; un groupe,
+   * seulement quand son secteur prend assez de place pour le distinguer.
+   */
+  function regionTier(region: GroundRegion, scale: number) {
+    if (region.nested) {
+      const parent = regionOf(get(region.place.parentSlug));
+      if (parent && parent.angle * scale < 120) return false;
+    }
+    return true;
+  }
+  /** Un lieu dans une région se nomme et se choisit quand elle est assez grande. */
+  function pointTier(place: LaidOutPlace, scale: number, reach: number) {
+    const region = regionOf(get(place.parentSlug));
+    return !region || region.angle * scale > reach;
   }
 
   const projected = new V();
   const toCamera = new V();
-  function placeLabels(width: number, height: number) {
-    const visible = visibleSet();
-    for (const label of labelList) {
-      const place = label.place;
-      let show = visible.has(place.slug);
-      if (
-        show &&
-        place.type === "outpost" &&
-        !place.marker &&
-        !showOutposts &&
-        place.slug !== focusSlug
-      )
-        show = false;
-      if (show && place.normal) {
-        // La face cachée d'un corps n'étiquette rien.
-        toCamera.copy(camera.position).sub(world(place));
-        const normal = new V(...place.normal);
-        if (toCamera.dot(normal) < 0.02 * toCamera.length()) show = false;
+  /** Où un point tombe à l'écran ; `null` : derrière, ou hors de la vue. */
+  function toScreen(at: Vec3, normal?: Vec3): { x: number; y: number } | null {
+    if (normal) {
+      // La face cachée d'un corps n'étiquette rien.
+      toCamera.copy(camera.position);
+      toCamera.x -= at[0];
+      toCamera.y -= at[1];
+      toCamera.z -= at[2];
+      const dot =
+        toCamera.x * normal[0] +
+        toCamera.y * normal[1] +
+        toCamera.z * normal[2];
+      if (dot < 0.02 * toCamera.length()) return null;
+    }
+    projected.set(...at).project(camera);
+    if (projected.z > 1) return null;
+    const x = (projected.x * 0.5 + 0.5) * size.width;
+    const y = (-projected.y * 0.5 + 0.5) * size.height;
+    if (x < -50 || x > size.width + 50 || y < -20 || y > size.height + 20)
+      return null;
+    return { x, y };
+  }
+
+  /** Au-delà, écrire plus de noms n'aide plus. */
+  const MAX_NAMES = 90;
+
+  function placeLabels() {
+    type Entry = {
+      place: LaidOutPlace;
+      x: number;
+      y: number;
+      rank: number;
+      must?: boolean;
+      iconOnly?: boolean;
+      optional?: boolean;
+    };
+    const entries: Entry[] = [];
+    const pins: { place: LaidOutPlace; x: number; y: number }[] = [];
+    const pointed = highlighted ?? hovered;
+    const close = globe !== null && altitude() < 1.6;
+
+    for (const place of candidates) {
+      // De près, le nom du globe tomberait au milieu de ce qu'on regarde.
+      if (place === globe && close) continue;
+      if (!isShown(place)) continue;
+      const at = toScreen(place.world!, place.normal);
+      if (!at) continue;
+      if (place.marker && place.slug !== focusSlug && place.slug !== pointed) {
+        pins.push({ place, ...at });
+        continue;
       }
-      if (show) {
-        projected.set(...place.world!).project(camera);
-        const x = (projected.x * 0.5 + 0.5) * width;
-        const y = (-projected.y * 0.5 + 0.5) * height;
-        if (
-          projected.z > 1 ||
-          x < -50 ||
-          x > width + 50 ||
-          y < -20 ||
-          y > height + 20
-        )
-          show = false;
-        else {
-          label.x = x;
-          label.y = y;
+      const special = place.slug === focusSlug || place.slug === pointed;
+      entries.push({
+        place,
+        ...at,
+        rank: special ? 0 : place.type === "station" ? 3 : place.normal ? 6 : 1,
+        must: special || (place.type !== "station" && !place.normal),
+        iconOnly:
+          !special &&
+          !place.private &&
+          place.type === "station" &&
+          !!place.parentSlug &&
+          isSpacePoint(place),
+      });
+    }
+
+    const ground = groundInView();
+    if (ground) {
+      const scale = pixelsPerRadian(ground.body, ground.center);
+      for (const region of ground.regions.values()) {
+        const { place } = region;
+        const special = place.slug === focusSlug || place.slug === pointed;
+        const visible = regionTier(region, scale) || special;
+        const matching = !emphasis || emphasis.has(place.slug);
+        if (region.ring) {
+          const wanted =
+            special && visible
+              ? 0.95
+              : !visible || !matching || (region.sector && scale > 900)
+                ? 0
+                : 0.32;
+          const { material } = region.ring;
+          material.opacity += (wanted - material.opacity) * 0.2;
+          region.ring.visible = material.opacity > 0.02;
         }
-      }
-      label.shown = show;
-    }
-    // Les grandes étiquettes qui se chevauchent se décalent vers le bas.
-    const majors = labelList
-      .filter((label) => label.shown && !label.minor)
-      .sort((a, b) => a.y - b.y);
-    const placed: { x: number; y: number; w: number }[] = [];
-    for (const label of majors) {
-      const w = label.place.name.length * 7.5 + 30;
-      let y = label.y;
-      for (let tries = 0; tries < 4; tries++) {
-        const hit = placed.find(
-          (other) =>
-            Math.abs(other.y - y) < 17 &&
-            label.x < other.x + other.w &&
-            other.x < label.x + w,
-        );
-        if (!hit) break;
-        y = hit.y + 18;
-      }
-      label.y = y;
-      placed.push({ x: label.x, y, w });
-    }
-    // Une petite étiquette trop près d'une grande s'efface.
-    for (const label of labelList) {
-      if (
-        label.shown &&
-        label.minor &&
-        majors.some(
-          (major) =>
-            Math.abs(major.x - label.x) < 70 &&
-            Math.abs(major.y - label.y) < 16,
+        // Quand elle remplit l'écran, son nom est déjà dans le chemin.
+        if (
+          !visible ||
+          (!matching && !special) ||
+          (region.angle * scale > size.height * 0.42 &&
+            place.slug !== highlighted)
         )
-      ) {
-        label.shown = false;
+          continue;
+        const at = toScreen(place.world!, place.normal);
+        if (at)
+          entries.push({
+            place,
+            ...at,
+            rank: special
+              ? 0
+              : region.nested
+                ? 4 - Math.min(0.9, (place.groundCount ?? 0) / 100)
+                : 2,
+            must: special || !region.nested || (place.groundCount ?? 0) > 1,
+            // Un groupe d'un seul avant-poste, ou vide : son nom au survol.
+            optional: !place.groundCount,
+          });
       }
-      label.el.classList.toggle("hidden", !label.shown);
-      label.el.tabIndex = label.shown ? 0 : -1;
-      if (label.shown)
-        label.el.style.transform = `translate(${label.x.toFixed(1)}px, ${(label.y - 10).toFixed(1)}px)`;
+      // Sans région pour les annoncer (les lunes), les avant-postes se nomment
+      // dès qu'on regarde leur corps.
+      const direct = scale > 240;
+      for (const place of ground.shown) {
+        const special = place.slug === focusSlug || place.slug === pointed;
+        if (!special) {
+          if (place.type === "outpost" && !place.marker && !place.private) {
+            if (emphasis && !emphasis.has(place.slug)) continue;
+            const count = counts.get(place.slug) ?? 0;
+            const named = regionOf(get(place.parentSlug))
+              ? pointTier(place, scale, 110)
+              : direct;
+            if (!named && (count === 0 || !pointTier(place, scale, 40)))
+              continue;
+          } else if (!place.marker && !pointTier(place, scale, 40)) continue;
+        }
+        const at = toScreen(place.world!, place.normal);
+        if (!at) continue;
+        if (place.marker && !special) {
+          pins.push({ place, ...at });
+          continue;
+        }
+        const town = place.type === "city" || place.type === "spaceport";
+        entries.push({
+          place,
+          ...at,
+          rank: special ? 0 : town ? 1 : place.private ? 3 : 6,
+          must: special || town,
+          optional:
+            place.type === "outpost" &&
+            !place.private &&
+            !counts.get(place.slug),
+        });
+      }
     }
+
+    // Les marqueurs : seuls, une épingle et leur nom ; serrés, une bulle.
+    let bubbleCount = 0;
+    const groups = groupPoints(pins, 26);
+    const bubbleBoxes: Entry[] = [];
+    for (const group of groups) {
+      const members = group.map((index) => pins[index]);
+      if (members.length === 1) {
+        entries.push({ ...members[0], rank: 5 });
+        continue;
+      }
+      const bubble = bubbleAt(bubbleCount++);
+      bubble.members = members.map((member) => member.place);
+      const x = members.reduce((sum, one) => sum + one.x, 0) / members.length;
+      const y = members.reduce((sum, one) => sum + one.y, 0) / members.length;
+      writeBubble(bubble, x, y);
+      bubbleBoxes.push({ place: members[0].place, x, y, rank: 0.5 });
+    }
+    for (let index = bubbleCount; index < bubbles.length; index++)
+      bubbles[index].el.classList.add("hidden");
+
+    entries.sort((a, b) => a.rank - b.rank);
+    // Les bulles gardent leur place : un nom passe à côté, jamais dessous.
+    const boxes: LabelBox[] = bubbleBoxes.map((box) => ({
+      x: box.x,
+      y: box.y,
+      width: 0,
+      radius: 13,
+      iconOnly: true,
+    }));
+    let names = 0;
+    for (const entry of entries) {
+      const label = labelOf(entry.place);
+      boxes.push({
+        x: entry.x,
+        y: entry.y,
+        width: label.width + (label.chip.hidden ? 0 : 24),
+        must: entry.must,
+        iconOnly: entry.iconOnly || (!entry.must && names > MAX_NAMES),
+        optional: entry.optional,
+      });
+      names++;
+    }
+    const spots = arrangeLabels(boxes, [0, size.width - inset.right]).slice(
+      bubbleBoxes.length,
+    );
+    const next = new Set<Label>();
+    entries.forEach((entry, index) => {
+      const spot = spots[index];
+      if (spot.side === "none") return;
+      const label = labelOf(entry.place);
+      next.add(label);
+      const { classList, style } = label.el;
+      classList.remove("hidden");
+      classList.toggle("collapsed", spot.side === "icon");
+      classList.toggle("flip", spot.side === "left");
+      classList.toggle("focused", entry.place.slug === focusSlug);
+      classList.toggle("hot", entry.place.slug === pointed);
+      label.el.tabIndex = 0;
+      style.transform =
+        `translate(${entry.x.toFixed(1)}px, ${(spot.y - 10).toFixed(1)}px)` +
+        (spot.side === "left" ? " translateX(-100%)" : "");
+    });
+    for (const label of shownLabels) {
+      if (next.has(label)) continue;
+      label.el.classList.add("hidden");
+      label.el.tabIndex = -1;
+    }
+    shownLabels = next;
+
+    placePlayers();
+    const scaleNow = ground ? pixelsPerRadian(ground.body, ground.center) : 0;
+    for (const [slug, { regions, cloud }] of grounds) {
+      const here = slug === ground?.body.slug;
+      if (!here)
+        for (const { ring } of regions.values()) if (ring) ring.visible = false;
+      // Un groupe serré se lit mieux en points fins ; de près, en gros points.
+      const fine = regions.size > 0 && !(close && scaleNow > 1500);
+      cloud.material.size = !here ? 6 : fine ? 6.5 : 9;
+    }
+    const lanesOn = focusSlug === null;
+    for (const lane of lanes) {
+      const material = lane.material as THREE.LineDashedMaterial;
+      material.opacity += ((lanesOn ? 0.35 : 0) - material.opacity) * 0.08;
+      lane.visible = material.opacity > 0.01;
+    }
+  }
+
+  /** Le nombre de marqueurs, sur un disque aux couleurs de leurs collections. */
+  function writeBubble(bubble: Bubble, x: number, y: number) {
+    const { el, members } = bubble;
+    const count = String(members.length);
+    const shares = new Map<string, number>();
+    for (const { marker } of members)
+      shares.set(marker!.color, (shares.get(marker!.color) ?? 0) + 1);
+    let from = 0;
+    const slices = [...shares].map(([color, share]) => {
+      const start = from;
+      from += (share / members.length) * 100;
+      return `${color} ${start.toFixed(1)}% ${from.toFixed(1)}%`;
+    });
+    const look = `conic-gradient(${slices.join(", ")})`;
+    if (el.dataset.look !== look) {
+      el.dataset.look = look;
+      el.style.setProperty("--slices", look);
+    }
+    const text = el.firstElementChild as HTMLElement;
+    if (text.textContent !== count) {
+      text.textContent = count;
+      el.setAttribute("aria-label", markersLabel(members.length));
+      el.title = markersLabel(members.length);
+    }
+    el.classList.remove("hidden");
+    el.tabIndex = 0;
+    el.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px) translate(-50%, -50%)`;
+  }
+
+  function placePlayers() {
     for (const label of playerLabels) {
-      const player = label.player;
-      let show =
+      const { player } = label;
+      const show =
         focusSlug === null ||
-        visible.has(player.anchor) ||
+        anchors.has(player.anchor) ||
         player.anchor === focusSlug ||
         player.anchor === get(focusSlug)?.system;
-      if (show && player.normal) {
-        toCamera.copy(camera.position).sub(new V(...player.world));
-        const normal = new V(...player.normal);
-        if (toCamera.dot(normal) < 0.02 * toCamera.length()) show = false;
-      }
-      let x = 0;
-      let y = 0;
-      if (show) {
-        projected.set(...player.world).project(camera);
-        x = (projected.x * 0.5 + 0.5) * width;
-        y = (-projected.y * 0.5 + 0.5) * height;
-        if (
-          projected.z > 1 ||
-          x < -50 ||
-          x > width + 50 ||
-          y < -20 ||
-          y > height + 20
-        )
-          show = false;
-      }
-      label.shown = show;
-      label.x = x;
-      label.y = y;
+      const at = show ? toScreen(player.world, player.normal) : null;
+      label.shown = at !== null;
+      if (at) Object.assign(label, at);
     }
     // Deux joueurs côte à côte (une sortie minage) : le second se décale vers
     // le bas, pour que chaque nom se lise.
@@ -1180,12 +1528,11 @@ export function createStarMap({
     for (const label of shownPlayers) {
       let y = label.y;
       for (let tries = 0; tries < 6; tries++) {
-        const hit = taken.find(
-          (other) =>
-            Math.abs(other.y - y) < 24 && Math.abs(other.x - label.x) < 90,
+        const other = taken.find(
+          (one) => Math.abs(one.y - y) < 24 && Math.abs(one.x - label.x) < 90,
         );
-        if (!hit) break;
-        y = hit.y + 26;
+        if (!other) break;
+        y = other.y + 26;
       }
       label.y = y;
       taken.push({ x: label.x, y });
@@ -1197,15 +1544,30 @@ export function createStarMap({
       if (label.shown)
         label.el.style.transform = `translate(${(label.x - 11).toFixed(1)}px, ${(label.y - 11).toFixed(1)}px)`;
     }
-    for (const cloud of surfaceClouds) {
-      cloud.visible = showOutposts || cloud.userData.body === focusSlug;
+  }
+
+  // ── L'échelle : une barre d'une longueur ronde, quand on survole le sol ──
+  let scaleKey = "";
+  function writeScale() {
+    const metres = globe?.radius;
+    const height = altitude();
+    if (!globe || !metres || height > 1.2) {
+      if (scaleKey !== "") scaleBar.hidden = true;
+      scaleKey = "";
+      return;
     }
-    const lanesOn = focusSlug === null;
-    for (const lane of lanes) {
-      const material = lane.material as THREE.LineDashedMaterial;
-      material.opacity += ((lanesOn ? 0.35 : 0) - material.opacity) * 0.08;
-      lane.visible = material.opacity > 0.01;
-    }
+    const perPixel = metres / pixelsPerRadian(globe, controls.target);
+    const target = perPixel * 110;
+    const power = 10 ** Math.floor(Math.log10(target));
+    const round =
+      [5, 2, 1].map((n) => n * power).find((n) => n <= target) ?? power;
+    const width = Math.round(round / perPixel);
+    const key = `${round}:${width}`;
+    if (key === scaleKey) return;
+    scaleKey = key;
+    scaleBar.hidden = false;
+    scaleBar.style.width = `${width}px`;
+    scaleBar.textContent = formatMetres(round);
   }
 
   // ── Taille, clics, rendu ──
@@ -1230,27 +1592,116 @@ export function createStarMap({
   observer.observe(canvas.parentElement!);
   resize();
 
-  const raycaster = new THREE.Raycaster();
-  const pointer = new THREE.Vector2();
+  const pointerOf = (event: { clientX: number; clientY: number }) => {
+    const rect = canvas.getBoundingClientRect();
+    return new THREE.Vector2(
+      ((event.clientX - rect.left) / rect.width) * 2 - 1,
+      -((event.clientY - rect.top) / rect.height) * 2 + 1,
+    );
+  };
+
+  /** Ce que désigne le pointeur : un lieu au sol, sa région, ou un corps. */
+  function pick(
+    event: { clientX: number; clientY: number },
+    reach: number,
+  ): string | null {
+    const pointer = pointerOf(event);
+    const x = (pointer.x * 0.5 + 0.5) * size.width;
+    const y = (-pointer.y * 0.5 + 0.5) * size.height;
+    const ground = globe && grounds.get(globe.slug);
+    if (ground) {
+      const scale = pixelsPerRadian(ground.body, ground.center);
+      let best: string | null = null;
+      let nearest = reach;
+      for (const place of ground.shown) {
+        // De loin, un groupe serré se choisit entier, pas un point au hasard.
+        if (place.marker || !pointTier(place, scale, 60)) continue;
+        if (emphasis && !emphasis.has(place.slug)) continue;
+        const at = toScreen(place.world!, place.normal);
+        if (!at) continue;
+        const gap = Math.hypot(at.x - x, at.y - y);
+        if (gap < nearest) {
+          nearest = gap;
+          best = place.slug;
+        }
+      }
+      if (best) return best;
+      const direction = groundUnder(pointer);
+      if (direction) {
+        const inFocus = focusRegion()?.place;
+        const region = regionAt(
+          ground,
+          [direction.x, direction.y, direction.z],
+          (one) =>
+            regionTier(one, scale) &&
+            (!emphasis || emphasis.has(one.place.slug)) &&
+            // La région où l'on est déjà ne se rechoisit pas.
+            !(inFocus && isUnder(inFocus, one.place.slug)),
+        );
+        // Le sol nu du globe qu'on parcourt ne mène nulle part : un clic à
+        // côté ne fait pas perdre sa place.
+        return region?.place.slug ?? null;
+      }
+    }
+    camera.updateMatrixWorld();
+    raycaster.setFromCamera(pointer, camera);
+    let body: string | null = null;
+    let first = Infinity;
+    for (const mesh of meshes) {
+      ball.set(mesh.position, mesh.scale.x);
+      if (!raycaster.ray.intersectSphere(ball, hit)) continue;
+      const away = hit.distanceTo(camera.position);
+      if (away < first) {
+        first = away;
+        body = mesh.userData.slug as string;
+      }
+    }
+    return body;
+  }
+
   let down: { x: number; y: number } | null = null;
   const onDown = (event: PointerEvent) => {
+    // Prendre la main arrête la caméra là où elle est.
+    animation = null;
+    zoom = null;
+    hovered = null;
     // Seul le clic gauche choisit : le droit déplace la vue.
     down = event.button === 0 ? { x: event.clientX, y: event.clientY } : null;
   };
   const onUp = (event: PointerEvent) => {
     if (!down || Math.hypot(event.clientX - down.x, event.clientY - down.y) > 5)
       return;
-    const rect = canvas.getBoundingClientRect();
-    pointer.set(
-      ((event.clientX - rect.left) / rect.width) * 2 - 1,
-      -((event.clientY - rect.top) / rect.height) * 2 + 1,
+    const slug = pick(event, event.pointerType === "touch" ? 22 : 12);
+    if (slug && slug !== focusSlug) onSelect(slug);
+  };
+  const onMove = (event: PointerEvent) => {
+    if (event.pointerType === "touch" || event.buttons !== 0) return;
+    hovered = pick(event, 12);
+    canvas.style.cursor = hovered ? "pointer" : globe ? "grab" : "";
+  };
+  const onLeave = () => {
+    hovered = null;
+  };
+  /** Sur un globe, la molette règle l'altitude et vise le pointeur. */
+  const onWheel = (event: WheelEvent) => {
+    animation = null;
+    if (!globe) return;
+    event.preventDefault();
+    event.stopImmediatePropagation();
+    const lines = event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? 100 : 1;
+    // Le pincement d'un pavé tactile arrive en petits pas, avec Ctrl.
+    const delta = event.deltaY * lines * (event.ctrlKey ? 8 : 1);
+    const from = zoom?.altitude ?? Math.max(altitude(), MIN_ALTITUDE);
+    zoomTo(
+      from * Math.exp(Math.max(-240, Math.min(240, delta)) * 0.0024),
+      pointerOf(event),
     );
-    raycaster.setFromCamera(pointer, camera);
-    const hit = raycaster.intersectObjects(meshes, false)[0];
-    if (hit) onSelect(hit.object.userData.slug as string);
   };
   canvas.addEventListener("pointerdown", onDown);
   canvas.addEventListener("pointerup", onUp);
+  canvas.addEventListener("pointermove", onMove);
+  canvas.addEventListener("pointerleave", onLeave);
+  canvas.addEventListener("wheel", onWheel, { capture: true, passive: false });
   // La molette sur une étiquette zoome comme sur la scène, au lieu de rien.
   const onLabelWheel = (event: WheelEvent) => {
     event.preventDefault();
@@ -1265,6 +1716,7 @@ export function createStarMap({
     const delta = Math.min(0.1, (now - last) / 1000);
     last = now;
     step(now);
+    stepZoom();
     skyUniforms.uA.value.lerp(skyTarget[0], 0.03);
     skyUniforms.uB.value.lerp(skyTarget[1], 0.03);
     skyUniforms.uC.value.lerp(skyTarget[2], 0.03);
@@ -1275,29 +1727,70 @@ export function createStarMap({
         Math.min(1, camera.position.distanceTo(object.position) * 0.11),
       );
     }
+    const height = altitude();
+    if (globe) {
+      // Le sol suit la main : un pixel glissé, un pixel parcouru.
+      controls.rotateSpeed = Math.min(0.6, (HALF_FOV_TAN / Math.PI) * height);
+      controls.zoomSpeed = Math.max(0.01, height / (1 + height));
+    } else {
+      controls.rotateSpeed = 0.6;
+      controls.zoomSpeed = 1;
+    }
     if (!animation) controls.update();
     const distance = camera.position.distanceTo(controls.target);
-    camera.near = Math.max(0.0008, distance * 0.01);
+    camera.near = globe
+      ? Math.max(1e-4, globe.r * Math.min(height, 1) * 0.2)
+      : Math.max(0.0008, distance * 0.01);
     camera.far = Math.max(distance * 40, 3000);
     camera.updateProjectionMatrix();
+    for (const [slug, { closeUp, biome }] of closeUps) {
+      const here = slug === globe?.slug;
+      const wanted = here
+        ? 1 - THREE.MathUtils.smoothstep(height, 0.25, 1.4)
+        : 0;
+      closeUp.value = wanted;
+      biome.value = here ? biomeIndex : -1;
+    }
     sky.position.copy(camera.position);
     sky.scale.setScalar((camera.far * 0.8) / 6000);
     renderer.render(scene, camera);
-    placeLabels(size.width, size.height);
+    placeLabels();
+    writeScale();
   };
   frame = requestAnimationFrame(loop);
 
   return {
     focus,
-    setCounts(counts) {
-      for (const label of labelList) {
-        const count = counts.get(label.place.slug) ?? 0;
-        label.chip.hidden = count === 0;
-        label.chip.textContent = String(count);
-      }
+    setCounts(next) {
+      counts = next;
+      labelBySlug.forEach(writeCount);
     },
-    setOutposts(visible) {
-      showOutposts = visible;
+    setHidden(next) {
+      hidden = next;
+      repaint();
+    },
+    setEmphasis(biome, slugs) {
+      biomeIndex = biome ? BIOMES.indexOf(biome) : -1;
+      emphasis = biome ? slugs : null;
+      repaint();
+    },
+    highlight(slug) {
+      highlighted = slug;
+    },
+    zoomBy(factor) {
+      if (globe) {
+        zoomTo((zoom?.altitude ?? altitude()) * factor, null);
+        return;
+      }
+      const offset = camera.position.clone().sub(controls.target);
+      const distance = Math.max(
+        controls.minDistance,
+        Math.min(controls.maxDistance, offset.length() * factor),
+      );
+      flyTo(controls.target.clone(), distance, offset.normalize());
+    },
+    recenter() {
+      focus(focusSlug);
     },
     setPlayers,
     setInset(right, bottom) {
@@ -1310,9 +1803,14 @@ export function createStarMap({
       observer.disconnect();
       canvas.removeEventListener("pointerdown", onDown);
       canvas.removeEventListener("pointerup", onUp);
+      canvas.removeEventListener("pointermove", onMove);
+      canvas.removeEventListener("pointerleave", onLeave);
+      canvas.removeEventListener("wheel", onWheel, { capture: true });
       labels.removeEventListener("wheel", onLabelWheel);
-      labelList.forEach((label) => label.el.remove());
+      labelBySlug.forEach((label) => label.el.remove());
+      bubbles.forEach((bubble) => bubble.el.remove());
       playerLabels.forEach((label) => label.el.remove());
+      scaleBar.hidden = true;
       disposables.forEach((thing) => thing.dispose());
     },
   };

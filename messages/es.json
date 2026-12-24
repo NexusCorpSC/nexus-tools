@@ -4741,11 +4741,12 @@
       "station": "Estaciones",
       "outpost": "Puestos avanzados",
       "district": "Barrios",
-      "region": "Regiones",
       "building": "Edificios",
       "shop": "Tiendas",
       "star": "Sistemas",
-      "marker": "Marcadores"
+      "marker": "Marcadores",
+      "sector": "Sectores y regiones",
+      "cluster": "Grupos de puestos avanzados"
     },
     "legend": {
       "bodies": "Planeta, luna",
@@ -4753,7 +4754,7 @@
       "stations": "Estación",
       "outposts": "Puesto avanzado",
       "items": "Tus objetos",
-      "hint": "Clic para acercar · Arrastra para girar · Clic derecho para desplazar · Rueda para hacer zoom · Esc para subir",
+      "hint": "Clic para acercar · Arrastrar para girar · Rueda para acercar hacia el puntero · ← → para el lugar vecino · Esc para subir",
       "private": "Lugar privado",
       "marker": "Marcador",
       "player": "Jugador en juego"
@@ -4810,6 +4811,41 @@
       "positionInvalid": "Esta posición está incompleta.",
       "positionRequired": "Indica tu posición para compartirla.",
       "failed": "No se pudo guardar. Inténtalo de nuevo."
+    },
+    "sector": "Sector",
+    "cluster": "Grupo de puestos avanzados",
+    "markersCount": "{count, plural, one {# marcador} other {# marcadores}}",
+    "factOutposts": "{count, plural, one {puesto avanzado} other {puestos avanzados}}",
+    "factPosition": "posición",
+    "factBiome": "clima",
+    "nearby": "Cerca",
+    "markersHere": "Tus marcadores aquí",
+    "heading": "Rumbo {heading}°",
+    "siblings": "Lugares vecinos en la lista",
+    "zoomIn": "Acercar",
+    "zoomOut": "Alejar",
+    "recenter": "Reencuadrar",
+    "fold": "Reducir",
+    "unfold": "Mostrar",
+    "nothingInBiome": "Ningún puesto avanzado de este clima aquí.",
+    "search": {
+      "label": "Buscar un lugar o un marcador",
+      "placeholder": "Buscar un lugar, un marcador…  /",
+      "none": "Ningún lugar con ese nombre en el mapa.",
+      "more": "{count, plural, one {# resultado más} other {# resultados más}}: precisa el nombre."
+    },
+    "layers": {
+      "title": "Capas",
+      "hidden": "{count, plural, one {# oculta} other {# ocultas}}"
+    },
+    "biomes": {
+      "title": "Climas",
+      "hint": "Elige un clima para destacarlo en el globo y en la lista.",
+      "ocean": "Océano y costas",
+      "humid": "Húmedo",
+      "temperate": "Templado",
+      "arid": "Árido",
+      "highland": "Altiplanos"
     }
   },
   "PrivatePlaces": {

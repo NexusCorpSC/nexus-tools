@@ -25,6 +25,22 @@ function isEmpty(key: string, value: QueryValue): boolean {
  * follows it) and, unlike `router.replace`, re-renders no server component.
  */
 export function replaceQuery(values: Record<string, QueryValue>) {
+  writeQuery(values, "replace");
+}
+
+/**
+ * The same, as a new history entry: "back" returns to the previous values.
+ * For a choice that reads as going somewhere, like a place on the Star Map.
+ * The page has to listen to `popstate` to follow.
+ */
+export function pushQuery(values: Record<string, QueryValue>) {
+  writeQuery(values, "push");
+}
+
+function writeQuery(
+  values: Record<string, QueryValue>,
+  mode: "replace" | "push",
+) {
   const params = new URLSearchParams(window.location.search);
   for (const [key, value] of Object.entries(values)) {
     if (isEmpty(key, value)) params.delete(key);
@@ -35,7 +51,9 @@ export function replaceQuery(values: Record<string, QueryValue>) {
   const url = search ? `${pathname}?${search}` : pathname;
 
   if (url !== `${pathname}${window.location.search}`) {
-    window.history.replaceState(window.history.state, "", url);
+    // Next adds its own state to a pushed entry that has none.
+    if (mode === "push") window.history.pushState(null, "", url);
+    else window.history.replaceState(window.history.state, "", url);
   }
   rememberList(pathname, url);
 }

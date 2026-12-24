@@ -53,7 +53,8 @@ Le site est disponible en français, en anglais et en espagnol.
 ![Vue d'ensemble de la Star Map : Stanton, Pyro et Nyx](docs/images/starmap-verse.png)
 
 - **Star Map 3D** de Stanton, Pyro et Nyx : zoomez d'un système à une planète
-  puis à une station, et voyez ce que vous y avez stocké.
+  puis à une station, et voyez ce que vous y avez stocké. Au sol, parcourez les
+  secteurs et groupes d'avant-postes, vos marqueurs et les climats de Nyx I.
 - **Lieux** : la fiche de chaque station, ville ou avant-poste, avec photos et
   coordonnées ajoutées par la communauté. Créez aussi vos **lieux privés**
   (votre base, une cache), pour vous ou votre orga.
