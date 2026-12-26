@@ -6,6 +6,7 @@ import Link from "next/link";
 import { useTranslations } from "next-intl";
 import { CalendarClock, GamepadIcon } from "lucide-react";
 import { PlannedTime } from "@/components/planned-time";
+import { useActivePolling } from "@/lib/use-active-polling";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import {
@@ -71,9 +72,8 @@ export function OrgPresenceSection({ orgId }: { orgId: string }) {
 
   useEffect(() => {
     void refresh();
-    const timer = setInterval(() => void refresh(), REFRESH_MS);
-    return () => clearInterval(timer);
   }, [refresh]);
+  useActivePolling(refresh, REFRESH_MS);
 
   // The field follows the stored activity until the reader starts typing.
   useEffect(() => {
