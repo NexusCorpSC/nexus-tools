@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useState } from "react";
 import Image from "next/image";
 import { useTranslations } from "next-intl";
 import { toast } from "sonner";
@@ -27,6 +27,7 @@ import {
 } from "@/types/friends";
 import { formatElapsed } from "@/types/presence";
 import { PlannedTime } from "@/components/planned-time";
+import { useActivePolling } from "@/lib/use-active-polling";
 
 /** As the organization pages: often enough to see a friend arrive. */
 const REFRESH_MS = 30_000;
@@ -71,10 +72,7 @@ export function FriendsSection({
     setNow(Date.now());
   }, []);
 
-  useEffect(() => {
-    const timer = setInterval(() => void refresh(), REFRESH_MS);
-    return () => clearInterval(timer);
-  }, [refresh]);
+  useActivePolling(refresh, REFRESH_MS);
 
   const playing = friends.filter((friend) => friend.playing);
   const offline = friends.filter((friend) => !friend.playing);
