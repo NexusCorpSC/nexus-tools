@@ -125,3 +125,15 @@ Chaque script décrit ses options en tête de son fichier, dans `scripts/`. Ils
 lisent `MONGODB_URI` dans `.env.local` et s'exécutent hors de Next (`tsx`) :
 aucune permission applicative n'est vérifiée, ils sont réservés aux
 opérateurs.
+
+## Couleurs et habillage de saison
+
+Les bleus du site sont des variables de `app/globals.css` (`@theme`) :
+`text-nexus-accent`, `bg-nexus-panel`… N'écrivez pas leur code couleur dans une
+classe (`text-[#9ED0FF]`), sinon l'habillage de saison ne la changera pas.
+
+L'habillage du nouvel an (`app/season.css`, `components/season/`,
+`public/season/`) redéfinit ces variables sous `<html data-season="new-year">`.
+Il s'allume et s'éteint seul aux dates de `lib/new-year.ts`, fichier partagé
+avec Nexus App. Chacun peut l'éteindre depuis le pied de page (cookie
+`nexus-season`). Pour le remettre une autre année, changez les deux dates.

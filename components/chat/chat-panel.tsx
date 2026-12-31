@@ -146,7 +146,7 @@ export function ChatPanel() {
           aria-label={t("open")}
           title={t("open")}
           data-chat-launcher
-          className="chat-orb fixed right-4 bottom-4 z-40 flex size-13 items-center justify-center rounded-full text-white transition hover:scale-105 focus:outline-hidden focus-visible:ring-2 focus-visible:ring-[#CFE9FF] focus-visible:ring-offset-2 focus-visible:ring-offset-[#061427] sm:right-6 sm:bottom-6"
+          className="chat-orb fixed right-4 bottom-4 z-40 flex size-13 items-center justify-center rounded-full text-white transition hover:scale-105 focus:outline-hidden focus-visible:ring-2 focus-visible:ring-nexus-tint-93 focus-visible:ring-offset-2 focus-visible:ring-offset-nexus-shade-8 sm:right-6 sm:bottom-6"
         >
           <Bot aria-hidden="true" className="size-6 drop-shadow" />
         </button>
@@ -168,7 +168,7 @@ export function ChatPanel() {
                 close();
               }
             }}
-            className={`fixed top-0 right-0 bottom-0 z-50 w-full flex-col md:z-30 border-l border-[#8CBEFF]/18 bg-[#0A2340] shadow-2xl shadow-black/50 md:w-[400px] ${shown ? "flex" : "hidden"}`}
+            className={`fixed top-0 right-0 bottom-0 z-50 w-full flex-col md:z-30 border-l border-nexus-tint-76/18 bg-nexus-shade-23 shadow-2xl shadow-black/50 md:w-[400px] ${shown ? "flex" : "hidden"}`}
           >
             <ChatPanelBody onClose={close} />
           </aside>,

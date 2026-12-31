@@ -37,7 +37,7 @@ export default async function NewContractPage({ params }: { params: Promise<{ or
       <Link href={`/orgs/${orgId}/job-board`} className={cn("text-sm hover:underline", MUTED)}>
         ← {t("back", { org: board.org.name })}
       </Link>
-      <h1 className="text-2xl font-bold text-[#E3F1FF]">{t("form.newTitle")}</h1>
+      <h1 className="text-2xl font-bold text-nexus-ink">{t("form.newTitle")}</h1>
       <ContractForm orgId={orgId} members={board.members} me={session.user.id} />
     </div>
   );

@@ -127,7 +127,7 @@ export default function AddLineForm({
             <ScreenshotImportDialog onImport={setQuick} />
           </div>
         </div>
-        <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[#9ED0FF]/75">
+        <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-nexus-accent/75">
           <p>
             {t("quickEntryHint")}
             {quickParse.source === "objectives" && (
@@ -145,7 +145,7 @@ export default function AddLineForm({
           <div className="flex items-center gap-2">
             <span>
               {t("currentMission")}{" "}
-              <span className="font-medium text-[#C9E4FF]">
+              <span className="font-medium text-nexus-fg">
                 {currentMission}
               </span>
             </span>
@@ -161,10 +161,10 @@ export default function AddLineForm({
         </div>
       </div>
 
-      <div className="flex items-center gap-3 text-xs text-[#9ED0FF]/75">
-        <span className="h-px flex-1 bg-[#9ED0FF]/15" />
+      <div className="flex items-center gap-3 text-xs text-nexus-accent/75">
+        <span className="h-px flex-1 bg-nexus-accent/15" />
         {t("or")}
-        <span className="h-px flex-1 bg-[#9ED0FF]/15" />
+        <span className="h-px flex-1 bg-nexus-accent/15" />
       </div>
 
       <form onSubmit={handleSubmit} className="space-y-3">
@@ -228,10 +228,10 @@ export default function AddLineForm({
         </div>
 
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <p className="text-xs text-[#9ED0FF]/80">
+          <p className="text-xs text-nexus-accent/80">
             {preview ? (
               <>
-                <span className="font-medium text-[#C9E4FF]">
+                <span className="font-medium text-nexus-fg">
                   {t("boxes", { count: containerCount(preview) })}
                 </span>{" "}
                 {preview

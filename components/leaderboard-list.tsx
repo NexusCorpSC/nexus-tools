@@ -34,7 +34,7 @@ export async function LeaderboardList({
             key={entry.id}
             className={cn(
               "flex min-h-9 items-center gap-2.5 rounded-lg px-2 text-sm",
-              entry.id === readerId && "bg-[#9ED0FF]/8",
+              entry.id === readerId && "bg-nexus-accent/8",
             )}
           >
             <span className="w-6 shrink-0 font-mono text-xs font-bold text-muted-foreground">
@@ -85,7 +85,7 @@ export async function LeaderboardList({
 
       {board.scope === "players" && board.me && !shown && (
         <>
-          <div className="my-1 h-px bg-[#9ED0FF]/12" />
+          <div className="my-1 h-px bg-nexus-accent/12" />
           {board.me.hidden ? (
             <p className="px-2 text-xs text-muted-foreground">
               {t("hidden")}{" "}
@@ -97,7 +97,7 @@ export async function LeaderboardList({
               </Link>
             </p>
           ) : board.me.rank ? (
-            <div className="flex min-h-9 items-center gap-2.5 rounded-lg bg-[#9ED0FF]/8 px-2 text-sm">
+            <div className="flex min-h-9 items-center gap-2.5 rounded-lg bg-nexus-accent/8 px-2 text-sm">
               <span className="w-6 shrink-0 font-mono text-xs font-bold text-muted-foreground">
                 {board.me.rank}
               </span>

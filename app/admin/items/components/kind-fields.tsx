@@ -63,7 +63,7 @@ function FieldGrid({
                     [field.key]: event.target.checked ? "true" : "false",
                   })
                 }
-                className="size-4 rounded border-[#9ED0FF]/40 bg-transparent"
+                className="size-4 rounded border-nexus-accent/40 bg-transparent"
               />
               {field.label}
             </label>
@@ -125,7 +125,7 @@ export function RowsEditor({
       {rows.map((row, index) => (
         <div
           key={index}
-          className="flex flex-wrap items-center gap-2 rounded-md border border-[#9ED0FF]/10 bg-white/[0.02] p-2"
+          className="flex flex-wrap items-center gap-2 rounded-md border border-nexus-accent/10 bg-white/[0.02] p-2"
         >
           {columns.map((column) => (
             <div
@@ -346,7 +346,7 @@ export function VehicleFields({
   ];
 
   return (
-    <fieldset className="space-y-4 rounded-xl border border-[#9ED0FF]/15 p-4">
+    <fieldset className="space-y-4 rounded-xl border border-nexus-accent/15 p-4">
       <legend className="px-1 text-sm font-medium">{t("vehicleLegend")}</legend>
       <p className="text-xs text-nexus">{t("vehicleHint")}</p>
 
@@ -464,7 +464,7 @@ export function WeaponFields({
   ];
 
   return (
-    <fieldset className="space-y-4 rounded-xl border border-[#9ED0FF]/15 p-4">
+    <fieldset className="space-y-4 rounded-xl border border-nexus-accent/15 p-4">
       <legend className="px-1 text-sm font-medium">{t("weaponLegend")}</legend>
       <p className="text-xs text-nexus">{t("weaponHint")}</p>
 
@@ -664,7 +664,7 @@ export function ResourceFields({
   const tr = useTranslations("Items.Resource");
 
   return (
-    <fieldset className="space-y-4 rounded-xl border border-[#9ED0FF]/15 p-4">
+    <fieldset className="space-y-4 rounded-xl border border-nexus-accent/15 p-4">
       <legend className="px-1 text-sm font-medium">
         {t("resourceLegend")}
       </legend>

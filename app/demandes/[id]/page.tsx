@@ -58,14 +58,14 @@ export default async function RequestPage({
 
   return (
     <div className={PAGE_PANEL}>
-      <ListLink href="/demandes" className="text-sm text-[#CCE7FF] hover:underline">
+      <ListLink href="/demandes" className="text-sm text-nexus-bright hover:underline">
         ← {t("backToBoard")}
       </ListLink>
 
       <div className="grid gap-6 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.4fr)]">
         <section className="space-y-3">
           <div className="flex flex-wrap items-center gap-2">
-            <h1 className="text-2xl font-bold text-[#E3F1FF]">{request.name}</h1>
+            <h1 className="text-2xl font-bold text-nexus-ink">{request.name}</h1>
             <StatusPill kind="request" status={request.status}>
               {t(`requestStatus.${request.status}`)}
             </StatusPill>
@@ -77,7 +77,7 @@ export default async function RequestPage({
           </div>
           <p className={cn("text-sm", MUTED)}>
             {request.itemSlug ? (
-              <Link href={`/items/${request.itemSlug}`} className="text-[#CCE7FF] hover:underline">
+              <Link href={`/items/${request.itemSlug}`} className="text-nexus-bright hover:underline">
                 {t(`kinds.${request.kind}`)}
               </Link>
             ) : (
@@ -105,14 +105,14 @@ export default async function RequestPage({
               quantity: quantityLabel(request.quantity, request.unit),
             })}
           />
-          <p className="text-xs text-[#A9CDEE]">
+          <p className="text-xs text-nexus-soft">
             {t("receivedRemaining", {
               received: quantityLabel(request.received, request.unit),
               remaining: quantityLabel(request.remaining, request.unit),
               offers: request.activeOffers,
             })}
           </p>
-          <div className="flex flex-wrap items-center gap-1.5 text-xs text-[#A9CDEE]">
+          <div className="flex flex-wrap items-center gap-1.5 text-xs text-nexus-soft">
             {audienceOf(request).map((pill, index) => (
               <AudiencePill key={index} tone={pill.tone}>
                 {pill.key === "org" ? pill.org : t(`audience.${pill.key}`)}
@@ -131,11 +131,11 @@ export default async function RequestPage({
             )}
           </div>
           {request.note && (
-            <p className="rounded-xl border border-[#9ED0FF]/15 bg-[#092F49]/50 p-3 text-sm whitespace-pre-wrap">
+            <p className="rounded-xl border border-nexus-accent/15 bg-nexus-bg/50 p-3 text-sm whitespace-pre-wrap">
               {request.note}
             </p>
           )}
-          <p className="flex items-center gap-2 text-[12.5px] text-[#A9CDEE]">
+          <p className="flex items-center gap-2 text-[12.5px] text-nexus-soft">
             <Image
               src={request.userAvatar ?? "/avatar_empty.png"}
               alt=""
@@ -143,7 +143,7 @@ export default async function RequestPage({
               height={22}
               className="size-5.5 rounded-full"
             />
-            <b className="font-semibold text-[#E3F1FF]">{request.userName}</b>·{" "}
+            <b className="font-semibold text-nexus-ink">{request.userName}</b>·{" "}
             {format.dateTime(new Date(request.createdAt), { dateStyle: "medium", timeStyle: "short" })}
           </p>
           {request.mine && <OwnerActions request={request} />}
@@ -162,11 +162,11 @@ export default async function RequestPage({
         </section>
 
         <section className="space-y-3" aria-label={t("offers.label")}>
-          <h2 className="text-sm font-semibold tracking-wide text-[#7E9FB7] uppercase">
+          <h2 className="text-sm font-semibold tracking-wide text-nexus-dim uppercase">
             {request.mine ? t("offers.title", { count: offers.length }) : t("offers.mine")}
           </h2>
           {offers.length === 0 ? (
-            <p className="rounded-xl border border-dashed border-[#9ED0FF]/25 px-4 py-6 text-center text-sm text-[#A9CDEE]">
+            <p className="rounded-xl border border-dashed border-nexus-accent/25 px-4 py-6 text-center text-sm text-nexus-soft">
               {request.mine ? t("offers.emptyMine") : t("offers.emptyOther")}
             </p>
           ) : (

@@ -30,12 +30,12 @@ export async function OrgValidationBanner({
   const tone =
     status === "rejected" || status === "changesRequested"
       ? "border-amber-300/45 bg-amber-300/10"
-      : "border-[#9ED0FF]/25 bg-[#9ED0FF]/8";
+      : "border-nexus-accent/25 bg-nexus-accent/8";
 
   return (
     <div className={`space-y-1.5 rounded-xl border p-4 text-sm ${tone}`}>
       <p className="font-semibold">{t(`${status}.title`)}</p>
-      <p className="text-[#CCE7FF]/80">{t(`${status}.body`)}</p>
+      <p className="text-nexus-bright/80">{t(`${status}.body`)}</p>
       {message && (
         <blockquote className="rounded-lg bg-black/15 px-3 py-2 italic">
           « {message} »

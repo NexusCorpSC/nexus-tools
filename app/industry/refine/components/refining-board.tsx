@@ -27,7 +27,7 @@ import WorkOrderImport from "./work-order-import";
 import { formatMinutes } from "./format";
 
 const ICON_BUTTON =
-  "inline-flex size-8 items-center justify-center rounded-md text-[#7E9FB7] hover:bg-[#0B3A5A] hover:text-[#CCE7FF]";
+  "inline-flex size-8 items-center justify-center rounded-md text-nexus-dim hover:bg-nexus-panel hover:text-nexus-bright";
 
 /** Toutes les trente secondes : assez pour un compte à la minute. */
 function useNow(initial: number) {
@@ -129,10 +129,10 @@ export default function RefiningBoard({
       </dl>
 
       {jobs.length === 0 ? (
-        <div className="rounded-xl border border-dashed border-[#9ED0FF]/25 px-6 py-10 text-center">
-          <BeakerIcon className="mx-auto size-8 text-[#9ED0FF]/80" />
-          <p className="mt-3 font-medium text-[#CCE7FF]">{t("emptyTitle")}</p>
-          <p className="mt-1 text-sm text-[#7E9FB7]">{t("emptyDescription")}</p>
+        <div className="rounded-xl border border-dashed border-nexus-accent/25 px-6 py-10 text-center">
+          <BeakerIcon className="mx-auto size-8 text-nexus-accent/80" />
+          <p className="mt-3 font-medium text-nexus-bright">{t("emptyTitle")}</p>
+          <p className="mt-1 text-sm text-nexus-dim">{t("emptyDescription")}</p>
         </div>
       ) : (
         <div className="grid gap-3.5 md:grid-cols-2 xl:grid-cols-3">
@@ -188,19 +188,19 @@ function Stat({
   tone?: "ready";
 }) {
   return (
-    <div className="rounded-lg border border-[#9ED0FF]/14 bg-[#0A2A42]/70 px-3 py-2.5">
-      <dt className="font-mono text-[10.5px] tracking-widest text-[#7E9FB7] uppercase">
+    <div className="rounded-lg border border-nexus-accent/14 bg-nexus-shade-26/70 px-3 py-2.5">
+      <dt className="font-mono text-[10.5px] tracking-widest text-nexus-dim uppercase">
         {label}
       </dt>
       <dd
         className={cn(
           "font-mono text-xl font-bold tabular-nums",
-          tone === "ready" ? "text-emerald-300" : "text-[#CCE7FF]",
+          tone === "ready" ? "text-emerald-300" : "text-nexus-bright",
         )}
       >
         {value}
         {unit && (
-          <span className="ml-1 text-xs font-semibold text-[#7E9FB7]">
+          <span className="ml-1 text-xs font-semibold text-nexus-dim">
             {unit}
           </span>
         )}
@@ -250,18 +250,18 @@ function JobCard({
   return (
     <article
       className={cn(
-        "flex min-w-0 flex-col gap-3.5 rounded-xl border bg-[#0A2A42] p-4",
+        "flex min-w-0 flex-col gap-3.5 rounded-xl border bg-nexus-shade-26 p-4",
         finished
           ? "border-emerald-300/45 shadow-[inset_0_0_0_1px_rgba(110,231,183,0.12)]"
-          : "border-[#9ED0FF]/12",
+          : "border-nexus-accent/12",
       )}
     >
       <header className="flex items-start justify-between gap-3">
         <div className="min-w-0">
-          <h3 className="truncate font-semibold text-[#CCE7FF]">
+          <h3 className="truncate font-semibold text-nexus-bright">
             {job.location}
           </h3>
-          <p className="text-xs text-[#7E9FB7]">
+          <p className="text-xs text-nexus-dim">
             {[job.method, t("startedAt", { date: started })]
               .filter(Boolean)
               .join(" · ")}
@@ -272,7 +272,7 @@ function JobCard({
             "shrink-0 rounded-full border px-2 py-0.5 font-mono text-[11px]",
             finished
               ? "border-emerald-300/45 bg-emerald-300/10 text-emerald-300"
-              : "border-[#9ED0FF]/35 text-[#9ED0FF]",
+              : "border-nexus-accent/35 text-nexus-accent",
           )}
         >
           {finished ? t("ready") : t("running")}
@@ -284,12 +284,12 @@ function JobCard({
           <span
             className={cn(
               "font-mono text-lg font-bold tabular-nums",
-              finished ? "text-emerald-300" : "text-[#CCE7FF]",
+              finished ? "text-emerald-300" : "text-nexus-bright",
             )}
           >
             {finished ? t("done") : formatMinutes(left, t)}
           </span>
-          <span className="text-xs text-[#7E9FB7]">
+          <span className="text-xs text-nexus-dim">
             {finished
               ? t("readySince", {
                   duration: formatMinutes(Math.max(1, since), t),
@@ -297,11 +297,11 @@ function JobCard({
               : t("readyAt", { date: end })}
           </span>
         </div>
-        <div className="h-1.5 overflow-hidden rounded-full bg-[#9ED0FF]/12">
+        <div className="h-1.5 overflow-hidden rounded-full bg-nexus-accent/12">
           <div
             className={cn(
               "h-full rounded-full",
-              finished ? "bg-emerald-300" : "bg-[#9ED0FF]",
+              finished ? "bg-emerald-300" : "bg-nexus-accent",
             )}
             style={{ width: `${progress}%` }}
           />
@@ -311,7 +311,7 @@ function JobCard({
       {job.lines.length > 0 ? (
         <table className="w-full border-collapse text-sm">
           <thead>
-            <tr className="text-left font-mono text-[10.5px] tracking-widest text-[#7E9FB7] uppercase">
+            <tr className="text-left font-mono text-[10.5px] tracking-widest text-nexus-dim uppercase">
               <th className="pb-1.5 font-medium">{t("material")}</th>
               <th className="pb-1.5 font-medium">{t("quality")}</th>
               <th className="pb-1.5 text-right font-medium">cSCU</th>
@@ -319,23 +319,23 @@ function JobCard({
           </thead>
           <tbody>
             {job.lines.map((line, index) => (
-              <tr key={index} className="border-t border-[#9ED0FF]/8">
-                <td className="py-1.5 pr-2 text-[#C9E4FF]">{line.name}</td>
+              <tr key={index} className="border-t border-nexus-accent/8">
+                <td className="py-1.5 pr-2 text-nexus-fg">{line.name}</td>
                 <td className="py-1.5 pr-2">
                   {line.quality !== undefined ? (
                     <QualityBadge quality={line.quality} />
                   ) : (
-                    <span className="text-[#7E9FB7]">—</span>
+                    <span className="text-nexus-dim">—</span>
                   )}
                 </td>
-                <td className="py-1.5 text-right font-mono tabular-nums text-[#CCE7FF]">
+                <td className="py-1.5 text-right font-mono tabular-nums text-nexus-bright">
                   {number.format(line.quantity)}
                 </td>
               </tr>
             ))}
           </tbody>
           <tfoot>
-            <tr className="border-t border-[#9ED0FF]/8 text-xs text-[#A9BFD0]">
+            <tr className="border-t border-nexus-accent/8 text-xs text-nexus-tint-77">
               <td colSpan={2} className="pt-1.5">
                 {[
                   t("linesCount", { count: job.lines.length }),
@@ -352,16 +352,16 @@ function JobCard({
           </tfoot>
         </table>
       ) : (
-        <p className="rounded-lg border border-dashed border-[#9ED0FF]/30 px-3 py-2 text-sm text-[#A9BFD0]">
+        <p className="rounded-lg border border-dashed border-nexus-accent/30 px-3 py-2 text-sm text-nexus-tint-77">
           {t("legacyContent", { content: job.content ?? "" })}
           <br />
-          <span className="text-xs text-[#7E9FB7]">{t("legacyHint")}</span>
+          <span className="text-xs text-nexus-dim">{t("legacyHint")}</span>
         </p>
       )}
 
-      {job.note && <p className="text-xs text-[#A9BFD0]">{job.note}</p>}
+      {job.note && <p className="text-xs text-nexus-tint-77">{job.note}</p>}
 
-      <footer className="mt-auto flex flex-wrap items-center gap-1 border-t border-[#9ED0FF]/10 pt-2.5">
+      <footer className="mt-auto flex flex-wrap items-center gap-1 border-t border-nexus-accent/10 pt-2.5">
         {finished ? (
           <Button
             type="button"
@@ -373,7 +373,7 @@ function JobCard({
             {t("collect")}
           </Button>
         ) : (
-          <span className="text-xs text-[#7E9FB7]">{t("collectLater")}</span>
+          <span className="text-xs text-nexus-dim">{t("collectLater")}</span>
         )}
         <span className="flex-1" />
         <button

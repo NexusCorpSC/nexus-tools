@@ -322,6 +322,12 @@
       "privacy": "Privacy"
     }
   },
+  "Season": {
+    "countdown": "{year} in {hours} h {minutes} min {seconds} s",
+    "happyNewYear": "Happy new year {year}!",
+    "turnOff": "Put out the lamps",
+    "turnOn": "Light the lamps"
+  },
   "Crafting": {
     "home": "Home",
     "title": "Crafting",

@@ -156,17 +156,17 @@ export function RequestForm({
     }
   }
 
-  const label = "space-y-1.5 text-xs font-medium text-[#A9CDEE]";
-  const optional = <i className="font-normal text-[#7E9FB7] not-italic">{t("form.optional")}</i>;
+  const label = "space-y-1.5 text-xs font-medium text-nexus-soft";
+  const optional = <i className="font-normal text-nexus-dim not-italic">{t("form.optional")}</i>;
 
   return (
     <form onSubmit={submit} className="space-y-5">
       <div className={label}>
         <label htmlFor="request-name">{t("form.what")}</label>
         {editing ? (
-          <p className="flex h-9 items-center rounded-lg border border-[#9ED0FF]/15 bg-[#0E2C45]/60 px-3 text-sm text-[#E3F1FF]">
+          <p className="flex h-9 items-center rounded-lg border border-nexus-accent/15 bg-nexus-shade-29/60 px-3 text-sm text-nexus-ink">
             {initial.name}
-            <span className="ml-auto text-xs text-[#7E9FB7]">{t(`kinds.${initial.kind}`)}</span>
+            <span className="ml-auto text-xs text-nexus-dim">{t(`kinds.${initial.kind}`)}</span>
           </p>
         ) : (
           <>
@@ -177,7 +177,7 @@ export function RequestForm({
               placeholder={t("form.whatPlaceholder")}
               required
             />
-            <p className="font-normal text-[#7E9FB7]">
+            <p className="font-normal text-nexus-dim">
               {name.trim().length >= 2
                 ? catalogKind
                   ? t("form.catalogKind", { kind: t(`kinds.${catalogKind}`) })
@@ -247,14 +247,14 @@ export function RequestForm({
                 onChange={setLocation}
                 placeholder={t("form.pickupPlaceholder")}
                 aria-label={t("form.pickup")}
-                inputClassName="h-9 bg-[#0E2C45]"
+                inputClassName="h-9 bg-nexus-shade-29"
               />
             </div>
             {location && (
               <button
                 type="button"
                 onClick={() => setLocation(null)}
-                className="grid size-9 shrink-0 place-items-center rounded-lg border border-[#9ED0FF]/28 text-[#A9CDEE] hover:text-[#E3F1FF]"
+                className="grid size-9 shrink-0 place-items-center rounded-lg border border-nexus-accent/28 text-nexus-soft hover:text-nexus-ink"
                 aria-label={t("form.clearPickup")}
               >
                 <XMarkIcon className="size-4" />
@@ -276,11 +276,11 @@ export function RequestForm({
               className={cn(FIELD, "pr-14 font-mono")}
               placeholder={t("negotiable")}
             />
-            <span className="pointer-events-none absolute inset-y-0 right-3 flex items-center text-xs text-[#7E9FB7]">
+            <span className="pointer-events-none absolute inset-y-0 right-3 flex items-center text-xs text-nexus-dim">
               aUEC
             </span>
           </span>
-          <span className="block font-normal text-[#7E9FB7]">{t("form.priceHint")}</span>
+          <span className="block font-normal text-nexus-dim">{t("form.priceHint")}</span>
         </label>
       </div>
 
@@ -307,7 +307,7 @@ export function RequestForm({
             <Chip on={isPublic}>{isPublic ? "✓ " : ""}{t("audience.public")}</Chip>
           </button>
         </div>
-        <p className="mt-1.5 font-normal text-[#7E9FB7]">{t("form.audienceHint")}</p>
+        <p className="mt-1.5 font-normal text-nexus-dim">{t("form.audienceHint")}</p>
       </fieldset>
 
       {!editing && (
@@ -339,7 +339,7 @@ export function RequestForm({
 
       {error && <p className="text-sm text-red-300">{error}</p>}
 
-      <div className="flex flex-wrap justify-end gap-2 border-t border-[#9ED0FF]/15 pt-4">
+      <div className="flex flex-wrap justify-end gap-2 border-t border-nexus-accent/15 pt-4">
         <button type="button" className={GHOST_BUTTON} onClick={() => router.back()}>
           {t("cancel")}
         </button>

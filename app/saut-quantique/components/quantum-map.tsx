@@ -36,7 +36,7 @@ export default function QuantumMap({
   const exit = candidate ? toView(candidate.exit) : null;
 
   return (
-    <figure className="overflow-hidden rounded-xl border border-[#9ED0FF]/15 bg-[#06121E]">
+    <figure className="overflow-hidden rounded-xl border border-nexus-accent/15 bg-nexus-shade-6">
       <svg
         viewBox={`${-extent} ${-extent} ${extent * 2} ${extent * 2}`}
         role="img"
@@ -103,7 +103,7 @@ export default function QuantumMap({
           <circle {...aim} r={unit * 0.5} fill="#FF9F7A" />
         </g>
       </svg>
-      <figcaption className="flex flex-wrap gap-x-4 gap-y-1 px-3 pb-2 text-[11px] text-[#9ED0FF]/80">
+      <figcaption className="flex flex-wrap gap-x-4 gap-y-1 px-3 pb-2 text-[11px] text-nexus-accent/80">
         <span>
           <span className="mr-1 inline-block size-2 rounded-full bg-[#FF9F7A]" />
           {t("legend.target")}

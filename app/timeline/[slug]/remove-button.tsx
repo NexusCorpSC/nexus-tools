@@ -21,9 +21,9 @@ export function RemoveEventButton({
   const [pending, startTransition] = useTransition();
 
   return (
-    <section className="space-y-2 rounded-xl border border-[#FFA08C]/30 bg-[#0E2C45] p-5">
+    <section className="space-y-2 rounded-xl border border-[#FFA08C]/30 bg-nexus-shade-29 p-5">
       <p className="text-sm">
-        <b className="font-semibold text-[#E3F1FF]">
+        <b className="font-semibold text-nexus-ink">
           {removed ? t("restoreTitle") : t("removeTitle")}
         </b>
         <span className="block text-xs text-muted-foreground">{t("removeHint")}</span>

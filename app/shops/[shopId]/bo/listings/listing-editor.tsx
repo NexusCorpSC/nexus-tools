@@ -23,7 +23,7 @@ import {
   updateListingAction,
 } from "./actions";
 
-const BOX = "space-y-4 rounded-xl border border-[#9ED0FF]/15 bg-[#092F49]/35 p-4";
+const BOX = "space-y-4 rounded-xl border border-nexus-accent/15 bg-nexus-bg/35 p-4";
 
 /** Le nom, la description, le prix et le lieu de remise. */
 export function ListingInfoForm({
@@ -163,11 +163,11 @@ export function ManualStockForm({ itemId }: { itemId: string }) {
       }}
     >
       <div className="flex flex-wrap items-center gap-3">
-        <span className="inline-flex overflow-hidden rounded-md border border-[#9ED0FF]/30">
+        <span className="inline-flex overflow-hidden rounded-md border border-nexus-accent/30">
           <button
             type="button"
             aria-label={t("stockLess")}
-            className="px-2 hover:bg-[#9ED0FF]/10"
+            className="px-2 hover:bg-nexus-accent/10"
             onClick={() => step(-1)}
             disabled={isPending}
           >
@@ -177,7 +177,7 @@ export function ManualStockForm({ itemId }: { itemId: string }) {
             type="number"
             step={1}
             aria-label={t("stockChange")}
-            className="w-20 border-x border-[#9ED0FF]/30 bg-transparent px-2 py-2 text-center font-mono"
+            className="w-20 border-x border-nexus-accent/30 bg-transparent px-2 py-2 text-center font-mono"
             value={value}
             onChange={(event) => {
               setError(null);
@@ -188,7 +188,7 @@ export function ManualStockForm({ itemId }: { itemId: string }) {
           <button
             type="button"
             aria-label={t("stockMore")}
-            className="px-2 hover:bg-[#9ED0FF]/10"
+            className="px-2 hover:bg-nexus-accent/10"
             onClick={() => step(1)}
             disabled={isPending}
           >
@@ -287,14 +287,14 @@ export function LotPanel({
         <p className={cn("text-sm", MUTED)}>{t("lotNone")}</p>
       )}
       {lots && lots.length > 0 && (
-        <ul className="max-h-64 divide-y divide-[#9ED0FF]/10 overflow-y-auto rounded-md border border-[#9ED0FF]/20">
+        <ul className="max-h-64 divide-y divide-nexus-accent/10 overflow-y-auto rounded-md border border-nexus-accent/20">
           {lots.map((entry) => (
             <li
               key={entry.id}
               className="flex items-center justify-between gap-3 px-3 py-2 text-sm"
             >
               <span className="min-w-0">
-                <span className="block truncate text-[#CCE7FF]">
+                <span className="block truncate text-nexus-bright">
                   {entry.name}
                 </span>
                 <span className={cn("text-xs", MUTED)}>
@@ -352,7 +352,7 @@ export function LotLimitForm({
 
   return (
     <form
-      className="space-y-2 border-t border-[#9ED0FF]/10 pt-3"
+      className="space-y-2 border-t border-nexus-accent/10 pt-3"
       onSubmit={(event) => {
         event.preventDefault();
         if (!valid) {
@@ -374,7 +374,7 @@ export function LotLimitForm({
           name="lotLimitMode"
           checked={!capped}
           onChange={() => setCapped(false)}
-          className="accent-[#9ED0FF]"
+          className="accent-nexus-accent"
         />
         {t("limitAll")}
       </label>
@@ -384,7 +384,7 @@ export function LotLimitForm({
           name="lotLimitMode"
           checked={capped}
           onChange={() => setCapped(true)}
-          className="accent-[#9ED0FF]"
+          className="accent-nexus-accent"
         />
         {t("limitSome")}
         <Input

@@ -51,7 +51,7 @@ export default async function ConsentPage({
 
   if (!valid || !client || !session) {
     return (
-      <div className="m-2 mx-auto max-w-lg rounded-2xl border border-[#9ED0FF]/15 bg-[#0B3A5A]/60 p-6 shadow-xl shadow-black/20 backdrop-blur-sm">
+      <div className="m-2 mx-auto max-w-lg rounded-2xl border border-nexus-accent/15 bg-nexus-panel/60 p-6 shadow-xl shadow-black/20 backdrop-blur-sm">
         <h1 className="mb-4 text-2xl font-bold">{t("title")}</h1>
         <p>{t("invalid")}</p>
       </div>
@@ -62,7 +62,7 @@ export default async function ConsentPage({
   const name = client.client_name || t("unknownClient");
 
   return (
-    <div className="m-2 mx-auto max-w-lg space-y-4 rounded-2xl border border-[#9ED0FF]/15 bg-[#0B3A5A]/60 p-6 shadow-xl shadow-black/20 backdrop-blur-sm">
+    <div className="m-2 mx-auto max-w-lg space-y-4 rounded-2xl border border-nexus-accent/15 bg-nexus-panel/60 p-6 shadow-xl shadow-black/20 backdrop-blur-sm">
       <div className="flex items-center gap-3">
         {client.logo_uri && (
           // Le logo vient du client, d'un hôte que `next/image` ne connaît pas.
@@ -70,24 +70,24 @@ export default async function ConsentPage({
           <img
             src={client.logo_uri}
             alt=""
-            className="h-12 w-12 rounded-lg border border-[#9ED0FF]/20 object-contain"
+            className="h-12 w-12 rounded-lg border border-nexus-accent/20 object-contain"
           />
         )}
         <h1 className="text-2xl font-bold">{t("title")}</h1>
       </div>
-      <p className="text-[#CCE7FF]">{t("intro", { client: name })}</p>
+      <p className="text-nexus-bright">{t("intro", { client: name })}</p>
       {client.client_uri && (
-        <p className="text-sm text-[#9ED0FF]/80">
+        <p className="text-sm text-nexus-accent/80">
           {t("website")} :{" "}
           <span className="font-mono">{new URL(client.client_uri).host}</span>
         </p>
       )}
-      <p className="text-sm text-[#9ED0FF]/80">
+      <p className="text-sm text-nexus-accent/80">
         {t("signedInAs", { name: session.user.name })}
       </p>
       <div>
         <p className="font-semibold">{t("requested")}</p>
-        <ul className="mt-2 list-inside list-disc space-y-1 text-[#CCE7FF]">
+        <ul className="mt-2 list-inside list-disc space-y-1 text-nexus-bright">
           {scopes.map((scope) => (
             <li key={scope}>
               {KNOWN_SCOPES.has(scope)

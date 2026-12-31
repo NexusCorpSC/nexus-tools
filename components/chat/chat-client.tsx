@@ -114,9 +114,9 @@ export function ChatClient({
   const granted = status.enabled && status.status === "granted";
 
   return (
-    <div className="flex h-[calc(100dvh-8rem)] min-h-[28rem] overflow-hidden rounded-3xl border border-[#8CBEFF]/18 bg-[#0A2340]/92 shadow-[0_40px_120px_rgb(0_0_0/0.5),0_0_80px_rgb(58_160_220/0.12)] backdrop-blur-sm">
+    <div className="flex h-[calc(100dvh-8rem)] min-h-[28rem] overflow-hidden rounded-3xl border border-nexus-tint-76/18 bg-nexus-shade-23/92 shadow-[0_40px_120px_rgb(0_0_0/0.5),0_0_80px_rgb(58_160_220/0.12)] backdrop-blur-sm">
       {granted && (
-        <aside className="hidden w-64 shrink-0 flex-col border-r border-[#8CBEFF]/18 bg-[#061427]/50 md:flex">
+        <aside className="hidden w-64 shrink-0 flex-col border-r border-nexus-tint-76/18 bg-nexus-shade-8/50 md:flex">
           <div className="p-3">
             <Button className="w-full" variant="outline" onClick={startNew}>
               <MessageSquarePlus className="size-4" aria-hidden />
@@ -128,7 +128,7 @@ export function ChatClient({
             className="min-h-0 flex-1 overflow-y-auto px-2"
           >
             {conversations.length === 0 ? (
-              <p className="px-2 py-3 text-xs text-[#F2F7FC]/50">
+              <p className="px-2 py-3 text-xs text-nexus-white/50">
                 {t("noConversation")}
               </p>
             ) : (
@@ -146,14 +146,14 @@ export function ChatClient({
               </ul>
             )}
           </nav>
-          <div className="border-t border-[#8CBEFF]/18 p-3">
+          <div className="border-t border-nexus-tint-76/18 p-3">
             <ChatBudget status={status} showReset />
           </div>
         </aside>
       )}
 
       <section className="flex min-w-0 flex-1 flex-col">
-        <header className="flex items-center justify-between gap-2 border-b border-[#8CBEFF]/18 px-4 py-3">
+        <header className="flex items-center justify-between gap-2 border-b border-nexus-tint-76/18 px-4 py-3">
           <ChatBrand as="h1" online={granted} />
           {granted && (
             <Button
@@ -168,7 +168,7 @@ export function ChatClient({
           )}
         </header>
         {granted && (
-          <div className="space-y-2 border-b border-[#8CBEFF]/18 px-4 py-2 md:hidden">
+          <div className="space-y-2 border-b border-nexus-tint-76/18 px-4 py-2 md:hidden">
             {conversations.length > 0 && (
               <select
                 value={
@@ -182,7 +182,7 @@ export function ChatClient({
                     : startNew()
                 }
                 aria-label={t("conversations")}
-                className="w-full rounded-lg border border-[#9ED0FF]/20 bg-[#061E30] px-2 py-1.5 text-sm text-[#F2F7FC]"
+                className="w-full rounded-lg border border-nexus-accent/20 bg-nexus-deep px-2 py-1.5 text-sm text-nexus-white"
               >
                 <option value="">{t("newConversation")}</option>
                 {conversations.map((conversation) => (
@@ -251,11 +251,11 @@ function ConversationRow({
             onChange={(event) => setTitle(event.target.value)}
             onKeyDown={(event) => event.key === "Escape" && setMode("view")}
             aria-label={t("rename")}
-            className="min-w-0 flex-1 rounded border border-[#9ED0FF]/30 bg-[#061E30] px-2 py-1 text-sm text-[#F2F7FC] outline-none"
+            className="min-w-0 flex-1 rounded border border-nexus-accent/30 bg-nexus-deep px-2 py-1 text-sm text-nexus-white outline-none"
           />
           <button
             type="submit"
-            className="rounded p-1 text-[#F2F7FC]/70 hover:text-[#F2F7FC]"
+            className="rounded p-1 text-nexus-white/70 hover:text-nexus-white"
             aria-label={t("save")}
           >
             <Check className="size-3.5" aria-hidden />
@@ -267,13 +267,13 @@ function ConversationRow({
 
   return (
     <li
-      className={`group flex items-center gap-1 rounded-lg ${current ? "bg-[#1E6AA8]/35" : "hover:bg-[#1E6AA8]/15"}`}
+      className={`group flex items-center gap-1 rounded-lg ${current ? "bg-nexus-shade-44/35" : "hover:bg-nexus-shade-44/15"}`}
     >
       <button
         type="button"
         onClick={onOpen}
         aria-current={current ? "page" : undefined}
-        className="min-w-0 flex-1 truncate px-2 py-1.5 text-left text-sm text-[#F2F7FC]/85"
+        className="min-w-0 flex-1 truncate px-2 py-1.5 text-left text-sm text-nexus-white/85"
         title={conversation.title}
       >
         {conversation.title}
@@ -290,7 +290,7 @@ function ConversationRow({
           <button
             type="button"
             onClick={() => setMode("view")}
-            className="rounded p-1 text-[#F2F7FC]/60 hover:text-[#F2F7FC]"
+            className="rounded p-1 text-nexus-white/60 hover:text-nexus-white"
             aria-label={t("cancel")}
           >
             <X className="size-3.5" aria-hidden />
@@ -304,7 +304,7 @@ function ConversationRow({
               setTitle(conversation.title);
               setMode("rename");
             }}
-            className="rounded p-1 text-[#F2F7FC]/60 hover:text-[#F2F7FC]"
+            className="rounded p-1 text-nexus-white/60 hover:text-nexus-white"
             aria-label={t("rename")}
             title={t("rename")}
           >
@@ -313,7 +313,7 @@ function ConversationRow({
           <button
             type="button"
             onClick={() => setMode("delete")}
-            className="rounded p-1 text-[#F2F7FC]/60 hover:text-[#F7A8A8]"
+            className="rounded p-1 text-nexus-white/60 hover:text-[#F7A8A8]"
             aria-label={t("delete")}
             title={t("delete")}
           >

@@ -50,15 +50,15 @@ export default async function MissingPage({
   ]);
 
   return (
-    <div className="m-2 mx-auto max-w-5xl space-y-6 rounded-2xl border border-[#9ED0FF]/15 bg-[#0B3A5A]/60 p-6 shadow-xl shadow-black/20 backdrop-blur-sm">
+    <div className="m-2 mx-auto max-w-5xl space-y-6 rounded-2xl border border-nexus-accent/15 bg-nexus-panel/60 p-6 shadow-xl shadow-black/20 backdrop-blur-sm">
       <div className="space-y-2">
         <h1 className="text-2xl font-bold">{t("title")}</h1>
-        <p className="max-w-prose text-sm text-[#CCE7FF]/80">{t("intro")}</p>
+        <p className="max-w-prose text-sm text-nexus-bright/80">{t("intro")}</p>
       </div>
 
       <nav
         aria-label={t("tabsLabel")}
-        className="flex flex-wrap gap-1 border-b border-[#9ED0FF]/18"
+        className="flex flex-wrap gap-1 border-b border-nexus-accent/18"
       >
         {MISSING_KINDS.map((entry) => (
           <Link
@@ -78,18 +78,18 @@ export default async function MissingPage({
       </nav>
 
       <div className="space-y-1">
-        <p className="text-sm text-[#CCE7FF]/80">{t(`kinds.${kind}.hint`)}</p>
+        <p className="text-sm text-nexus-bright/80">{t(`kinds.${kind}.hint`)}</p>
         <p className="text-xs text-muted-foreground">
           {t("total", { count: total })}
         </p>
       </div>
 
       {entries.length === 0 ? (
-        <p className="rounded-xl border border-[#9ED0FF]/14 p-6 text-center text-sm text-muted-foreground">
+        <p className="rounded-xl border border-nexus-accent/14 p-6 text-center text-sm text-muted-foreground">
           {t("empty")}
         </p>
       ) : (
-        <ol className="divide-y divide-[#9ED0FF]/10 overflow-hidden rounded-xl border border-[#9ED0FF]/14">
+        <ol className="divide-y divide-nexus-accent/10 overflow-hidden rounded-xl border border-nexus-accent/14">
           {entries.map((entry) => (
             <li
               key={entry.slug}
@@ -125,7 +125,7 @@ export default async function MissingPage({
               )}
               <Link
                 href={entry.fillHref}
-                className="inline-flex items-center gap-1.5 rounded-md border border-[#9ED0FF]/25 px-3 py-1.5 text-sm hover:bg-white/5"
+                className="inline-flex items-center gap-1.5 rounded-md border border-nexus-accent/25 px-3 py-1.5 text-sm hover:bg-white/5"
               >
                 {t(`kinds.${kind}.cta`)}
                 <PointsChip points={entry.points} />

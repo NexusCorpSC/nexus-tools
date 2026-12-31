@@ -55,7 +55,7 @@ export function DisplayOrgPicker({
 
   return (
     <div className="space-y-1.5">
-      <p className="text-xs font-medium tracking-wider text-[#86AED2] uppercase">
+      <p className="text-xs font-medium tracking-wider text-nexus-tint-69 uppercase">
         {t("label")}
       </p>
       <Select
@@ -65,7 +65,7 @@ export function DisplayOrgPicker({
       >
         <SelectTrigger
           aria-label={t("label")}
-          className="h-10 border-[#9ED0FF]/20 bg-[#061E30]/70 text-[#CCE7FF]"
+          className="h-10 border-nexus-accent/20 bg-nexus-deep/70 text-nexus-bright"
         >
           <SelectValue />
         </SelectTrigger>
@@ -78,7 +78,7 @@ export function DisplayOrgPicker({
           ))}
         </SelectContent>
       </Select>
-      <p className="text-sm text-[#A9CDEE]">{t("hint")}</p>
+      <p className="text-sm text-nexus-soft">{t("hint")}</p>
     </div>
   );
 }

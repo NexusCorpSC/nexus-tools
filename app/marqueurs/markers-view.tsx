@@ -239,7 +239,7 @@ export function MarkersView({
   );
 
   return (
-    <div className="m-2 mx-auto max-w-6xl space-y-5 rounded-2xl border border-[#9ED0FF]/15 bg-[#0B3A5A]/60 p-4 shadow-xl shadow-black/20 backdrop-blur-sm sm:p-6">
+    <div className="m-2 mx-auto max-w-6xl space-y-5 rounded-2xl border border-nexus-accent/15 bg-nexus-panel/60 p-4 shadow-xl shadow-black/20 backdrop-blur-sm sm:p-6">
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
           <h1 className="text-2xl font-bold">{t("title")}</h1>
@@ -271,7 +271,7 @@ export function MarkersView({
       <div className="grid gap-5 lg:grid-cols-[240px_minmax(0,1fr)]">
         <nav
           aria-label={t("collections")}
-          className="h-fit rounded-xl border border-[#9ED0FF]/15 bg-[#092f49]/50 p-2"
+          className="h-fit rounded-xl border border-nexus-accent/15 bg-nexus-bg/50 p-2"
         >
           <p className="px-2.5 pt-1 pb-2 text-[11px] font-semibold tracking-wider text-muted-foreground uppercase">
             {t("collections")}
@@ -322,7 +322,7 @@ export function MarkersView({
           <button
             type="button"
             onClick={() => setEditingCollection("new")}
-            className="mt-1.5 flex w-full items-center gap-2 border-t border-[#9ED0FF]/15 px-2.5 pt-2.5 pb-1.5 text-sm text-muted-foreground hover:text-foreground"
+            className="mt-1.5 flex w-full items-center gap-2 border-t border-nexus-accent/15 px-2.5 pt-2.5 pb-1.5 text-sm text-muted-foreground hover:text-foreground"
           >
             <PlusIcon className="size-4" />
             {t("newCollection")}
@@ -330,7 +330,7 @@ export function MarkersView({
         </nav>
 
         <div className="min-w-0 space-y-3">
-          <div className="flex flex-wrap items-center gap-2 rounded-xl border border-[#9ED0FF]/25 bg-[#163f5e]/50 p-3">
+          <div className="flex flex-wrap items-center gap-2 rounded-xl border border-nexus-accent/25 bg-nexus-shade-39/50 p-3">
             <Input
               type="search"
               value={query}
@@ -426,7 +426,7 @@ export function MarkersView({
               {data.markers.length === 0 ? t("empty") : t("noMatch")}
             </div>
           ) : (
-            <ul className="divide-y divide-[#9ED0FF]/15 overflow-hidden rounded-xl border border-[#9ED0FF]/15">
+            <ul className="divide-y divide-nexus-accent/15 overflow-hidden rounded-xl border border-nexus-accent/15">
               {shown.map((marker) => {
                 const place = where(marker);
                 return (
@@ -473,7 +473,7 @@ export function MarkersView({
                       )}
                     </div>
                     <span className="hidden w-24 shrink-0 md:block">
-                      <span className="rounded bg-[#9ED0FF]/10 px-1.5 py-0.5 text-[10.5px] font-semibold tracking-wide text-[#a9cdee] uppercase">
+                      <span className="rounded bg-nexus-accent/10 px-1.5 py-0.5 text-[10.5px] font-semibold tracking-wide text-nexus-soft uppercase">
                         {t(`kinds.${marker.kind}`)}
                       </span>
                     </span>

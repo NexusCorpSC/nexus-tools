@@ -51,25 +51,25 @@ export default async function ReviewPage() {
   );
 
   return (
-    <div className="m-2 mx-auto max-w-6xl space-y-6 rounded-2xl border border-[#9ED0FF]/15 bg-[#0B3A5A]/60 p-6 shadow-xl shadow-black/20 backdrop-blur-sm">
+    <div className="m-2 mx-auto max-w-6xl space-y-6 rounded-2xl border border-nexus-accent/15 bg-nexus-panel/60 p-6 shadow-xl shadow-black/20 backdrop-blur-sm">
       <div className="space-y-1">
         <h1 className="text-2xl font-bold">{t("title")}</h1>
         <p className="text-sm text-muted-foreground">
           {t("intro")} <PointsChip points={POINTS.review} />
         </p>
-        <p className="text-sm text-[#9ED0FF]/80">
+        <p className="text-sm text-nexus-accent/80">
           {total > 0
             ? tAdmin("header", { count: total })
             : tAdmin("headerEmpty")}
         </p>
         {total > 0 && (
-          <p className="text-xs text-[#9ED0FF]/75">{tAdmin("shortcuts")}</p>
+          <p className="text-xs text-nexus-accent/75">{tAdmin("shortcuts")}</p>
         )}
       </div>
 
       <ReviewQueue items={items} total={total} scope="archivist" />
 
-      <div className="border-t border-[#9ED0FF]/15 pt-4">
+      <div className="border-t border-nexus-accent/15 pt-4">
         <Button asChild variant="outline">
           <Link href="/contributions">{t("back")}</Link>
         </Button>

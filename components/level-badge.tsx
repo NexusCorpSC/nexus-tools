@@ -2,8 +2,8 @@ import { cn } from "@/lib/utils";
 
 /** Les teintes des niveaux : du bleu de la Recrue à l'or du Pilier. */
 const TONES: Record<number, string> = {
-  1: "border-[#9ED0FF]/40 text-[#BFE0FF]",
-  2: "border-[#9ED0FF]/60 text-[#CFE8FF]",
+  1: "border-nexus-accent/40 text-nexus-tint-88",
+  2: "border-nexus-accent/60 text-nexus-tint-92",
   3: "border-[#F5C46B]/60 text-[#F7D68F]",
   4: "border-[#F5C46B]/60 bg-[#F5C46B]/14 text-[#F7D68F]",
   5: "border-[#F5C46B] bg-[#F5C46B] text-[#2A1A02]",

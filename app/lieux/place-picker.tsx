@@ -88,7 +88,7 @@ export function PlacePicker({
       />
 
       {open && (
-        <div className="absolute z-30 mt-1 max-h-64 w-full overflow-auto rounded-lg border border-[#9ED0FF]/20 bg-nexus-bg py-1 shadow-md">
+        <div className="absolute z-30 mt-1 max-h-64 w-full overflow-auto rounded-lg border border-nexus-accent/20 bg-nexus-bg py-1 shadow-md">
           {isLoading && (
             <p className="px-3 py-2 text-xs text-muted-foreground">
               {t("Admin.searching")}

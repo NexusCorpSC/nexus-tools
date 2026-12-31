@@ -61,7 +61,7 @@ export function ProposedPlaceImage({
     <div className="space-y-1.5">
       <p className="text-sm font-medium">{t("newPlaceImage")}</p>
       {shown ? (
-        <div className="relative overflow-hidden rounded-lg border border-[#9ED0FF]/15">
+        <div className="relative overflow-hidden rounded-lg border border-nexus-accent/15">
           {/* eslint-disable-next-line @next/next/no-img-element -- aperçu local (blob:) */}
           <img src={shown} alt="" className="max-h-64 w-full object-cover" />
           <button
@@ -77,7 +77,7 @@ export function ProposedPlaceImage({
         <button
           type="button"
           onClick={() => input.current?.click()}
-          className="flex h-32 w-full flex-col items-center justify-center gap-2 rounded-lg border border-dashed border-[#9ED0FF]/30 text-sm text-muted-foreground transition-colors hover:bg-white/5"
+          className="flex h-32 w-full flex-col items-center justify-center gap-2 rounded-lg border border-dashed border-nexus-accent/30 text-sm text-muted-foreground transition-colors hover:bg-white/5"
         >
           <ImagePlus className="size-6" />
           {t("newPlaceImagePick")}

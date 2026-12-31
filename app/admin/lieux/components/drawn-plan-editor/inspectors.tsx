@@ -78,7 +78,7 @@ function OrientationField({
             type="button"
             disabled={readOnly}
             onClick={() => onChange(angle)}
-            className={`h-6 rounded border px-2 text-[11px] ${rot === angle ? "border-[#9ED0FF]/45 bg-white/10 text-foreground" : "border-[#9ED0FF]/15 text-muted-foreground"}`}
+            className={`h-6 rounded border px-2 text-[11px] ${rot === angle ? "border-nexus-accent/45 bg-white/10 text-foreground" : "border-nexus-accent/15 text-muted-foreground"}`}
           >
             {angle}°
           </button>
@@ -273,7 +273,7 @@ export function RoomInspector({
           checked={room.label}
           disabled={readOnly}
           onChange={(event) => onPatch({ label: event.target.checked })}
-          className="size-4 accent-[#C2E2FF]"
+          className="size-4 accent-nexus-tint-89"
         />
       </div>
 
@@ -379,8 +379,8 @@ function SymbolGrid({
           onClick={entry.pick}
           className={`flex aspect-square items-center justify-center rounded border transition-colors disabled:opacity-40 ${
             entry.on
-              ? "border-[#9ED0FF]/50 bg-white/10 text-foreground"
-              : "border-[#9ED0FF]/15 text-muted-foreground hover:bg-accent"
+              ? "border-nexus-accent/50 bg-white/10 text-foreground"
+              : "border-nexus-accent/15 text-muted-foreground hover:bg-accent"
           }`}
         >
           <svg

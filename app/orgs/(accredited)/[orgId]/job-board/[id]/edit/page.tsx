@@ -42,7 +42,7 @@ export default async function EditContractPage({
       <Link href={`/orgs/${orgId}/job-board/${id}`} className={cn("text-sm hover:underline", MUTED)}>
         ← {detail.contract.title}
       </Link>
-      <h1 className="text-2xl font-bold text-[#E3F1FF]">{t("form.editTitle")}</h1>
+      <h1 className="text-2xl font-bold text-nexus-ink">{t("form.editTitle")}</h1>
       <ContractForm orgId={orgId} members={board.members} me={session.user.id} contract={detail.contract} />
     </div>
   );

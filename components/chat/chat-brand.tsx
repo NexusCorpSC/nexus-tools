@@ -24,7 +24,7 @@ export function ChatBrand({
         width={28}
         height={28}
       />
-      <Title className="truncate text-base font-bold text-[#EAF3FF]">
+      <Title className="truncate text-base font-bold text-nexus-tint-96">
         {t("title")}
       </Title>
       {online && (

@@ -110,7 +110,7 @@ export function ItemsManager() {
 
       {error && <p className="text-sm text-red-500">{error}</p>}
 
-      <div className="overflow-x-auto rounded-lg border border-[#9ED0FF]/15">
+      <div className="overflow-x-auto rounded-lg border border-nexus-accent/15">
         <table className="w-full text-sm">
           <thead className="bg-white/5">
             <tr>
@@ -128,7 +128,7 @@ export function ItemsManager() {
               </th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-[#9ED0FF]/10">
+          <tbody className="divide-y divide-nexus-accent/10">
             {isLoading ? (
               <tr>
                 <td className="px-3 py-6 text-center text-nexus" colSpan={4}>

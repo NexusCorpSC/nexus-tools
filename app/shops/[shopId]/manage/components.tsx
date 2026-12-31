@@ -117,7 +117,7 @@ export function ShopInfoEditor({
             </Button>
           )}
         </div>
-        <p className="text-xs text-[#9ED0FF]/80">{t("shopLogoHelp")}</p>
+        <p className="text-xs text-nexus-accent/80">{t("shopLogoHelp")}</p>
       </div>
 
       {error && <p className="text-sm text-red-300">{error}</p>}
@@ -165,13 +165,13 @@ export function AddSellerSearch({ shopId }: { shopId: string }) {
         placeholder={t("addSellerSearchPlaceholder")}
       />
       {query.trim().length >= 3 && (
-        <ul className="divide-y divide-[#9ED0FF]/10 rounded-md border border-[#9ED0FF]/20">
+        <ul className="divide-y divide-nexus-accent/10 rounded-md border border-nexus-accent/20">
           {matches.map((user) => (
             <li
               key={user.id}
               className="flex items-center justify-between gap-3 px-3 py-2 text-sm"
             >
-              <span className="truncate text-[#CCE7FF]">{user.name}</span>
+              <span className="truncate text-nexus-bright">{user.name}</span>
               <Button
                 type="button"
                 size="sm"
@@ -201,7 +201,7 @@ export function AddSellerSearch({ shopId }: { shopId: string }) {
             </li>
           ))}
           {matches.length === 0 && (
-            <li className="px-3 py-2 text-sm text-[#9ED0FF]/80">
+            <li className="px-3 py-2 text-sm text-nexus-accent/80">
               {t("addSellerNone")}
             </li>
           )}

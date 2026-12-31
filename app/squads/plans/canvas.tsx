@@ -437,7 +437,7 @@ export function PlanCanvas({
   const erasing = tool === "eraser" && editable;
 
   return (
-    <div className={cn("relative overflow-hidden bg-[#061E30]", className)}>
+    <div className={cn("relative overflow-hidden bg-nexus-deep", className)}>
       <svg
         ref={svg}
         viewBox={`${view.x} ${view.y} ${view.size} ${view.size}`}
@@ -809,7 +809,7 @@ function LabelField({
         event.preventDefault();
         onDone(value);
       }}
-      className="absolute inset-x-4 bottom-4 flex items-center gap-2 rounded-lg border border-[#9ED0FF]/25 bg-[#0B3A5A]/95 p-2 shadow-lg shadow-black/35 sm:inset-x-auto sm:left-1/2 sm:w-96 sm:-translate-x-1/2"
+      className="absolute inset-x-4 bottom-4 flex items-center gap-2 rounded-lg border border-nexus-accent/25 bg-nexus-panel/95 p-2 shadow-lg shadow-black/35 sm:inset-x-auto sm:left-1/2 sm:w-96 sm:-translate-x-1/2"
     >
       <input
         ref={field}
@@ -822,18 +822,18 @@ function LabelField({
             onDone("");
           }
         }}
-        className="min-h-11 flex-1 rounded-md border border-[#9ED0FF]/25 bg-[#061E30]/60 px-2 text-sm text-[#CCE7FF] outline-none"
+        className="min-h-11 flex-1 rounded-md border border-nexus-accent/25 bg-nexus-deep/60 px-2 text-sm text-nexus-bright outline-none"
       />
       <button
         type="submit"
-        className="min-h-11 shrink-0 rounded-md bg-[#9ED0FF]/20 px-3 text-sm font-semibold text-[#CCE7FF] hover:bg-[#9ED0FF]/30"
+        className="min-h-11 shrink-0 rounded-md bg-nexus-accent/20 px-3 text-sm font-semibold text-nexus-bright hover:bg-nexus-accent/30"
       >
         {t("labelPlace")}
       </button>
       <button
         type="button"
         onClick={() => onDone("")}
-        className="min-h-11 shrink-0 rounded-md px-3 text-sm text-[#9ED0FF]/80 hover:text-[#CCE7FF]"
+        className="min-h-11 shrink-0 rounded-md px-3 text-sm text-nexus-accent/80 hover:text-nexus-bright"
       >
         {t("labelCancel")}
       </button>

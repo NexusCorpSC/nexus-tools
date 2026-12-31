@@ -21,7 +21,7 @@ import {
 import { PlaceMarker } from "./place-marker";
 
 const HEADING =
-  "mb-1.5 flex items-baseline justify-between text-[11px] font-semibold tracking-[0.1em] text-[#86a9c8] uppercase";
+  "mb-1.5 flex items-baseline justify-between text-[11px] font-semibold tracking-[0.1em] text-nexus-muted uppercase";
 
 /**
  * Le climat de chaque lieu au sol d'un corps, lu sur sa carte de surface.
@@ -107,7 +107,7 @@ export function BiomeSection({
               type="button"
               aria-pressed={selected === biome}
               onClick={() => onSelect(selected === biome ? null : biome)}
-              className="flex items-center gap-1.5 rounded-full border border-[#9ED0FF]/20 px-2 py-0.5 text-[12px] hover:bg-[#9ED0FF]/10 aria-pressed:border-[#9ED0FF]/70 aria-pressed:bg-[#9ED0FF]/20"
+              className="flex items-center gap-1.5 rounded-full border border-nexus-accent/20 px-2 py-0.5 text-[12px] hover:bg-nexus-accent/10 aria-pressed:border-nexus-accent/70 aria-pressed:bg-nexus-accent/20"
             >
               <i
                 aria-hidden
@@ -115,14 +115,14 @@ export function BiomeSection({
                 style={{ background: BIOME_COLOR[biome] }}
               />
               {t(biome)}
-              <span className="font-mono text-[11px] text-[#86a9c8] tabular-nums">
+              <span className="font-mono text-[11px] text-nexus-muted tabular-nums">
                 {counts[biome]}
               </span>
             </button>
           ),
         )}
       </div>
-      <p className="mt-1.5 text-[11px] leading-snug text-[#7f9db8]">
+      <p className="mt-1.5 text-[11px] leading-snug text-nexus-tint-64">
         {t("hint")}
       </p>
     </section>
@@ -157,11 +157,11 @@ export function NearbySection({
             onPointerLeave={() => onPreview(null)}
             onFocus={() => onPreview(place.slug)}
             onBlur={() => onPreview(null)}
-            className="-mx-2 flex min-w-0 items-center gap-2 rounded-md px-2 py-1.5 text-left text-[13.5px] hover:bg-[#9ED0FF]/10"
+            className="-mx-2 flex min-w-0 items-center gap-2 rounded-md px-2 py-1.5 text-left text-[13.5px] hover:bg-nexus-accent/10"
           >
             <PlaceMarker place={place} />
             <span className="min-w-0 flex-1 truncate">{place.name}</span>
-            <span className="flex shrink-0 items-center gap-1.5 font-mono text-[11.5px] text-[#86a9c8] tabular-nums">
+            <span className="flex shrink-0 items-center gap-1.5 font-mono text-[11.5px] text-nexus-muted tabular-nums">
               {formatDistance(distance, locale)}
               <svg
                 viewBox="0 0 10 10"

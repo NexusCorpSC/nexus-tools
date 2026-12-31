@@ -108,7 +108,7 @@ export function LocationCombobox({
         onFocus={() => setOpen(true)}
       />
       {open && (inputValue.length > 0 || suggestions.length > 0) && (
-        <div className="absolute z-50 mt-1 w-full min-w-64 max-h-60 overflow-auto rounded-lg border border-[#9ED0FF]/25 bg-popover text-popover-foreground shadow-xl shadow-black/40">
+        <div className="absolute z-50 mt-1 w-full min-w-64 max-h-60 overflow-auto rounded-lg border border-nexus-accent/25 bg-popover text-popover-foreground shadow-xl shadow-black/40">
           {/*
             Trois groupes : les lieux du catalogue d'abord — ceux qui portent un
             `placeSlug` —, puis les lieux privés qu'il voit, puis ceux que le
@@ -144,7 +144,7 @@ export function LocationCombobox({
                   <button
                     key={loc.id}
                     type="button"
-                    className="w-full text-left px-3 py-2 text-sm hover:bg-[#9ED0FF]/10 flex items-center gap-2"
+                    className="w-full text-left px-3 py-2 text-sm hover:bg-nexus-accent/10 flex items-center gap-2"
                     onMouseDown={(e) => e.preventDefault()}
                     onClick={() => {
                       onChange(loc);
@@ -155,7 +155,7 @@ export function LocationCombobox({
                     {loc.privatePlaceSlug ? (
                       <LockClosedIcon className="size-4 shrink-0 text-[#c4b2ff]" />
                     ) : (
-                      <MapPinIcon className="size-4 shrink-0 text-[#7E9FB7]" />
+                      <MapPinIcon className="size-4 shrink-0 text-nexus-dim" />
                     )}
                     <span>{loc.name}</span>
                     {loc.system && (
@@ -164,7 +164,7 @@ export function LocationCombobox({
                       </span>
                     )}
                     {!loc.placeSlug && !loc.privatePlaceSlug && loc.userId && (
-                      <span className="ml-auto text-xs text-[#7E9FB7]">
+                      <span className="ml-auto text-xs text-nexus-dim">
                         {t("locationPersonal")}
                       </span>
                     )}
@@ -176,7 +176,7 @@ export function LocationCombobox({
             <button
               type="button"
               disabled={creating}
-              className="w-full text-left px-3 py-2 text-sm hover:bg-[#9ED0FF]/10 text-[#9ED0FF] flex items-center gap-2 border-t border-[#9ED0FF]/15"
+              className="w-full text-left px-3 py-2 text-sm hover:bg-nexus-accent/10 text-nexus-accent flex items-center gap-2 border-t border-nexus-accent/15"
               onMouseDown={(e) => e.preventDefault()}
               onClick={handleCreateLocation}
             >
@@ -185,7 +185,7 @@ export function LocationCombobox({
             </button>
           )}
           {suggestions.length === 0 && !inputValue.trim() && (
-            <p className="px-3 py-2 text-sm text-[#7E9FB7]">
+            <p className="px-3 py-2 text-sm text-nexus-dim">
               {t("locationEmpty")}
             </p>
           )}

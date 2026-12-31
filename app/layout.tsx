@@ -7,6 +7,7 @@ import Topbar from "@/components/topbar";
 import { ClientMessages } from "@/i18n/client-messages";
 import { Toaster } from "@/components/ui/sonner";
 import { Analytics } from "@vercel/analytics/next";
+import { getSeason } from "@/lib/season";
 
 const geistSans = localFont({
   src: "./fonts/GeistVF.woff",
@@ -17,6 +18,17 @@ const geistMono = localFont({
   src: "./fonts/GeistMonoVF.woff",
   variable: "--font-geist-mono",
   weight: "100 900",
+});
+
+// Les titres de l'habillage de saison (`season.css`) : chargée seulement quand
+// une page s'en sert.
+const seasonFont = localFont({
+  src: [
+    { path: "./fonts/BaiJamjuree-SemiBold.woff2", weight: "600" },
+    { path: "./fonts/BaiJamjuree-Bold.woff2", weight: "700" },
+  ],
+  variable: "--font-season",
+  preload: false,
 });
 
 export const metadata: Metadata = {
@@ -74,22 +86,28 @@ export default async function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const season = await getSeason();
+
   return (
-    <html lang={await getLocale()}>
+    <html
+      lang={await getLocale()}
+      data-season={season.active ? "new-year" : undefined}
+      className={seasonFont.variable}
+    >
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
         <ClientMessages>
-          <Topbar />
+          <Topbar season={season.active} />
           <div className="relative min-h-dvh bg-nexus">
             <div className="pointer-events-none absolute inset-0 overflow-hidden">
-              <div className="absolute -top-48 left-1/2 h-[560px] w-[840px] -translate-x-1/2 rounded-full bg-[#9ED0FF]/8 blur-3xl" />
-              <div className="absolute top-1/3 -left-56 h-[360px] w-[560px] rounded-full bg-[#CCE7FF]/4 blur-3xl" />
-              <div className="absolute top-1/2 -right-56 h-[360px] w-[560px] rounded-full bg-[#9ED0FF]/4 blur-3xl" />
+              <div className="absolute -top-48 left-1/2 h-[560px] w-[840px] -translate-x-1/2 rounded-full bg-nexus-accent/8 blur-3xl" />
+              <div className="absolute top-1/3 -left-56 h-[360px] w-[560px] rounded-full bg-nexus-bright/4 blur-3xl" />
+              <div className="absolute top-1/2 -right-56 h-[360px] w-[560px] rounded-full bg-nexus-accent/4 blur-3xl" />
             </div>
             <div className="relative">{children}</div>
           </div>
-          <Footer />
+          <Footer season={season} />
           <Toaster />
         </ClientMessages>
         <Analytics />

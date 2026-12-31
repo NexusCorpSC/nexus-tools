@@ -65,8 +65,8 @@ export function VehiclePlansSection({
             className={cn(
               "rounded-full border px-2.5 py-0.5 text-xs font-medium transition-colors",
               candidate === current
-                ? "bg-[#092F49]/70"
-                : "border-[#9ED0FF]/25 text-nexus hover:border-[#9ED0FF]/50",
+                ? "bg-nexus-bg/70"
+                : "border-nexus-accent/25 text-nexus hover:border-nexus-accent/50",
             )}
             style={
               candidate === current
@@ -78,7 +78,7 @@ export function VehiclePlansSection({
           </button>
         ))}
 
-        <span className="h-px flex-1 bg-[#9ED0FF]/15" />
+        <span className="h-px flex-1 bg-nexus-accent/15" />
 
         {image && (
           <a
@@ -93,7 +93,7 @@ export function VehiclePlansSection({
         )}
       </div>
 
-      <div className="relative h-[340px] overflow-hidden rounded-xl border border-[#9ED0FF]/15 bg-[#092F49]/45 sm:h-[420px]">
+      <div className="relative h-[340px] overflow-hidden rounded-xl border border-nexus-accent/15 bg-nexus-bg/45 sm:h-[420px]">
         <div
           className="absolute inset-0 opacity-35"
           style={{

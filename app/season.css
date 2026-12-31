@@ -1,0 +1,294 @@
+/*
+ * Habillage de saison : le nouvel an, d'après Luminalia (page RSI de 2956).
+ * Porté par `<html data-season="new-year">` (`app/layout.tsx`) entre les dates
+ * de `lib/new-year.ts`. Les dessins de `public/season/` sont les nôtres.
+ *
+ * Il redéfinit les teintes de `globals.css`. Les couleurs qui ont un sens
+ * (réussite, alerte, catégories) et celles des cartes restent les mêmes.
+ *
+ * Hors de `@layer` : ces règles passent devant les classes de Tailwind.
+ */
+
+html[data-season="new-year"] {
+  --color-nexus-white: #f8f8f0;
+  --color-nexus-ink: #f4f5ea;
+  --color-nexus-bright: #e6eedd;
+  --color-nexus-fg: #eef1e6;
+  --color-nexus-accent: #b4cdb4;
+  --color-nexus-soft: #c0d3be;
+  --color-nexus-muted: #97ad98;
+  --color-nexus-dim: #8fa391;
+  --color-nexus-panel: #1d2d23;
+  --color-nexus-bg: #0e1512;
+  --color-nexus-abyss: #0e1512;
+  --color-nexus-deep: #0a100d;
+  --color-nexus-tint-97: #e6f8e8;
+  --color-nexus-tint-96: #e5f7e6;
+  --color-nexus-tint-95: #e4f6e5;
+  --color-nexus-tint-94: #daecdc;
+  --color-nexus-tint-93: #d8eada;
+  --color-nexus-tint-92: #d8ead9;
+  --color-nexus-tint-91: #d4e6d6;
+  --color-nexus-tint-90: #d3e5d4;
+  --color-nexus-tint-89: #d1e3d2;
+  --color-nexus-tint-88: #cfe1d0;
+  --color-nexus-tint-81: #bccdbd;
+  --color-nexus-tint-77: #afc1b1;
+  --color-nexus-tint-76: #aec0b0;
+  --color-nexus-tint-75: #acbeae;
+  --color-nexus-tint-72: #a5b6a6;
+  --color-nexus-tint-71: #a1b2a3;
+  --color-nexus-tint-69: #9dae9f;
+  --color-nexus-tint-66: #95a697;
+  --color-nexus-tint-64: #8d9e8f;
+  --color-nexus-tint-63: #8b9c8d;
+  --color-nexus-tint-60: #849485;
+  --color-nexus-tint-54: #a92a1c;
+  --color-nexus-tint-52: #a92a1c;
+  --color-nexus-tint-51: #6d7d6e;
+  --color-nexus-tint-50: #6c7c6d;
+  --color-nexus-tint-48: #8f1d12;
+  --color-nexus-tint-47: #637365;
+  --color-nexus-tint-46: #464e47;
+  --color-nexus-tint-45: #7d160d;
+  --color-nexus-shade-44: #8f1d12;
+  --color-nexus-shade-43: #38403a;
+  --color-nexus-shade-42: #313932;
+  --color-nexus-shade-41: #2a322c;
+  --color-nexus-shade-40: #2a322b;
+  --color-nexus-shade-39: #272f28;
+  --color-nexus-shade-38: #272e28;
+  --color-nexus-shade-37: #262e28;
+  --color-nexus-shade-36: #242c25;
+  --color-nexus-shade-35: #222a23;
+  --color-nexus-shade-34: #222923;
+  --color-nexus-shade-33: #212822;
+  --color-nexus-shade-32: #1f2721;
+  --color-nexus-shade-31: #1c231d;
+  --color-nexus-shade-30: #1c231d;
+  --color-nexus-shade-29: #1a221c;
+  --color-nexus-shade-28: #19211b;
+  --color-nexus-shade-27: #19211a;
+  --color-nexus-shade-26: #19201a;
+  --color-nexus-shade-25: #181f19;
+  --color-nexus-shade-24: #181f19;
+  --color-nexus-shade-23: #151d17;
+  --color-nexus-shade-22: #151d17;
+  --color-nexus-shade-21: #151c16;
+  --color-nexus-shade-20: #151c16;
+  --color-nexus-shade-19: #141b15;
+  --color-nexus-shade-18: #121a14;
+  --color-nexus-shade-17: #111912;
+  --color-nexus-shade-16: #101812;
+  --color-nexus-shade-15: #101812;
+  --color-nexus-shade-14: #101811;
+  --color-nexus-shade-13: #0e160f;
+  --color-nexus-shade-12: #0d160f;
+  --color-nexus-shade-11: #0d160e;
+  --color-nexus-shade-10: #0c150e;
+  --color-nexus-shade-9: #0c150d;
+  --color-nexus-shade-8: #071209;
+  --color-nexus-shade-7: #061108;
+  --color-nexus-shade-6: #041006;
+  --color-nexus-shade-5: #031005;
+  --color-nexus-shade-2: #000a00;
+  --color-nexus-primary: #e6eedd;
+  --color-nexus-border: #b4cdb4;
+  /* La barre du haut et le pied de page. */
+  --color-gray-800: #240a04;
+  --color-gray-900: #170603;
+
+  --background: 154 20% 7%;
+  --foreground: 72 30% 92%;
+  --card: 146 20% 13%;
+  --card-foreground: 72 30% 92%;
+  --popover: 146 20% 11%;
+  --popover-foreground: 72 30% 92%;
+  --primary: 88 33% 90%;
+  --primary-foreground: 154 20% 7%;
+  --secondary: 140 18% 20%;
+  --secondary-foreground: 72 30% 92%;
+  --muted: 140 16% 18%;
+  --muted-foreground: 120 13% 68%;
+  --accent: 140 18% 23%;
+  --accent-foreground: 72 30% 92%;
+  --border: 125 16% 45%;
+  --input: 135 14% 28%;
+  --ring: 32 100% 74%;
+
+  accent-color: #b4cdb4;
+
+  --season-lacquer: #8f1d12;
+  --season-lacquer-lit: #a92a1c;
+  --season-lacquer-line: #c4553f;
+  --season-ivory: #fff3e0;
+  --season-flame: #ffc27a;
+}
+
+html[data-season="new-year"] .bg-nexus {
+  background-image: url("/season/dust.svg");
+}
+
+html[data-season="new-year"] :is(h1, h2, .season-display) {
+  font-family: var(--font-season), var(--font-geist-sans), sans-serif;
+  letter-spacing: 0.01em;
+}
+
+/* L'action principale en rouge laqué. */
+html[data-season="new-year"]
+  :is(
+    a.bg-nexus-accent,
+    button.bg-nexus-accent,
+    a.bg-nexus-bright,
+    button.bg-nexus-bright,
+    [data-slot="button"][data-variant="default"]
+  ):not(.rounded-full) {
+  background-color: var(--season-lacquer);
+  color: var(--season-ivory);
+  box-shadow: inset 0 0 0 1px var(--season-lacquer-line);
+}
+
+html[data-season="new-year"]
+  :is(
+    a.bg-nexus-accent,
+    button.bg-nexus-accent,
+    a.bg-nexus-bright,
+    button.bg-nexus-bright,
+    [data-slot="button"][data-variant="default"]
+  ):not(.rounded-full):hover {
+  background-color: var(--season-lacquer-lit);
+}
+
+/* Nexus Chat. */
+html[data-season="new-year"] .chat-bubble {
+  background-image: linear-gradient(135deg, #6b1a0e, #8f1d12);
+}
+
+html[data-season="new-year"] .chat-confirm {
+  background-image: linear-gradient(180deg, rgb(62 82 64 / 0.4), rgb(22 33 26 / 0.7));
+  box-shadow: none;
+}
+
+html[data-season="new-year"] .chat-orb {
+  background-image: radial-gradient(circle at 40% 35%, #ffe2a8, #ffb254 55%, #8f1d12);
+  filter: drop-shadow(0 0 12px rgb(255 178 84 / 0.5));
+}
+
+/* ------------------------------------------------------------------ */
+/* La barre du haut et l'accueil                                        */
+/* ------------------------------------------------------------------ */
+
+/* Le nom du site sur une languette, comme le titre de la page RSI. */
+.season-tab {
+  position: relative;
+  align-self: stretch;
+  isolation: isolate;
+  border-radius: 0;
+  padding-inline: 1.25rem;
+}
+
+.season-tab::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(#651c0c, #4a1207);
+  border-radius: 0 0 30px 30px;
+  transform-origin: top;
+  transform: perspective(120px) rotateX(-14deg);
+}
+
+.season-garland {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 46px;
+  pointer-events: none;
+  background: url("/season/garland.svg") repeat-x top center;
+}
+
+/* Les cartes de l'accueil en carton d'invitation. */
+html[data-season="new-year"] .season-card {
+  border-radius: 3px;
+}
+
+html[data-season="new-year"] .season-card::before {
+  content: "";
+  position: absolute;
+  inset: 7px;
+  z-index: 1;
+  pointer-events: none;
+  border: 20px solid transparent;
+  border-image: url("/season/frame.svg") 20;
+  opacity: 0.5;
+}
+
+html[data-season="new-year"] .season-card:hover::before {
+  border-image-source: url("/season/frame-lit.svg");
+  opacity: 1;
+}
+
+html[data-season="new-year"] .season-card::after {
+  content: "";
+  position: absolute;
+  top: 9px;
+  right: 9px;
+  z-index: 1;
+  width: 11px;
+  height: 11px;
+  pointer-events: none;
+  background: url("/season/star.svg") center / contain no-repeat;
+}
+
+/* ------------------------------------------------------------------ */
+/* Les cadrans de l'année (components/season/year-dials.tsx)            */
+/* ------------------------------------------------------------------ */
+
+.year-dial {
+  display: block;
+  border-radius: 3px;
+}
+
+.year-dial .dial-card { fill: #202f26; }
+.year-dial .dial-frame { fill: none; stroke: #7f9c83; }
+.year-dial .dial-corner { fill: #7f9c83; }
+.year-dial .dial-ring { fill: none; stroke: #3f5746; stroke-width: 5; opacity: 0.7; }
+.year-dial .dial-ray { fill: none; stroke: #6f8d74; }
+.year-dial .dial-star { fill: #4f6a56; opacity: 0.8; }
+.year-dial .dial-digit {
+  fill: #e9efe0;
+  font-family: var(--font-season), sans-serif;
+  font-size: 80px;
+  font-weight: 700;
+}
+
+.year-dial.is-lit {
+  box-shadow: 0 0 44px rgb(255 178 84 / 0.45);
+  animation: season-lamp-on 1.4s ease-out;
+}
+
+.year-dial.is-lit .dial-card { fill: #ecc98c; }
+.year-dial.is-lit .dial-frame { stroke: #8a5a1c; }
+.year-dial.is-lit .dial-corner { fill: #8a5a1c; }
+.year-dial.is-lit .dial-ring { stroke: #fff8e4; opacity: 0.9; }
+.year-dial.is-lit .dial-ray { stroke: #b9822f; }
+.year-dial.is-lit .dial-star { fill: #fffdf4; opacity: 1; }
+.year-dial.is-lit .dial-digit {
+  fill: #7d150b;
+  stroke: #fff3d2;
+  stroke-width: 3px;
+  stroke-linejoin: round;
+  paint-order: stroke;
+}
+
+/* La lampe prend : elle hésite, puis tient. */
+@keyframes season-lamp-on {
+  0% { opacity: 0.35; box-shadow: 0 0 0 rgb(255 178 84 / 0); }
+  18% { opacity: 0.9; }
+  28% { opacity: 0.5; }
+  55% { opacity: 1; box-shadow: 0 0 80px rgb(255 178 84 / 0.75); }
+  100% { opacity: 1; box-shadow: 0 0 44px rgb(255 178 84 / 0.45); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .year-dial.is-lit { animation: none; }
+}

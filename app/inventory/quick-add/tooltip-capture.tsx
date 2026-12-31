@@ -128,7 +128,7 @@ export function TooltipCapture({
         event.preventDefault();
         read([...event.dataTransfer.files]);
       }}
-      className="flex flex-wrap items-center gap-x-4 gap-y-3 rounded-xl border border-dashed border-[#9ED0FF]/30 bg-[#0A2A42] px-4 py-3"
+      className="flex flex-wrap items-center gap-x-4 gap-y-3 rounded-xl border border-dashed border-nexus-accent/30 bg-nexus-shade-26 px-4 py-3"
     >
       <input
         ref={inputRef}
@@ -141,12 +141,12 @@ export function TooltipCapture({
           event.target.value = "";
         }}
       />
-      <PhotoIcon className="size-5 shrink-0 text-[#9ED0FF]" />
+      <PhotoIcon className="size-5 shrink-0 text-nexus-accent" />
       <div className="min-w-64 flex-1">
-        <p className="text-sm font-medium text-[#E6F3FF]">
+        <p className="text-sm font-medium text-nexus-tint-95">
           {t("tooltipCaptureTitle")}
         </p>
-        <p className="text-xs text-[#7E9FB7]">{t("tooltipCaptureHint")}</p>
+        <p className="text-xs text-nexus-dim">{t("tooltipCaptureHint")}</p>
       </div>
       <Button
         type="button"
@@ -163,13 +163,13 @@ export function TooltipCapture({
             <li
               key={capture.key}
               className={cn(
-                "relative w-36 overflow-hidden rounded-md border bg-[#092F49]",
+                "relative w-36 overflow-hidden rounded-md border bg-nexus-bg",
                 capture.status === "done" && "border-emerald-400/40",
                 (capture.status === "nothing" || capture.status === "error") &&
                   "border-red-400/40",
                 (capture.status === "waiting" ||
                   capture.status === "reading") &&
-                  "border-[#9ED0FF]/20",
+                  "border-nexus-accent/20",
               )}
             >
               {/* eslint-disable-next-line @next/next/no-img-element -- local blob */}
@@ -185,7 +185,7 @@ export function TooltipCapture({
                     ? "text-emerald-300"
                     : capture.status === "nothing" || capture.status === "error"
                       ? "text-red-300"
-                      : "text-[#7E9FB7]",
+                      : "text-nexus-dim",
                 )}
                 title={capture.summary}
               >
@@ -205,7 +205,7 @@ export function TooltipCapture({
                   })
                 }
                 aria-label={t("tooltipCaptureDismiss")}
-                className="absolute top-1 right-1 inline-flex size-5 items-center justify-center rounded bg-black/60 text-[#C9E4FF] hover:text-red-300"
+                className="absolute top-1 right-1 inline-flex size-5 items-center justify-center rounded bg-black/60 text-nexus-fg hover:text-red-300"
               >
                 <XMarkIcon className="size-3.5" />
               </button>

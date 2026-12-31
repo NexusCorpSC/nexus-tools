@@ -55,8 +55,8 @@ function SearchPicker({
     return (
       <div>
         <span className={LABEL}>{label}</span>
-        <div className="flex items-center gap-2 rounded-lg border border-[#F5C46B]/40 bg-[#0E2C45] px-3 py-1.5 text-sm">
-          <span className="min-w-0 flex-1 truncate text-[#E3F1FF]">
+        <div className="flex items-center gap-2 rounded-lg border border-[#F5C46B]/40 bg-nexus-shade-29 px-3 py-1.5 text-sm">
+          <span className="min-w-0 flex-1 truncate text-nexus-ink">
             {value.title}
             {value.subtitle && <span className={cn("ml-2 text-xs", MUTED)}>{value.subtitle}</span>}
           </span>
@@ -81,12 +81,12 @@ function SearchPicker({
         }}
       />
       {results.length > 0 && query.trim().length >= 2 && (
-        <ul className="absolute z-20 mt-1 max-h-64 w-full overflow-y-auto rounded-lg border border-[#9ED0FF]/20 bg-[#0B3A5A] shadow-xl">
+        <ul className="absolute z-20 mt-1 max-h-64 w-full overflow-y-auto rounded-lg border border-nexus-accent/20 bg-nexus-panel shadow-xl">
           {results.map((result) => (
             <li key={result.id}>
               <button
                 type="button"
-                className="block w-full px-3 py-2 text-left text-sm text-[#E3F1FF] hover:bg-[#9ED0FF]/10"
+                className="block w-full px-3 py-2 text-left text-sm text-nexus-ink hover:bg-nexus-accent/10"
                 onClick={() => {
                   onChange(result);
                   setQuery("");
@@ -339,8 +339,8 @@ export function ContractForm({
                 className={cn(
                   "rounded-lg border px-3 py-2 text-left text-sm transition-colors",
                   kind === value
-                    ? "border-[#F5C46B] bg-[#F5C46B]/10 text-[#E3F1FF]"
-                    : "border-[#9ED0FF]/20 text-[#A9CDEE] hover:border-[#9ED0FF]/50",
+                    ? "border-[#F5C46B] bg-[#F5C46B]/10 text-nexus-ink"
+                    : "border-nexus-accent/20 text-nexus-soft hover:border-nexus-accent/50",
                 )}
               >
                 <span className="block font-semibold">{t(`kinds.${value}`)}</span>
@@ -350,7 +350,7 @@ export function ContractForm({
           </div>
           <div className="flex flex-wrap gap-2 pt-1">
             {(["team", "solo"] as const).map((value) => (
-              <label key={value} className="flex items-center gap-2 text-sm text-[#CCE7FF]">
+              <label key={value} className="flex items-center gap-2 text-sm text-nexus-bright">
                 <input
                   type="radio"
                   name="mode"
@@ -370,7 +370,7 @@ export function ContractForm({
           {editing ? (
             <div>
               <span className={LABEL}>{t("form.material")}</span>
-              <p className="text-sm text-[#E3F1FF]">{contract.name}</p>
+              <p className="text-sm text-nexus-ink">{contract.name}</p>
             </div>
           ) : item ? (
             <SearchPicker label={t("form.material")} value={item} onChange={setItem} load={searchItems} />
@@ -424,7 +424,7 @@ export function ContractForm({
         (editing ? (
           <div>
             <span className={LABEL}>{t("fields.mission")}</span>
-            <p className="text-sm text-[#E3F1FF]">{contract.mission?.title}</p>
+            <p className="text-sm text-nexus-ink">{contract.mission?.title}</p>
           </div>
         ) : (
           <SearchPicker
@@ -624,7 +624,7 @@ export function ContractForm({
         </label>
       </div>
       {period && (
-        <label className="flex items-start gap-2 text-sm text-[#CCE7FF]">
+        <label className="flex items-start gap-2 text-sm text-nexus-bright">
           <input
             type="checkbox"
             checked={carryOver}
@@ -652,7 +652,7 @@ export function ContractForm({
             </select>
           </label>
         )}
-        <label className="flex items-center gap-2 self-end pb-2 text-sm text-[#CCE7FF]">
+        <label className="flex items-center gap-2 self-end pb-2 text-sm text-nexus-bright">
           <input
             type="checkbox"
             checked={priority}

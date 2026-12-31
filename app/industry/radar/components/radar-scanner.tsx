@@ -25,10 +25,10 @@ function MatchRow({
   return (
     <li className="flex items-center justify-between gap-3 px-4 py-3">
       <div className="min-w-0">
-        <p className="truncate font-medium text-[#CCE7FF]">
+        <p className="truncate font-medium text-nexus-bright">
           {match.signature.name}
         </p>
-        <p className="text-xs text-[#9ED0FF]/75">
+        <p className="text-xs text-nexus-accent/75">
           {t(`categories.${match.signature.category}`)} ·{" "}
           {t("base", { value: format(match.signature.value) })}
           {!match.exact &&
@@ -37,7 +37,7 @@ function MatchRow({
             })}`}
         </p>
       </div>
-      <span className="shrink-0 rounded-md bg-[#9ED0FF]/10 px-2 py-1 font-mono text-sm text-[#CCE7FF]">
+      <span className="shrink-0 rounded-md bg-nexus-accent/10 px-2 py-1 font-mono text-sm text-nexus-bright">
         {t("count", { count: match.count })}
       </span>
     </li>
@@ -54,7 +54,7 @@ function ContextPicker({
   const t = useTranslations("Radar");
   return (
     <div className="space-y-1">
-      <span className="text-sm font-medium text-[#CCE7FF]">
+      <span className="text-sm font-medium text-nexus-bright">
         {t("contextLabel")}
       </span>
       <div
@@ -71,8 +71,8 @@ function ContextPicker({
             onClick={() => onChange(context)}
             className={`rounded-md border px-3 py-1 text-sm transition-colors ${
               value === context
-                ? "border-[#9ED0FF]/60 bg-[#9ED0FF]/20 text-[#F2F7FC]"
-                : "border-[#9ED0FF]/15 text-[#9ED0FF]/80 hover:bg-[#9ED0FF]/10"
+                ? "border-nexus-accent/60 bg-nexus-accent/20 text-nexus-white"
+                : "border-nexus-accent/15 text-nexus-accent/80 hover:bg-nexus-accent/10"
             }`}
           >
             {t(`contexts.${context}`)}
@@ -119,7 +119,7 @@ export default function RadarScanner({
     <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
       <section className="space-y-3">
         <label className="block space-y-1">
-          <span className="text-sm font-medium text-[#CCE7FF]">
+          <span className="text-sm font-medium text-nexus-bright">
             {t("inputLabel")}
           </span>
           <Input
@@ -140,10 +140,10 @@ export default function RadarScanner({
 
         {result && result.matches.length > 0 && (
           <div className="space-y-2">
-            <h2 className="text-lg font-semibold text-[#CCE7FF]">
+            <h2 className="text-lg font-semibold text-nexus-bright">
               {t("matches", { value: format(result.value) })}
             </h2>
-            <ul className="divide-y divide-[#9ED0FF]/10 rounded-lg border border-[#9ED0FF]/15">
+            <ul className="divide-y divide-nexus-accent/10 rounded-lg border border-nexus-accent/15">
               {result.matches.map((match) => (
                 <MatchRow
                   key={match.signature.id}
@@ -157,13 +157,13 @@ export default function RadarScanner({
 
         {result && result.matches.length === 0 && (
           <div className="space-y-2">
-            <p className="text-sm text-[#9ED0FF]/80">{t("noMatch")}</p>
+            <p className="text-sm text-nexus-accent/80">{t("noMatch")}</p>
             {result.approximate.length > 0 && (
               <>
-                <h2 className="text-lg font-semibold text-[#CCE7FF]">
+                <h2 className="text-lg font-semibold text-nexus-bright">
                   {t("approximate")}
                 </h2>
-                <ul className="divide-y divide-[#9ED0FF]/10 rounded-lg border border-[#9ED0FF]/15">
+                <ul className="divide-y divide-nexus-accent/10 rounded-lg border border-nexus-accent/15">
                   {result.approximate.map((match) => (
                     <MatchRow
                       key={match.signature.id}
@@ -177,26 +177,26 @@ export default function RadarScanner({
           </div>
         )}
 
-        <p className="text-xs text-[#9ED0FF]/75">{t("howItWorks")}</p>
+        <p className="text-xs text-nexus-accent/75">{t("howItWorks")}</p>
       </section>
 
       <section className="space-y-3">
-        <h2 className="text-lg font-semibold text-[#CCE7FF]">
+        <h2 className="text-lg font-semibold text-nexus-bright">
           {t("reference")}
         </h2>
         {grouped.map((group) => (
           <div key={group.category} className="space-y-1">
-            <h3 className="text-sm font-semibold text-[#9ED0FF]">
+            <h3 className="text-sm font-semibold text-nexus-accent">
               {t(`categories.${group.category}`)}
             </h3>
             <ul className="grid grid-cols-2 gap-x-4 gap-y-0.5 text-sm sm:grid-cols-3">
               {group.signatures.map((signature) => (
                 <li
                   key={signature.id}
-                  className="flex justify-between gap-2 text-[#F2F7FC]/80"
+                  className="flex justify-between gap-2 text-nexus-white/80"
                 >
                   <span className="truncate">{signature.name}</span>
-                  <span className="font-mono text-[#CCE7FF]">
+                  <span className="font-mono text-nexus-bright">
                     {format(signature.value)}
                   </span>
                 </li>

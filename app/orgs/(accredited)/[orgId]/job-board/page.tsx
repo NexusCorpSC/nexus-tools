@@ -73,7 +73,7 @@ export default async function JobBoardPage({
   if (!board) {
     return (
       <div className={PAGE_PANEL}>
-        <h1 className="text-2xl font-bold text-[#E3F1FF]">{t("title")}</h1>
+        <h1 className="text-2xl font-bold text-nexus-ink">{t("title")}</h1>
         <p className={cn("text-sm", MUTED)}>{t("membersOnly")}</p>
       </div>
     );
@@ -101,7 +101,7 @@ export default async function JobBoardPage({
           <Link href={`/orgs/${orgId}`} className={cn("text-xs hover:underline", MUTED)}>
             {board.org.name}
           </Link>
-          <h1 className="text-2xl font-bold text-[#E3F1FF]">{t("title")}</h1>
+          <h1 className="text-2xl font-bold text-nexus-ink">{t("title")}</h1>
         </div>
         {board.isEditor && (
           <Link href={`${base}/new`} className={cn(JOB_BUTTON, "ml-auto")}>
@@ -111,7 +111,7 @@ export default async function JobBoardPage({
         <p className={cn("basis-full text-sm", MUTED)}>{t("subtitle")}</p>
       </div>
 
-      <nav className="flex flex-wrap gap-1 border-b border-[#9ED0FF]/15" aria-label={t("tabs.label")}>
+      <nav className="flex flex-wrap gap-1 border-b border-nexus-accent/15" aria-label={t("tabs.label")}>
         {tabs.map((entry) => (
           <Link
             key={entry.id}
@@ -120,8 +120,8 @@ export default async function JobBoardPage({
             className={cn(
               "px-3 py-2 text-sm",
               tab === entry.id
-                ? "text-[#E3F1FF] shadow-[inset_0_-2px_0_#F5C46B]"
-                : "text-[#A9CDEE] hover:text-[#E3F1FF]",
+                ? "text-nexus-ink shadow-[inset_0_-2px_0_#F5C46B]"
+                : "text-nexus-soft hover:text-nexus-ink",
             )}
           >
             {entry.label}
@@ -148,7 +148,7 @@ export default async function JobBoardPage({
               {kind && <input type="hidden" name="kind" value={kind} />}
               <MagnifyingGlassIcon
                 aria-hidden="true"
-                className="pointer-events-none absolute top-2.5 left-2.5 size-4 text-[#7E9FB7]"
+                className="pointer-events-none absolute top-2.5 left-2.5 size-4 text-nexus-dim"
               />
               <input
                 name="q"
@@ -179,12 +179,12 @@ export default async function JobBoardPage({
             {review.map(({ delivery, contract }) => (
               <li
                 key={delivery.id}
-                className="flex flex-wrap items-start gap-3 rounded-xl border border-[#9ED0FF]/15 bg-[#163F5E] p-3.5"
+                className="flex flex-wrap items-start gap-3 rounded-xl border border-nexus-accent/15 bg-nexus-shade-39 p-3.5"
               >
                 <div className="min-w-0 flex-1 space-y-1">
                   <Link
                     href={`${base}/${contract.id}#livraison-${delivery.id}`}
-                    className="text-sm font-semibold text-[#E3F1FF] hover:underline"
+                    className="text-sm font-semibold text-nexus-ink hover:underline"
                   >
                     {contract.title}
                   </Link>
@@ -211,12 +211,12 @@ export default async function JobBoardPage({
           <div className="flex items-center gap-2">
             <Link
               href={withParams(orgId, { tab: "merit" }, { month: shiftMonth(merit.month, -1) })}
-              className="rounded px-2 py-1 text-sm text-[#A9CDEE] hover:text-[#E3F1FF]"
+              className="rounded px-2 py-1 text-sm text-nexus-soft hover:text-nexus-ink"
               aria-label={t("merit.previous")}
             >
               ‹
             </Link>
-            <h2 className="text-lg font-semibold text-[#E3F1FF]">
+            <h2 className="text-lg font-semibold text-nexus-ink">
               {t("merit.title", {
                 month: format.dateTime(new Date(`${merit.month}-01T12:00:00Z`), {
                   month: "long",
@@ -227,7 +227,7 @@ export default async function JobBoardPage({
             {merit.month < monthKey(new Date()) && (
               <Link
                 href={withParams(orgId, { tab: "merit" }, { month: shiftMonth(merit.month, 1) })}
-                className="rounded px-2 py-1 text-sm text-[#A9CDEE] hover:text-[#E3F1FF]"
+                className="rounded px-2 py-1 text-sm text-nexus-soft hover:text-nexus-ink"
                 aria-label={t("merit.next")}
               >
                 ›
@@ -237,9 +237,9 @@ export default async function JobBoardPage({
           {merit.rows.length === 0 ? (
             <p className={cn("text-sm", MUTED)}>{t("merit.empty")}</p>
           ) : (
-            <div className="overflow-x-auto rounded-xl border border-[#9ED0FF]/15">
+            <div className="overflow-x-auto rounded-xl border border-nexus-accent/15">
               <table className="w-full text-sm">
-                <thead className="bg-[#0E2C45] text-left text-[10.5px] tracking-wider text-[#7E9FB7] uppercase">
+                <thead className="bg-nexus-shade-29 text-left text-[10.5px] tracking-wider text-nexus-dim uppercase">
                   <tr>
                     <th className="px-3 py-2">#</th>
                     <th className="px-3 py-2">{t("merit.member")}</th>
@@ -249,12 +249,12 @@ export default async function JobBoardPage({
                     <th className="px-3 py-2 text-right">{t("merit.unpaid")}</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#9ED0FF]/10">
+                <tbody className="divide-y divide-nexus-accent/10">
                   {merit.rows.map((row, index) => (
                     <tr key={row.user.id} className={row.user.id === String(actor.id) ? "bg-[#F5C46B]/8" : undefined}>
                       <td className="px-3 py-2 font-mono text-[#F5C46B]">{index + 1}</td>
                       <td className="px-3 py-2">
-                        <span className="flex items-center gap-2 text-[#E3F1FF]">
+                        <span className="flex items-center gap-2 text-nexus-ink">
                           <Image
                             src={row.user.avatar || "/avatar_empty.png"}
                             alt=""

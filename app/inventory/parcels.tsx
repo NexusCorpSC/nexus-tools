@@ -96,24 +96,24 @@ function useRemaining(expiresAt: string) {
 function ParcelItems({ items }: { items: ParcelViewItem[] }) {
   const number = useNumber();
   return (
-    <ul className="divide-y divide-[#9ED0FF]/10 rounded-lg border border-[#9ED0FF]/15">
+    <ul className="divide-y divide-nexus-accent/10 rounded-lg border border-nexus-accent/15">
       {items.map((item, index) => (
         <li
           key={`${index}-${item.name}`}
           className="flex items-center gap-3 px-3 py-2 text-sm"
         >
-          <span className="min-w-0 flex-1 truncate font-medium text-[#CCE7FF]">
+          <span className="min-w-0 flex-1 truncate font-medium text-nexus-bright">
             {item.name}
           </span>
           {item.quality != null && (
-            <span className="font-mono text-xs text-[#9FBDD3]">
+            <span className="font-mono text-xs text-nexus-tint-75">
               Q {item.quality}
             </span>
           )}
           <span className="w-28 text-right font-mono text-sm font-semibold tabular-nums">
             ×{number.format(item.quantity)}
             {item.unit && (
-              <span className="ml-1 text-xs text-[#9FBDD3]">{item.unit}</span>
+              <span className="ml-1 text-xs text-nexus-tint-75">{item.unit}</span>
             )}
           </span>
         </li>
@@ -182,7 +182,7 @@ export function SentParcelDialog({
       <DialogContent className="sm:max-w-xl">
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2">
-            <ArchiveBoxIcon className="size-5 text-[#9ED0FF]" />
+            <ArchiveBoxIcon className="size-5 text-nexus-accent" />
             {t("sentTitle")}
           </DialogTitle>
           <DialogDescription>{t("sentDescription")}</DialogDescription>
@@ -226,7 +226,7 @@ function SentParcelBody({ parcel }: { parcel: ParcelView }) {
 
   return (
     <div className="space-y-4">
-      <div className="flex flex-col items-center gap-4 rounded-xl border border-[#9ED0FF]/15 bg-[#061E30] p-5">
+      <div className="flex flex-col items-center gap-4 rounded-xl border border-nexus-accent/15 bg-nexus-deep p-5">
         <p
           aria-label={t("codeLabel", { code: parcel.code })}
           className="flex items-center gap-1.5"
@@ -234,11 +234,11 @@ function SentParcelBody({ parcel }: { parcel: ParcelView }) {
           {parcel.code.split("").map((char, index) => (
             <span key={index} className="flex items-center gap-1.5">
               {index === 4 && (
-                <span aria-hidden className="h-0.5 w-3 bg-[#3F6F92]" />
+                <span aria-hidden className="h-0.5 w-3 bg-nexus-tint-46" />
               )}
               <span
                 aria-hidden
-                className="flex h-14 w-11 items-center justify-center rounded-lg bg-[#0B3A5A] font-mono text-3xl font-bold text-[#E6F3FF]"
+                className="flex h-14 w-11 items-center justify-center rounded-lg bg-nexus-panel font-mono text-3xl font-bold text-nexus-tint-95"
               >
                 {char}
               </span>
@@ -269,11 +269,11 @@ function SentParcelBody({ parcel }: { parcel: ParcelView }) {
       </div>
 
       <div className="space-y-2">
-        <p className="text-xs font-semibold tracking-wider text-[#9FBDD3] uppercase">
+        <p className="text-xs font-semibold tracking-wider text-nexus-tint-75 uppercase">
           {t("contents")}
         </p>
         <ParcelItems items={parcel.items} />
-        <p className="text-xs text-[#9FBDD3]">{t("reservedHint")}</p>
+        <p className="text-xs text-nexus-tint-75">{t("reservedHint")}</p>
       </div>
     </div>
   );
@@ -388,7 +388,7 @@ export function ReceiveParcelDialog({
       <DialogContent className="sm:max-w-xl">
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2">
-            <ArrowDownTrayIcon className="size-5 text-[#9ED0FF]" />
+            <ArrowDownTrayIcon className="size-5 text-nexus-accent" />
             {t("receiveTitle")}
           </DialogTitle>
           <DialogDescription>{t("receiveDescription")}</DialogDescription>
@@ -416,14 +416,14 @@ export function ReceiveParcelDialog({
                 <CheckIcon className="absolute top-1/2 right-4 size-6 -translate-y-1/2 text-emerald-300" />
               )}
             </div>
-            <p className="text-xs text-[#9FBDD3]">
+            <p className="text-xs text-nexus-tint-75">
               {looking ? t("looking") : t("codeHint")}
             </p>
           </div>
 
           {parcel && (
-            <div className="space-y-3 rounded-xl border border-[#9ED0FF]/15 bg-[#061E30] p-4">
-              <p className="text-sm text-[#CCE7FF]">
+            <div className="space-y-3 rounded-xl border border-nexus-accent/15 bg-nexus-deep p-4">
+              <p className="text-sm text-nexus-bright">
                 {t("from", {
                   sender: parcel.senderName ?? t("someone"),
                   count: parcel.items.length,
@@ -442,12 +442,12 @@ export function ReceiveParcelDialog({
                 placeholder={t("storeAtPlaceholder")}
                 aria-label={t("storeAt")}
               />
-              <label className="flex cursor-pointer items-center gap-2 text-sm text-[#C9E4FF]">
+              <label className="flex cursor-pointer items-center gap-2 text-sm text-nexus-fg">
                 <input
                   type="checkbox"
                   checked={orgVisible}
                   onChange={(e) => setOrgVisible(e.target.checked)}
-                  className="size-3.5 accent-[#9ED0FF]"
+                  className="size-3.5 accent-nexus-accent"
                 />
                 {t("orgVisible")}
               </label>
@@ -463,7 +463,7 @@ export function ReceiveParcelDialog({
 
         <DialogFooter className="items-center gap-2">
           {parcel && (
-            <p className="mr-auto text-xs text-[#9FBDD3]">{t("mergeHint")}</p>
+            <p className="mr-auto text-xs text-nexus-tint-75">{t("mergeHint")}</p>
           )}
           <Button
             type="button"
@@ -494,8 +494,8 @@ export function ReceiveParcelDialog({
 const STATUS_STYLE: Record<ParcelView["status"], string> = {
   pending: "bg-amber-400/10 text-amber-300",
   delivered: "bg-emerald-400/10 text-emerald-300",
-  cancelled: "bg-[#12384F] text-[#CCE7FF]",
-  expired: "bg-[#12384F] text-[#CCE7FF]",
+  cancelled: "bg-nexus-shade-34 text-nexus-bright",
+  expired: "bg-nexus-shade-34 text-nexus-bright",
 };
 
 function ParcelStatus({ parcel }: { parcel: ParcelView }) {
@@ -569,7 +569,7 @@ export function ParcelList() {
     <div className="space-y-4">
       <div
         role="tablist"
-        className="inline-flex rounded-lg border border-[#9ED0FF]/15 bg-[#0A2A42] p-1"
+        className="inline-flex rounded-lg border border-nexus-accent/15 bg-nexus-shade-26 p-1"
       >
         {(["sent", "received"] as const).map((tab) => (
           <button
@@ -581,8 +581,8 @@ export function ParcelList() {
             className={cn(
               "h-9 rounded-md px-4 text-sm font-semibold",
               direction === tab
-                ? "bg-[#1F4F72] text-[#E6F3FF]"
-                : "text-[#9FBDD3] hover:text-[#CCE7FF]",
+                ? "bg-nexus-shade-42 text-nexus-tint-95"
+                : "text-nexus-tint-75 hover:text-nexus-bright",
             )}
           >
             {t(`tab_${tab}`)}
@@ -593,13 +593,13 @@ export function ParcelList() {
       {error && <p className="text-sm text-red-300">{error}</p>}
 
       {parcels === null ? (
-        <div className="h-40 animate-pulse rounded-xl bg-[#0A2A42]" />
+        <div className="h-40 animate-pulse rounded-xl bg-nexus-shade-26" />
       ) : shown.length === 0 ? (
-        <p className="rounded-xl bg-[#0A2A42] py-12 text-center text-sm text-[#9FBDD3]">
+        <p className="rounded-xl bg-nexus-shade-26 py-12 text-center text-sm text-nexus-tint-75">
           {t(`empty_${direction}`)}
         </p>
       ) : (
-        <ul className="divide-y divide-[#9ED0FF]/10 overflow-hidden rounded-xl border border-[#9ED0FF]/15 bg-[#0A2A42]">
+        <ul className="divide-y divide-nexus-accent/10 overflow-hidden rounded-xl border border-nexus-accent/15 bg-nexus-shade-26">
           {shown.map((parcel) => (
             <li
               key={parcel.code}
@@ -608,18 +608,18 @@ export function ParcelList() {
               <span
                 className={cn(
                   "w-28 font-mono text-[15px] font-bold tracking-wider",
-                  parcel.status !== "pending" && "text-[#9FBDD3]",
+                  parcel.status !== "pending" && "text-nexus-tint-75",
                 )}
               >
                 {formatParcelCode(parcel.code)}
               </span>
-              <span className="min-w-48 flex-1 text-sm text-[#CCE7FF]">
+              <span className="min-w-48 flex-1 text-sm text-nexus-bright">
                 {parcel.items
                   .map(
                     (item) => `${item.name} ×${number.format(item.quantity)}`,
                   )
                   .join(", ")}
-                <span className="text-[#9FBDD3]">
+                <span className="text-nexus-tint-75">
                   {" · "}
                   {direction === "sent"
                     ? [
@@ -631,7 +631,7 @@ export function ParcelList() {
                 </span>
               </span>
               <ParcelStatus parcel={parcel} />
-              <span className="w-32 truncate text-sm text-[#9FBDD3]">
+              <span className="w-32 truncate text-sm text-nexus-tint-75">
                 {direction === "sent"
                   ? (parcel.recipientName ?? "—")
                   : (parcel.senderName ?? "—")}
@@ -665,7 +665,7 @@ export function ParcelList() {
         </ul>
       )}
 
-      <p className="text-xs text-[#9FBDD3]">{t("listHint")}</p>
+      <p className="text-xs text-nexus-tint-75">{t("listHint")}</p>
     </div>
   );
 }

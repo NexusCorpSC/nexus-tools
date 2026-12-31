@@ -64,7 +64,7 @@ export function PlaceContributeMenu({
         type="button"
         aria-expanded={open}
         onClick={() => setOpen((value) => !value)}
-        className="inline-flex h-8 items-center gap-1.5 rounded-md border border-[#9ED0FF]/30 px-3 text-sm font-medium text-nexus transition-colors hover:bg-white/10"
+        className="inline-flex h-8 items-center gap-1.5 rounded-md border border-nexus-accent/30 px-3 text-sm font-medium text-nexus transition-colors hover:bg-white/10"
       >
         <PencilSquareIcon className="size-4" />
         {t("menu")}
@@ -73,7 +73,7 @@ export function PlaceContributeMenu({
       {open && (
         <>
           <div className="fixed inset-0 z-10" onClick={() => setOpen(false)} />
-          <div className="absolute right-0 top-full z-20 mt-1 w-64 rounded-lg border border-[#9ED0FF]/20 bg-nexus-bg py-1 shadow-md">
+          <div className="absolute right-0 top-full z-20 mt-1 w-64 rounded-lg border border-nexus-accent/20 bg-nexus-bg py-1 shadow-md">
             {entries.map(({ href, label, points, icon: Icon }) => (
               <Link
                 key={href}

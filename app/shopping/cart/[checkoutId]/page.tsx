@@ -84,7 +84,7 @@ export default async function CheckoutDonePage({
               )}
             >
               <span className="min-w-0 flex-[1_1_260px]">
-                <span className="block font-semibold text-[#CCE7FF]">
+                <span className="block font-semibold text-nexus-bright">
                   {shopNames.get(order.shopId)}
                 </span>
                 <span className={cn("block text-sm", MUTED)}>
@@ -113,7 +113,7 @@ export default async function CheckoutDonePage({
         <span className={MUTED}>
           {t("doneTotal", { count: orders.length })}
         </span>
-        <span className="font-mono text-xl font-bold text-[#CFE8FF]">
+        <span className="font-mono text-xl font-bold text-nexus-tint-92">
           {format.number(total)} aUEC
         </span>
       </div>

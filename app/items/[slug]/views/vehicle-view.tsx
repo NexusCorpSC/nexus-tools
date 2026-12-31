@@ -55,7 +55,7 @@ function HardpointDiagram({ count, label }: { count: number; label: string }) {
   const tail = height - 28;
 
   return (
-    <div className="relative w-full shrink-0 overflow-hidden rounded-xl border border-[#9ED0FF]/15 bg-[#092F49]/45 sm:w-80">
+    <div className="relative w-full shrink-0 overflow-hidden rounded-xl border border-nexus-accent/15 bg-nexus-bg/45 sm:w-80">
       <div
         className="absolute inset-0 opacity-35"
         style={{
@@ -237,7 +237,7 @@ export async function VehicleView({
   };
 
   return (
-    <div className="m-2 mx-auto max-w-4xl overflow-hidden rounded-2xl border border-[#9ED0FF]/15 bg-[#0B3A5A]/60 shadow-xl shadow-black/20 backdrop-blur-sm">
+    <div className="m-2 mx-auto max-w-4xl overflow-hidden rounded-2xl border border-nexus-accent/15 bg-nexus-panel/60 shadow-xl shadow-black/20 backdrop-blur-sm">
       {/* Hero */}
       <div
         className="relative h-[372px]"
@@ -265,7 +265,7 @@ export async function VehicleView({
               className="object-cover"
               priority
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-[#08283F] via-[#08283F]/45 to-transparent" />
+            <div className="absolute inset-0 bg-gradient-to-t from-nexus-shade-24 via-nexus-shade-24/45 to-transparent" />
           </>
         ) : (
           <VehicleSilhouette />
@@ -288,26 +288,26 @@ export async function VehicleView({
               {item.manufacturer}
             </p>
           )}
-          <h1 className="mt-1.5 text-[46px] font-bold leading-none tracking-tight text-[#EAF5FF]">
+          <h1 className="mt-1.5 text-[46px] font-bold leading-none tracking-tight text-nexus-tint-97">
             {item.name}
           </h1>
           <div className="mt-3.5 flex flex-wrap gap-2">
             <span
-              className="inline-flex items-center rounded-full border bg-[#092F49]/50 px-2.5 py-0.5 text-xs font-medium"
+              className="inline-flex items-center rounded-full border bg-nexus-bg/50 px-2.5 py-0.5 text-xs font-medium"
               style={{ borderColor: ACCENT, color: ACCENT }}
             >
               {t(`kinds.${item.kind}`)}
             </span>
-            <span className="inline-flex items-center rounded-full border border-[#9ED0FF]/25 bg-[#092F49]/50 px-2.5 py-0.5 text-xs font-medium text-nexus">
+            <span className="inline-flex items-center rounded-full border border-nexus-accent/25 bg-nexus-bg/50 px-2.5 py-0.5 text-xs font-medium text-nexus">
               {[item.category, item.subcategory].filter(Boolean).join(" · ")}
             </span>
             {isNumber(vehicle?.crew) && (
-              <span className="inline-flex items-center rounded-full border border-[#9ED0FF]/25 bg-[#092F49]/50 px-2.5 py-0.5 text-xs font-medium text-nexus">
+              <span className="inline-flex items-center rounded-full border border-nexus-accent/25 bg-nexus-bg/50 px-2.5 py-0.5 text-xs font-medium text-nexus">
                 {tv("seats", { count: vehicle.crew! })}
               </span>
             )}
             {item.variantName && (
-              <span className="inline-flex items-center rounded-full border border-[#9ED0FF]/25 bg-[#092F49]/50 px-2.5 py-0.5 text-xs font-medium text-nexus">
+              <span className="inline-flex items-center rounded-full border border-nexus-accent/25 bg-nexus-bg/50 px-2.5 py-0.5 text-xs font-medium text-nexus">
                 {item.variantName}
               </span>
             )}
@@ -317,7 +317,7 @@ export async function VehicleView({
 
       {figures.length > 0 && (
         <div
-          className="grid border-b border-[#9ED0FF]/12 bg-[#092F49]/35"
+          className="grid border-b border-nexus-accent/12 bg-nexus-bg/35"
           style={{
             gridTemplateColumns: `repeat(${figures.length}, minmax(0, 1fr))`,
           }}

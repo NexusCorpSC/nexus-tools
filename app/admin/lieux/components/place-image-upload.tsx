@@ -52,7 +52,7 @@ function Frame({
             alt={t("imagePreview")}
             width={384}
             height={216}
-            className="w-full rounded-lg border border-[#9ED0FF]/20 object-cover"
+            className="w-full rounded-lg border border-nexus-accent/20 object-cover"
           />
           <button
             type="button"
@@ -64,7 +64,7 @@ function Frame({
           </button>
         </div>
       ) : (
-        <label className="flex h-36 w-full max-w-sm cursor-pointer flex-col items-center justify-center gap-2 rounded-lg border-2 border-dashed border-[#9ED0FF]/25 bg-white/5 transition-colors hover:border-[#9ED0FF]/50 hover:bg-white/10">
+        <label className="flex h-36 w-full max-w-sm cursor-pointer flex-col items-center justify-center gap-2 rounded-lg border-2 border-dashed border-nexus-accent/25 bg-white/5 transition-colors hover:border-nexus-accent/50 hover:bg-white/10">
           {isUploading ? (
             <>
               <Loader2 className="size-6 animate-spin text-nexus" />

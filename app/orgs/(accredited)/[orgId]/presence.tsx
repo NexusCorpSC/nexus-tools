@@ -107,14 +107,14 @@ export function OrgPresenceSection({ orgId }: { orgId: string }) {
       <div className="flex items-baseline justify-between gap-4">
         <h2 className="text-xl font-semibold">{t("title")}</h2>
         {org ? (
-          <span className="text-sm text-[#9ED0FF]/75">
+          <span className="text-sm text-nexus-accent/75">
             {t("count", { playing: playing.length, total: org.memberCount })}
           </span>
         ) : null}
       </div>
 
       <form
-        className="flex flex-wrap items-center gap-2 rounded-xl border border-[#9ED0FF]/15 bg-[#061E30]/60 p-3"
+        className="flex flex-wrap items-center gap-2 rounded-xl border border-nexus-accent/15 bg-nexus-deep/60 p-3"
         onSubmit={(event) => {
           event.preventDefault();
           void declare("PUT");
@@ -124,14 +124,14 @@ export function OrgPresenceSection({ orgId }: { orgId: string }) {
           className={
             mine.playing
               ? "flex items-center gap-2 text-sm font-medium text-emerald-300"
-              : "flex items-center gap-2 text-sm text-[#9ED0FF]/80"
+              : "flex items-center gap-2 text-sm text-nexus-accent/80"
           }
         >
           <span
             className={
               mine.playing
                 ? "size-2 rounded-full bg-emerald-300"
-                : "size-2 rounded-full bg-[#9ED0FF]/30"
+                : "size-2 rounded-full bg-nexus-accent/30"
             }
           />
           {mine.playing ? t("youArePlaying") : t("youAreNotPlaying")}
@@ -169,7 +169,7 @@ export function OrgPresenceSection({ orgId }: { orgId: string }) {
         ) : null}
         <Link
           href="/profile"
-          className="inline-flex items-center gap-1.5 text-sm text-[#9ED0FF] hover:text-[#CFE8FF]"
+          className="inline-flex items-center gap-1.5 text-sm text-nexus-accent hover:text-nexus-tint-92"
         >
           <CalendarClock className="size-4" />
           {t("plan")}
@@ -178,13 +178,13 @@ export function OrgPresenceSection({ orgId }: { orgId: string }) {
       </form>
 
       {org && playing.length === 0 ? (
-        <p className="text-sm text-[#9ED0FF]/75">{t("nobody")}</p>
+        <p className="text-sm text-nexus-accent/75">{t("nobody")}</p>
       ) : (
         <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {playing.map((member) => (
             <li
               key={member.userId}
-              className="flex items-center gap-3 rounded-xl border border-[#9ED0FF]/10 bg-[#071E30]/60 p-3"
+              className="flex items-center gap-3 rounded-xl border border-nexus-accent/10 bg-nexus-shade-17/60 p-3"
             >
               <div className="relative shrink-0">
                 {member.avatar ? (
@@ -196,19 +196,19 @@ export function OrgPresenceSection({ orgId }: { orgId: string }) {
                     className="size-10 rounded-full"
                   />
                 ) : (
-                  <div className="flex size-10 items-center justify-center rounded-full bg-[#0B3A5A] text-sm font-semibold text-[#9ED0FF]">
+                  <div className="flex size-10 items-center justify-center rounded-full bg-nexus-panel text-sm font-semibold text-nexus-accent">
                     {member.name.slice(0, 1).toUpperCase()}
                   </div>
                 )}
-                <span className="absolute -right-0.5 -bottom-0.5 size-3 rounded-full border-2 border-[#071E30] bg-emerald-300" />
+                <span className="absolute -right-0.5 -bottom-0.5 size-3 rounded-full border-2 border-nexus-shade-17 bg-emerald-300" />
               </div>
               <div className="min-w-0 flex-1">
                 <p className="truncate text-sm font-semibold">{member.name}</p>
-                <p className="truncate text-xs text-[#9ED0FF]/80">
+                <p className="truncate text-xs text-nexus-accent/80">
                   {member.activity ?? t("noActivity")}
                 </p>
               </div>
-              <span className="shrink-0 text-xs text-[#9ED0FF]/75">
+              <span className="shrink-0 text-xs text-nexus-accent/75">
                 {formatElapsed(member.since, now)}
               </span>
             </li>
@@ -219,7 +219,7 @@ export function OrgPresenceSection({ orgId }: { orgId: string }) {
         <div className="space-y-2">
           <div className="flex items-baseline justify-between gap-4">
             <h3 className="text-lg font-semibold">{t("plannedTitle")}</h3>
-            <span className="text-sm text-[#9ED0FF]/75">
+            <span className="text-sm text-nexus-accent/75">
               {org?.planned.length}
             </span>
           </div>
@@ -227,7 +227,7 @@ export function OrgPresenceSection({ orgId }: { orgId: string }) {
             {planned.map(({ at, members, head }) => (
               <li
                 key={`${at}-${head.userId}`}
-                className="flex items-center gap-3 rounded-xl border border-[#F2B880]/15 bg-[#071E30]/60 p-3"
+                className="flex items-center gap-3 rounded-xl border border-[#F2B880]/15 bg-nexus-shade-17/60 p-3"
               >
                 <PlannedTime
                   at={at}
@@ -240,7 +240,7 @@ export function OrgPresenceSection({ orgId }: { orgId: string }) {
                   {head.planned.event ? (
                     <Link
                       href={`/orgs/${head.planned.event.orgId}/events/${head.planned.event.eventId}`}
-                      className="block truncate text-xs text-[#9ED0FF] hover:text-[#CFE8FF]"
+                      className="block truncate text-xs text-nexus-accent hover:text-nexus-tint-92"
                     >
                       {t("plannedEvent", {
                         title:
@@ -248,7 +248,7 @@ export function OrgPresenceSection({ orgId }: { orgId: string }) {
                       })}
                     </Link>
                   ) : (
-                    <p className="truncate text-xs text-[#9ED0FF]/80">
+                    <p className="truncate text-xs text-nexus-accent/80">
                       {head.planned.activity ?? t("noPlannedActivity")}
                     </p>
                   )}

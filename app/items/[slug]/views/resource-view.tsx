@@ -143,7 +143,7 @@ export async function ResourceView({
   );
 
   return (
-    <div className="m-2 mx-auto max-w-4xl overflow-hidden rounded-2xl border border-[#9ED0FF]/15 bg-[#0B3A5A]/60 shadow-xl shadow-black/20 backdrop-blur-sm">
+    <div className="m-2 mx-auto max-w-4xl overflow-hidden rounded-2xl border border-nexus-accent/15 bg-nexus-panel/60 shadow-xl shadow-black/20 backdrop-blur-sm">
       {/* Header */}
       <div
         className="px-6 pb-5 pt-5"
@@ -179,12 +179,12 @@ export async function ResourceView({
                 {t(`kinds.${item.kind}`)}
               </span>
               {resource?.form && (
-                <span className="inline-flex items-center rounded-sm border border-[#9ED0FF]/30 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-nexus">
+                <span className="inline-flex items-center rounded-sm border border-nexus-accent/30 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-nexus">
                   {resource.form}
                 </span>
               )}
               {resource?.volatile && (
-                <span className="inline-flex items-center rounded-sm border border-[#9ED0FF]/30 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-nexus">
+                <span className="inline-flex items-center rounded-sm border border-nexus-accent/30 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-nexus">
                   {tr("volatile")}
                 </span>
               )}
@@ -196,7 +196,7 @@ export async function ResourceView({
               <p className="text-[11px] uppercase tracking-wide text-nexus/60">
                 {tr("averagePrice")}
               </p>
-              <p className="mt-0.5 font-mono text-[32px] font-bold leading-none text-[#EAF5FF]">
+              <p className="mt-0.5 font-mono text-[32px] font-bold leading-none text-nexus-tint-97">
                 {format.number(average, { maximumFractionDigits: 2 })}
               </p>
               <p className="mt-1.5 flex items-center justify-end gap-1.5">
@@ -221,7 +221,7 @@ export async function ResourceView({
 
       {figures.length > 0 && (
         <div
-          className="grid border-b border-[#9ED0FF]/12 bg-[#092F49]/30"
+          className="grid border-b border-nexus-accent/12 bg-nexus-bg/30"
           style={{
             gridTemplateColumns: `repeat(${figures.length}, minmax(0, 1fr))`,
           }}
@@ -229,12 +229,12 @@ export async function ResourceView({
           {figures.map((figure) => (
             <div
               key={figure.label}
-              className="border-r border-[#9ED0FF]/12 px-6 py-3.5 last:border-r-0"
+              className="border-r border-nexus-accent/12 px-6 py-3.5 last:border-r-0"
             >
               <p className="text-[11px] uppercase tracking-wide text-nexus/60">
                 {figure.label}
               </p>
-              <p className="mt-0.5 font-mono text-xl font-semibold text-[#EAF5FF]">
+              <p className="mt-0.5 font-mono text-xl font-semibold text-nexus-tint-97">
                 {figure.value}
               </p>
             </div>
@@ -273,7 +273,7 @@ export async function ResourceView({
                 {tr("markets")}
               </SectionTitle>
               {markets.length > 0 ? (
-                <div className="overflow-hidden rounded-md border border-[#9ED0FF]/15 bg-[#092F49]/35">
+                <div className="overflow-hidden rounded-md border border-nexus-accent/15 bg-nexus-bg/35">
                   <div className="grid grid-cols-[2.1fr_1fr_1.1fr_0.9fr] bg-white/[0.04] px-3.5 py-2.5 text-[10px] font-bold uppercase tracking-widest text-nexus/60">
                     <span>{tr("counter")}</span>
                     <span>{tr("side")}</span>
@@ -283,7 +283,7 @@ export async function ResourceView({
                   {markets.map((market, index) => (
                     <div
                       key={`${market.location}-${index}`}
-                      className="grid grid-cols-[2.1fr_1fr_1.1fr_0.9fr] items-center border-t border-[#9ED0FF]/[0.09] px-3.5 py-2.5 text-[13px] odd:bg-white/[0.015]"
+                      className="grid grid-cols-[2.1fr_1fr_1.1fr_0.9fr] items-center border-t border-nexus-accent/[0.09] px-3.5 py-2.5 text-[13px] odd:bg-white/[0.015]"
                       style={
                         market.price === best && market.side === "buy"
                           ? { boxShadow: `inset 3px 0 0 0 ${ACCENT}` }
@@ -301,7 +301,7 @@ export async function ResourceView({
                           {tr(`sides.${market.side}`)}
                         </span>
                       </span>
-                      <span className="text-right font-mono text-[#EAF5FF]">
+                      <span className="text-right font-mono text-nexus-tint-97">
                         {format.number(market.price, {
                           maximumFractionDigits: 2,
                         })}
@@ -340,7 +340,7 @@ export async function ResourceView({
                 {tr("history", { count: history.length })}
               </SectionTitle>
               {history.length > 1 ? (
-                <div className="rounded-lg border border-[#9ED0FF]/15 bg-white/[0.03] px-4 pb-2.5 pt-4">
+                <div className="rounded-lg border border-nexus-accent/15 bg-white/[0.03] px-4 pb-2.5 pt-4">
                   <PriceHistory history={history} />
                   <div className="mt-2 flex justify-between text-[11px] text-nexus/55">
                     <span className="font-mono">
@@ -370,10 +370,10 @@ export async function ResourceView({
             <div>
               <SectionTitle>{tr("refining")}</SectionTitle>
               {resource.refining ? (
-                <div className="rounded-lg border border-[#9ED0FF]/15 bg-white/[0.03] p-4">
+                <div className="rounded-lg border border-nexus-accent/15 bg-white/[0.03] p-4">
                   <div className="flex flex-wrap items-center gap-4">
                     <div className="flex-1 text-center">
-                      <p className="font-mono text-[22px] font-bold text-[#EAF5FF]">
+                      <p className="font-mono text-[22px] font-bold text-nexus-tint-97">
                         100
                       </p>
                       <p className="mt-0.5 text-[11px] uppercase tracking-wide text-nexus/60">
@@ -385,7 +385,7 @@ export async function ResourceView({
                     </span>
                     <div className="flex-[1.4] text-center">
                       {isNumber(resource.refining.yield) && (
-                        <div className="h-2 overflow-hidden rounded-full bg-[#9ED0FF]/12">
+                        <div className="h-2 overflow-hidden rounded-full bg-nexus-accent/12">
                           <div
                             className="h-full"
                             style={{
@@ -395,7 +395,7 @@ export async function ResourceView({
                           />
                         </div>
                       )}
-                      <p className="mt-2 font-mono text-[15px] font-semibold text-[#EAF5FF]">
+                      <p className="mt-2 font-mono text-[15px] font-semibold text-nexus-tint-97">
                         {isNumber(resource.refining.yield)
                           ? tr("yield", { yield: resource.refining.yield })
                           : tr("yieldUnknown")}
@@ -429,7 +429,7 @@ export async function ResourceView({
                     </div>
                   </div>
 
-                  <div className="mt-4 flex flex-wrap gap-7 border-t border-[#9ED0FF]/12 pt-3.5">
+                  <div className="mt-4 flex flex-wrap gap-7 border-t border-nexus-accent/12 pt-3.5">
                     {isNumber(resource.refining.durationSeconds) && (
                       <div>
                         <span className="text-[11px] uppercase tracking-wide text-nexus/60">
@@ -454,7 +454,7 @@ export async function ResourceView({
                     )}
                     <Link
                       href="/industry/refine"
-                      className="ml-auto inline-flex h-8 items-center rounded-md border border-[#9ED0FF]/30 px-3 text-[13px] font-medium text-nexus hover:bg-white/5"
+                      className="ml-auto inline-flex h-8 items-center rounded-md border border-nexus-accent/30 px-3 text-[13px] font-medium text-nexus hover:bg-white/5"
                     >
                       {tr("openRefining")}
                     </Link>
@@ -476,7 +476,7 @@ export async function ResourceView({
                   {resource.extraction.map((site, index) => (
                     <div
                       key={`${site.location}-${index}`}
-                      className="flex items-center gap-3 rounded-lg border border-[#9ED0FF]/15 bg-white/[0.03] px-3.5 py-2.5"
+                      className="flex items-center gap-3 rounded-lg border border-nexus-accent/15 bg-white/[0.03] px-3.5 py-2.5"
                     >
                       <div className="min-w-0 flex-1">
                         <p className="truncate text-sm font-semibold text-nexus-primary">
@@ -490,7 +490,7 @@ export async function ResourceView({
                       </div>
                       {site.frequency && (
                         <span
-                          className="shrink-0 rounded-sm border border-[#9ED0FF]/30 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider"
+                          className="shrink-0 rounded-sm border border-nexus-accent/30 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider"
                           style={FREQUENCY_STYLE[site.frequency]}
                         >
                           {tr(`frequencies.${site.frequency}`)}
@@ -533,7 +533,7 @@ export async function ResourceView({
                   ))}
                 </div>
               ) : (
-                <div className="rounded-lg border border-dashed border-[#9ED0FF]/25 px-4 py-3 text-sm text-nexus/70">
+                <div className="rounded-lg border border-dashed border-nexus-accent/25 px-4 py-3 text-sm text-nexus/70">
                   {tr("usedInEmpty")}
                 </div>
               )}
@@ -556,7 +556,7 @@ export async function ResourceView({
                   </p>
                   <Link
                     href="/industry/cargo"
-                    className="inline-flex h-8 items-center rounded-md border border-[#9ED0FF]/30 px-3 text-[13px] font-medium text-nexus hover:bg-white/5"
+                    className="inline-flex h-8 items-center rounded-md border border-nexus-accent/30 px-3 text-[13px] font-medium text-nexus hover:bg-white/5"
                   >
                     {tr("openCargo")}
                   </Link>

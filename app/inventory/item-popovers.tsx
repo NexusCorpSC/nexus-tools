@@ -26,7 +26,7 @@ import { availableOf } from "./grouping";
 
 /** A small action next to a lot: quiet until pointed at. */
 export const ICON_BUTTON =
-  "size-7 rounded-md text-[#7E9FB7] hover:bg-[#0B3A5A] hover:text-[#CCE7FF]";
+  "size-7 rounded-md text-nexus-dim hover:bg-nexus-panel hover:text-nexus-bright";
 
 // ─── AdjustQuantityPopover ────────────────────────────────────────────────────
 

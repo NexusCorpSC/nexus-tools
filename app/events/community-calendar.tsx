@@ -203,7 +203,7 @@ export function CommunityCalendarView({
           <div
             role="group"
             aria-label={t("tabs")}
-            className="flex gap-1 rounded-xl border border-[#9ED0FF]/15 bg-[#092840]/80 p-1"
+            className="flex gap-1 rounded-xl border border-nexus-accent/15 bg-nexus-shade-25/80 p-1"
           >
             {tabs.map((item) => (
               <button
@@ -214,7 +214,7 @@ export function CommunityCalendarView({
                 className={cn(
                   "flex h-9 items-center rounded-lg px-3.5 text-sm font-medium",
                   tab === item.id
-                    ? "bg-[#123E60] text-white"
+                    ? "bg-nexus-shade-37 text-white"
                     : "text-white/70 hover:text-white",
                 )}
               >
@@ -239,7 +239,7 @@ export function CommunityCalendarView({
             type="button"
             aria-expanded={panelOpen}
             onClick={() => setPanelOpen((open) => !open)}
-            className="flex h-11 items-center justify-between rounded-lg border border-[#9ED0FF]/30 px-4 text-sm font-medium lg:hidden"
+            className="flex h-11 items-center justify-between rounded-lg border border-nexus-accent/30 px-4 text-sm font-medium lg:hidden"
           >
             {showFilters ? t("monthAndFilters") : t("month")}
             <ChevronDown
@@ -291,7 +291,7 @@ export function CommunityCalendarView({
                     checked={!hidden.has(OTHERS)}
                     onChange={() => toggle(OTHERS)}
                   >
-                    <span className="inline-flex h-5 min-w-6 items-center justify-center rounded-[5px] bg-[#5F7C96] px-1.5 font-mono text-[10px] font-bold text-[#071A2B]">
+                    <span className="inline-flex h-5 min-w-6 items-center justify-center rounded-[5px] bg-nexus-tint-51 px-1.5 font-mono text-[10px] font-bold text-nexus-shade-12">
                       +{otherOrgs.size}
                     </span>
                     <span className="flex-1">{t("otherOrgs")}</span>
@@ -300,7 +300,7 @@ export function CommunityCalendarView({
                     </span>
                   </FilterBox>
                 ) : null}
-                <div className="my-2 h-px bg-[#9ED0FF]/12" />
+                <div className="my-2 h-px bg-nexus-accent/12" />
                 <FilterBox
                   checked={onlyRegistered}
                   onChange={() => setOnlyRegistered((value) => !value)}
@@ -315,7 +315,7 @@ export function CommunityCalendarView({
             <section
               className={cn(
                 panel,
-                "flex flex-col gap-3 border-[#9ED0FF]/30 bg-[#0B2E4A] p-4",
+                "flex flex-col gap-3 border-nexus-accent/30 bg-nexus-shade-31 p-4",
               )}
             >
               <h2 className="text-base font-semibold">{t("signInTitle")}</h2>
@@ -338,7 +338,7 @@ export function CommunityCalendarView({
               </p>
               <Link
                 href="/orgs"
-                className="inline-flex h-11 items-center justify-center rounded-lg border border-[#9ED0FF] px-4 text-sm font-semibold text-[#9ED0FF] hover:bg-[#9ED0FF]/10"
+                className="inline-flex h-11 items-center justify-center rounded-lg border border-nexus-accent px-4 text-sm font-semibold text-nexus-accent hover:bg-nexus-accent/10"
               >
                 {t("findOrg")}
               </Link>
@@ -379,7 +379,7 @@ export function CommunityCalendarView({
             <button
               type="button"
               onClick={() => setShowAll(true)}
-              className="h-11 self-center rounded-lg border border-[#9ED0FF]/30 px-5 text-[15px] font-medium hover:border-[#9ED0FF]/60"
+              className="h-11 self-center rounded-lg border border-nexus-accent/30 px-5 text-[15px] font-medium hover:border-nexus-accent/60"
             >
               {t("showMore", { count: rest })}
             </button>
@@ -405,7 +405,7 @@ function FilterBox({
         type="checkbox"
         checked={checked}
         onChange={onChange}
-        className="size-4 accent-[#9ED0FF]"
+        className="size-4 accent-nexus-accent"
       />
       {children}
     </label>
@@ -456,7 +456,7 @@ function PlanButton({
           prefetch={false}
           rel="nofollow"
           href="/events/new"
-          className="flex min-h-10 items-center gap-2 rounded-md px-2 text-sm hover:bg-[#9ED0FF]/10"
+          className="flex min-h-10 items-center gap-2 rounded-md px-2 text-sm hover:bg-nexus-accent/10"
         >
           <PersonalTag />
           {t("Community.planPersonal")}
@@ -465,7 +465,7 @@ function PlanButton({
           <Link
             key={org.id}
             href={`/orgs/${org.id}/events/new`}
-            className="flex min-h-10 items-center gap-2 rounded-md px-2 text-sm hover:bg-[#9ED0FF]/10"
+            className="flex min-h-10 items-center gap-2 rounded-md px-2 text-sm hover:bg-nexus-accent/10"
           >
             <OrgTag org={{ ...org, color: colors.get(org.id) }} />
             {org.name}
@@ -550,7 +550,7 @@ function MonthCalendar({
           aria-label={t("previousMonth")}
           disabled={offset === 0}
           onClick={() => onOffset(offset - 1)}
-          className="flex size-9 items-center justify-center rounded-lg border border-[#9ED0FF]/20 text-[#9ED0FF] disabled:text-white/30"
+          className="flex size-9 items-center justify-center rounded-lg border border-nexus-accent/20 text-nexus-accent disabled:text-white/30"
         >
           <ChevronLeft className="size-4" />
         </button>
@@ -562,7 +562,7 @@ function MonthCalendar({
           aria-label={t("nextMonth")}
           disabled={offset === MAX_MONTH_OFFSET}
           onClick={() => onOffset(offset + 1)}
-          className="flex size-9 items-center justify-center rounded-lg border border-[#9ED0FF]/20 text-[#9ED0FF] disabled:text-white/30"
+          className="flex size-9 items-center justify-center rounded-lg border border-nexus-accent/20 text-nexus-accent disabled:text-white/30"
         >
           <ChevronRight className="size-4" />
         </button>
@@ -601,7 +601,7 @@ function MonthCalendar({
             "flex h-10 flex-col items-center justify-center gap-0.5 rounded-lg text-[13px]",
             !inMonth && "text-white/25",
             inMonth && past && "text-white/45",
-            isToday && "bg-[#9ED0FF] font-bold text-[#06233A]",
+            isToday && "bg-nexus-accent font-bold text-nexus-shade-20",
           );
           return count > 0 ? (
             <button
@@ -609,7 +609,7 @@ function MonthCalendar({
               type="button"
               onClick={() => onPick(key)}
               aria-label={t("dayEvents", { day: dayLabel.format(day), count })}
-              className={cn(className, !isToday && "hover:bg-[#9ED0FF]/10")}
+              className={cn(className, !isToday && "hover:bg-nexus-accent/10")}
             >
               {content}
             </button>

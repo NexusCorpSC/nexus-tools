@@ -30,12 +30,12 @@ export default function ErrorPage({
   return (
     <div
       role="alert"
-      className="m-2 mx-auto max-w-7xl space-y-4 rounded-2xl border border-[#9ED0FF]/15 bg-[#0B3A5A]/60 p-6 text-[#CCE7FF] shadow-xl shadow-black/20 backdrop-blur-sm"
+      className="m-2 mx-auto max-w-7xl space-y-4 rounded-2xl border border-nexus-accent/15 bg-nexus-panel/60 p-6 text-nexus-bright shadow-xl shadow-black/20 backdrop-blur-sm"
     >
       <h1 className="text-2xl font-bold">{t("title")}</h1>
       <p>{t("text")}</p>
       {digest && (
-        <p className="font-mono text-sm text-[#9ED0FF]">
+        <p className="font-mono text-sm text-nexus-accent">
           {t("code", { digest })}
         </p>
       )}

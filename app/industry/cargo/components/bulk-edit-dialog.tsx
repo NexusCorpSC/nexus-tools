@@ -116,7 +116,7 @@ export default function BulkEditDialog({
                       [field]: event.target.checked,
                     }))
                   }
-                  className="size-4 rounded border-[#9ED0FF]/40 bg-transparent"
+                  className="size-4 rounded border-nexus-accent/40 bg-transparent"
                 />
                 <Label htmlFor={`bulk-edit-${field}-enabled`}>{t(field)}</Label>
               </div>

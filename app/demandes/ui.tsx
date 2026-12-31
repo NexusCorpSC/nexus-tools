@@ -9,25 +9,25 @@ import type { OfferStatus, PlayerRequest } from "@/types/requests";
  */
 
 export const PAGE_PANEL =
-  "m-2 mx-auto max-w-7xl space-y-6 rounded-2xl border border-[#9ED0FF]/15 bg-[#0B3A5A]/60 p-4 shadow-xl shadow-black/20 backdrop-blur-sm sm:p-6";
+  "m-2 mx-auto max-w-7xl space-y-6 rounded-2xl border border-nexus-accent/15 bg-nexus-panel/60 p-4 shadow-xl shadow-black/20 backdrop-blur-sm sm:p-6";
 
-export const MUTED = "text-[#9ED0FF]/80";
+export const MUTED = "text-nexus-accent/80";
 
 /** Le bouton propre aux demandes : « J'en ai », « Publier ». */
 export const REQ_BUTTON =
-  "inline-flex h-9 shrink-0 items-center justify-center gap-1.5 rounded-lg bg-[#FFB98A] px-3.5 text-sm font-semibold text-[#062338] transition-colors hover:bg-[#FFD0AE] focus:outline-hidden focus-visible:ring-2 focus-visible:ring-[#FFB98A]/60 disabled:pointer-events-none disabled:opacity-50";
+  "inline-flex h-9 shrink-0 items-center justify-center gap-1.5 rounded-lg bg-[#FFB98A] px-3.5 text-sm font-semibold text-nexus-abyss transition-colors hover:bg-[#FFD0AE] focus:outline-hidden focus-visible:ring-2 focus-visible:ring-[#FFB98A]/60 disabled:pointer-events-none disabled:opacity-50";
 
 export const REQ_BUTTON_SM =
-  "inline-flex h-7 shrink-0 items-center justify-center gap-1 rounded-md bg-[#FFB98A] px-2.5 text-xs font-semibold text-[#062338] transition-colors hover:bg-[#FFD0AE] focus:outline-hidden focus-visible:ring-2 focus-visible:ring-[#FFB98A]/60 disabled:pointer-events-none disabled:opacity-50";
+  "inline-flex h-7 shrink-0 items-center justify-center gap-1 rounded-md bg-[#FFB98A] px-2.5 text-xs font-semibold text-nexus-abyss transition-colors hover:bg-[#FFD0AE] focus:outline-hidden focus-visible:ring-2 focus-visible:ring-[#FFB98A]/60 disabled:pointer-events-none disabled:opacity-50";
 
 export const GHOST_BUTTON =
-  "inline-flex h-9 shrink-0 items-center justify-center gap-1.5 rounded-lg border border-[#9ED0FF]/28 px-3 text-sm font-medium text-[#E3F1FF] transition-colors hover:border-[#9ED0FF]/50 hover:bg-[#9ED0FF]/8 focus:outline-hidden focus-visible:ring-2 focus-visible:ring-[#9ED0FF]/60 disabled:pointer-events-none disabled:opacity-50";
+  "inline-flex h-9 shrink-0 items-center justify-center gap-1.5 rounded-lg border border-nexus-accent/28 px-3 text-sm font-medium text-nexus-ink transition-colors hover:border-nexus-accent/50 hover:bg-nexus-accent/8 focus:outline-hidden focus-visible:ring-2 focus-visible:ring-nexus-accent/60 disabled:pointer-events-none disabled:opacity-50";
 
 export const GHOST_BUTTON_SM =
-  "inline-flex h-7 shrink-0 items-center justify-center gap-1 rounded-md border border-[#9ED0FF]/28 px-2.5 text-xs font-medium text-[#E3F1FF] transition-colors hover:border-[#9ED0FF]/50 hover:bg-[#9ED0FF]/8 focus:outline-hidden focus-visible:ring-2 focus-visible:ring-[#9ED0FF]/60 disabled:pointer-events-none disabled:opacity-50";
+  "inline-flex h-7 shrink-0 items-center justify-center gap-1 rounded-md border border-nexus-accent/28 px-2.5 text-xs font-medium text-nexus-ink transition-colors hover:border-nexus-accent/50 hover:bg-nexus-accent/8 focus:outline-hidden focus-visible:ring-2 focus-visible:ring-nexus-accent/60 disabled:pointer-events-none disabled:opacity-50";
 
 export const FIELD =
-  "block h-9 w-full min-w-0 rounded-lg border border-[#9ED0FF]/20 bg-[#0E2C45] px-3 text-sm text-[#E3F1FF] placeholder:text-[#7E9FB7] focus:border-[#9ED0FF]/50 focus:ring-0 focus:outline-hidden";
+  "block h-9 w-full min-w-0 rounded-lg border border-nexus-accent/20 bg-nexus-shade-29 px-3 text-sm text-nexus-ink placeholder:text-nexus-dim focus:border-nexus-accent/50 focus:ring-0 focus:outline-hidden";
 
 export function Chip({
   on,
@@ -43,8 +43,8 @@ export function Chip({
       className={cn(
         "inline-flex h-7 items-center gap-1 rounded-full border px-3 text-xs whitespace-nowrap transition-colors",
         on
-          ? "border-[#CCE7FF] bg-[#CCE7FF] font-semibold text-[#062338]"
-          : "border-[#9ED0FF]/28 text-[#A9CDEE] hover:border-[#9ED0FF]/50 hover:text-[#E3F1FF]",
+          ? "border-nexus-bright bg-nexus-bright font-semibold text-nexus-abyss"
+          : "border-nexus-accent/28 text-nexus-soft hover:border-nexus-accent/50 hover:text-nexus-ink",
         className,
       )}
     >
@@ -98,16 +98,16 @@ export function audienceOf(
 const REQUEST_STATUS_TONE: Record<PlayerRequest["status"], string> = {
   OPEN: "bg-[#FFB98A]/12 text-[#FFB98A]",
   FILLED: "bg-emerald-300/12 text-emerald-200",
-  EXPIRED: "bg-[#9ED0FF]/8 text-[#9ED0FF]/80",
-  CLOSED: "bg-[#9ED0FF]/8 text-[#9ED0FF]/80",
+  EXPIRED: "bg-nexus-accent/8 text-nexus-accent/80",
+  CLOSED: "bg-nexus-accent/8 text-nexus-accent/80",
 };
 
 const OFFER_STATUS_TONE: Record<OfferStatus, string> = {
   NEW: "bg-sky-300/12 text-sky-200",
   KEPT: "bg-emerald-300/12 text-emerald-200",
-  RECEIVED: "bg-[#9ED0FF]/8 text-[#CCE7FF]",
+  RECEIVED: "bg-nexus-accent/8 text-nexus-bright",
   DECLINED: "bg-red-300/10 text-red-200",
-  WITHDRAWN: "bg-[#9ED0FF]/8 text-[#9ED0FF]/80",
+  WITHDRAWN: "bg-nexus-accent/8 text-nexus-accent/80",
 };
 
 export function StatusPill({
@@ -140,7 +140,7 @@ export function ProgressBar({ request, label }: { request: PlayerRequest; label:
   const done = request.quantity > 0 ? Math.min(1, request.received / request.quantity) : 0;
   return (
     <div
-      className="h-1 overflow-hidden rounded-full bg-[#0E2C45]"
+      className="h-1 overflow-hidden rounded-full bg-nexus-shade-29"
       role="progressbar"
       aria-label={label}
       aria-valuemin={0}
@@ -165,14 +165,14 @@ export function Fact({
   accent?: boolean;
 }) {
   return (
-    <div className="min-w-0 rounded-lg bg-[#0E2C45] px-2.5 py-1.5">
-      <span className="block text-[10.5px] tracking-wider text-[#7E9FB7] uppercase">
+    <div className="min-w-0 rounded-lg bg-nexus-shade-29 px-2.5 py-1.5">
+      <span className="block text-[10.5px] tracking-wider text-nexus-dim uppercase">
         {label}
       </span>
       <span
         className={cn(
           "block truncate font-mono text-[13px] tabular-nums",
-          accent ? "text-[#FFB98A]" : "text-[#E3F1FF]",
+          accent ? "text-[#FFB98A]" : "text-nexus-ink",
         )}
       >
         {children}

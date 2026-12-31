@@ -73,14 +73,14 @@ export default async function ReportsPage({
 
   return (
     <div className="flex min-h-screen justify-center px-4 py-12">
-      <div className="w-full max-w-6xl space-y-6 rounded-2xl border border-[#9ED0FF]/20 bg-[#0B3A5A]/70 p-6 shadow-xl shadow-black/20 backdrop-blur-sm sm:p-8">
+      <div className="w-full max-w-6xl space-y-6 rounded-2xl border border-nexus-accent/20 bg-nexus-panel/70 p-6 shadow-xl shadow-black/20 backdrop-blur-sm sm:p-8">
         <ModerationTabs current="reports" />
 
         <div>
-          <h1 className="text-2xl font-bold text-[#CCE7FF]">
+          <h1 className="text-2xl font-bold text-nexus-bright">
             {t("Admin.title")}
           </h1>
-          <p className="mt-1 text-[#9ED0FF]/80">
+          <p className="mt-1 text-nexus-accent/80">
             {total > 0
               ? t("Admin.header", { count: total })
               : t("Admin.headerEmpty")}
@@ -96,17 +96,17 @@ export default async function ReportsPage({
                     href={`/admin/contributions/signalements?dossier=${report.id}`}
                     aria-current={report.id === selectedId ? "true" : undefined}
                     className={cn(
-                      "block space-y-1.5 rounded-xl border bg-[#092840]/75 px-4 py-3 transition-colors",
+                      "block space-y-1.5 rounded-xl border bg-nexus-shade-25/75 px-4 py-3 transition-colors",
                       report.id === selectedId
-                        ? "border-[#9ED0FF]"
-                        : "border-[#9ED0FF]/14 hover:border-[#9ED0FF]/40",
+                        ? "border-nexus-accent"
+                        : "border-nexus-accent/14 hover:border-nexus-accent/40",
                     )}
                   >
                     <div className="flex items-center gap-2 text-sm">
-                      <span className="rounded-full border border-[#9ED0FF]/30 px-2 text-[11px] leading-[18px] text-[#BFE0FF]">
+                      <span className="rounded-full border border-nexus-accent/30 px-2 text-[11px] leading-[18px] text-nexus-tint-88">
                         {t(`types.${report.target.type}`)}
                       </span>
-                      <span className="min-w-0 flex-1 truncate font-medium text-[#F2F7FC]">
+                      <span className="min-w-0 flex-1 truncate font-medium text-nexus-white">
                         {report.target.name}
                       </span>
                       {report.hidden && (
@@ -115,14 +115,14 @@ export default async function ReportsPage({
                         </span>
                       )}
                     </div>
-                    <div className="flex items-center gap-3 text-xs text-[#F2F7FC]/60">
-                      <span className="h-1.5 flex-1 overflow-hidden rounded bg-[#9ED0FF]/14">
+                    <div className="flex items-center gap-3 text-xs text-nexus-white/60">
+                      <span className="h-1.5 flex-1 overflow-hidden rounded bg-nexus-accent/14">
                         <i
                           className={cn(
                             "block h-full rounded",
                             report.weight >= REPORT_MASK_WEIGHT
                               ? "bg-[#F2B880]"
-                              : "bg-[#9ED0FF]",
+                              : "bg-nexus-accent",
                           )}
                           style={{
                             width: `${Math.min(100, (report.weight / (REPORT_MASK_WEIGHT * 2)) * 100)}%`,
@@ -136,7 +136,7 @@ export default async function ReportsPage({
                         {t("Admin.reporters", { count: report.entries.length })}
                       </span>
                     </div>
-                    <p className="text-xs text-[#F2F7FC]/60">
+                    <p className="text-xs text-nexus-white/60">
                       {reasonCounts(report)
                         .map(
                           ([reason, count]) =>
@@ -150,12 +150,12 @@ export default async function ReportsPage({
             </ul>
 
             {detail && (
-              <section className="space-y-5 rounded-xl border border-[#9ED0FF]/14 bg-[#092840]/75 p-5">
+              <section className="space-y-5 rounded-xl border border-nexus-accent/14 bg-nexus-shade-25/75 p-5">
                 <div className="space-y-2">
-                  <p className="text-xs uppercase tracking-wide text-[#F2F7FC]/60">
+                  <p className="text-xs uppercase tracking-wide text-nexus-white/60">
                     {t(`types.${detail.report.target.type}`)}
                   </p>
-                  <h2 className="text-lg font-semibold text-[#F2F7FC]">
+                  <h2 className="text-lg font-semibold text-nexus-white">
                     {detail.report.target.name}
                   </h2>
                   {detail.gone && (
@@ -167,7 +167,7 @@ export default async function ReportsPage({
                       alt={detail.report.target.name}
                       width={640}
                       height={360}
-                      className="h-auto max-h-72 w-auto rounded-lg border border-[#9ED0FF]/15"
+                      className="h-auto max-h-72 w-auto rounded-lg border border-nexus-accent/15"
                     />
                   )}
                   <div className="flex flex-wrap gap-2">
@@ -187,20 +187,20 @@ export default async function ReportsPage({
                 </div>
 
                 <div className="space-y-2">
-                  <h3 className="text-xs font-semibold uppercase tracking-wide text-[#F2F7FC]/70">
+                  <h3 className="text-xs font-semibold uppercase tracking-wide text-nexus-white/70">
                     {t("Admin.reasonsTitle")}
                   </h3>
                   <ul className="space-y-2">
                     {detail.report.entries.map((entry) => (
                       <li
                         key={`${entry.userId}-${entry.at}`}
-                        className="rounded-lg border border-[#9ED0FF]/10 px-3 py-2 text-sm"
+                        className="rounded-lg border border-nexus-accent/10 px-3 py-2 text-sm"
                       >
-                        <p className="flex flex-wrap gap-x-2 text-[#F2F7FC]">
+                        <p className="flex flex-wrap gap-x-2 text-nexus-white">
                           <span className="font-medium">
                             {t(`reasons.${entry.reason}.label`)}
                           </span>
-                          <span className="text-[#F2F7FC]/60">
+                          <span className="text-nexus-white/60">
                             {t("Admin.entryBy", {
                               name: entry.userName ?? "?",
                               weight: entry.weight,
@@ -209,7 +209,7 @@ export default async function ReportsPage({
                           </span>
                         </p>
                         {entry.comment && (
-                          <p className="mt-1 whitespace-pre-line text-[#F2F7FC]/80">
+                          <p className="mt-1 whitespace-pre-line text-nexus-white/80">
                             {entry.comment}
                           </p>
                         )}
@@ -219,7 +219,7 @@ export default async function ReportsPage({
                 </div>
 
                 <div className="space-y-2">
-                  <h3 className="text-xs font-semibold uppercase tracking-wide text-[#F2F7FC]/70">
+                  <h3 className="text-xs font-semibold uppercase tracking-wide text-nexus-white/70">
                     {t("Admin.historyTitle")}
                   </h3>
                   {detail.history.length > 0 ? (
@@ -227,10 +227,10 @@ export default async function ReportsPage({
                       {detail.history.map((contribution) => (
                         <li
                           key={contribution.id}
-                          className="flex flex-wrap gap-x-2 text-[#F2F7FC]/80"
+                          className="flex flex-wrap gap-x-2 text-nexus-white/80"
                         >
                           <span>{tMine(`kinds.${contribution.kind}`)}</span>
-                          <span className="text-[#F2F7FC]/60">
+                          <span className="text-nexus-white/60">
                             {t("Admin.historyBy", {
                               name: contribution.userName ?? "?",
                               date: new Date(
@@ -239,21 +239,21 @@ export default async function ReportsPage({
                               ),
                             })}
                           </span>
-                          <span className="text-[#F2F7FC]/60">
+                          <span className="text-nexus-white/60">
                             {tMine(`statuses.${contribution.status}`)}
                           </span>
                         </li>
                       ))}
                     </ul>
                   ) : (
-                    <p className="text-sm text-[#F2F7FC]/60">
+                    <p className="text-sm text-nexus-white/60">
                       {t("Admin.noHistory")}
                     </p>
                   )}
                 </div>
 
                 {own ? (
-                  <p className="border-t border-[#9ED0FF]/15 pt-4 text-sm text-[#F7D2AE]">
+                  <p className="border-t border-nexus-accent/15 pt-4 text-sm text-[#F7D2AE]">
                     {t("Admin.ownDossier")}
                   </p>
                 ) : (
@@ -287,7 +287,7 @@ export default async function ReportsPage({
           </div>
         )}
 
-        <div className="border-t border-[#9ED0FF]/15 pt-4">
+        <div className="border-t border-nexus-accent/15 pt-4">
           <Button asChild variant="outline">
             <Link href="/admin">{t("Admin.backToAdmin")}</Link>
           </Button>

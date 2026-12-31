@@ -19,6 +19,7 @@ const FILES = [
   "aaron-halo",
   "blueprint-quality",
   "item-tooltip",
+  "new-year",
   "planet-map-geometry",
   "quantum-route",
 ];

@@ -176,17 +176,17 @@ export default async function ShopPage({
         <header>
           <div
             aria-hidden="true"
-            className="h-28 rounded-2xl border border-[#9ED0FF]/15 bg-[radial-gradient(80%_120%_at_20%_0%,rgba(158,208,255,0.25),transparent_60%),linear-gradient(120deg,#0e4569,#061e30)] sm:h-36"
+            className="h-28 rounded-2xl border border-nexus-accent/15 bg-[radial-gradient(80%_120%_at_20%_0%,rgba(158,208,255,0.25),transparent_60%),linear-gradient(120deg,#0e4569,#061e30)] sm:h-36"
           />
           <div className="-mt-8 flex flex-wrap items-end justify-between gap-3 px-4 sm:px-6">
             <div className="flex min-w-0 items-end gap-4">
               <ShopLogo
                 name={shop.name}
                 logo={shop.logo}
-                className="size-20 rounded-2xl border-4 border-[#092f49] text-2xl"
+                className="size-20 rounded-2xl border-4 border-nexus-bg text-2xl"
               />
               <div className="min-w-0 pb-1">
-                <h1 className="truncate text-2xl font-bold tracking-tight text-[#C9E4FF] sm:text-3xl">
+                <h1 className="truncate text-2xl font-bold tracking-tight text-nexus-fg sm:text-3xl">
                   {shop.name}
                 </h1>
               </div>
@@ -214,7 +214,7 @@ export default async function ShopPage({
         >
           {figures.map((figure) => (
             <div key={figure.label} className={cn(GLASS_CARD, "px-4 py-3")}>
-              <dd className="font-mono text-2xl font-semibold text-[#CCE7FF]">
+              <dd className="font-mono text-2xl font-semibold text-nexus-bright">
                 {figure.value}
               </dd>
               <dt className={cn("text-xs", MUTED)}>{figure.label}</dt>
@@ -226,7 +226,7 @@ export default async function ShopPage({
           <section className="min-w-0 space-y-4">
             <nav
               aria-label={t("tabsLabel")}
-              className="flex gap-1 border-b border-[#9ED0FF]/15"
+              className="flex gap-1 border-b border-nexus-accent/15"
             >
               {tabs.map((entry) => (
                 <Link
@@ -237,8 +237,8 @@ export default async function ShopPage({
                   className={cn(
                     "-mb-px border-b-2 px-3 py-2 text-sm transition-colors",
                     tab === entry.key
-                      ? "border-[#CCE7FF] font-semibold text-[#C9E4FF]"
-                      : "border-transparent text-[#9ED0FF]/80 hover:text-[#C9E4FF]",
+                      ? "border-nexus-bright font-semibold text-nexus-fg"
+                      : "border-transparent text-nexus-accent/80 hover:text-nexus-fg",
                   )}
                 >
                   {entry.label}
@@ -330,7 +330,7 @@ export default async function ShopPage({
           >
             <div className="flex items-center gap-2.5">
               <IconTile icon={MessageSquare} />
-              <h2 className="font-semibold text-[#C9E4FF]">
+              <h2 className="font-semibold text-nexus-fg">
                 {t("placeOrderCTA")}
               </h2>
             </div>

@@ -290,9 +290,9 @@ export default function WorkOrderImport({
 
         <div className="space-y-4">
           {/* Destination: first, so its suggestions have room to open. */}
-          <div className="flex flex-wrap items-end gap-x-6 gap-y-3 rounded-xl border border-[#9ED0FF]/14 bg-[#0A2A42] px-4 py-3">
+          <div className="flex flex-wrap items-end gap-x-6 gap-y-3 rounded-xl border border-nexus-accent/14 bg-nexus-shade-26 px-4 py-3">
             <div className="min-w-64 flex-1 space-y-1">
-              <span className="text-xs font-semibold tracking-wider text-[#7E9FB7] uppercase">
+              <span className="text-xs font-semibold tracking-wider text-nexus-dim uppercase">
                 {t("workOrderLocation")}
               </span>
               <LocationCombobox
@@ -300,14 +300,14 @@ export default function WorkOrderImport({
                 onChange={setLocation}
                 placeholder={locationHint || t("workOrderLocationPlaceholder")}
                 aria-label={t("workOrderLocation")}
-                inputClassName="h-9 bg-[#092F49]"
+                inputClassName="h-9 bg-nexus-bg"
               />
             </div>
             <div className="space-y-1">
-              <span className="text-xs font-semibold tracking-wider text-[#7E9FB7] uppercase">
+              <span className="text-xs font-semibold tracking-wider text-nexus-dim uppercase">
                 {t("workOrderUnit")}
               </span>
-              <div className="flex h-9 overflow-hidden rounded-md border border-[#9ED0FF]/25">
+              <div className="flex h-9 overflow-hidden rounded-md border border-nexus-accent/25">
                 {(["cSCU", "SCU"] as const).map((option) => (
                   <button
                     key={option}
@@ -317,8 +317,8 @@ export default function WorkOrderImport({
                     className={cn(
                       "px-3 text-sm",
                       unit === option
-                        ? "bg-[#9ED0FF]/20 text-[#E6F3FF]"
-                        : "text-[#7E9FB7] hover:bg-[#9ED0FF]/10",
+                        ? "bg-nexus-accent/20 text-nexus-tint-95"
+                        : "text-nexus-dim hover:bg-nexus-accent/10",
                     )}
                   >
                     {option}
@@ -326,12 +326,12 @@ export default function WorkOrderImport({
                 ))}
               </div>
             </div>
-            <label className="flex h-9 cursor-pointer items-center gap-2 text-sm text-[#C9E4FF]">
+            <label className="flex h-9 cursor-pointer items-center gap-2 text-sm text-nexus-fg">
               <input
                 type="checkbox"
                 checked={orgVisible}
                 onChange={(event) => setOrgVisible(event.target.checked)}
-                className="size-3.5 accent-[#9ED0FF]"
+                className="size-3.5 accent-nexus-accent"
               />
               {t("workOrderOrgVisible")}
             </label>
@@ -346,7 +346,7 @@ export default function WorkOrderImport({
                 void readImage(file);
               }
             }}
-            className="rounded-lg border border-dashed border-[#9ED0FF]/30 bg-[#0B3A5A]/40 p-4 text-center"
+            className="rounded-lg border border-dashed border-nexus-accent/30 bg-nexus-panel/40 p-4 text-center"
           >
             <input
               ref={inputRef}
@@ -362,7 +362,7 @@ export default function WorkOrderImport({
               }}
             />
 
-            <p className="text-sm text-[#9ED0FF]/80">{t("workOrderDrop")}</p>
+            <p className="text-sm text-nexus-accent/80">{t("workOrderDrop")}</p>
 
             <Button
               type="button"
@@ -377,7 +377,7 @@ export default function WorkOrderImport({
           </div>
 
           {status === "reading" && (
-            <p className="text-sm text-[#9ED0FF]/80">
+            <p className="text-sm text-nexus-accent/80">
               {t("workOrderReading", { progress })}
             </p>
           )}
@@ -402,14 +402,14 @@ export default function WorkOrderImport({
 
               {status === "done" && (
                 <div className="space-y-2">
-                  <p className="text-xs text-[#7E9FB7]">
+                  <p className="text-xs text-nexus-dim">
                     {t("workOrderCheckHint")}
                   </p>
 
-                  <div className="overflow-hidden rounded-lg border border-[#9ED0FF]/18 bg-[#0A2A42]">
+                  <div className="overflow-hidden rounded-lg border border-nexus-accent/18 bg-nexus-shade-26">
                     <table className="w-full border-collapse text-sm">
                       <thead>
-                        <tr className="border-b border-[#9ED0FF]/18 bg-[#092F49] text-left text-xs font-semibold tracking-wide text-[#7E9FB7] uppercase">
+                        <tr className="border-b border-nexus-accent/18 bg-nexus-bg text-left text-xs font-semibold tracking-wide text-nexus-dim uppercase">
                           <th scope="col" className="px-3 py-2 font-semibold">
                             {t("workOrderMaterial")}
                           </th>
@@ -437,12 +437,12 @@ export default function WorkOrderImport({
                           const result = checked[index];
                           const field = result.ok ? undefined : result.field;
                           const cell =
-                            "h-9 w-full rounded-none border-0 bg-transparent px-3 text-sm shadow-none dark:bg-transparent focus-visible:bg-[#0B3A5A] focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#9ED0FF]";
+                            "h-9 w-full rounded-none border-0 bg-transparent px-3 text-sm shadow-none dark:bg-transparent focus-visible:bg-nexus-panel focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-nexus-accent";
                           return (
                             <tr
                               key={row.key}
                               className={cn(
-                                "border-b border-[#9ED0FF]/10 [&>td+td]:border-l [&>td+td]:border-[#9ED0FF]/10",
+                                "border-b border-nexus-accent/10 [&>td+td]:border-l [&>td+td]:border-nexus-accent/10",
                                 !result.ok && "bg-red-400/5",
                               )}
                             >
@@ -518,7 +518,7 @@ export default function WorkOrderImport({
                                     )
                                   }
                                   aria-label={t("workOrderRemoveRow")}
-                                  className="inline-flex size-8 items-center justify-center rounded-md text-[#7E9FB7] hover:bg-red-400/10 hover:text-red-300"
+                                  className="inline-flex size-8 items-center justify-center rounded-md text-nexus-dim hover:bg-red-400/10 hover:text-red-300"
                                 >
                                   <XMarkIcon className="size-4" />
                                 </button>
@@ -546,14 +546,14 @@ export default function WorkOrderImport({
                           },
                         ])
                       }
-                      className="flex h-10 w-full items-center gap-2 px-3 text-sm text-[#7E9FB7] hover:bg-[#9ED0FF]/5 hover:text-[#CCE7FF]"
+                      className="flex h-10 w-full items-center gap-2 px-3 text-sm text-nexus-dim hover:bg-nexus-accent/5 hover:text-nexus-bright"
                     >
                       <PlusIcon className="size-4" />
                       {t("workOrderAddRow")}
                     </button>
                   </div>
 
-                  <p className="flex flex-wrap gap-x-4 gap-y-1 text-xs text-[#7E9FB7]">
+                  <p className="flex flex-wrap gap-x-4 gap-y-1 text-xs text-nexus-dim">
                     <span>
                       {t("workOrderSum", { sum: number.format(sum) })}
                     </span>
@@ -590,7 +590,7 @@ export default function WorkOrderImport({
         </div>
 
         <DialogFooter className="items-center gap-2 sm:justify-between">
-          <p className="text-xs text-[#7E9FB7]">
+          <p className="text-xs text-nexus-dim">
             {!location && status === "done"
               ? t("workOrderPickLocation")
               : invalid > 0

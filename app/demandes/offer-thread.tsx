@@ -125,8 +125,8 @@ export function OfferThread({
     <div
       id={`offre-${offer.id}`}
       className={cn(
-        "scroll-mt-20 overflow-hidden rounded-xl border bg-[#163F5E]",
-        active ? "border-[#FFB98A]/45" : "border-[#9ED0FF]/15",
+        "scroll-mt-20 overflow-hidden rounded-xl border bg-nexus-shade-39",
+        active ? "border-[#FFB98A]/45" : "border-nexus-accent/15",
       )}
     >
       <button
@@ -135,7 +135,7 @@ export function OfferThread({
         aria-expanded={open}
         className="flex w-full flex-wrap items-center gap-x-3 gap-y-1.5 px-3 py-2.5 text-left"
       >
-        <span className="flex min-w-0 flex-[1_1_160px] items-center gap-2 text-[12.5px] text-[#A9CDEE]">
+        <span className="flex min-w-0 flex-[1_1_160px] items-center gap-2 text-[12.5px] text-nexus-soft">
           <Image
             src={(role === "requester" ? offer.userAvatar : request.userAvatar) ?? "/avatar_empty.png"}
             alt=""
@@ -143,11 +143,11 @@ export function OfferThread({
             height={22}
             className="size-5.5 shrink-0 rounded-full"
           />
-          <b className="truncate font-semibold text-[#E3F1FF]">
+          <b className="truncate font-semibold text-nexus-ink">
             {role === "requester" ? offer.userName : t("thread.yourOffer")}
           </b>
         </span>
-        <span className="font-mono text-[12.5px] text-[#E3F1FF]">{terms}</span>
+        <span className="font-mono text-[12.5px] text-nexus-ink">{terms}</span>
         <StatusPill kind="offer" status={offer.status}>
           {offer.status === "RECEIVED" && offer.receivedQuantity !== undefined
             ? t("offerStatusReceived", {
@@ -158,9 +158,9 @@ export function OfferThread({
       </button>
 
       {open && (
-        <div className="space-y-3 border-t border-[#9ED0FF]/15 bg-[#0E2C45] p-3">
+        <div className="space-y-3 border-t border-nexus-accent/15 bg-nexus-shade-29 p-3">
           {offer.locationName && (
-            <p className="text-xs text-[#A9CDEE]">
+            <p className="text-xs text-nexus-soft">
               {t("thread.lotAt", { place: offer.locationName })}
             </p>
           )}
@@ -173,7 +173,7 @@ export function OfferThread({
               });
               if (entry.kind === "status") {
                 return (
-                  <li key={entry.id} className="self-center font-mono text-[11.5px] text-[#7E9FB7]">
+                  <li key={entry.id} className="self-center font-mono text-[11.5px] text-nexus-dim">
                     {t(`events.${entry.status}`, {
                       name: entry.authorName,
                       quantity:
@@ -195,7 +195,7 @@ export function OfferThread({
                       mine ? "self-end" : "self-start",
                     )}
                   >
-                    <small className="block text-[11px] text-[#7E9FB7]">
+                    <small className="block text-[11px] text-nexus-dim">
                       {mine ? t("thread.you") : entry.authorName} · {when}
                     </small>
                     {t.rich("thread.priceProposal", {
@@ -211,11 +211,11 @@ export function OfferThread({
                 <li
                   key={entry.id}
                   className={cn(
-                    "max-w-[85%] rounded-lg px-2.5 py-1.5 text-[13px] text-[#C9E4FF]",
-                    mine ? "self-end bg-[#CCE7FF]/14" : "self-start bg-[#163F5E]",
+                    "max-w-[85%] rounded-lg px-2.5 py-1.5 text-[13px] text-nexus-fg",
+                    mine ? "self-end bg-nexus-bright/14" : "self-start bg-nexus-shade-39",
                   )}
                 >
-                  <small className="block text-[11px] text-[#7E9FB7]">
+                  <small className="block text-[11px] text-nexus-dim">
                     {mine ? t("thread.you") : entry.authorName} · {when}
                   </small>
                   <p className="whitespace-pre-wrap">{entry.body}</p>
@@ -264,7 +264,7 @@ export function OfferThread({
                   <button
                     key={action}
                     type="button"
-                    className="text-xs font-medium text-[#A9CDEE] hover:text-red-200"
+                    className="text-xs font-medium text-nexus-soft hover:text-red-200"
                     disabled={busy}
                     onClick={() => void run({ action })}
                   >
@@ -276,7 +276,7 @@ export function OfferThread({
 
           {priceOpen && (
             <form onSubmit={proposePrice} className="flex flex-wrap items-center gap-2">
-              <label htmlFor={`price-${offer.id}`} className="text-xs text-[#A9CDEE]">
+              <label htmlFor={`price-${offer.id}`} className="text-xs text-nexus-soft">
                 {request.unit ? t("fields.pricePer", { unit: request.unit }) : t("fields.pricePerUnit")}
               </label>
               <span className="relative">
@@ -288,7 +288,7 @@ export function OfferThread({
                   className={cn(FIELD, "w-40 pr-14 font-mono")}
                   autoFocus
                 />
-                <span className="pointer-events-none absolute inset-y-0 right-3 flex items-center text-xs text-[#7E9FB7]">
+                <span className="pointer-events-none absolute inset-y-0 right-3 flex items-center text-xs text-nexus-dim">
                   aUEC
                 </span>
               </span>
@@ -378,7 +378,7 @@ function ReceiveDialog({
           <DialogDescription>{t("receive.subtitle")}</DialogDescription>
         </DialogHeader>
         <form onSubmit={submit} className="space-y-4">
-          <label className="block space-y-1.5 text-xs font-medium text-[#A9CDEE]">
+          <label className="block space-y-1.5 text-xs font-medium text-nexus-soft">
             {t("receive.quantity")}
             <span className="relative block">
               <input
@@ -389,18 +389,18 @@ function ReceiveDialog({
                 className={cn(FIELD, "font-mono", request.unit && "pr-12")}
               />
               {request.unit && (
-                <span className="pointer-events-none absolute inset-y-0 right-3 flex items-center text-xs text-[#7E9FB7]">
+                <span className="pointer-events-none absolute inset-y-0 right-3 flex items-center text-xs text-nexus-dim">
                   {request.unit}
                 </span>
               )}
             </span>
           </label>
-          <label className="flex items-start gap-2 text-sm text-[#C9E4FF]">
+          <label className="flex items-start gap-2 text-sm text-nexus-fg">
             <input
               type="checkbox"
               checked={store}
               onChange={(event) => setStore(event.target.checked)}
-              className="mt-0.5 size-4 accent-[#9ED0FF]"
+              className="mt-0.5 size-4 accent-nexus-accent"
             />
             {t("receive.store")}
           </label>
@@ -410,11 +410,11 @@ function ReceiveDialog({
               onChange={setLocation}
               placeholder={t("form.pickupPlaceholder")}
               aria-label={t("receive.where")}
-              inputClassName="h-9 bg-[#0E2C45]"
+              inputClassName="h-9 bg-nexus-shade-29"
             />
           )}
           {error && <p className="text-sm text-red-300">{error}</p>}
-          <div className="flex flex-wrap justify-end gap-2 border-t border-[#9ED0FF]/15 pt-4">
+          <div className="flex flex-wrap justify-end gap-2 border-t border-nexus-accent/15 pt-4">
             <button type="button" className={GHOST_BUTTON} onClick={onClose}>
               {t("cancel")}
             </button>

@@ -63,10 +63,10 @@ export function PlanMarker({
     : null;
 
   const skin: Record<MarkerTone, string> = {
-    service: "rounded-full bg-[#9ED0FF] text-[#092F49] border-[#092F49]",
-    shop: "rounded-full bg-[#F0C193] text-[#092F49] border-[#092F49]",
-    place: "rounded-[10px] bg-[#123F5F] text-[#C2E2FF] border-[#C2E2FF]",
-    unmapped: "rounded-[10px] bg-[#123F5F] text-[#8FB6D6] border-[#8FB6D6]",
+    service: "rounded-full bg-nexus-accent text-nexus-bg border-nexus-bg",
+    shop: "rounded-full bg-[#F0C193] text-nexus-bg border-nexus-bg",
+    place: "rounded-[10px] bg-nexus-shade-38 text-nexus-tint-89 border-nexus-tint-89",
+    unmapped: "rounded-[10px] bg-nexus-shade-38 text-nexus-tint-72 border-nexus-tint-72",
   };
 
   return (
@@ -107,10 +107,10 @@ export function PlanMarker({
 
         {marker.targetSlug && (
           <span
-            className={`pointer-events-none max-w-40 truncate rounded-md border bg-[#0B3652]/95 px-1.5 py-0.5 text-[11px] font-semibold ${
+            className={`pointer-events-none max-w-40 truncate rounded-md border bg-nexus-shade-33/95 px-1.5 py-0.5 text-[11px] font-semibold ${
               tone === "unmapped"
-                ? "border-[#8FB6D6]/60 text-[#8FB6D6]"
-                : "border-[#C2E2FF]/60 text-nexus"
+                ? "border-nexus-tint-72/60 text-nexus-tint-72"
+                : "border-nexus-tint-89/60 text-nexus"
             }`}
           >
             {name}

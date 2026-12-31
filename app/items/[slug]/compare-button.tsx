@@ -126,7 +126,7 @@ export function ItemCompareButton({
                 "flex w-full items-center gap-2.5 rounded-lg border p-2 text-left transition-colors max-sm:min-h-14",
                 selected
                   ? "bg-white/[0.06]"
-                  : "border-[#9ED0FF]/15 bg-white/[0.02]",
+                  : "border-nexus-accent/15 bg-white/[0.02]",
                 disabled
                   ? "cursor-not-allowed opacity-45"
                   : "hover:bg-white/[0.06]",
@@ -142,7 +142,7 @@ export function ItemCompareButton({
                 }
               >
                 {selected && (
-                  <CheckIcon className="size-3 stroke-[3] text-[#0B2030]" />
+                  <CheckIcon className="size-3 stroke-[3] text-nexus-shade-18" />
                 )}
               </span>
               <span className="flex size-8 shrink-0 items-center justify-center overflow-hidden rounded-md bg-white/5">

@@ -80,9 +80,9 @@ export async function OrderView({
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="space-y-1">
-          <h1 className="flex flex-wrap items-baseline gap-x-3 gap-y-1 text-2xl font-bold tracking-tight text-[#C9E4FF]">
+          <h1 className="flex flex-wrap items-baseline gap-x-3 gap-y-1 text-2xl font-bold tracking-tight text-nexus-fg">
             {title}
-            <span className="rounded-md border border-[#9ED0FF]/25 bg-[#9ED0FF]/8 px-2 py-0.5 font-mono text-sm font-semibold text-[#CCE7FF]">
+            <span className="rounded-md border border-nexus-accent/25 bg-nexus-accent/8 px-2 py-0.5 font-mono text-sm font-semibold text-nexus-bright">
               {t("number", { number: orderReference(order) })}
             </span>
           </h1>
@@ -91,7 +91,7 @@ export async function OrderView({
               <>
                 <Link
                   href={`/shops/${shop.id}`}
-                  className="text-[#CCE7FF] hover:underline"
+                  className="text-nexus-bright hover:underline"
                 >
                   {shop.name}
                 </Link>
@@ -111,7 +111,7 @@ export async function OrderView({
             status={order.status}
             label={t(`status.${order.status}`)}
           />
-          <p className="text-sm text-[#C9E4FF]">
+          <p className="text-sm text-nexus-fg">
             <span className={MUTED}>{t("nextStep")} </span>
             {t(`next.${role}.${order.status}`)}
           </p>
@@ -129,14 +129,14 @@ export async function OrderView({
               key={step}
               className={cn(
                 "flex flex-1 flex-col gap-1.5 text-xs",
-                done ? "text-[#C9E4FF]" : MUTED,
+                done ? "text-nexus-fg" : MUTED,
               )}
               aria-current={!closed && current === step ? "step" : undefined}
             >
               <span
                 className={cn(
                   "h-1 rounded-full",
-                  done ? "bg-emerald-300/80" : "bg-[#9ED0FF]/20",
+                  done ? "bg-emerald-300/80" : "bg-nexus-accent/20",
                 )}
               />
               {t(`steps.${step}`)}
@@ -164,7 +164,7 @@ export async function OrderView({
                     {entry.meeting?.at && (
                       <>
                         {" : "}
-                        <span className="text-[#C9E4FF]">
+                        <span className="text-nexus-fg">
                           <LocalDateTime iso={entry.meeting.at} />
                         </span>
                       </>
@@ -209,7 +209,7 @@ export async function OrderView({
                   <div
                     className={cn(
                       TEXT_BOX,
-                      mine && "bg-[#CCE7FF]/8",
+                      mine && "bg-nexus-bright/8",
                       entry.kind === "quote" && "border-sky-300/40",
                     )}
                   >
@@ -227,7 +227,7 @@ export async function OrderView({
             })}
           </ol>
 
-          <div className="sticky bottom-0 z-10 -mx-4 bg-[#092f49]/95 px-4 pb-3 backdrop-blur-sm lg:static lg:mx-0 lg:bg-transparent lg:px-0 lg:pb-0 lg:backdrop-blur-none">
+          <div className="sticky bottom-0 z-10 -mx-4 bg-nexus-bg/95 px-4 pb-3 backdrop-blur-sm lg:static lg:mx-0 lg:bg-transparent lg:px-0 lg:pb-0 lg:backdrop-blur-none">
             <OrderControls
               orderId={order.id}
               role={role}
@@ -249,11 +249,11 @@ export async function OrderView({
             >
               <div className="flex items-center gap-2.5">
                 <IconTile icon={CalendarClock} className="size-8" />
-                <h2 id="meeting-title" className="font-semibold text-[#C9E4FF]">
+                <h2 id="meeting-title" className="font-semibold text-nexus-fg">
                   {t("meeting.title")}
                 </h2>
               </div>
-              <p className="text-base font-semibold text-[#CCE7FF]">
+              <p className="text-base font-semibold text-nexus-bright">
                 {order.meeting?.at ? (
                   <LocalDateTime iso={order.meeting.at} />
                 ) : (
@@ -266,7 +266,7 @@ export async function OrderView({
                 <p className="flex items-start gap-1.5">
                   <MapPinIcon
                     aria-hidden="true"
-                    className="mt-0.5 size-4 shrink-0 text-[#9ED0FF]"
+                    className="mt-0.5 size-4 shrink-0 text-nexus-accent"
                   />
                   <span>
                     {order.pickup.name}
@@ -274,7 +274,7 @@ export async function OrderView({
                       <span className={MUTED}> · {order.pickup.system}</span>
                     )}
                     {order.meeting?.spot && (
-                      <span className="block text-[#C9E4FF]">
+                      <span className="block text-nexus-fg">
                         {order.meeting.spot}
                       </span>
                     )}
@@ -290,7 +290,7 @@ export async function OrderView({
                 <p>{order.meeting.spot}</p>
               )}
               {showHandles && (
-                <div className="space-y-1.5 border-t border-[#9ED0FF]/15 pt-3">
+                <div className="space-y-1.5 border-t border-nexus-accent/15 pt-3">
                   {handles.others.length > 0 ? (
                     <>
                       <p className={cn("text-xs", MUTED)}>
@@ -315,7 +315,7 @@ export async function OrderView({
                   {t("meeting.ownHandleMissing")}{" "}
                   <Link
                     href="/profile"
-                    className="font-semibold text-[#CCE7FF] hover:underline"
+                    className="font-semibold text-nexus-bright hover:underline"
                   >
                     {t("meeting.profileLink")}
                   </Link>
@@ -331,7 +331,7 @@ export async function OrderView({
             </section>
           )}
           {order.lines.length > 0 && (
-            <div className="space-y-2 rounded-xl border border-[#9ED0FF]/15 bg-[#092F49]/50 p-4 text-sm">
+            <div className="space-y-2 rounded-xl border border-nexus-accent/15 bg-nexus-bg/50 p-4 text-sm">
               <h2 className="font-semibold">{t("contents")}</h2>
               <ul className="space-y-1">
                 {order.lines.map((line) => (
@@ -341,7 +341,7 @@ export async function OrderView({
                   >
                     <Link
                       href={`/shopping/i/${line.listingId}`}
-                      className="min-w-0 truncate text-[#CCE7FF] hover:underline"
+                      className="min-w-0 truncate text-nexus-bright hover:underline"
                     >
                       {line.quantity} × {line.name}
                     </Link>
@@ -354,9 +354,9 @@ export async function OrderView({
             </div>
           )}
           {order.total !== undefined && (
-            <div className="flex items-baseline justify-between rounded-xl border border-[#9ED0FF]/15 bg-[#092F49]/50 p-4 text-sm">
+            <div className="flex items-baseline justify-between rounded-xl border border-nexus-accent/15 bg-nexus-bg/50 p-4 text-sm">
               <span className="font-semibold">{t("total")}</span>
-              <span className="font-mono text-lg font-bold text-[#CFE8FF]">
+              <span className="font-mono text-lg font-bold text-nexus-tint-92">
                 {format.number(order.total)} aUEC
               </span>
             </div>

@@ -66,7 +66,7 @@ export function SectionTitle({
       <h2 className="text-sm font-semibold uppercase tracking-wide text-nexus-primary">
         {children}
       </h2>
-      <span className="h-px flex-1 bg-[#9ED0FF]/15" />
+      <span className="h-px flex-1 bg-nexus-accent/15" />
       {aside && <span className="text-xs text-nexus">{aside}</span>}
     </div>
   );
@@ -106,7 +106,7 @@ export async function EmptySection({
   return (
     <div
       className={cn(
-        "flex flex-wrap items-center gap-x-3 gap-y-1 border border-dashed border-[#9ED0FF]/25 px-4 py-3 text-sm text-nexus/70",
+        "flex flex-wrap items-center gap-x-3 gap-y-1 border border-dashed border-nexus-accent/25 px-4 py-3 text-sm text-nexus/70",
         sharp ? "clip-notch" : "rounded-lg",
       )}
     >
@@ -143,7 +143,7 @@ export async function KindDataNotice({
   return (
     <div
       className={cn(
-        "flex flex-col items-start gap-3 border border-dashed border-[#9ED0FF]/25 bg-white/[0.02] p-6",
+        "flex flex-col items-start gap-3 border border-dashed border-nexus-accent/25 bg-white/[0.02] p-6",
         sharp ? "clip-notch" : "rounded-xl",
       )}
     >
@@ -190,7 +190,7 @@ export function StatisticsGrid({
       {Object.entries(statistics).map(([name, stat]) => (
         <div
           key={name}
-          className="rounded-lg border border-[#9ED0FF]/15 bg-white/5 px-3 py-2"
+          className="rounded-lg border border-nexus-accent/15 bg-white/5 px-3 py-2"
         >
           <p className="text-xs text-nexus/70">{name}</p>
           <p className="font-mono text-sm font-semibold text-nexus-primary">
@@ -214,7 +214,7 @@ export function KeyFigure({
   unit?: string;
 }) {
   return (
-    <div className="border-r border-[#9ED0FF]/12 px-6 py-4 last:border-r-0">
+    <div className="border-r border-nexus-accent/12 px-6 py-4 last:border-r-0">
       <p className="text-[11px] uppercase tracking-wide text-nexus/60">
         {label}
       </p>
@@ -284,7 +284,7 @@ export function SlotRow({
         </span>
       </span>
       {isNumber(slot.size) && (
-        <span className="shrink-0 rounded-full border border-[#9ED0FF]/25 px-2 py-0.5 font-mono text-xs text-nexus/80">
+        <span className="shrink-0 rounded-full border border-nexus-accent/25 px-2 py-0.5 font-mono text-xs text-nexus/80">
           S{slot.size}
         </span>
       )}
@@ -301,8 +301,8 @@ export function SlotRow({
     "flex items-center gap-3 border px-3.5 py-3",
     sharp ? "clip-notch" : "rounded-lg",
     mountedName
-      ? "border-[#9ED0FF]/15 bg-white/[0.03]"
-      : "border-dashed border-[#9ED0FF]/20",
+      ? "border-nexus-accent/15 bg-white/[0.03]"
+      : "border-dashed border-nexus-accent/20",
     slot.mounted && "hover:border-primary/40 hover:bg-white/[0.06]",
   );
 
@@ -325,7 +325,7 @@ export function BlueprintCard({
   return (
     <Link
       href={`/crafting/blueprints/${blueprint.slug}`}
-      className="flex items-center gap-3 rounded-lg border border-[#9ED0FF]/15 p-2.5 transition-colors hover:border-primary/40 hover:bg-white/5"
+      className="flex items-center gap-3 rounded-lg border border-nexus-accent/15 p-2.5 transition-colors hover:border-primary/40 hover:bg-white/5"
     >
       <div className="flex size-12 shrink-0 items-center justify-center overflow-hidden rounded-md bg-white/5">
         <ImageCover
@@ -411,7 +411,7 @@ export function RelatedItemCard({
   return (
     <Link
       href={`/items/${item.slug}`}
-      className="flex items-center gap-3 rounded-lg border border-[#9ED0FF]/15 p-2.5 transition-colors hover:border-primary/40 hover:bg-white/5"
+      className="flex items-center gap-3 rounded-lg border border-nexus-accent/15 p-2.5 transition-colors hover:border-primary/40 hover:bg-white/5"
     >
       {content}
     </Link>
@@ -547,7 +547,7 @@ export async function CommonSections({
       <div className="flex items-center gap-3">
         <ListLink
           href="/items"
-          className="inline-flex h-9 items-center rounded-md border border-[#9ED0FF]/30 px-4 text-sm font-medium text-nexus hover:bg-white/5"
+          className="inline-flex h-9 items-center rounded-md border border-nexus-accent/30 px-4 text-sm font-medium text-nexus hover:bg-white/5"
         >
           {t("backToItems")}
         </ListLink>

@@ -40,7 +40,7 @@ export default function HaloMap({
   const here = position ? toView(position) : null;
 
   return (
-    <figure className="overflow-hidden rounded-xl border border-[#9ED0FF]/15 bg-[#06121E]">
+    <figure className="overflow-hidden rounded-xl border border-nexus-accent/15 bg-nexus-shade-6">
       <svg
         viewBox={`${-EXTENT} ${-EXTENT} ${EXTENT * 2} ${EXTENT * 2}`}
         role="img"
@@ -133,7 +133,7 @@ export default function HaloMap({
         )}
         {here && <circle {...here} r={0.8} fill="#FF9F7A" />}
       </svg>
-      <figcaption className="flex flex-wrap gap-x-4 gap-y-1 px-3 pb-2 text-[11px] text-[#9ED0FF]/80">
+      <figcaption className="flex flex-wrap gap-x-4 gap-y-1 px-3 pb-2 text-[11px] text-nexus-accent/80">
         <span>
           <span className="mr-1 inline-block size-2 rounded-full bg-emerald-400" />
           {t("legend.cut")}

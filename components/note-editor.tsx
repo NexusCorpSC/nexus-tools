@@ -202,7 +202,7 @@ export function NoteEditor({
   return (
     <div className={cn("flex min-h-0 flex-col gap-3", className)}>
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <span className="text-xs text-[#9ED0FF]/75">
+        <span className="text-xs text-nexus-accent/75">
           <LastUpdated iso={note.updatedAt} />
         </span>
 
@@ -230,14 +230,14 @@ export function NoteEditor({
       {isPreview ? (
         <div
           className={cn(
-            "min-h-0 flex-1 overflow-y-auto rounded-md border border-[#9ED0FF]/20 bg-[#0B3A5A]/40 p-3",
+            "min-h-0 flex-1 overflow-y-auto rounded-md border border-nexus-accent/20 bg-nexus-panel/40 p-3",
             textareaClassName,
           )}
         >
           {content.trim() ? (
             <MarkdownContent content={content} />
           ) : (
-            <p className="text-sm text-[#9ED0FF]/75">{t("emptyPreview")}</p>
+            <p className="text-sm text-nexus-accent/75">{t("emptyPreview")}</p>
           )}
         </div>
       ) : (
@@ -249,13 +249,13 @@ export function NoteEditor({
           aria-label={t("title")}
           autoFocus={autoFocus}
           className={cn(
-            "min-h-0 flex-1 resize-none rounded-md border border-[#9ED0FF]/20 bg-[#0B3A5A]/40 p-3 font-mono text-sm text-[#CCE7FF] outline-none placeholder:text-[#9ED0FF]/45 focus:border-[#9ED0FF]/50",
+            "min-h-0 flex-1 resize-none rounded-md border border-nexus-accent/20 bg-nexus-panel/40 p-3 font-mono text-sm text-nexus-bright outline-none placeholder:text-nexus-accent/45 focus:border-nexus-accent/50",
             textareaClassName,
           )}
         />
       )}
 
-      <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[#9ED0FF]/75">
+      <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-nexus-accent/75">
         <span aria-live="polite">{statusLabel}</span>
         <span>
           {t("characters", {

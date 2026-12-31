@@ -33,9 +33,9 @@ export function ChangeTable({
   const label = useFieldLabel();
 
   return (
-    <div className="overflow-x-auto rounded-lg border border-[#9ED0FF]/12">
+    <div className="overflow-x-auto rounded-lg border border-nexus-accent/12">
       <table className="w-full min-w-[480px] text-left text-xs">
-        <thead className="bg-[#08243A] text-[#9ED0FF]/80">
+        <thead className="bg-nexus-shade-22 text-nexus-accent/80">
           <tr>
             <th className="w-40 px-3 py-1.5 font-medium">{t("diffField")}</th>
             <th className="px-3 py-1.5 font-medium">
@@ -46,17 +46,17 @@ export function ChangeTable({
             </th>
           </tr>
         </thead>
-        <tbody className="divide-y divide-[#9ED0FF]/8">
+        <tbody className="divide-y divide-nexus-accent/8">
           {changes.map((change) => (
             <tr key={change.field} className="align-top">
-              <td className="px-3 py-1.5 text-[#9ED0FF]/80">
+              <td className="px-3 py-1.5 text-nexus-accent/80">
                 {label(change.field)}
               </td>
               <td className="whitespace-pre-line break-words px-3 py-1.5 text-red-200/80">
-                {change.before ?? <span className="text-[#9ED0FF]/75">—</span>}
+                {change.before ?? <span className="text-nexus-accent/75">—</span>}
               </td>
               <td className="whitespace-pre-line break-words px-3 py-1.5 text-emerald-200">
-                {change.after ?? <span className="text-[#9ED0FF]/75">—</span>}
+                {change.after ?? <span className="text-nexus-accent/75">—</span>}
               </td>
             </tr>
           ))}
@@ -84,7 +84,7 @@ export function ContributionBody({
   return (
     <div className="space-y-2">
       {confirm && (
-        <p className="text-xs text-[#CCE7FF]">
+        <p className="text-xs text-nexus-bright">
           {tConfirm(`${confirm.subject}.title`)}
           {" · "}
           <span
@@ -106,7 +106,7 @@ export function ContributionBody({
               target="_blank"
               rel="noreferrer"
               title={image.caption}
-              className="relative block h-14 w-24 overflow-hidden rounded-md border border-[#9ED0FF]/20"
+              className="relative block h-14 w-24 overflow-hidden rounded-md border border-nexus-accent/20"
             >
               <Image
                 src={image.url}
@@ -124,7 +124,7 @@ export function ContributionBody({
           href={contribution.preview.url}
           target="_blank"
           rel="noreferrer"
-          className="relative block h-40 w-64 overflow-hidden rounded-md border border-[#9ED0FF]/20 bg-black/30"
+          className="relative block h-40 w-64 overflow-hidden rounded-md border border-nexus-accent/20 bg-black/30"
         >
           <Image
             src={contribution.preview.url}
@@ -139,19 +139,19 @@ export function ContributionBody({
         <ChangeTable changes={contribution.changes} />
       )}
       {contribution.source && (
-        <p className="break-words text-xs text-[#9ED0FF]/80">
+        <p className="break-words text-xs text-nexus-accent/80">
           {t("source")}{" "}
           {/^https?:\/\//.test(contribution.source) ? (
             <a
               href={contribution.source}
               target="_blank"
               rel="noreferrer nofollow"
-              className="text-[#CCE7FF] underline"
+              className="text-nexus-bright underline"
             >
               {contribution.source}
             </a>
           ) : (
-            <span className="text-[#CCE7FF]">{contribution.source}</span>
+            <span className="text-nexus-bright">{contribution.source}</span>
           )}
         </p>
       )}

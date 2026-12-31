@@ -162,17 +162,17 @@ export function InventoryGrid() {
         <div className="flex flex-wrap gap-2.5 items-center">
           <label className="relative flex-1 min-w-48">
             <span className="sr-only">{t("searchPlaceholder")}</span>
-            <MagnifyingGlassIcon className="absolute left-3 top-1/2 -translate-y-1/2 size-4 text-[#7E9FB7] pointer-events-none" />
+            <MagnifyingGlassIcon className="absolute left-3 top-1/2 -translate-y-1/2 size-4 text-nexus-dim pointer-events-none" />
             <Input
-              className="h-10 pl-9 bg-[#0A2A42] border-[#9ED0FF]/20"
+              className="h-10 pl-9 bg-nexus-shade-26 border-nexus-accent/20"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder={t("searchPlaceholder")}
             />
           </label>
 
-          <label className="flex h-10 items-center gap-2 rounded-md border border-[#9ED0FF]/20 bg-[#0A2A42] pl-3 pr-1.5 text-sm">
-            <span className="text-[#7E9FB7] whitespace-nowrap">
+          <label className="flex h-10 items-center gap-2 rounded-md border border-nexus-accent/20 bg-nexus-shade-26 pl-3 pr-1.5 text-sm">
+            <span className="text-nexus-dim whitespace-nowrap">
               {t("filterQualityLabel")}
             </span>
             <Input
@@ -189,7 +189,7 @@ export function InventoryGrid() {
                 type="button"
                 onClick={() => setQualityFilter("")}
                 aria-label={t("filterQualityClear")}
-                className="text-[#7E9FB7] hover:text-[#CCE7FF]"
+                className="text-nexus-dim hover:text-nexus-bright"
               >
                 <XMarkIcon className="size-4" />
               </button>
@@ -199,7 +199,7 @@ export function InventoryGrid() {
           <Button
             onClick={() => setShowAddDialog(true)}
             variant="outline"
-            className="h-10 border-[#9ED0FF]/35 bg-transparent"
+            className="h-10 border-nexus-accent/35 bg-transparent"
           >
             <PlusIcon className="size-4" />
             {t("addItemButton")}
@@ -212,7 +212,7 @@ export function InventoryGrid() {
           </Button>
           <Button
             variant="outline"
-            className="h-10 border-[#9ED0FF]/35 bg-transparent"
+            className="h-10 border-nexus-accent/35 bg-transparent"
             onClick={() => {
               setReceiveCode(undefined);
               setReceiveOpen(true);
@@ -248,8 +248,8 @@ export function InventoryGrid() {
                   className={cn(
                     "flex h-8 items-center gap-1.5 rounded-full border px-3.5 text-[13px] transition-colors",
                     on
-                      ? "border-[#9ED0FF] bg-[#9ED0FF] font-semibold text-[#061E30]"
-                      : "border-[#9ED0FF]/25 text-[#C9E4FF] hover:border-[#9ED0FF]/55",
+                      ? "border-nexus-accent bg-nexus-accent font-semibold text-nexus-deep"
+                      : "border-nexus-accent/25 text-nexus-fg hover:border-nexus-accent/55",
                   )}
                 >
                   {chip.label}
@@ -267,15 +267,15 @@ export function InventoryGrid() {
             {Array.from({ length: 8 }).map((_, i) => (
               <div
                 key={i}
-                className="h-36 rounded-xl animate-pulse bg-[#0A2A42]"
+                className="h-36 rounded-xl animate-pulse bg-nexus-shade-26"
               />
             ))}
           </div>
         ) : items.length === 0 ? (
           <div className="text-center py-16">
-            <CubeIcon className="size-10 mx-auto mb-3 text-[#7E9FB7]" />
+            <CubeIcon className="size-10 mx-auto mb-3 text-nexus-dim" />
             <p className="font-medium">{t("emptyTitle")}</p>
-            <p className="text-sm mt-1 text-[#7E9FB7]">{t("emptySubtitle")}</p>
+            <p className="text-sm mt-1 text-nexus-dim">{t("emptySubtitle")}</p>
           </div>
         ) : (
           <div className="space-y-7">
@@ -285,9 +285,9 @@ export function InventoryGrid() {
                   {section.location?.privatePlaceSlug ? (
                     <LockClosedIcon className="size-4 shrink-0 text-[#c4b2ff]" />
                   ) : (
-                    <MapPinIcon className="size-4 shrink-0 text-[#7E9FB7]" />
+                    <MapPinIcon className="size-4 shrink-0 text-nexus-dim" />
                   )}
-                  <h2 className="text-[15px] font-semibold text-[#CCE7FF]">
+                  <h2 className="text-[15px] font-semibold text-nexus-bright">
                     {section.location?.privatePlaceSlug ? (
                       <Link
                         href={`/lieux/${section.location.privatePlaceSlug}`}
@@ -299,12 +299,12 @@ export function InventoryGrid() {
                       (section.location?.name ?? t("locationUnknown"))
                     )}
                   </h2>
-                  <span className="font-mono text-xs text-[#7E9FB7]">
+                  <span className="font-mono text-xs text-nexus-dim">
                     {t("sectionCount", { count: section.count })}
                     {section.scu > 0 &&
                       ` · ${number.format(roundQty(section.scu))} SCU`}
                   </span>
-                  <span className="h-px flex-1 bg-[#9ED0FF]/12" />
+                  <span className="h-px flex-1 bg-nexus-accent/12" />
                   {/* Un lieu qu'il a nommé lui-même devient un lieu privé, lots compris. */}
                   {section.location?.userId &&
                     !section.location.placeSlug &&

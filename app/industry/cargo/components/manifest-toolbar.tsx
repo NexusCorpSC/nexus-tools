@@ -120,7 +120,7 @@ export default function ManifestToolbar({
             ))}
           </SelectContent>
         </Select>
-        <p className="text-xs text-[#9ED0FF]/75">{t("maxContainerHint")}</p>
+        <p className="text-xs text-nexus-accent/75">{t("maxContainerHint")}</p>
       </div>
 
       <div className="space-y-1">
@@ -129,12 +129,12 @@ export default function ManifestToolbar({
           <span className={`text-lg font-semibold ${remainingTone}`}>
             {remaining}
           </span>{" "}
-          <span className="text-[#9ED0FF]/80">
+          <span className="text-nexus-accent/80">
             {t("remaining", { capacity })}
           </span>
         </p>
         <div
-          className="h-2 w-full overflow-hidden rounded-full bg-[#0B3A5A]"
+          className="h-2 w-full overflow-hidden rounded-full bg-nexus-panel"
           role="progressbar"
           aria-valuenow={Math.round(fillRatio)}
           aria-valuemin={0}
@@ -146,7 +146,7 @@ export default function ManifestToolbar({
             style={{ width: `${Math.min(100, Math.max(0, fillRatio))}%` }}
           />
         </div>
-        <p className="text-xs text-[#9ED0FF]/75">
+        <p className="text-xs text-nexus-accent/75">
           {t("loaded", { used: usedVolume, capacity })}
         </p>
       </div>

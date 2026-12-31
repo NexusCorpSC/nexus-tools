@@ -78,7 +78,7 @@ export function ChatMessage({
   }
 
   return (
-    <div className="space-y-3 text-[#DBE9FA]">
+    <div className="space-y-3 text-nexus-tint-94">
       {blocks(message).map((block) => {
         switch (block.kind) {
           case "text":
@@ -124,11 +124,11 @@ function ApprovalCard({
   if (part.state !== "approval-requested") return null;
 
   return (
-    <div className="chat-confirm space-y-3 rounded-2xl border border-[#8FD0FF]/45 p-4">
-      <p className="text-[11px] font-bold tracking-[0.18em] text-[#8FD0FF] uppercase">
+    <div className="chat-confirm space-y-3 rounded-2xl border border-nexus-tint-81/45 p-4">
+      <p className="text-[11px] font-bold tracking-[0.18em] text-nexus-tint-81 uppercase">
         {t("approvalTitle")}
       </p>
-      <p className="whitespace-pre-wrap text-sm text-[#CFE2F7]">
+      <p className="whitespace-pre-wrap text-sm text-nexus-tint-90">
         {part.approval.requestReason || toolName(part.toolName)}
       </p>
       <div className="flex flex-wrap justify-end gap-2">
@@ -164,7 +164,7 @@ function ToolChips({ parts }: { parts: ToolPart[] }) {
     const name = toolName(part.toolName);
     let icon = <Loader2 className="size-3.5 animate-spin" aria-hidden />;
     let label = t("running", { name });
-    let tone = "border-[#3AA0DC]/35 bg-[#3AA0DC]/12 text-[#8FD0FF]";
+    let tone = "border-nexus-tint-63/35 bg-nexus-tint-63/12 text-nexus-tint-81";
     let detail: string | undefined;
     switch (part.state) {
       case "approval-responded":
@@ -181,7 +181,7 @@ function ToolChips({ parts }: { parts: ToolPart[] }) {
         break;
       case "output-denied":
         icon = <X className="size-3.5" aria-hidden />;
-        tone = "border-[#9ED0FF]/20 bg-transparent text-[#8FB1D6]";
+        tone = "border-nexus-accent/20 bg-transparent text-nexus-tint-71";
         // Refusé par le joueur, ou par le serveur (argument refusé…).
         label = part.approval.isAutomatic
           ? t("refused", { name })
@@ -219,7 +219,7 @@ function ToolChips({ parts }: { parts: ToolPart[] }) {
           chip.detail && (
             <p
               key={chip.id}
-              className="whitespace-pre-wrap border-l-2 border-[#8FD0FF]/25 pl-3 text-xs text-[#8FB1D6]"
+              className="whitespace-pre-wrap border-l-2 border-nexus-tint-81/25 pl-3 text-xs text-nexus-tint-71"
             >
               {chip.detail}
             </p>

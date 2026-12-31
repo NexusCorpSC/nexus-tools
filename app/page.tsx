@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import { useTranslations } from "next-intl";
+import { getTranslations } from "next-intl/server";
 import {
   ArchiveBoxIcon,
   BeakerIcon,
@@ -22,6 +22,8 @@ import GlowBackground from "@/components/glow-background";
 import FeatureCard from "@/components/feature-card";
 import NexusAppShowcase from "@/components/nexus-app-showcase";
 import ToolCard from "@/components/tool-card";
+import { NewYearHero } from "@/components/season/new-year-hero";
+import { getSeason } from "@/lib/season";
 import { TimelineLiveBanner } from "./timeline/live-banner";
 import LinkButton from "@/components/ui/link-button";
 import ImgCrafting from "./img-crafting.png";
@@ -53,31 +55,41 @@ const tools = [
   { key: "mcp", href: "/developers", icon: CpuChipIcon },
 ] as const;
 
-export default function Home() {
-  const t = useTranslations("HomePage");
+export default async function Home() {
+  const [t, season] = await Promise.all([
+    getTranslations("HomePage"),
+    getSeason(),
+  ]);
 
   return (
     <div className="relative overflow-hidden">
       <GlowBackground />
+      {season.active && <div className="season-garland" />}
 
       {/* Hero */}
       <section className="relative mx-auto max-w-5xl px-6 pt-20 pb-16 text-center lg:px-8">
         <TimelineLiveBanner />
-        <div className="inline-flex items-center gap-2 rounded-full border border-[#9ED0FF]/30 bg-[#9ED0FF]/10 px-4 py-1.5 text-xs font-medium text-[#9ED0FF] mb-8 backdrop-blur-sm">
-          <span className="relative flex h-2 w-2">
-            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#9ED0FF] opacity-75" />
-            <span className="relative inline-flex h-2 w-2 rounded-full bg-[#9ED0FF]" />
-          </span>
-          Star Citizen · Community Tools
-        </div>
+        {season.active ? (
+          <NewYearHero now={season.now} title={t("title")} />
+        ) : (
+          <>
+            <div className="inline-flex items-center gap-2 rounded-full border border-nexus-accent/30 bg-nexus-accent/10 px-4 py-1.5 text-xs font-medium text-nexus-accent mb-8 backdrop-blur-sm">
+              <span className="relative flex h-2 w-2">
+                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-nexus-accent opacity-75" />
+                <span className="relative inline-flex h-2 w-2 rounded-full bg-nexus-accent" />
+              </span>
+              Star Citizen · Community Tools
+            </div>
 
-        <h1 className="text-5xl font-bold tracking-tight text-[#C9E4FF] sm:text-6xl lg:text-7xl">
-          {t("title")}
-        </h1>
-        <p className="mx-auto mt-6 max-w-2xl text-lg text-[#9ED0FF] leading-relaxed">
+            <h1 className="text-5xl font-bold tracking-tight text-nexus-fg sm:text-6xl lg:text-7xl">
+              {t("title")}
+            </h1>
+          </>
+        )}
+        <p className="mx-auto mt-6 max-w-2xl text-lg text-nexus-accent leading-relaxed">
           {t("intro1")}
         </p>
-        <p className="mx-auto mt-4 max-w-2xl text-sm text-[#9ED0FF]/90 leading-relaxed">
+        <p className="mx-auto mt-4 max-w-2xl text-sm text-nexus-accent/90 leading-relaxed">
           {t("intro2")}
         </p>
         <div className="mt-10 flex flex-wrap items-center justify-center gap-4">
@@ -92,7 +104,7 @@ export default function Home() {
 
       {/* Features grid */}
       <div className="mx-auto max-w-7xl px-6 lg:px-8">
-        <p className="text-center text-xs font-semibold uppercase tracking-widest text-[#9ED0FF]/75 mb-4">
+        <p className="text-center text-xs font-semibold uppercase tracking-widest text-nexus-accent/75 mb-4">
           {t("features.subtitle")}
         </p>
 
@@ -101,7 +113,7 @@ export default function Home() {
           <div className="lg:row-span-2">
             <FeatureCard
               href="/shopping"
-              icon={<ShoppingCartIcon className="h-5 w-5 text-[#9ED0FF]" />}
+              icon={<ShoppingCartIcon className="h-5 w-5 text-nexus-accent" />}
               title={t("features.marketplace.title")}
               description={t("features.marketplace.description")}
               className="min-h-[460px]"
@@ -112,7 +124,7 @@ export default function Home() {
                   src={ImgShopping}
                   alt=""
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#092F49] via-transparent to-transparent" />
+                <div className="absolute inset-0 bg-gradient-to-t from-nexus-bg via-transparent to-transparent" />
               </div>
             </FeatureCard>
           </div>
@@ -122,7 +134,7 @@ export default function Home() {
             <FeatureCard
               href="/crafting"
               icon={
-                <WrenchScrewdriverIcon className="h-5 w-5 text-[#9ED0FF]" />
+                <WrenchScrewdriverIcon className="h-5 w-5 text-nexus-accent" />
               }
               title={t("features.crafting.title")}
               description={t("features.crafting.description")}
@@ -142,7 +154,7 @@ export default function Home() {
           <div className="lg:col-start-2 lg:row-start-2">
             <FeatureCard
               href="/reps"
-              icon={<StarIcon className="h-5 w-5 text-[#9ED0FF]" />}
+              icon={<StarIcon className="h-5 w-5 text-nexus-accent" />}
               title={t("features.reputation.title")}
               description={t("features.reputation.description")}
               className="min-h-[220px]"
@@ -161,43 +173,43 @@ export default function Home() {
           <div className="lg:row-span-2">
             <FeatureCard
               href="/developers"
-              icon={<CodeBracketIcon className="h-5 w-5 text-[#9ED0FF]" />}
+              icon={<CodeBracketIcon className="h-5 w-5 text-nexus-accent" />}
               title={t("features.developers.title")}
               description={t("features.developers.description")}
               className="min-h-[460px]"
             >
-              <div className="relative flex-1 mx-8 mb-0 rounded-t-xl overflow-hidden bg-[#061E30] border-t border-x border-[#9ED0FF]/10">
-                <div className="flex items-center gap-1.5 px-4 py-3 border-b border-[#9ED0FF]/10">
+              <div className="relative flex-1 mx-8 mb-0 rounded-t-xl overflow-hidden bg-nexus-deep border-t border-x border-nexus-accent/10">
+                <div className="flex items-center gap-1.5 px-4 py-3 border-b border-nexus-accent/10">
                   <span className="h-2.5 w-2.5 rounded-full bg-[#FF5F57]" />
                   <span className="h-2.5 w-2.5 rounded-full bg-[#FFBD2E]" />
                   <span className="h-2.5 w-2.5 rounded-full bg-[#28C840]" />
                 </div>
-                <pre className="p-4 text-xs leading-relaxed font-mono text-[#9ED0FF]/80 overflow-hidden">
-                  <span className="text-[#9ED0FF]/75">
+                <pre className="p-4 text-xs leading-relaxed font-mono text-nexus-accent/80 overflow-hidden">
+                  <span className="text-nexus-accent/75">
                     {"// Fetch player reputations"}
                   </span>
                   {"\n"}
-                  <span className="text-[#CCE7FF]">{"const "}</span>
-                  <span className="text-[#9ED0FF]">{"players "}</span>
-                  <span className="text-[#CCE7FF]">{"= await"}</span>
+                  <span className="text-nexus-bright">{"const "}</span>
+                  <span className="text-nexus-accent">{"players "}</span>
+                  <span className="text-nexus-bright">{"= await"}</span>
                   {"\n"}
                   {"  "}
-                  <span className="text-[#CCE7FF]">{"fetch("}</span>
-                  <span className="text-[#9ED0FF]/80">
+                  <span className="text-nexus-bright">{"fetch("}</span>
+                  <span className="text-nexus-accent/80">
                     {"\n    'https://tools.services"}
                   </span>
-                  <span className="text-[#9ED0FF]/80">
+                  <span className="text-nexus-accent/80">
                     {".nexus/api/reps'"}
                   </span>
-                  <span className="text-[#CCE7FF]">{"\n  );"}</span>
+                  <span className="text-nexus-bright">{"\n  );"}</span>
                   {"\n"}
-                  <span className="text-[#CCE7FF]">{"const "}</span>
-                  <span className="text-[#9ED0FF]">{"data "}</span>
-                  <span className="text-[#CCE7FF]">{"= await"}</span>
+                  <span className="text-nexus-bright">{"const "}</span>
+                  <span className="text-nexus-accent">{"data "}</span>
+                  <span className="text-nexus-bright">{"= await"}</span>
                   {"\n"}
                   {"  "}
-                  <span className="text-[#9ED0FF]">{"players"}</span>
-                  <span className="text-[#CCE7FF]">{".json();"}</span>
+                  <span className="text-nexus-accent">{"players"}</span>
+                  <span className="text-nexus-bright">{".json();"}</span>
                 </pre>
               </div>
             </FeatureCard>
@@ -211,13 +223,13 @@ export default function Home() {
         className="relative mx-auto max-w-7xl scroll-mt-24 px-6 py-20 lg:px-8"
       >
         <div className="mx-auto max-w-2xl text-center">
-          <p className="text-xs font-semibold uppercase tracking-widest text-[#9ED0FF]/75">
+          <p className="text-xs font-semibold uppercase tracking-widest text-nexus-accent/75">
             {t("tools.eyebrow")}
           </p>
-          <h2 className="mt-4 text-3xl font-bold tracking-tight text-[#C9E4FF] sm:text-4xl">
+          <h2 className="mt-4 text-3xl font-bold tracking-tight text-nexus-fg sm:text-4xl">
             {t("tools.title")}
           </h2>
-          <p className="mt-4 text-base leading-relaxed text-[#9ED0FF]/80">
+          <p className="mt-4 text-base leading-relaxed text-nexus-accent/80">
             {t("tools.subtitle")}
           </p>
         </div>
@@ -227,7 +239,7 @@ export default function Home() {
             <ToolCard
               key={key}
               href={href}
-              icon={<Icon className="h-5 w-5 text-[#9ED0FF]" />}
+              icon={<Icon className="h-5 w-5 text-nexus-accent" />}
               title={t(`tools.items.${key}.title`)}
               description={t(`tools.items.${key}.description`)}
               tag={t(`tools.items.${key}.tag`)}

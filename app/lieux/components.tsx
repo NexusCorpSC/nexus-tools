@@ -115,7 +115,7 @@ export function PlaceCard({ place }: { place: PlaceSummary }) {
           </div>
         )}
 
-        <div className="mt-auto flex items-center justify-between gap-2 border-t border-[#9ED0FF]/15 pt-2">
+        <div className="mt-auto flex items-center justify-between gap-2 border-t border-nexus-accent/15 pt-2">
           <span className="text-xs text-muted-foreground">
             {t("shopsCount", { count: place.shopCount })}
           </span>
@@ -502,7 +502,7 @@ export function PlacesBrowser({ signedIn }: { signedIn: boolean }) {
                   visibility === value
                     ? value === "prives"
                       ? "bg-[#c4b2ff]/15 text-[#c4b2ff]"
-                      : "bg-[#9ED0FF]/15 text-foreground"
+                      : "bg-nexus-accent/15 text-foreground"
                     : "text-muted-foreground hover:text-foreground"
                 }`}
               >
@@ -604,7 +604,7 @@ export function PlacesBrowser({ signedIn }: { signedIn: boolean }) {
             nodes.length > 0 ? (
               <>
                 {truncated && (
-                  <p className="rounded-lg border border-[#9ED0FF]/20 bg-[#0B3A5A]/40 px-3 py-2 text-sm text-muted-foreground">
+                  <p className="rounded-lg border border-nexus-accent/20 bg-nexus-panel/40 px-3 py-2 text-sm text-muted-foreground">
                     {t("treeTruncated")}
                   </p>
                 )}

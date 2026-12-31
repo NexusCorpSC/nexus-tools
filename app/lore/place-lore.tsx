@@ -16,7 +16,7 @@ export async function PlaceLoreSection({ lore }: { lore: PlaceLore }) {
       <SectionTitle aside={t("englishNote")}>
         {t("placeLoreTitle")}
       </SectionTitle>
-      <div className="space-y-3 rounded-xl border border-[#9ED0FF]/15 bg-[#071E30]/50 p-4">
+      <div className="space-y-3 rounded-xl border border-nexus-accent/15 bg-nexus-shade-17/50 p-4">
         {starmap && (
           <div className="space-y-2">
             <p className="text-xs text-nexus-primary/80">
@@ -39,7 +39,7 @@ export async function PlaceLoreSection({ lore }: { lore: PlaceLore }) {
         {article && (
           <Link
             href={lorePath(article.id)}
-            className="group flex gap-3 rounded-lg border border-[#9ED0FF]/10 bg-[#0B2A42]/50 p-3 hover:border-[#9ED0FF]/30"
+            className="group flex gap-3 rounded-lg border border-nexus-accent/10 bg-nexus-shade-27/50 p-3 hover:border-nexus-accent/30"
           >
             <LoreThumbnail
               src={article.thumbnailUrl}

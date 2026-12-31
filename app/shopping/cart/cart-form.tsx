@@ -23,11 +23,11 @@ import {
 } from "./actions";
 
 const BOX =
-  "rounded-2xl border border-[#9ED0FF]/15 bg-[#092F49]/50 p-5 space-y-4";
+  "rounded-2xl border border-nexus-accent/15 bg-nexus-bg/50 p-5 space-y-4";
 const RADIO =
   "flex cursor-pointer items-start gap-3 rounded-lg border px-3 py-2 text-sm transition-colors";
 const STEP =
-  "flex size-10 items-center justify-center hover:bg-[#9ED0FF]/10 disabled:opacity-40";
+  "flex size-10 items-center justify-center hover:bg-nexus-accent/10 disabled:opacity-40";
 
 /**
  * Le lieu de remise choisi pour un magasin : celui d'une de ses lignes (par
@@ -150,11 +150,11 @@ export function CartForm({ groups }: { groups: CartGroup[] }) {
                 <h2 className="flex items-center gap-2 font-semibold">
                   <BuildingStorefrontIcon
                     aria-hidden="true"
-                    className="size-5 text-[#9ED0FF]"
+                    className="size-5 text-nexus-accent"
                   />
                   <Link
                     href={`/shops/${group.shopId}`}
-                    className="text-[#CCE7FF] hover:underline"
+                    className="text-nexus-bright hover:underline"
                   >
                     {group.shopName}
                   </Link>
@@ -173,7 +173,7 @@ export function CartForm({ groups }: { groups: CartGroup[] }) {
                 </span>
               </div>
 
-              <ul className="divide-y divide-[#9ED0FF]/10 border-t border-[#9ED0FF]/10">
+              <ul className="divide-y divide-nexus-accent/10 border-t border-nexus-accent/10">
                 {group.lines.map((line) => (
                   <li
                     key={line.listingId}
@@ -189,7 +189,7 @@ export function CartForm({ groups }: { groups: CartGroup[] }) {
                     <div className="min-w-0 flex-[1_1_200px]">
                       <Link
                         href={`/shopping/i/${line.listingId}`}
-                        className="font-semibold text-[#CCE7FF] hover:underline"
+                        className="font-semibold text-nexus-bright hover:underline"
                       >
                         {line.name}
                       </Link>
@@ -207,7 +207,7 @@ export function CartForm({ groups }: { groups: CartGroup[] }) {
                         </p>
                       )}
                     </div>
-                    <div className="flex items-center overflow-hidden rounded-md border border-[#9ED0FF]/30">
+                    <div className="flex items-center overflow-hidden rounded-md border border-nexus-accent/30">
                       <button
                         type="button"
                         className={STEP}
@@ -227,7 +227,7 @@ export function CartForm({ groups }: { groups: CartGroup[] }) {
                       >
                         <MinusIcon aria-hidden="true" className="size-4" />
                       </button>
-                      <span className="w-10 border-x border-[#9ED0FF]/30 text-center font-mono leading-10">
+                      <span className="w-10 border-x border-nexus-accent/30 text-center font-mono leading-10">
                         {line.quantity}
                       </span>
                       <button
@@ -266,7 +266,7 @@ export function CartForm({ groups }: { groups: CartGroup[] }) {
                 ))}
               </ul>
 
-              <div className="flex flex-wrap gap-4 border-t border-[#9ED0FF]/10 pt-4">
+              <div className="flex flex-wrap gap-4 border-t border-nexus-accent/10 pt-4">
                 <fieldset
                   id={`pickup-${group.shopId}`}
                   className="min-w-0 flex-[1_1_300px] scroll-mt-24 space-y-2"
@@ -280,8 +280,8 @@ export function CartForm({ groups }: { groups: CartGroup[] }) {
                       className={cn(
                         RADIO,
                         pickup.choice === place.listingId
-                          ? "border-[#CCE7FF] bg-[#CCE7FF]/6"
-                          : "border-[#9ED0FF]/20",
+                          ? "border-nexus-bright bg-nexus-bright/6"
+                          : "border-nexus-accent/20",
                       )}
                     >
                       <input
@@ -318,8 +318,8 @@ export function CartForm({ groups }: { groups: CartGroup[] }) {
                     className={cn(
                       RADIO,
                       pickup.choice === "other"
-                        ? "border-[#CCE7FF] bg-[#CCE7FF]/6"
-                        : "border-[#9ED0FF]/20",
+                        ? "border-nexus-bright bg-nexus-bright/6"
+                        : "border-nexus-accent/20",
                     )}
                   >
                     <input
@@ -391,13 +391,13 @@ export function CartForm({ groups }: { groups: CartGroup[] }) {
             </li>
           ))}
         </ul>
-        <div className="flex items-baseline justify-between border-t border-[#9ED0FF]/15 pt-3">
+        <div className="flex items-baseline justify-between border-t border-nexus-accent/15 pt-3">
           <span className="font-semibold">{t("total")}</span>
-          <span className="font-mono text-xl font-bold text-[#CFE8FF]">
+          <span className="font-mono text-xl font-bold text-nexus-tint-92">
             {format.number(total)} aUEC
           </span>
         </div>
-        <p className="rounded-lg bg-[#9ED0FF]/8 px-3 py-2 text-sm">
+        <p className="rounded-lg bg-nexus-accent/8 px-3 py-2 text-sm">
           {t("explain", { count: groups.length })}
         </p>
         {blocked && <p className="text-sm text-amber-200">{t("blocked")}</p>}

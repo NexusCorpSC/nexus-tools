@@ -75,8 +75,8 @@ export default async function BoListingsPage({
               className={cn(
                 CHIP,
                 entry === state
-                  ? "border-[#CCE7FF] bg-[#CCE7FF] font-semibold text-[#062338]"
-                  : "border-[#9ED0FF]/20 text-[#C9E4FF] hover:border-[#9ED0FF]/50",
+                  ? "border-nexus-bright bg-nexus-bright font-semibold text-nexus-abyss"
+                  : "border-nexus-accent/20 text-nexus-fg hover:border-nexus-accent/50",
               )}
             >
               {t(`states.${entry}`, { count: counts[entry] })}
@@ -90,7 +90,7 @@ export default async function BoListingsPage({
             )}
             <MagnifyingGlassIcon
               aria-hidden="true"
-              className="pointer-events-none absolute top-1/2 left-2.5 size-4 -translate-y-1/2 text-[#9ED0FF]/75"
+              className="pointer-events-none absolute top-1/2 left-2.5 size-4 -translate-y-1/2 text-nexus-accent/75"
             />
             <Input
               type="search"
@@ -113,7 +113,7 @@ export default async function BoListingsPage({
         <div className="-mx-1 overflow-x-auto px-1">
           <table className="w-full min-w-[820px] border-collapse text-sm">
             <thead>
-              <tr className="border-b border-[#9ED0FF]/30">
+              <tr className="border-b border-nexus-accent/30">
                 <th className={TH}>{t("columns.listing")}</th>
                 <th className={TH}>{t("columns.source")}</th>
                 <th className={TH}>{t("columns.location")}</th>
@@ -145,12 +145,12 @@ export default async function BoListingsPage({
                 return (
                   <tr
                     key={listing.id}
-                    className="border-b border-[#9ED0FF]/10 align-middle"
+                    className="border-b border-nexus-accent/10 align-middle"
                   >
                     <td className="px-2.5 py-2">
                       <Link
                         href={`${base}/${listing.id}`}
-                        className="font-semibold text-[#CCE7FF] hover:underline"
+                        className="font-semibold text-nexus-bright hover:underline"
                       >
                         {listing.name}
                       </Link>
@@ -203,7 +203,7 @@ export default async function BoListingsPage({
                       ) : (
                         <span className="inline-flex items-center gap-2">
                           {available}
-                          <span className="inline-block h-1.5 w-16 overflow-hidden rounded bg-[#9ED0FF]/15">
+                          <span className="inline-block h-1.5 w-16 overflow-hidden rounded bg-nexus-accent/15">
                             <span
                               className={cn(
                                 "block h-full",
@@ -228,7 +228,7 @@ export default async function BoListingsPage({
                       )}{" "}
                       <Link
                         href={`${base}/${listing.id}`}
-                        className="text-[#9ED0FF] hover:text-[#CCE7FF] hover:underline"
+                        className="text-nexus-accent hover:text-nexus-bright hover:underline"
                       >
                         {t("edit")}
                       </Link>

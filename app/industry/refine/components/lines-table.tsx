@@ -94,14 +94,14 @@ export function LinesTable({
     onChange(rows.map((row) => (row.key === key ? { ...row, ...patch } : row)));
 
   const cell =
-    "h-9 w-full rounded-none border-0 bg-transparent px-3 text-sm shadow-none dark:bg-transparent focus-visible:bg-[#0B3A5A] focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#9ED0FF]";
+    "h-9 w-full rounded-none border-0 bg-transparent px-3 text-sm shadow-none dark:bg-transparent focus-visible:bg-nexus-panel focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-nexus-accent";
   const allTaken = rows.length > 0 && rows.every((row) => row.take);
 
   return (
-    <div className="overflow-x-auto rounded-lg border border-[#9ED0FF]/18 bg-[#0A2A42]">
+    <div className="overflow-x-auto rounded-lg border border-nexus-accent/18 bg-nexus-shade-26">
       <table className="w-full min-w-[26rem] border-collapse text-sm">
         <thead>
-          <tr className="border-b border-[#9ED0FF]/18 bg-[#092F49] text-left text-xs font-semibold tracking-wide text-[#7E9FB7] uppercase">
+          <tr className="border-b border-nexus-accent/18 bg-nexus-bg text-left text-xs font-semibold tracking-wide text-nexus-dim uppercase">
             {selectable && (
               <th scope="col" className="w-9 px-3">
                 <input
@@ -116,7 +116,7 @@ export function LinesTable({
                     )
                   }
                   aria-label={t("collectTakeAll")}
-                  className="size-3.5 accent-[#9ED0FF]"
+                  className="size-3.5 accent-nexus-accent"
                 />
               </th>
             )}
@@ -148,7 +148,7 @@ export function LinesTable({
               <tr
                 key={row.key}
                 className={cn(
-                  "border-b border-[#9ED0FF]/10 [&>td+td]:border-l [&>td+td]:border-[#9ED0FF]/10",
+                  "border-b border-nexus-accent/10 [&>td+td]:border-l [&>td+td]:border-nexus-accent/10",
                   field && !inactive && "bg-red-400/5",
                   inactive && "opacity-55",
                 )}
@@ -162,7 +162,7 @@ export function LinesTable({
                         update(row.key, { take: event.target.checked })
                       }
                       aria-label={t("collectTake", { name: row.name })}
-                      className="size-3.5 accent-[#9ED0FF]"
+                      className="size-3.5 accent-nexus-accent"
                     />
                   </td>
                 )}
@@ -229,7 +229,7 @@ export function LinesTable({
                       onChange(rows.filter((other) => other.key !== row.key))
                     }
                     aria-label={t("removeLine")}
-                    className="inline-flex size-8 items-center justify-center rounded-md text-[#7E9FB7] hover:bg-red-400/10 hover:text-red-300"
+                    className="inline-flex size-8 items-center justify-center rounded-md text-nexus-dim hover:bg-red-400/10 hover:text-red-300"
                   >
                     <XMarkIcon className="size-4" />
                   </button>
@@ -247,7 +247,7 @@ export function LinesTable({
       <button
         type="button"
         onClick={() => onChange([...rows, toDraft({})])}
-        className="flex h-10 w-full items-center gap-2 px-3 text-sm text-[#7E9FB7] hover:bg-[#9ED0FF]/5 hover:text-[#CCE7FF]"
+        className="flex h-10 w-full items-center gap-2 px-3 text-sm text-nexus-dim hover:bg-nexus-accent/5 hover:text-nexus-bright"
       >
         <PlusIcon className="size-4" />
         {t("addLine")}

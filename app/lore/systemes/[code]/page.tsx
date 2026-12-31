@@ -88,7 +88,7 @@ export default async function StarSystemPage({ params }: Props) {
               <li key={jump.to}>
                 <Link
                   href={systemPath(jump.to)}
-                  className="block rounded-lg border border-[#9ED0FF]/20 bg-[#071E30]/60 px-2.5 py-1 hover:bg-[#0B2A42]"
+                  className="block rounded-lg border border-nexus-accent/20 bg-nexus-shade-17/60 px-2.5 py-1 hover:bg-nexus-shade-27"
                 >
                   {jump.toName ?? jump.to}
                   {jump.size && (
@@ -112,7 +112,7 @@ export default async function StarSystemPage({ params }: Props) {
             {system.bodies.map((body) => (
               <li
                 key={body.code}
-                className="space-y-1.5 rounded-xl border border-[#9ED0FF]/10 bg-[#071E30]/60 p-3"
+                className="space-y-1.5 rounded-xl border border-nexus-accent/10 bg-nexus-shade-17/60 p-3"
               >
                 <div>
                   <p className="font-semibold">

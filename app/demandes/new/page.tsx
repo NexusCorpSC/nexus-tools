@@ -33,11 +33,11 @@ export default async function NewRequestPage({
 
   return (
     <div className={cn(PAGE_PANEL, "max-w-2xl")}>
-      <ListLink href="/demandes" className="text-sm text-[#CCE7FF] hover:underline">
+      <ListLink href="/demandes" className="text-sm text-nexus-bright hover:underline">
         ← {t("backToBoard")}
       </ListLink>
       <div className="space-y-1">
-        <h1 className="text-2xl font-bold text-[#E3F1FF]">{t("form.title")}</h1>
+        <h1 className="text-2xl font-bold text-nexus-ink">{t("form.title")}</h1>
         <p className={cn("text-sm", MUTED)}>{t("form.subtitle")}</p>
       </div>
       <RequestForm orgs={orgs} initialName={fromItem?.name} />

@@ -97,7 +97,7 @@ export default async function MissionDetailPage({ params }: Props) {
   const places = await getPlacesBySlugs(mission.placeSlugs);
 
   return (
-    <div className="m-2 mx-auto max-w-4xl space-y-6 rounded-2xl border border-[#9ED0FF]/15 bg-[#0B3A5A]/60 p-6 shadow-xl shadow-black/20 backdrop-blur-sm">
+    <div className="m-2 mx-auto max-w-4xl space-y-6 rounded-2xl border border-nexus-accent/15 bg-nexus-panel/60 p-6 shadow-xl shadow-black/20 backdrop-blur-sm">
       <Breadcrumb>
         <BreadcrumbList>
           <BreadcrumbItem>
@@ -184,7 +184,7 @@ export default async function MissionDetailPage({ params }: Props) {
       <div className="space-y-3">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <h2 className="flex items-center gap-2 text-lg font-semibold">
-            <MapPinIcon className="size-5 text-[#9ED0FF]" />
+            <MapPinIcon className="size-5 text-nexus-accent" />
             {t("placesTitle")}
           </h2>
           {session?.user && (
@@ -205,7 +205,7 @@ export default async function MissionDetailPage({ params }: Props) {
               <li key={place.slug}>
                 <Link
                   href={`/lieux/${place.slug}`}
-                  className="block rounded-xl border border-[#9ED0FF]/10 bg-[#071E30]/60 p-3 transition-all hover:border-[#9ED0FF]/30"
+                  className="block rounded-xl border border-nexus-accent/10 bg-nexus-shade-17/60 p-3 transition-all hover:border-nexus-accent/30"
                 >
                   <span className="block text-sm font-medium">
                     {place.name}
@@ -240,7 +240,7 @@ export default async function MissionDetailPage({ params }: Props) {
               <Link
                 key={bp._id}
                 href={`/crafting/blueprints/${bp.slug}`}
-                className="flex items-center gap-3 rounded-xl border border-[#9ED0FF]/10 bg-[#071E30]/60 p-3 hover:border-[#9ED0FF]/30 hover:bg-[#0B2A42]/80 transition-all"
+                className="flex items-center gap-3 rounded-xl border border-nexus-accent/10 bg-nexus-shade-17/60 p-3 hover:border-nexus-accent/30 hover:bg-nexus-shade-27/80 transition-all"
               >
                 {bp.imageUrl ? (
                   // eslint-disable-next-line @next/next/no-img-element

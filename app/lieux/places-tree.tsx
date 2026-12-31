@@ -69,8 +69,8 @@ export function PlacesTree({
           <div
             key={node.slug}
             style={{ marginLeft: node.depth * 28 }}
-            className={`flex items-center gap-2.5 rounded-lg border border-[#9ED0FF]/12 px-3 py-2 transition-colors hover:bg-white/5 ${
-              node.depth > 0 ? "border-l-2 border-l-[#9ED0FF]/25" : ""
+            className={`flex items-center gap-2.5 rounded-lg border border-nexus-accent/12 px-3 py-2 transition-colors hover:bg-white/5 ${
+              node.depth > 0 ? "border-l-2 border-l-nexus-accent/25" : ""
             } ${node.matched ? "" : "opacity-60"}`}
           >
             {hasChildren ? (
@@ -95,7 +95,7 @@ export function PlacesTree({
               <span className="size-6 shrink-0" />
             )}
 
-            <span className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-[#9ED0FF]/12 text-nexus-primary">
+            <span className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-nexus-accent/12 text-nexus-primary">
               <TypeIcon className="size-4" />
             </span>
 

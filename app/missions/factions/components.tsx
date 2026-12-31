@@ -55,7 +55,7 @@ export function FactionsExplorer({ factions }: { factions: FactionSummary[] }) {
             <Link
               key={faction._id}
               href={`/missions/factions/${faction._id}`}
-              className="group flex items-center justify-between gap-4 rounded-xl border border-[#9ED0FF]/10 bg-[#071E30]/60 p-4 hover:border-[#9ED0FF]/30 hover:bg-[#0B2A42]/80 transition-all"
+              className="group flex items-center justify-between gap-4 rounded-xl border border-nexus-accent/10 bg-nexus-shade-17/60 p-4 hover:border-nexus-accent/30 hover:bg-nexus-shade-27/80 transition-all"
             >
               <div className="flex items-center gap-3 min-w-0">
                 <div className="flex items-center justify-center size-10 rounded-lg bg-blue-900/40 border border-blue-500/20 shrink-0">

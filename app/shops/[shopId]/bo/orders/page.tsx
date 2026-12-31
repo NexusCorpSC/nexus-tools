@@ -83,7 +83,7 @@ export default async function BoOrdersPage({
         <RememberListUrl />
         <div className="flex flex-wrap items-center justify-between gap-2">
           <h2 className="text-xl font-bold">{t("closedTitle")}</h2>
-          <Link href={base} className="text-sm text-[#CCE7FF] hover:underline">
+          <Link href={base} className="text-sm text-nexus-bright hover:underline">
             {t("backToBoard")}
           </Link>
         </div>
@@ -98,8 +98,8 @@ export default async function BoOrdersPage({
                   className={cn(ROW_LINK, "flex items-center gap-3")}
                 >
                   <span className="min-w-0 flex-1">
-                    <span className="block font-semibold text-[#CCE7FF]">
-                      <span className="mr-2 font-mono text-xs text-[#9ED0FF]/80">
+                    <span className="block font-semibold text-nexus-bright">
+                      <span className="mr-2 font-mono text-xs text-nexus-accent/80">
                         {tOrders("number", { number: orderReference(order) })}
                       </span>
                       {order.userName}
@@ -207,7 +207,7 @@ export default async function BoOrdersPage({
         </h2>
         <Link
           href={`${base}?vue=closed`}
-          className="text-sm text-[#CCE7FF] hover:underline"
+          className="text-sm text-nexus-bright hover:underline"
         >
           {t("closedLink")}
         </Link>
@@ -217,11 +217,11 @@ export default async function BoOrdersPage({
         {kpis.map((kpi) => (
           <div
             key={kpi.label}
-            className="rounded-xl border border-[#9ED0FF]/15 bg-[#0B3A5A]/60 px-3 py-2.5"
+            className="rounded-xl border border-nexus-accent/15 bg-nexus-panel/60 px-3 py-2.5"
           >
             <dd
               className={cn(
-                "text-xl font-bold text-[#CCE7FF] tabular-nums",
+                "text-xl font-bold text-nexus-bright tabular-nums",
                 kpi.mono && "font-mono",
               )}
             >
@@ -260,7 +260,7 @@ export default async function BoOrdersPage({
                   key={column.key}
                   aria-label={t(`columns.${column.key}`)}
                   className={cn(
-                    "flex flex-col gap-2 rounded-xl border-t-2 bg-[#062338]/40 p-2.5",
+                    "flex flex-col gap-2 rounded-xl border-t-2 bg-nexus-abyss/40 p-2.5",
                     column.tone,
                   )}
                 >
@@ -282,16 +282,16 @@ export default async function BoOrdersPage({
                       <div
                         key={order.id}
                         className={cn(
-                          "flex flex-col gap-1 rounded-lg border bg-[#0B3A5A] px-2.5 py-2 text-xs",
-                          late ? "border-amber-300/50" : "border-[#9ED0FF]/15",
+                          "flex flex-col gap-1 rounded-lg border bg-nexus-panel px-2.5 py-2 text-xs",
+                          late ? "border-amber-300/50" : "border-nexus-accent/15",
                         )}
                       >
                         <Link
                           href={`${base}/${order.id}`}
-                          className="flex items-baseline justify-between gap-2 text-sm font-semibold text-[#CCE7FF] hover:underline"
+                          className="flex items-baseline justify-between gap-2 text-sm font-semibold text-nexus-bright hover:underline"
                         >
                           <span className="truncate">{order.userName}</span>
-                          <span className="font-mono text-[11px] font-normal text-[#9ED0FF]/80">
+                          <span className="font-mono text-[11px] font-normal text-nexus-accent/80">
                             {tOrders("number", {
                               number: orderReference(order),
                             })}
@@ -303,12 +303,12 @@ export default async function BoOrdersPage({
                             : t("customSummary", { message: order.message })}
                         </span>
                         {order.total !== undefined && (
-                          <span className="font-mono text-[#CFE8FF]">
+                          <span className="font-mono text-nexus-tint-92">
                             {format.number(order.total)} aUEC
                           </span>
                         )}
                         {order.meeting?.at ? (
-                          <span className="flex items-center gap-1 text-[#C9E4FF]">
+                          <span className="flex items-center gap-1 text-nexus-fg">
                             <CalendarClock
                               aria-hidden="true"
                               className="size-3.5 shrink-0"

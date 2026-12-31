@@ -58,7 +58,7 @@ export function OwnerActions({ request }: { request: PlayerRequest }) {
         )}
         {!closed &&
           (confirmClose ? (
-            <span className="flex items-center gap-2 text-xs text-[#A9CDEE]">
+            <span className="flex items-center gap-2 text-xs text-nexus-soft">
               {t("owner.closeConfirm")}
               <button
                 type="button"
@@ -75,7 +75,7 @@ export function OwnerActions({ request }: { request: PlayerRequest }) {
           ) : (
             <button
               type="button"
-              className="px-1 text-xs font-medium text-[#A9CDEE] hover:text-[#E3F1FF]"
+              className="px-1 text-xs font-medium text-nexus-soft hover:text-nexus-ink"
               onClick={() => setConfirmClose(true)}
             >
               {t("owner.close")}
@@ -83,7 +83,7 @@ export function OwnerActions({ request }: { request: PlayerRequest }) {
           ))}
       </div>
       {extending && (
-        <div className="flex flex-wrap items-center gap-1.5 text-xs text-[#A9CDEE]">
+        <div className="flex flex-wrap items-center gap-1.5 text-xs text-nexus-soft">
           {t("owner.extendBy")}
           {REQUEST_EXPIRY_DAYS.map((days) => (
             <button

@@ -69,7 +69,7 @@ export default async function EditBlueprintPage({
   };
 
   return (
-    <div className="m-2 mx-auto max-w-2xl space-y-6 rounded-2xl border border-[#9ED0FF]/15 bg-[#0B3A5A]/60 p-6 shadow-xl shadow-black/20 backdrop-blur-sm">
+    <div className="m-2 mx-auto max-w-2xl space-y-6 rounded-2xl border border-nexus-accent/15 bg-nexus-panel/60 p-6 shadow-xl shadow-black/20 backdrop-blur-sm">
       <Breadcrumb>
         <BreadcrumbList>
           <BreadcrumbItem>
@@ -100,7 +100,7 @@ export default async function EditBlueprintPage({
         </BreadcrumbList>
       </Breadcrumb>
 
-      <h1 className="text-2xl font-bold text-[#CCE7FF]">
+      <h1 className="text-2xl font-bold text-nexus-bright">
         {tAdmin("editPageTitle")}
       </h1>
 

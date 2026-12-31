@@ -102,23 +102,23 @@ export function InventoryGroupCard({
   };
 
   return (
-    <article className="flex flex-col gap-3 rounded-xl border border-[#9ED0FF]/12 bg-[#0A2A42] p-4 pb-2.5 transition-colors hover:border-[#9ED0FF]/35">
+    <article className="flex flex-col gap-3 rounded-xl border border-nexus-accent/12 bg-nexus-shade-26 p-4 pb-2.5 transition-colors hover:border-nexus-accent/35">
       <header className="flex items-start justify-between gap-3">
         <div className="min-w-0">
-          <h3 className="line-clamp-2 text-sm font-semibold break-words text-[#CCE7FF]">
+          <h3 className="line-clamp-2 text-sm font-semibold break-words text-nexus-bright">
             {group.name}
           </h3>
-          <p className="mt-1 text-xs text-[#7E9FB7]">
+          <p className="mt-1 text-xs text-nexus-dim">
             {multi && <>{t("lotsCount", { count: group.lots.length })} · </>}
             {t("updatedAt", { date: date.format(new Date(latest.updatedAt)) })}
           </p>
         </div>
         <p className="shrink-0 text-right leading-none whitespace-nowrap">
-          <span className="font-mono text-xl font-bold tracking-tight text-[#9ED0FF] tabular-nums">
+          <span className="font-mono text-xl font-bold tracking-tight text-nexus-accent tabular-nums">
             ×{number.format(total)}
           </span>
           {group.unit && (
-            <span className="ml-1 text-xs font-semibold text-[#7E9FB7]">
+            <span className="ml-1 text-xs font-semibold text-nexus-dim">
               {group.unit}
             </span>
           )}
@@ -126,7 +126,7 @@ export function InventoryGroupCard({
       </header>
 
       {!multi && active.description && (
-        <p className="line-clamp-2 text-xs text-[#A9BFD0]">
+        <p className="line-clamp-2 text-xs text-nexus-tint-77">
           {active.description}
         </p>
       )}
@@ -139,7 +139,7 @@ export function InventoryGroupCard({
               {lot.quality != null ? (
                 <QualityBadge quality={lot.quality} />
               ) : (
-                <span className="text-xs text-[#7E9FB7]">{t("noQuality")}</span>
+                <span className="text-xs text-nexus-dim">{t("noQuality")}</span>
               )}
               {lot.reserved !== undefined && (
                 <span
@@ -162,7 +162,7 @@ export function InventoryGroupCard({
               )}
               {inPackage !== undefined && (
                 <span
-                  className="flex items-center gap-1 text-xs text-[#9ED0FF]"
+                  className="flex items-center gap-1 text-xs text-nexus-accent"
                   title={t("inPackage", {
                     quantity: number.format(toDisplayQty(inPackage, lot.unit)),
                   })}
@@ -180,7 +180,7 @@ export function InventoryGroupCard({
               <LotSaleBadge lot={lot} />
               <span className="flex-1" />
               {multi && (
-                <span className="font-mono text-[13px] font-semibold text-[#C9E4FF] tabular-nums">
+                <span className="font-mono text-[13px] font-semibold text-nexus-fg tabular-nums">
                   ×{number.format(toDisplayQty(lot.quantity, lot.unit))}
                 </span>
               )}
@@ -192,7 +192,7 @@ export function InventoryGroupCard({
               key={lot.id}
               className={cn(
                 "-mx-1.5 flex min-h-8 items-center gap-1 rounded-lg px-1.5",
-                multi && lot.id === active.id && "bg-[#9ED0FF]/8",
+                multi && lot.id === active.id && "bg-nexus-accent/8",
               )}
             >
               {multi ? (
@@ -225,8 +225,8 @@ export function InventoryGroupCard({
         })}
       </ul>
 
-      <footer className="mt-auto flex items-center gap-0.5 border-t border-[#9ED0FF]/10 pt-2">
-        <label className="flex flex-1 cursor-pointer items-center gap-2 text-[13px] text-[#C9E4FF]">
+      <footer className="mt-auto flex items-center gap-0.5 border-t border-nexus-accent/10 pt-2">
+        <label className="flex flex-1 cursor-pointer items-center gap-2 text-[13px] text-nexus-fg">
           <input
             type="checkbox"
             checked={allVisible}
@@ -235,7 +235,7 @@ export function InventoryGroupCard({
             }}
             disabled={orgPending}
             onChange={handleToggleOrgVisible}
-            className="size-3.5 accent-[#9ED0FF]"
+            className="size-3.5 accent-nexus-accent"
           />
           {t("orgVisibleShort")}
         </label>

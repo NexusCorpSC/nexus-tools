@@ -67,7 +67,7 @@ export function BorrowPlanDialog({
   const plans = source && fetched?.slug === source.slug ? fetched.plans : null;
 
   return (
-    <div className="space-y-2 rounded-lg border border-[#9ED0FF]/15 p-2">
+    <div className="space-y-2 rounded-lg border border-nexus-accent/15 p-2">
       <div className="space-y-1.5">
         <Label>{t("borrowPickPlace")}</Label>
         <PlacePicker

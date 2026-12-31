@@ -90,7 +90,7 @@ export function PlacesManager() {
       </div>
 
       {selected.size > 0 && (
-        <div className="flex flex-wrap items-center gap-2 rounded-xl border border-[#9ED0FF]/25 bg-white/5 px-3 py-2">
+        <div className="flex flex-wrap items-center gap-2 rounded-xl border border-nexus-accent/25 bg-white/5 px-3 py-2">
           <span className="flex-1 text-sm text-nexus">
             {t("Admin.bulkSelected", { count: selected.size })}
             {tooMany && (
@@ -130,7 +130,7 @@ export function PlacesManager() {
           <label className="flex cursor-pointer items-center gap-2">
             <input
               type="checkbox"
-              className="size-4 accent-[#C2E2FF]"
+              className="size-4 accent-nexus-tint-89"
               checked={allShownSelected}
               onChange={toggleAllShown}
             />
@@ -144,7 +144,7 @@ export function PlacesManager() {
         </div>
       )}
 
-      <div className="divide-y divide-[#9ED0FF]/10 overflow-hidden rounded-xl border border-[#9ED0FF]/15">
+      <div className="divide-y divide-nexus-accent/10 overflow-hidden rounded-xl border border-nexus-accent/15">
         {results.map((place) => (
           <div
             key={place.slug}
@@ -152,7 +152,7 @@ export function PlacesManager() {
           >
             <input
               type="checkbox"
-              className="size-4 shrink-0 accent-[#C2E2FF]"
+              className="size-4 shrink-0 accent-nexus-tint-89"
               checked={selected.has(place.slug)}
               onChange={() => toggle(place)}
               aria-label={t("Admin.bulkSelectOne", { name: place.name })}

@@ -118,7 +118,7 @@ export async function WikeloTradeCard({
 }) {
   const t = await getTranslations("Wikelo");
   return (
-    <div className="space-y-3 rounded-lg border border-[#9ED0FF]/15 p-3">
+    <div className="space-y-3 rounded-lg border border-nexus-accent/15 p-3">
       <div className="flex flex-wrap items-baseline gap-2">
         <p className="font-semibold text-nexus-primary">{trade.title}</p>
         {trade.onceOnly && (
@@ -232,7 +232,7 @@ function SectionHeading({ children }: { children: React.ReactNode }) {
       <h2 className="text-sm font-semibold uppercase tracking-wide text-nexus-primary">
         {children}
       </h2>
-      <span className="h-px flex-1 bg-[#9ED0FF]/15" />
+      <span className="h-px flex-1 bg-nexus-accent/15" />
     </div>
   );
 }

@@ -62,16 +62,16 @@ export function BriefPanel({
   return (
     <aside
       className={cn(
-        "flex min-h-0 flex-col gap-3 overflow-y-auto border-[#9ED0FF]/15 bg-[#0B3A5A] p-3",
+        "flex min-h-0 flex-col gap-3 overflow-y-auto border-nexus-accent/15 bg-nexus-panel p-3",
         className,
       )}
     >
       <header className="flex items-start gap-2">
         <div className="min-w-0 flex-1">
-          <p className="truncate text-[15px] font-semibold text-[#CCE7FF]">
+          <p className="truncate text-[15px] font-semibold text-nexus-bright">
             {phase.name}
           </p>
-          <p className="font-mono text-[11px] tracking-wider text-[#9ED0FF]/75">
+          <p className="font-mono text-[11px] tracking-wider text-nexus-accent/75">
             {formatClock(phaseStartSec(phases, phase.id))}
             {phase.durationSec > 0
               ? ` · ${t("minutes", { count: Math.round(phase.durationSec / 60) })}`
@@ -108,11 +108,11 @@ export function BriefPanel({
         />
       ) : (
         <>
-          <section className="rounded-lg border-l-2 border-[#9ED0FF]/40 bg-[#9ED0FF]/[0.06] px-3 py-2">
+          <section className="rounded-lg border-l-2 border-nexus-accent/40 bg-nexus-accent/[0.06] px-3 py-2">
             <p
               className={cn(
                 "whitespace-pre-wrap text-[13px] leading-relaxed",
-                phase.objective ? "text-[#CCE7FF]" : "text-[#9ED0FF]/75",
+                phase.objective ? "text-nexus-bright" : "text-nexus-accent/75",
               )}
             >
               {phase.objective || t("noObjective")}
@@ -126,9 +126,9 @@ export function BriefPanel({
                 {phase.points.map((point, index) => (
                   <li
                     key={`${index}-${point}`}
-                    className="flex gap-2 text-[13px] leading-snug text-[#9ED0FF]/90"
+                    className="flex gap-2 text-[13px] leading-snug text-nexus-accent/90"
                   >
-                    <span className="mt-1.5 size-1 shrink-0 rounded-full bg-[#9ED0FF]/70" />
+                    <span className="mt-1.5 size-1 shrink-0 rounded-full bg-nexus-accent/70" />
                     <span>{point}</span>
                   </li>
                 ))}
@@ -162,9 +162,9 @@ export function BriefPanel({
                   return (
                     <li
                       key={assignment.userId}
-                      className="flex min-h-11 items-center gap-2 border-t border-[#9ED0FF]/10"
+                      className="flex min-h-11 items-center gap-2 border-t border-nexus-accent/10"
                     >
-                      <span className="flex size-6 shrink-0 items-center justify-center text-[#9ED0FF]/80">
+                      <span className="flex size-6 shrink-0 items-center justify-center text-nexus-accent/80">
                         <RoleIcon
                           icon={
                             squad && member
@@ -175,10 +175,10 @@ export function BriefPanel({
                         />
                       </span>
                       <span className="min-w-0 flex-1">
-                        <span className="block truncate text-[13px] font-semibold text-[#CCE7FF]">
+                        <span className="block truncate text-[13px] font-semibold text-nexus-bright">
                           {member?.name ?? assignment.name}
                         </span>
-                        <span className="block truncate text-[11px] text-[#9ED0FF]/75">
+                        <span className="block truncate text-[11px] text-nexus-accent/75">
                           {assignment.task}
                         </span>
                       </span>
@@ -204,11 +204,11 @@ export function BriefPanel({
                   }
                   className="h-9 w-20"
                 />
-                <span className="text-[13px] text-[#9ED0FF]/80">
+                <span className="text-[13px] text-nexus-accent/80">
                   {t("minutesUnit")}
                 </span>
               </div>
-              <p className="mt-2 text-[11px] leading-snug text-[#9ED0FF]/75">
+              <p className="mt-2 text-[11px] leading-snug text-nexus-accent/75">
                 {t("durationHint")}
               </p>
             </section>
@@ -221,7 +221,7 @@ export function BriefPanel({
 
 function Kicker({ children }: { children: React.ReactNode }) {
   return (
-    <p className="mb-2 text-[10px] font-medium uppercase tracking-wider text-[#9ED0FF]/75">
+    <p className="mb-2 text-[10px] font-medium uppercase tracking-wider text-nexus-accent/75">
       {children}
     </p>
   );

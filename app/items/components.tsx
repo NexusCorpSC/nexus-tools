@@ -99,7 +99,7 @@ export function ItemCard({
           {t(`kinds.${item.kind}`)}
         </span>
         {selection?.disabled && selection.reason && (
-          <span className="absolute inset-x-2 bottom-2 rounded-md bg-[#092F49]/85 px-2 py-1 text-[11px] leading-snug text-nexus/80">
+          <span className="absolute inset-x-2 bottom-2 rounded-md bg-nexus-bg/85 px-2 py-1 text-[11px] leading-snug text-nexus/80">
             {selection.reason}
           </span>
         )}
@@ -528,7 +528,7 @@ export function ItemGrid() {
       {/* Barre de comparaison */}
       {compareMode && (
         <div className="sticky bottom-2 z-30">
-          <div className="flex flex-wrap items-center gap-3 rounded-xl border border-[#9ED0FF]/20 bg-popover/95 p-3 shadow-lg shadow-black/30 backdrop-blur-sm">
+          <div className="flex flex-wrap items-center gap-3 rounded-xl border border-nexus-accent/20 bg-popover/95 p-3 shadow-lg shadow-black/30 backdrop-blur-sm">
             <span className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-primary/15 text-primary">
               <ViewColumnsIcon className="size-5" />
             </span>
@@ -541,7 +541,7 @@ export function ItemGrid() {
                 {picked.map((item) => (
                   <span
                     key={item.slug}
-                    className="inline-flex h-6 items-center gap-1.5 rounded-full border border-[#9ED0FF]/28 pl-2.5 pr-1 text-xs text-nexus"
+                    className="inline-flex h-6 items-center gap-1.5 rounded-full border border-nexus-accent/28 pl-2.5 pr-1 text-xs text-nexus"
                   >
                     {item.name}
                     <button

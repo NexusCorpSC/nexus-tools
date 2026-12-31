@@ -321,7 +321,7 @@ export function PlanEditor({
               className={`rounded-lg border p-2 transition-colors ${
                 entry.id === plan?.id
                   ? "border-primary/50 bg-white/5"
-                  : "border-[#9ED0FF]/15"
+                  : "border-nexus-accent/15"
               }`}
             >
               <button
@@ -338,7 +338,7 @@ export function PlanEditor({
                 {t("Admin.markerCount", { count: entry.markers.length })}
               </p>
               {entry.borrowedFrom && (
-                <p className="flex items-center gap-1 text-xs text-[#9ED0FF]">
+                <p className="flex items-center gap-1 text-xs text-nexus-accent">
                   <Square2StackIcon className="size-3.5 shrink-0" />
                   <span className="truncate">
                     {t("Admin.borrowedFrom", {
@@ -426,7 +426,7 @@ export function PlanEditor({
            * lui en laissait que le tiers. Elle a sa propre route ; cette carte
            * n'est que la porte d'entrée.
            */
-          <div className="space-y-4 rounded-xl border border-[#9ED0FF]/15 bg-[#092F49]/45 p-6">
+          <div className="space-y-4 rounded-xl border border-nexus-accent/15 bg-nexus-bg/45 p-6">
             <div>
               <h2 className="text-lg font-semibold">{drawn.name}</h2>
               <p className="text-sm text-muted-foreground">
@@ -446,10 +446,10 @@ export function PlanEditor({
                 alt={drawn.name}
                 width={drawn.preview.width}
                 height={drawn.preview.height}
-                className="w-full rounded-lg border border-[#9ED0FF]/15"
+                className="w-full rounded-lg border border-nexus-accent/15"
               />
             ) : (
-              <p className="rounded-lg border border-dashed border-[#9ED0FF]/25 px-6 py-12 text-center text-sm text-muted-foreground">
+              <p className="rounded-lg border border-dashed border-nexus-accent/25 px-6 py-12 text-center text-sm text-muted-foreground">
                 {t("Admin.drawnNoPreview")}
               </p>
             )}
@@ -469,11 +469,11 @@ export function PlanEditor({
             {/* ── Le plan lui-même ── */}
             <div className="space-y-2">
               {!plan ? (
-                <p className="rounded-xl border border-dashed border-[#9ED0FF]/25 px-6 py-16 text-center text-sm text-muted-foreground">
+                <p className="rounded-xl border border-dashed border-nexus-accent/25 px-6 py-16 text-center text-sm text-muted-foreground">
                   {t("Admin.planNone")}
                 </p>
               ) : !image ? (
-                <div className="space-y-3 rounded-xl border border-dashed border-[#9ED0FF]/25 p-6">
+                <div className="space-y-3 rounded-xl border border-dashed border-nexus-accent/25 p-6">
                   <p className="text-sm text-muted-foreground">
                     {t("Admin.planNoImage")}
                   </p>
@@ -494,7 +494,7 @@ export function PlanEditor({
               ) : (
                 <div
                   ref={containerRef}
-                  className="relative h-[480px] overflow-hidden rounded-xl border border-[#9ED0FF]/15 bg-[#092F49]/45"
+                  className="relative h-[480px] overflow-hidden rounded-xl border border-nexus-accent/15 bg-nexus-bg/45"
                 >
                   <div
                     {...stageProps}
@@ -640,7 +640,7 @@ export function PlanEditor({
             </div>
 
             {/* ── Le repère choisi ── */}
-            <div className="space-y-3 rounded-xl border border-[#9ED0FF]/15 p-3">
+            <div className="space-y-3 rounded-xl border border-nexus-accent/15 p-3">
               <p className="text-sm font-semibold text-nexus-primary">
                 {t("Admin.markerTitle")}
               </p>

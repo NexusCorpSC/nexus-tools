@@ -22,7 +22,7 @@ export function JoinRequestButton({
 
   if (!isAuthenticated) {
     return (
-      <p className="text-sm text-[#9ED0FF]/75">
+      <p className="text-sm text-nexus-accent/75">
         Connectez-vous pour pouvoir demander à rejoindre cette organisation.
       </p>
     );

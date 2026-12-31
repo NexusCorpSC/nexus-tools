@@ -432,13 +432,13 @@ export function PlaceForm({
           {PLACE_SERVICES.map((service) => (
             <label
               key={service}
-              className="flex cursor-pointer items-center gap-2 rounded-lg border border-[#9ED0FF]/15 px-3 py-2 text-sm transition-colors hover:bg-white/5"
+              className="flex cursor-pointer items-center gap-2 rounded-lg border border-nexus-accent/15 px-3 py-2 text-sm transition-colors hover:bg-white/5"
             >
               <input
                 type="checkbox"
                 checked={services.includes(service)}
                 onChange={() => toggleService(service)}
-                className="size-4 accent-[#C2E2FF]"
+                className="size-4 accent-nexus-tint-89"
               />
               {t(`services.${service}`)}
             </label>
@@ -471,7 +471,7 @@ export function PlaceForm({
 
       {error && <p className="text-sm text-red-500">{error}</p>}
 
-      <div className="flex items-center gap-2 border-t border-[#9ED0FF]/15 pt-4">
+      <div className="flex items-center gap-2 border-t border-nexus-accent/15 pt-4">
         <Button type="submit" disabled={isPending}>
           {isPending
             ? t("Admin.saving")

@@ -32,23 +32,23 @@ export function QuickStock({
 
   return (
     <span className="inline-flex flex-col items-end gap-0.5">
-      <span className="inline-flex items-center overflow-hidden rounded-md border border-[#9ED0FF]/30 text-xs">
+      <span className="inline-flex items-center overflow-hidden rounded-md border border-nexus-accent/30 text-xs">
         <button
           type="button"
           aria-label={t("stockLess")}
-          className="flex size-7 items-center justify-center hover:bg-[#9ED0FF]/10 disabled:opacity-40"
+          className="flex size-7 items-center justify-center hover:bg-nexus-accent/10 disabled:opacity-40"
           disabled={isPending || stock <= reserved}
           onClick={() => change(-1)}
         >
           <MinusIcon aria-hidden="true" className="size-3.5" />
         </button>
-        <span className="min-w-8 border-x border-[#9ED0FF]/30 px-1.5 text-center leading-7">
+        <span className="min-w-8 border-x border-nexus-accent/30 px-1.5 text-center leading-7">
           {stock}
         </span>
         <button
           type="button"
           aria-label={t("stockMore")}
-          className="flex size-7 items-center justify-center hover:bg-[#9ED0FF]/10 disabled:opacity-40"
+          className="flex size-7 items-center justify-center hover:bg-nexus-accent/10 disabled:opacity-40"
           disabled={isPending}
           onClick={() => change(1)}
         >

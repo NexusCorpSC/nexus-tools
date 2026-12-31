@@ -30,15 +30,15 @@ export const GOLD = "#F5C46B";
 
 /** Le bouton propre au Job Board : « M'engager », « Publier », « Valider ». */
 export const JOB_BUTTON =
-  "inline-flex h-9 shrink-0 items-center justify-center gap-1.5 rounded-lg bg-[#F5C46B] px-3.5 text-sm font-semibold text-[#062338] transition-colors hover:bg-[#FAD892] focus:outline-hidden focus-visible:ring-2 focus-visible:ring-[#F5C46B]/60 disabled:pointer-events-none disabled:opacity-50";
+  "inline-flex h-9 shrink-0 items-center justify-center gap-1.5 rounded-lg bg-[#F5C46B] px-3.5 text-sm font-semibold text-nexus-abyss transition-colors hover:bg-[#FAD892] focus:outline-hidden focus-visible:ring-2 focus-visible:ring-[#F5C46B]/60 disabled:pointer-events-none disabled:opacity-50";
 
 export const JOB_BUTTON_SM =
-  "inline-flex h-7 shrink-0 items-center justify-center gap-1 rounded-md bg-[#F5C46B] px-2.5 text-xs font-semibold text-[#062338] transition-colors hover:bg-[#FAD892] focus:outline-hidden focus-visible:ring-2 focus-visible:ring-[#F5C46B]/60 disabled:pointer-events-none disabled:opacity-50";
+  "inline-flex h-7 shrink-0 items-center justify-center gap-1 rounded-md bg-[#F5C46B] px-2.5 text-xs font-semibold text-nexus-abyss transition-colors hover:bg-[#FAD892] focus:outline-hidden focus-visible:ring-2 focus-visible:ring-[#F5C46B]/60 disabled:pointer-events-none disabled:opacity-50";
 
 export const DANGER_BUTTON_SM =
   "inline-flex h-7 shrink-0 items-center justify-center gap-1 rounded-md border border-red-300/40 px-2.5 text-xs font-medium text-red-200 transition-colors hover:bg-red-300/10 focus:outline-hidden focus-visible:ring-2 focus-visible:ring-red-300/60 disabled:pointer-events-none disabled:opacity-50";
 
-export const LABEL = "mb-1 block text-xs font-medium text-[#A9CDEE]";
+export const LABEL = "mb-1 block text-xs font-medium text-nexus-soft";
 
 const KIND_ICON = {
   collect: Package,
@@ -56,15 +56,15 @@ const CONTRACT_STATUS_TONE: Record<ContractStatus, string> = {
   OPEN: "bg-[#F5C46B]/12 text-[#F5C46B]",
   TAKEN: "bg-sky-300/12 text-sky-200",
   FILLED: "bg-emerald-300/12 text-emerald-200",
-  EXPIRED: "bg-[#9ED0FF]/8 text-[#9ED0FF]/80",
-  CLOSED: "bg-[#9ED0FF]/8 text-[#9ED0FF]/80",
+  EXPIRED: "bg-nexus-accent/8 text-nexus-accent/80",
+  CLOSED: "bg-nexus-accent/8 text-nexus-accent/80",
 };
 
 const DELIVERY_STATUS_TONE: Record<DeliveryStatus, string> = {
   PENDING: "bg-sky-300/12 text-sky-200",
   VALIDATED: "bg-emerald-300/12 text-emerald-200",
   REFUSED: "bg-red-300/10 text-red-200",
-  WITHDRAWN: "bg-[#9ED0FF]/8 text-[#9ED0FF]/80",
+  WITHDRAWN: "bg-nexus-accent/8 text-nexus-accent/80",
 };
 
 export function Pill({
@@ -94,7 +94,7 @@ export function Pill({
 
 export function PriorityPill({ children }: { children: ReactNode }) {
   return (
-    <span className="inline-flex h-5 shrink-0 items-center rounded bg-[#F5C46B] px-1.5 font-mono text-[11px] font-bold tracking-wide text-[#062338] uppercase">
+    <span className="inline-flex h-5 shrink-0 items-center rounded bg-[#F5C46B] px-1.5 font-mono text-[11px] font-bold tracking-wide text-nexus-abyss uppercase">
       {children}
     </span>
   );
@@ -118,7 +118,7 @@ export function ContractProgress({
   const promised = Math.min(100 - validated - pending, part(contract.promised));
   return (
     <div
-      className="flex h-1.5 overflow-hidden rounded-full bg-[#0E2C45]"
+      className="flex h-1.5 overflow-hidden rounded-full bg-nexus-shade-29"
       role="progressbar"
       aria-label={label}
       aria-valuemin={0}

@@ -62,7 +62,7 @@ export function ItemImageUpload({
             alt={t("imagePreview")}
             width={320}
             height={180}
-            className="rounded-lg border border-[#9ED0FF]/20 object-cover w-full"
+            className="rounded-lg border border-nexus-accent/20 object-cover w-full"
           />
           <button
             type="button"
@@ -77,7 +77,7 @@ export function ItemImageUpload({
           </button>
         </div>
       ) : (
-        <label className="flex flex-col items-center justify-center gap-2 w-full max-w-xs h-36 rounded-lg border-2 border-dashed border-[#9ED0FF]/25 bg-white/5 cursor-pointer hover:border-[#9ED0FF]/50 hover:bg-white/10 transition-colors">
+        <label className="flex flex-col items-center justify-center gap-2 w-full max-w-xs h-36 rounded-lg border-2 border-dashed border-nexus-accent/25 bg-white/5 cursor-pointer hover:border-nexus-accent/50 hover:bg-white/10 transition-colors">
           {isUploading ? (
             <>
               <Loader2 className="h-6 w-6 animate-spin text-nexus" />

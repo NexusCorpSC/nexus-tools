@@ -159,7 +159,7 @@ export default function ManifestTable({
 
   if (lines.length === 0) {
     return (
-      <div className="rounded-lg border border-[#9ED0FF]/15 bg-[#0B3A5A]/40 py-10 text-center text-sm text-[#9ED0FF]/80">
+      <div className="rounded-lg border border-nexus-accent/15 bg-nexus-panel/40 py-10 text-center text-sm text-nexus-accent/80">
         {t("emptyManifest")}
       </div>
     );
@@ -169,7 +169,7 @@ export default function ManifestTable({
     return (
       <div className="space-y-3">
         {filtersBar}
-        <div className="rounded-lg border border-[#9ED0FF]/15 bg-[#0B3A5A]/40 py-10 text-center text-sm text-[#9ED0FF]/80">
+        <div className="rounded-lg border border-nexus-accent/15 bg-nexus-panel/40 py-10 text-center text-sm text-nexus-accent/80">
           {t("noMatchingLine")}
         </div>
       </div>
@@ -195,9 +195,9 @@ export default function ManifestTable({
         the document scroll width on narrow screens (Chromium propagates table
         overflow past `overflow-x-auto` alone).
       */}
-      <div className="contain-paint overflow-x-auto rounded-lg border border-[#9ED0FF]/15">
+      <div className="contain-paint overflow-x-auto rounded-lg border border-nexus-accent/15">
         <table className="w-full min-w-max text-sm">
-          <thead className="bg-nexus text-nexus-primary border-b border-[#9ED0FF]/20">
+          <thead className="bg-nexus text-nexus-primary border-b border-nexus-accent/20">
             <tr>
               <SortableHeader
                 sortBy="destination"
@@ -244,10 +244,10 @@ export default function ManifestTable({
             <tbody
               // Prefixed so a mission cannot collide with the empty group.
               key={`mission:${group.mission}`}
-              className="divide-y divide-[#9ED0FF]/10 border-t border-[#9ED0FF]/20"
+              className="divide-y divide-nexus-accent/10 border-t border-nexus-accent/20"
             >
               {showMissions && (
-                <tr className="bg-[#0B3A5A]/50">
+                <tr className="bg-nexus-panel/50">
                   <td
                     className="px-3 py-1.5 text-xs font-semibold tracking-wide uppercase"
                     colSpan={4 + CONTAINER_SIZES.length + 2}
@@ -268,16 +268,16 @@ export default function ManifestTable({
                   <tr
                     key={line.id}
                     className={
-                      startsNewBatch ? "border-t-2 border-t-[#9ED0FF]/30" : ""
+                      startsNewBatch ? "border-t-2 border-t-nexus-accent/30" : ""
                     }
                   >
                     <td className="px-3 py-2 font-medium">
                       {line.destination}
                     </td>
-                    <td className="px-3 py-2 text-[#C9E4FF]/80">
+                    <td className="px-3 py-2 text-nexus-fg/80">
                       {line.content}
                     </td>
-                    <td className="px-3 py-2 text-[#C9E4FF]/80">
+                    <td className="px-3 py-2 text-nexus-fg/80">
                       {line.location}
                     </td>
                     <td className={`${numericCell} font-medium`}>
@@ -287,13 +287,13 @@ export default function ManifestTable({
                       <td
                         key={CONTAINER_SIZES[quantityIndex]}
                         className={`${numericCell} ${
-                          quantity === 0 ? "text-[#9ED0FF]/25" : ""
+                          quantity === 0 ? "text-nexus-accent/25" : ""
                         }`}
                       >
                         {quantity}
                       </td>
                     ))}
-                    <td className={`${numericCell} text-[#9ED0FF]/80`}>
+                    <td className={`${numericCell} text-nexus-accent/80`}>
                       {containerCount(line.quantities)}
                     </td>
                     <td className="px-2 py-2 text-right whitespace-nowrap">
@@ -325,7 +325,7 @@ export default function ManifestTable({
               })}
 
               {showMissions && (
-                <tr className="text-xs text-[#9ED0FF]/80">
+                <tr className="text-xs text-nexus-accent/80">
                   <td className="px-3 py-1.5" colSpan={3}>
                     {t("totalForMission", {
                       mission: group.mission || t("noMission"),
@@ -349,8 +349,8 @@ export default function ManifestTable({
             </tbody>
           ))}
 
-          <tfoot className="border-t-2 border-[#9ED0FF]/30">
-            <tr className="bg-[#0B3A5A]/60 font-semibold">
+          <tfoot className="border-t-2 border-nexus-accent/30">
+            <tr className="bg-nexus-panel/60 font-semibold">
               <td className="px-3 py-2 uppercase" colSpan={3}>
                 {t("total")}
               </td>
@@ -368,7 +368,7 @@ export default function ManifestTable({
               destinations.map((group) => (
                 <tr
                   key={group.destination}
-                  className="text-[#9ED0FF]/80 text-xs"
+                  className="text-nexus-accent/80 text-xs"
                 >
                   <td className="px-3 py-1.5" colSpan={3}>
                     {t("totalFor", { destination: group.destination })}

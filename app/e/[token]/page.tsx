@@ -21,7 +21,7 @@ export const metadata: Metadata = {
 };
 
 const frame =
-  "m-2 mx-auto max-w-5xl space-y-6 rounded-2xl border border-[#9ED0FF]/15 bg-[#0B3A5A]/60 p-6 shadow-xl shadow-black/20 backdrop-blur-sm";
+  "m-2 mx-auto max-w-5xl space-y-6 rounded-2xl border border-nexus-accent/15 bg-nexus-panel/60 p-6 shadow-xl shadow-black/20 backdrop-blur-sm";
 
 export default async function SharedEventPage({ params }: Params) {
   const { token } = await params;

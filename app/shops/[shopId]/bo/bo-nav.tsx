@@ -63,13 +63,13 @@ export function BoNav({
           className={cn(
             "flex shrink-0 items-center justify-between gap-3 rounded-lg px-3 py-2 text-sm whitespace-nowrap transition-colors",
             link.on
-              ? "bg-[#0E4569] font-semibold text-[#CCE7FF]"
-              : "text-[#C9E4FF] hover:bg-[#9ED0FF]/8",
+              ? "bg-nexus-shade-41 font-semibold text-nexus-bright"
+              : "text-nexus-fg hover:bg-nexus-accent/8",
           )}
         >
           {link.label}
           {link.count !== undefined && (
-            <span className="rounded-full bg-[#9ED0FF]/12 px-2 font-mono text-xs">
+            <span className="rounded-full bg-nexus-accent/12 px-2 font-mono text-xs">
               {link.count}
             </span>
           )}

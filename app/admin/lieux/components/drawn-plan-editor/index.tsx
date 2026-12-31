@@ -633,10 +633,10 @@ export function DrawnPlanEditor({
   return (
     <div className="flex h-full min-h-0 overflow-hidden">
       {/* ══ Le rail d'outils ══ */}
-      <nav className="flex w-[52px] shrink-0 flex-col items-center gap-1 border-r border-[#9ED0FF]/15 bg-card py-2">
+      <nav className="flex w-[52px] shrink-0 flex-col items-center gap-1 border-r border-nexus-accent/15 bg-card py-2">
         {PLAN_TOOLS.map((entry, index) => (
           <div key={entry} className="contents">
-            {index === 4 && <div className="my-1 h-px w-5 bg-[#9ED0FF]/15" />}
+            {index === 4 && <div className="my-1 h-px w-5 bg-nexus-accent/15" />}
             <button
               type="button"
               title={`${t(`Admin.tool.${entry}`)} — ${TOOL_KEYS[entry]}`}
@@ -667,7 +667,7 @@ export function DrawnPlanEditor({
             </button>
           </div>
         ))}
-        <div className="my-1 h-px w-5 bg-[#9ED0FF]/15" />
+        <div className="my-1 h-px w-5 bg-nexus-accent/15" />
         <Button
           variant="ghost"
           size="icon-sm"
@@ -709,7 +709,7 @@ export function DrawnPlanEditor({
       </nav>
 
       {/* ══ Niveaux, calques, fond ══ */}
-      <aside className="flex w-[232px] shrink-0 flex-col overflow-y-auto border-r border-[#9ED0FF]/15">
+      <aside className="flex w-[232px] shrink-0 flex-col overflow-y-auto border-r border-nexus-accent/15">
         <p className="px-3 pb-2 pt-3 text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
           {t("Admin.levels")}
         </p>
@@ -735,7 +735,7 @@ export function DrawnPlanEditor({
                   className={`flex size-6 shrink-0 items-center justify-center rounded font-mono text-[10px] ${
                     entry.id === level.id
                       ? "bg-primary text-primary-foreground"
-                      : "bg-[#9ED0FF]/10 text-muted-foreground"
+                      : "bg-nexus-accent/10 text-muted-foreground"
                   }`}
                 >
                   {index + 1}
@@ -796,7 +796,7 @@ export function DrawnPlanEditor({
           )}
         </div>
 
-        <div className="mx-3 my-3 h-px bg-[#9ED0FF]/15" />
+        <div className="mx-3 my-3 h-px bg-nexus-accent/15" />
 
         <p className="px-3 pb-2 text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
           {t("Admin.layers")}
@@ -838,12 +838,12 @@ export function DrawnPlanEditor({
           ))}
         </div>
 
-        <div className="mx-3 my-3 h-px bg-[#9ED0FF]/15" />
+        <div className="mx-3 my-3 h-px bg-nexus-accent/15" />
 
         <p className="px-3 pb-2 text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
           {t("Admin.underlay")}
         </p>
-        <div className="mx-3 mb-4 rounded-lg border border-dashed border-[#9ED0FF]/25 p-2.5">
+        <div className="mx-3 mb-4 rounded-lg border border-dashed border-nexus-accent/25 p-2.5">
           <p className="mb-2 text-[11px] leading-snug text-muted-foreground">
             {t("Admin.underlayHint")}
           </p>
@@ -874,7 +874,7 @@ export function DrawnPlanEditor({
                     opacity: Number(event.target.value) / 100,
                   })
                 }
-                className="w-full accent-[#C2E2FF]"
+                className="w-full accent-nexus-tint-89"
               />
               <Button
                 variant="outline"
@@ -910,15 +910,15 @@ export function DrawnPlanEditor({
           tabIndex={0}
           role="application"
           aria-label={t("Admin.stageLabel")}
-          className="relative flex-1 overflow-hidden bg-[#061E2F] focus-visible:outline-none"
+          className="relative flex-1 overflow-hidden bg-nexus-shade-16 focus-visible:outline-none"
         >
           {/* Les règles, graduées en mètres, calées sur le bord du plan. */}
-          <div className="pointer-events-none absolute inset-x-0 top-0 z-20 flex h-[22px] items-end overflow-hidden border-b border-[#9ED0FF]/15 bg-[#092E49]/90">
+          <div className="pointer-events-none absolute inset-x-0 top-0 z-20 flex h-[22px] items-end overflow-hidden border-b border-nexus-accent/15 bg-nexus-shade-30/90">
             <div className="flex h-2 shrink-0" style={{ marginLeft: ruler.x }}>
               {Array.from({ length: ticksX }, (unused, index) => (
                 <div
                   key={index}
-                  className="relative h-2 w-[60px] shrink-0 border-l border-[#9ED0FF]/25"
+                  className="relative h-2 w-[60px] shrink-0 border-l border-nexus-accent/25"
                 >
                   <span className="absolute -top-[11px] left-1 font-mono text-[8px] text-muted-foreground">
                     {rulerLabel(index * rulerStepMetres)}
@@ -927,12 +927,12 @@ export function DrawnPlanEditor({
               ))}
             </div>
           </div>
-          <div className="pointer-events-none absolute bottom-0 left-0 top-0 z-20 w-[22px] overflow-hidden border-r border-[#9ED0FF]/15 bg-[#092E49]/90">
+          <div className="pointer-events-none absolute bottom-0 left-0 top-0 z-20 w-[22px] overflow-hidden border-r border-nexus-accent/15 bg-nexus-shade-30/90">
             <div style={{ marginTop: ruler.y }}>
               {Array.from({ length: ticksY }, (unused, index) => (
                 <div
                   key={index}
-                  className="relative h-[60px] border-t border-[#9ED0FF]/25"
+                  className="relative h-[60px] border-t border-nexus-accent/25"
                 >
                   <span className="absolute left-1 top-0.5 font-mono text-[8px] text-muted-foreground">
                     {rulerLabel(index * rulerStepMetres)}
@@ -941,7 +941,7 @@ export function DrawnPlanEditor({
               ))}
             </div>
           </div>
-          <div className="pointer-events-none absolute left-0 top-0 z-30 size-[22px] border-b border-r border-[#9ED0FF]/15 bg-[#092E49]/90" />
+          <div className="pointer-events-none absolute left-0 top-0 z-30 size-[22px] border-b border-r border-nexus-accent/15 bg-nexus-shade-30/90" />
 
           {/*
             La grille, sous le plan et jamais dessus. Son pas fin est celui du
@@ -984,7 +984,7 @@ export function DrawnPlanEditor({
           >
             <div
               ref={imageRef}
-              className="relative max-h-full max-w-full bg-[#04121D] ring-1 ring-[#9ED0FF]/20"
+              className="relative max-h-full max-w-full bg-nexus-shade-5 ring-1 ring-nexus-accent/20"
               style={{
                 aspectRatio: `${plan.widthCm} / ${plan.heightCm}`,
                 height: "100%",
@@ -1357,7 +1357,7 @@ export function DrawnPlanEditor({
                   <button
                     type="button"
                     aria-label={t("Admin.rotate")}
-                    className="pointer-events-auto absolute -top-6 left-1/2 size-3.5 -translate-x-1/2 cursor-grab rounded-full border-2 bg-[#061E2F]"
+                    className="pointer-events-auto absolute -top-6 left-1/2 size-3.5 -translate-x-1/2 cursor-grab rounded-full border-2 bg-nexus-shade-16"
                     style={{ borderColor: PLAN_THEME.fg }}
                     onPointerDown={(event) => {
                       event.stopPropagation();
@@ -1406,7 +1406,7 @@ export function DrawnPlanEditor({
           </div>
 
           {/* Le HUD : ce que fait l'outil en main, et comment. */}
-          <div className="pointer-events-none absolute left-[34px] top-[34px] z-10 max-w-[260px] rounded-lg border border-[#9ED0FF]/15 bg-[#143B57]/92 px-3 py-2">
+          <div className="pointer-events-none absolute left-[34px] top-[34px] z-10 max-w-[260px] rounded-lg border border-nexus-accent/15 bg-nexus-shade-36/92 px-3 py-2">
             <b className="block text-xs font-semibold">
               {t(`Admin.tool.${tool}`)}
             </b>
@@ -1444,7 +1444,7 @@ export function DrawnPlanEditor({
         </div>
 
         {/* ══ La barre d'état ══ */}
-        <div className="flex h-9 shrink-0 items-center gap-2 border-t border-[#9ED0FF]/15 bg-card px-2 text-[11px] text-muted-foreground">
+        <div className="flex h-9 shrink-0 items-center gap-2 border-t border-nexus-accent/15 bg-card px-2 text-[11px] text-muted-foreground">
           {(
             [
               [
@@ -1469,7 +1469,7 @@ export function DrawnPlanEditor({
               type="button"
               aria-pressed={on}
               onClick={toggle}
-              className={`h-6 shrink-0 rounded border px-2 ${on ? "border-[#9ED0FF]/40 bg-white/10 text-foreground" : "border-[#9ED0FF]/15"}`}
+              className={`h-6 shrink-0 rounded border px-2 ${on ? "border-nexus-accent/40 bg-white/10 text-foreground" : "border-nexus-accent/15"}`}
             >
               {label}
             </button>
@@ -1498,7 +1498,7 @@ export function DrawnPlanEditor({
                 setExporting(false);
               }
             }}
-            className="h-6 shrink-0 rounded border border-[#9ED0FF]/15 px-2 hover:bg-accent disabled:opacity-50"
+            className="h-6 shrink-0 rounded border border-nexus-accent/15 px-2 hover:bg-accent disabled:opacity-50"
           >
             {exporting ? t("Admin.exporting") : t("Admin.exportPng")}
           </button>
@@ -1506,7 +1506,7 @@ export function DrawnPlanEditor({
       </main>
 
       {/* ══ L'inspecteur ══ */}
-      <aside className="w-[296px] shrink-0 space-y-3 overflow-y-auto border-l border-[#9ED0FF]/15 p-3">
+      <aside className="w-[296px] shrink-0 space-y-3 overflow-y-auto border-l border-nexus-accent/15 p-3">
         {selectedRoom ? (
           <RoomInspector
             room={selectedRoom}

@@ -35,9 +35,9 @@ import {
 } from "./lines-table";
 import { formatMinutes } from "./format";
 
-const LABEL = "text-xs font-semibold tracking-wider text-[#7E9FB7] uppercase";
+const LABEL = "text-xs font-semibold tracking-wider text-nexus-dim uppercase";
 const FIELD =
-  "h-9 w-full rounded-md border border-[#9ED0FF]/25 bg-[#092F49] px-3 text-sm text-[#E6F3FF]";
+  "h-9 w-full rounded-md border border-nexus-accent/25 bg-nexus-bg px-3 text-sm text-nexus-tint-95";
 
 /**
  * Lancer le suivi d'un ordre, ou le modifier : raffinerie, méthode, durée,
@@ -171,9 +171,9 @@ export default function JobDialog({
                     : t("refineryPlaceholder")
                 }
                 aria-label={t("refinery")}
-                inputClassName="h-9 bg-[#092F49]"
+                inputClassName="h-9 bg-nexus-bg"
               />
-              <p className="text-xs text-[#7E9FB7]">{t("refineryHint")}</p>
+              <p className="text-xs text-nexus-dim">{t("refineryHint")}</p>
             </div>
             <label className="space-y-1">
               <span className={LABEL}>
@@ -205,7 +205,7 @@ export default function JobDialog({
                 aria-invalid={
                   (duration !== "" && minutes === null) || undefined
                 }
-                className="h-9 bg-[#092F49] font-mono"
+                className="h-9 bg-nexus-bg font-mono"
               />
               {duration !== "" &&
                 (minutes === null ? (
@@ -233,11 +233,11 @@ export default function JobDialog({
                   onChange={(event) => setCost(event.target.value)}
                   aria-invalid={costInvalid || undefined}
                   className={cn(
-                    "h-9 bg-[#092F49] pr-14 font-mono",
+                    "h-9 bg-nexus-bg pr-14 font-mono",
                     costInvalid && "text-red-300",
                   )}
                 />
-                <span className="pointer-events-none absolute top-1/2 right-3 -translate-y-1/2 font-mono text-xs text-[#7E9FB7]">
+                <span className="pointer-events-none absolute top-1/2 right-3 -translate-y-1/2 font-mono text-xs text-nexus-dim">
                   aUEC
                 </span>
               </div>
@@ -247,12 +247,12 @@ export default function JobDialog({
           <div className="space-y-2">
             <span className={LABEL}>{t("expectedMaterials")}</span>
             {job?.content && (
-              <p className="rounded-md border border-dashed border-[#9ED0FF]/30 px-3 py-2 text-sm text-[#A9BFD0]">
+              <p className="rounded-md border border-dashed border-nexus-accent/30 px-3 py-2 text-sm text-nexus-tint-77">
                 {t("legacyContent", { content: job.content })}
               </p>
             )}
             <LinesTable rows={rows} onChange={setRows} />
-            <p className="text-xs text-[#7E9FB7]">{t("linesHint")}</p>
+            <p className="text-xs text-nexus-dim">{t("linesHint")}</p>
           </div>
 
           <label className="block space-y-1">
@@ -265,7 +265,7 @@ export default function JobDialog({
               maxLength={500}
               onChange={(event) => setNote(event.target.value)}
               placeholder={t("notePlaceholder")}
-              className="h-9 bg-[#092F49]"
+              className="h-9 bg-nexus-bg"
             />
           </label>
 
@@ -276,7 +276,7 @@ export default function JobDialog({
           )}
 
           <DialogFooter className="items-center gap-2 sm:justify-between">
-            <p className="text-xs text-[#7E9FB7]">
+            <p className="text-xs text-nexus-dim">
               {invalid > 0
                 ? t("linesInvalid", { count: invalid })
                 : lines.length > MAX_REFINING_LINES

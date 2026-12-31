@@ -39,7 +39,7 @@ type Spot = LatLon & { alt: number | null };
 type Menu = Spot & { x: number; y: number };
 
 const PANEL =
-  "rounded-xl border border-[#9ED0FF]/20 bg-[#092f49]/85 backdrop-blur-md";
+  "rounded-xl border border-nexus-accent/20 bg-nexus-bg/85 backdrop-blur-md";
 
 /**
  * La carte de surface d'une planète ou d'une lune : le relief extrait des
@@ -391,7 +391,7 @@ export function PlanetMap({
       type="button"
       aria-pressed={layers[key]}
       onClick={() => toggle(key)}
-      className="flex items-center gap-1.5 rounded-full border border-[#9ED0FF]/20 px-2 py-0.5 text-[11.5px] text-[#c9e4ff] aria-[pressed=false]:text-[#5c7b96] aria-[pressed=false]:line-through"
+      className="flex items-center gap-1.5 rounded-full border border-nexus-accent/20 px-2 py-0.5 text-[11.5px] text-nexus-fg aria-[pressed=false]:text-nexus-tint-50 aria-[pressed=false]:line-through"
     >
       <span className="size-2 rounded-full" style={{ background: color }} />
       {t(`layers.${key}`)} · {count}
@@ -412,22 +412,22 @@ export function PlanetMap({
             counts.private > 0 &&
             chip("private", "#c4b2ff", counts.private)}
         </div>
-        <span aria-hidden className="h-4 w-px bg-[#9ED0FF]/20" />
-        <label className="flex cursor-pointer items-center gap-2 text-[12.5px] text-[#86a9c8]">
+        <span aria-hidden className="h-4 w-px bg-nexus-accent/20" />
+        <label className="flex cursor-pointer items-center gap-2 text-[12.5px] text-nexus-muted">
           <input
             type="checkbox"
             checked={layers.contours}
             onChange={() => toggle("contours")}
-            className="size-3.5 accent-[#9ed0ff]"
+            className="size-3.5 accent-nexus-accent"
           />
           {t("layers.contours")}
         </label>
-        <label className="flex cursor-pointer items-center gap-2 text-[12.5px] text-[#86a9c8]">
+        <label className="flex cursor-pointer items-center gap-2 text-[12.5px] text-nexus-muted">
           <input
             type="checkbox"
             checked={layers.grid}
             onChange={() => toggle("grid")}
-            className="size-3.5 accent-[#9ed0ff]"
+            className="size-3.5 accent-nexus-accent"
           />
           {t("layers.grid")}
         </label>
@@ -446,19 +446,19 @@ export function PlanetMap({
         <button
           type="button"
           onClick={copyLink}
-          className="rounded-md border border-[#9ED0FF]/20 px-2.5 py-1 text-xs font-medium text-[#86a9c8] hover:bg-[#9ED0FF]/15 hover:text-[#c9e4ff]"
+          className="rounded-md border border-nexus-accent/20 px-2.5 py-1 text-xs font-medium text-nexus-muted hover:bg-nexus-accent/15 hover:text-nexus-fg"
         >
           {copied ? t("copied") : t("copyLink")}
         </button>
         <Link
           href={starMapHref}
-          className="rounded-md border border-[#9ED0FF]/50 px-2.5 py-1 text-xs font-medium hover:bg-[#9ED0FF]/15"
+          className="rounded-md border border-nexus-accent/50 px-2.5 py-1 text-xs font-medium hover:bg-nexus-accent/15"
         >
           {t("view3d")}
         </Link>
       </div>
 
-      <div className="relative h-[420px] overflow-hidden rounded-xl border border-[#9ED0FF]/15 bg-[#030912] md:h-[560px]">
+      <div className="relative h-[420px] overflow-hidden rounded-xl border border-nexus-accent/15 bg-nexus-shade-2 md:h-[560px]">
         <div
           ref={container}
           className="planet-map size-full"
@@ -467,7 +467,7 @@ export function PlanetMap({
         />
 
         {!ready && (
-          <div className="absolute inset-0 grid place-items-center text-sm text-[#86a9c8]">
+          <div className="absolute inset-0 grid place-items-center text-sm text-nexus-muted">
             {t("loading")}
           </div>
         )}
@@ -479,7 +479,7 @@ export function PlanetMap({
             type="button"
             aria-label={t("zoomIn")}
             onClick={() => zoomBy(1)}
-            className="size-9 text-lg hover:bg-[#9ED0FF]/15"
+            className="size-9 text-lg hover:bg-nexus-accent/15"
           >
             +
           </button>
@@ -487,7 +487,7 @@ export function PlanetMap({
             type="button"
             aria-label={t("zoomOut")}
             onClick={() => zoomBy(-1)}
-            className="size-9 border-t border-[#9ED0FF]/20 text-lg hover:bg-[#9ED0FF]/15"
+            className="size-9 border-t border-nexus-accent/20 text-lg hover:bg-nexus-accent/15"
           >
             −
           </button>
@@ -495,7 +495,7 @@ export function PlanetMap({
             type="button"
             aria-label={t("fit")}
             onClick={fitBody}
-            className="grid size-9 place-items-center border-t border-[#9ED0FF]/20 hover:bg-[#9ED0FF]/15"
+            className="grid size-9 place-items-center border-t border-nexus-accent/20 hover:bg-nexus-accent/15"
           >
             <svg
               viewBox="0 0 16 16"
@@ -514,8 +514,8 @@ export function PlanetMap({
           <article
             className={`absolute top-3 left-3 z-[500] w-72 max-w-[calc(100%-5rem)] overflow-hidden ${PANEL}`}
           >
-            <div className="grid gap-1.5 border-b border-[#9ED0FF]/20 px-4 pt-3.5 pb-3">
-              <p className="flex items-center gap-2 font-mono text-[10.5px] tracking-[0.12em] text-[#86a9c8] uppercase">
+            <div className="grid gap-1.5 border-b border-nexus-accent/20 px-4 pt-3.5 pb-3">
+              <p className="flex items-center gap-2 font-mono text-[10.5px] tracking-[0.12em] text-nexus-muted uppercase">
                 <span
                   className="size-2 rounded-full"
                   style={{ background: selected.color }}
@@ -526,12 +526,12 @@ export function PlanetMap({
               <h3 className="text-lg font-semibold text-balance">
                 {selected.name}
               </h3>
-              <p className="font-mono text-xs text-[#86a9c8]">
+              <p className="font-mono text-xs text-nexus-muted">
                 {formatLatLon(selected, locale)} ·{" "}
                 {formatDistance(Math.max(0, selected.alt), locale)}
               </p>
               {selected.collection && (
-                <p className="text-xs text-[#86a9c8]">{selected.collection}</p>
+                <p className="text-xs text-nexus-muted">{selected.collection}</p>
               )}
               {selected.note && (
                 <p className="text-[13px] leading-relaxed whitespace-pre-line">
@@ -543,7 +543,7 @@ export function PlanetMap({
               {selected.href && (
                 <Link
                   href={selected.href}
-                  className="rounded-md border border-[#9ED0FF]/50 px-2.5 py-1 text-xs font-medium hover:bg-[#9ED0FF]/15"
+                  className="rounded-md border border-nexus-accent/50 px-2.5 py-1 text-xs font-medium hover:bg-nexus-accent/15"
                 >
                   {selected.kind === "marker"
                     ? t("openMarkers")
@@ -556,14 +556,14 @@ export function PlanetMap({
                   startMeasureFrom({ ...selected, alt: selected.alt });
                   setSelected(null);
                 }}
-                className="rounded-md border border-[#9ED0FF]/20 px-2.5 py-1 text-xs font-medium text-[#86a9c8] hover:bg-[#9ED0FF]/15 hover:text-[#c9e4ff]"
+                className="rounded-md border border-nexus-accent/20 px-2.5 py-1 text-xs font-medium text-nexus-muted hover:bg-nexus-accent/15 hover:text-nexus-fg"
               >
                 {t("measureFrom")}
               </button>
               <button
                 type="button"
                 onClick={() => setSelected(null)}
-                className="ml-auto rounded-md px-2 py-1 text-xs text-[#86a9c8] hover:text-[#c9e4ff]"
+                className="ml-auto rounded-md px-2 py-1 text-xs text-nexus-muted hover:text-nexus-fg"
               >
                 {t("close")}
               </button>
@@ -578,7 +578,7 @@ export function PlanetMap({
             className={`absolute z-[600] flex w-60 flex-col gap-0.5 p-1.5 ${PANEL}`}
             style={{ left: menu.x, top: menu.y }}
           >
-            <span className="px-2.5 py-1.5 font-mono text-[11px] text-[#86a9c8]">
+            <span className="px-2.5 py-1.5 font-mono text-[11px] text-nexus-muted">
               {formatLatLon(menu, locale)}
               {menu.alt !== null &&
                 ` · ${formatDistance(Math.max(0, menu.alt), locale)}`}
@@ -611,7 +611,7 @@ export function PlanetMap({
               type="button"
               role="menuitem"
               onClick={() => startMeasureFrom(menu)}
-              className="rounded-md px-2.5 py-1.5 text-left text-[13px] hover:bg-[#9ED0FF]/12"
+              className="rounded-md px-2.5 py-1.5 text-left text-[13px] hover:bg-nexus-accent/12"
             >
               {t("measureFrom")}
             </button>
@@ -619,7 +619,7 @@ export function PlanetMap({
               type="button"
               role="menuitem"
               onClick={() => copyCoordinates(menu)}
-              className="rounded-md px-2.5 py-1.5 text-left text-[13px] hover:bg-[#9ED0FF]/12"
+              className="rounded-md px-2.5 py-1.5 text-left text-[13px] hover:bg-nexus-accent/12"
             >
               {t("copyCoordinates")}
             </button>
@@ -643,7 +643,7 @@ export function PlanetMap({
         )}
 
         <div
-          className={`absolute bottom-3 left-3 z-[500] flex max-w-[calc(100%-1.5rem)] flex-wrap items-center gap-x-3 gap-y-1 px-3 py-2 text-[11.5px] text-[#86a9c8] ${PANEL}`}
+          className={`absolute bottom-3 left-3 z-[500] flex max-w-[calc(100%-1.5rem)] flex-wrap items-center gap-x-3 gap-y-1 px-3 py-2 text-[11.5px] text-nexus-muted ${PANEL}`}
         >
           {distance ? (
             <span className="font-mono text-[#ffc76a]">
@@ -657,7 +657,7 @@ export function PlanetMap({
               {t(measure.length ? "measureSecond" : "measureFirst")}
             </span>
           ) : cursor ? (
-            <span className="font-mono text-[#c9e4ff]">
+            <span className="font-mono text-nexus-fg">
               {formatLatLon(cursor, locale)}
               {cursor.alt !== null &&
                 ` · ${formatDistance(Math.max(0, cursor.alt), locale)}`}
@@ -666,7 +666,7 @@ export function PlanetMap({
             <span>{signedIn ? t("hintSignedIn") : t("hint")}</span>
           )}
         </div>
-        <p className="pointer-events-none absolute right-3 bottom-3 z-[500] hidden rounded-md bg-[#030912]/60 px-2 py-0.5 text-[10.5px] text-[#86a9c8] md:block">
+        <p className="pointer-events-none absolute right-3 bottom-3 z-[500] hidden rounded-md bg-nexus-shade-2/60 px-2 py-0.5 text-[10.5px] text-nexus-muted md:block">
           {manifest.attribution}
         </p>
       </div>
@@ -748,13 +748,13 @@ function AddMarkerForm({
     >
       <div className="grid gap-1">
         <h3 className="text-[15px] font-semibold">{t("addMarker")}</h3>
-        <p className="font-mono text-[11px] text-[#86a9c8]">
+        <p className="font-mono text-[11px] text-nexus-muted">
           {formatLatLon(spot, locale)}
           {spot.alt !== null &&
             ` · ${formatDistance(Math.max(0, spot.alt), locale)}`}
         </p>
       </div>
-      <label className="grid gap-1 text-xs text-[#86a9c8]">
+      <label className="grid gap-1 text-xs text-nexus-muted">
         {tm("fieldName")}
         <input
           required
@@ -762,15 +762,15 @@ function AddMarkerForm({
           maxLength={80}
           value={name}
           onChange={(event) => setName(event.target.value)}
-          className="h-9 rounded-md border border-[#9ED0FF]/20 bg-[#0B3A5A]/60 px-3 text-sm text-[#cce7ff]"
+          className="h-9 rounded-md border border-nexus-accent/20 bg-nexus-panel/60 px-3 text-sm text-nexus-bright"
         />
       </label>
-      <label className="grid gap-1 text-xs text-[#86a9c8]">
+      <label className="grid gap-1 text-xs text-nexus-muted">
         {tm("fieldKind")}
         <select
           value={kind}
           onChange={(event) => setKind(event.target.value as MarkerKind)}
-          className="h-9 rounded-md border border-[#9ED0FF]/20 bg-[#0B3A5A] px-3 text-sm text-[#cce7ff]"
+          className="h-9 rounded-md border border-nexus-accent/20 bg-nexus-panel px-3 text-sm text-nexus-bright"
         >
           {MARKER_KINDS.map((one) => (
             <option key={one} value={one}>
@@ -779,7 +779,7 @@ function AddMarkerForm({
           ))}
         </select>
       </label>
-      <p className="text-[11px] leading-relaxed text-[#86a9c8]">
+      <p className="text-[11px] leading-relaxed text-nexus-muted">
         {t("addMarkerHint")}
       </p>
       {error && <p className="text-xs text-red-300">{error}</p>}
@@ -787,7 +787,7 @@ function AddMarkerForm({
         <button
           type="button"
           onClick={onClose}
-          className="rounded-md px-3 py-1.5 text-xs text-[#86a9c8] hover:text-[#c9e4ff]"
+          className="rounded-md px-3 py-1.5 text-xs text-nexus-muted hover:text-nexus-fg"
         >
           {t("cancel")}
         </button>

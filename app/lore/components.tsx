@@ -28,7 +28,7 @@ export async function LoreShell({
 }) {
   const t = await getTranslations("Lore");
   return (
-    <div className="m-2 mx-auto max-w-7xl space-y-5 rounded-2xl border border-[#9ED0FF]/15 bg-[#0B3A5A]/60 p-6 shadow-xl shadow-black/20 backdrop-blur-sm">
+    <div className="m-2 mx-auto max-w-7xl space-y-5 rounded-2xl border border-nexus-accent/15 bg-nexus-panel/60 p-6 shadow-xl shadow-black/20 backdrop-blur-sm">
       <Breadcrumb>
         <BreadcrumbList>
           <BreadcrumbItem>
@@ -55,7 +55,7 @@ export async function LoreShell({
         </BreadcrumbList>
       </Breadcrumb>
       {children}
-      <p className="border-t border-[#9ED0FF]/10 pt-3 text-xs text-muted-foreground">
+      <p className="border-t border-nexus-accent/10 pt-3 text-xs text-muted-foreground">
         {t("source")}
       </p>
     </div>
@@ -88,11 +88,11 @@ export function ArticleCard({ article }: { article: LoreArticleSummary }) {
   return (
     <Link
       href={lorePath(article.id)}
-      className="group flex gap-3 rounded-xl border border-[#9ED0FF]/10 bg-[#071E30]/60 p-3 transition-all hover:border-[#9ED0FF]/30 hover:bg-[#0B2A42]/80"
+      className="group flex gap-3 rounded-xl border border-nexus-accent/10 bg-nexus-shade-17/60 p-3 transition-all hover:border-nexus-accent/30 hover:bg-nexus-shade-27/80"
     >
       <LoreThumbnail
         src={article.thumbnailUrl}
-        className="size-16 shrink-0 rounded-lg border border-[#9ED0FF]/15 object-cover"
+        className="size-16 shrink-0 rounded-lg border border-nexus-accent/15 object-cover"
       />
       <div className="min-w-0">
         <p className="truncate text-sm font-semibold transition-colors group-hover:text-blue-200">
@@ -125,7 +125,7 @@ export async function SensorRatings({ sensor }: { sensor?: StarmapSensor }) {
       {entries.map(([key, value]) => (
         <div
           key={key}
-          className="rounded-lg border border-[#9ED0FF]/15 bg-[#071E30]/60 px-2.5 py-1"
+          className="rounded-lg border border-nexus-accent/15 bg-nexus-shade-17/60 px-2.5 py-1"
         >
           <dt className="inline text-muted-foreground">{t(key)} </dt>
           <dd className="inline font-semibold">

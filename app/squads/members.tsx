@@ -89,7 +89,7 @@ export function MemberList({
   actions: MemberActions;
 }) {
   return (
-    <ul className="divide-y divide-[#9ED0FF]/10">
+    <ul className="divide-y divide-nexus-accent/10">
       {inJoinOrder(squad.members).map((member) => (
         <MemberRow
           key={member.userId}
@@ -192,7 +192,7 @@ function MemberRow({
               ? "text-red-300 line-through decoration-red-300/60"
               : ready
                 ? "text-emerald-300"
-                : "text-[#CCE7FF]",
+                : "text-nexus-bright",
             (isLeader || isSelf) && "font-semibold",
           )}
         >
@@ -213,8 +213,8 @@ function MemberRow({
             disabled={!editable}
             onClick={() => setEditingPosition(true)}
             className={cn(
-              "block max-w-full truncate text-left text-xs text-[#9ED0FF]/75",
-              editable && "hover:text-[#CCE7FF]",
+              "block max-w-full truncate text-left text-xs text-nexus-accent/75",
+              editable && "hover:text-nexus-bright",
             )}
           >
             {member.position}
@@ -245,7 +245,7 @@ function MemberRow({
         <Skull
           className={cn(
             "size-5",
-            down ? "text-red-300" : "text-[#9ED0FF]/30",
+            down ? "text-red-300" : "text-nexus-accent/30",
           )}
           aria-hidden="true"
         />
@@ -257,7 +257,7 @@ function MemberRow({
             <Button
               variant="ghost"
               size="icon-sm"
-              className="shrink-0 text-[#9ED0FF]/80"
+              className="shrink-0 text-nexus-accent/80"
               title={t("actions", { name: member.name })}
             >
               <span className="sr-only">{t("actions", { name: member.name })}</span>
@@ -266,7 +266,7 @@ function MemberRow({
           </PopoverTrigger>
           <PopoverContent align="end" className="w-56 p-1">
             <MenuItem
-              icon={<Pencil className="size-4 text-[#9ED0FF]/80" />}
+              icon={<Pencil className="size-4 text-nexus-accent/80" />}
               onClick={() => {
                 setMenuOpen(false);
                 setEditingPosition(true);
@@ -344,7 +344,7 @@ function StateButton({
       onClick={onClick}
       className={cn(
         "flex size-10 shrink-0 items-center justify-center rounded-lg transition",
-        disabled ? "cursor-default" : "hover:bg-[#9ED0FF]/15 active:bg-[#9ED0FF]/25",
+        disabled ? "cursor-default" : "hover:bg-nexus-accent/15 active:bg-nexus-accent/25",
         dimmed && "opacity-30",
       )}
     >
@@ -370,8 +370,8 @@ function MenuItem({
       type="button"
       onClick={onClick}
       className={cn(
-        "flex min-h-10 w-full items-center gap-2 rounded-md px-2 text-left text-sm transition hover:bg-[#9ED0FF]/10",
-        tone === "danger" ? "text-red-300" : "text-[#CCE7FF]",
+        "flex min-h-10 w-full items-center gap-2 rounded-md px-2 text-left text-sm transition hover:bg-nexus-accent/10",
+        tone === "danger" ? "text-red-300" : "text-nexus-bright",
       )}
     >
       {icon}
@@ -410,8 +410,8 @@ function RolePicker({
           disabled={!editable}
           className={cn(
             "flex size-10 shrink-0 items-center justify-center rounded-lg transition",
-            role ? "text-[#CCE7FF]" : "text-[#9ED0FF]/35",
-            editable ? "hover:bg-[#9ED0FF]/15" : "cursor-default",
+            role ? "text-nexus-bright" : "text-nexus-accent/35",
+            editable ? "hover:bg-nexus-accent/15" : "cursor-default",
           )}
         >
           <span className="sr-only">{editable ? t("pickRole") : title}</span>
@@ -453,7 +453,7 @@ function RolePicker({
               setOpen(false);
               onManage();
             }}
-            className="mt-2 flex min-h-9 w-full items-center gap-2 border-t border-[#9ED0FF]/15 px-2 pt-2 text-sm text-[#9ED0FF]/75 transition hover:text-[#CCE7FF]"
+            className="mt-2 flex min-h-9 w-full items-center gap-2 border-t border-nexus-accent/15 px-2 pt-2 text-sm text-nexus-accent/75 transition hover:text-nexus-bright"
           >
             <Tag className="size-4" aria-hidden="true" />
             {t("manageRoles")}
@@ -482,8 +482,8 @@ function RoleChip({
       className={cn(
         "flex min-h-10 items-center gap-2 rounded-md px-2 text-left text-sm transition",
         selected
-          ? "bg-[#9ED0FF]/20 text-[#CCE7FF]"
-          : "text-[#9ED0FF]/80 hover:bg-[#9ED0FF]/10",
+          ? "bg-nexus-accent/20 text-nexus-bright"
+          : "text-nexus-accent/80 hover:bg-nexus-accent/10",
       )}
     >
       {icon}

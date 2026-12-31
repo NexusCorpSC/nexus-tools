@@ -85,7 +85,7 @@ export default async function ProfilePage() {
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div className="space-y-1.5">
           <h1 className="text-3xl font-bold tracking-tight">{t("title")}</h1>
-          <p className="text-[#A9CDEE]">{t("subtitle")}</p>
+          <p className="text-nexus-soft">{t("subtitle")}</p>
         </div>
         <form
           action={async () => {
@@ -106,7 +106,7 @@ export default async function ProfilePage() {
         {/* A column beside the friends on a wide screen; on a narrow one its
             cards join the grid, the organizations after the friends. */}
         <div className="contents lg:block lg:space-y-5">
-          <section className="space-y-5 rounded-2xl border border-[#9ED0FF]/15 bg-[#0B3A5A]/60 p-6">
+          <section className="space-y-5 rounded-2xl border border-nexus-accent/15 bg-nexus-panel/60 p-6">
             <div className="flex items-center gap-4">
               <AvatarUpdateComponent
                 userId={userIdText}
@@ -120,21 +120,21 @@ export default async function ProfilePage() {
                   </h2>
                   <NameUpdateComponent currentName={user.name ?? ""} />
                 </div>
-                <p className="truncate text-sm text-[#A9CDEE]">
+                <p className="truncate text-sm text-nexus-soft">
                   <span className="sr-only">{t("email")} : </span>
                   {user.email}
                 </p>
               </div>
             </div>
 
-            <div className="h-px bg-[#9ED0FF]/12" />
+            <div className="h-px bg-nexus-accent/12" />
 
             <div className="space-y-1.5">
-              <p className="text-xs font-medium tracking-wider text-[#86AED2] uppercase">
+              <p className="text-xs font-medium tracking-wider text-nexus-tint-69 uppercase">
                 {t("userId")}
               </p>
-              <div className="flex h-10 items-center gap-2 rounded-lg bg-[#061E30]/70 pr-1 pl-3">
-                <span className="flex-1 truncate font-mono text-sm text-[#CCE7FF]">
+              <div className="flex h-10 items-center gap-2 rounded-lg bg-nexus-deep/70 pr-1 pl-3">
+                <span className="flex-1 truncate font-mono text-sm text-nexus-bright">
                   {userIdText}
                 </span>
                 <CopyButton value={userIdText} label={t("copyUserId")} />
@@ -146,17 +146,17 @@ export default async function ProfilePage() {
 
           <PresenceCard initial={presence} />
 
-          <section className="order-last space-y-2 rounded-2xl border border-[#9ED0FF]/15 bg-[#0B3A5A]/60 p-6 lg:order-none">
+          <section className="order-last space-y-2 rounded-2xl border border-nexus-accent/15 bg-nexus-panel/60 p-6 lg:order-none">
             <h2 className="mb-2 text-lg font-semibold">{t("organizations")}</h2>
             {organizations.length === 0 ? (
-              <p className="text-sm text-[#A9CDEE]">{t("noOrganizations")}</p>
+              <p className="text-sm text-nexus-soft">{t("noOrganizations")}</p>
             ) : (
               <ul className="-mx-2.5">
                 {organizations.map((org) => (
                   <li key={org._id.toString()}>
                     <Link
                       href={`/orgs/${org._id}`}
-                      className="flex items-center gap-3.5 rounded-xl p-2.5 hover:bg-[#9ED0FF]/8"
+                      className="flex items-center gap-3.5 rounded-xl p-2.5 hover:bg-nexus-accent/8"
                     >
                       {org.image ? (
                         <Image
@@ -164,29 +164,29 @@ export default async function ProfilePage() {
                           alt=""
                           width={44}
                           height={44}
-                          className="size-11 shrink-0 rounded-lg border border-[#9ED0FF]/15 object-cover"
+                          className="size-11 shrink-0 rounded-lg border border-nexus-accent/15 object-cover"
                         />
                       ) : (
-                        <div className="flex size-11 shrink-0 items-center justify-center rounded-lg border border-[#9ED0FF]/15 bg-[#061E30] text-xs font-bold text-[#9ED0FF]">
+                        <div className="flex size-11 shrink-0 items-center justify-center rounded-lg border border-nexus-accent/15 bg-nexus-deep text-xs font-bold text-nexus-accent">
                           {org.name.slice(0, 2).toUpperCase()}
                         </div>
                       )}
                       <div className="min-w-0 flex-1">
                         <p className="truncate font-semibold">{org.name}</p>
                         {org.members[0]?.rank ? (
-                          <p className="truncate text-sm text-[#A9CDEE]">
+                          <p className="truncate text-sm text-nexus-soft">
                             {org.members[0].rank}
                           </p>
                         ) : null}
                       </div>
-                      <ChevronRightIcon className="size-4.5 shrink-0 text-[#86AED2]" />
+                      <ChevronRightIcon className="size-4.5 shrink-0 text-nexus-tint-69" />
                     </Link>
                   </li>
                 ))}
               </ul>
             )}
             {displayOrg.organizations.length > 0 ? (
-              <div className="border-t border-[#9ED0FF]/12 pt-4">
+              <div className="border-t border-nexus-accent/12 pt-4">
                 <DisplayOrgPicker
                   initialOrgId={displayOrg.orgId}
                   organizations={displayOrg.organizations}

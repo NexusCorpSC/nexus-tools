@@ -38,11 +38,11 @@ export function TimelineLiveBanner() {
         <span className="size-2 rounded-full bg-[#7FF0D0]" />
         {t("live")}
       </span>
-      <span className="font-semibold text-[#E3F1FF]">{event.name}</span>
-      <span className="text-[#9ED0FF]/80">
+      <span className="font-semibold text-nexus-ink">{event.name}</span>
+      <span className="text-nexus-accent/80">
         {others.length > 0 ? t("andMore", { count: others.length }) : event.summary}
       </span>
-      <span className="font-semibold text-[#9ED0FF]">{t("see")} →</span>
+      <span className="font-semibold text-nexus-accent">{t("see")} →</span>
     </Link>
   );
 }

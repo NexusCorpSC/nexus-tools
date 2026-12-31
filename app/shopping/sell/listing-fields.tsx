@@ -47,10 +47,10 @@ export function CatalogueFields({
         </label>
         <input type="hidden" name="itemSlug" value={picked?.slug ?? ""} />
         {picked ? (
-          <div className="flex items-center justify-between gap-3 rounded-xl border border-[#9ED0FF]/25 bg-[#092F49]/50 px-3 py-2">
+          <div className="flex items-center justify-between gap-3 rounded-xl border border-nexus-accent/25 bg-nexus-bg/50 px-3 py-2">
             <div className="min-w-0">
-              <p className="font-semibold text-[#CCE7FF]">{picked.name}</p>
-              <p className="text-xs text-[#9ED0FF]/80">
+              <p className="font-semibold text-nexus-bright">{picked.name}</p>
+              <p className="text-xs text-nexus-accent/80">
                 {[picked.category, picked.manufacturer]
                   .filter(Boolean)
                   .join(" · ")}
@@ -77,12 +77,12 @@ export function CatalogueFields({
               placeholder={t("catalogueSearchPlaceholder")}
             />
             {search.trim().length >= 2 && (
-              <ul className="max-h-64 overflow-y-auto rounded-md border border-[#9ED0FF]/25 bg-[#092F49]">
+              <ul className="max-h-64 overflow-y-auto rounded-md border border-nexus-accent/25 bg-nexus-bg">
                 {results.map((item) => (
                   <li key={item.slug}>
                     <button
                       type="button"
-                      className="flex w-full flex-col items-start px-3 py-2 text-left text-sm hover:bg-[#0B3A5A]"
+                      className="flex w-full flex-col items-start px-3 py-2 text-left text-sm hover:bg-nexus-panel"
                       onClick={() => {
                         const nextName = name.trim() ? name : item.name;
                         setNameState(nextName);
@@ -90,8 +90,8 @@ export function CatalogueFields({
                         setSearch("");
                       }}
                     >
-                      <span className="text-[#CCE7FF]">{item.name}</span>
-                      <span className="text-xs text-[#9ED0FF]/80">
+                      <span className="text-nexus-bright">{item.name}</span>
+                      <span className="text-xs text-nexus-accent/80">
                         {[item.category, item.manufacturer]
                           .filter(Boolean)
                           .join(" · ")}
@@ -100,7 +100,7 @@ export function CatalogueFields({
                   </li>
                 ))}
                 {!isLoading && results.length === 0 && (
-                  <li className="px-3 py-2 text-sm text-[#9ED0FF]/80">
+                  <li className="px-3 py-2 text-sm text-nexus-accent/80">
                     {t("catalogueNone")}
                   </li>
                 )}
@@ -108,7 +108,7 @@ export function CatalogueFields({
             )}
           </div>
         )}
-        <p className="text-sm/6 text-[#9ED0FF]/80">{t("catalogueHelp")}</p>
+        <p className="text-sm/6 text-nexus-accent/80">{t("catalogueHelp")}</p>
       </div>
 
       <div>
@@ -159,7 +159,7 @@ export function PickupField({
         placeholder={t("pickupPlaceholder")}
         aria-label={t("pickup")}
       />
-      <p className="text-sm/6 text-[#9ED0FF]/80">{t("pickupHelp")}</p>
+      <p className="text-sm/6 text-nexus-accent/80">{t("pickupHelp")}</p>
     </div>
   );
 }

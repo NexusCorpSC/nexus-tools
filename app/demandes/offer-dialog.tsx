@@ -179,11 +179,11 @@ function OfferDialog({ requestId, onClose }: { requestId: string; onClose: () =>
         {loadFailed ? (
           <p className="text-sm text-red-300">{t("errors.load")}</p>
         ) : !request ? (
-          <p className="text-sm text-[#A9CDEE]">{t("loading")}</p>
+          <p className="text-sm text-nexus-soft">{t("loading")}</p>
         ) : (
           <form onSubmit={submit} className="space-y-4">
             <fieldset className="space-y-2">
-              <legend className="mb-1.5 text-xs font-medium text-[#A9CDEE]">
+              <legend className="mb-1.5 text-xs font-medium text-nexus-soft">
                 {t("offer.fromInventory")}
               </legend>
               {detail.lots.map((lot) => (
@@ -210,7 +210,7 @@ function OfferDialog({ requestId, onClose }: { requestId: string; onClose: () =>
             </fieldset>
 
             <div className="grid gap-3 sm:grid-cols-3">
-              <label className="space-y-1.5 text-xs font-medium text-[#A9CDEE]">
+              <label className="space-y-1.5 text-xs font-medium text-nexus-soft">
                 {t("offer.quantity")}
                 <span className="relative block">
                   <input
@@ -222,14 +222,14 @@ function OfferDialog({ requestId, onClose }: { requestId: string; onClose: () =>
                     required
                   />
                   {request.unit && (
-                    <span className="pointer-events-none absolute inset-y-0 right-3 flex items-center text-xs text-[#7E9FB7]">
+                    <span className="pointer-events-none absolute inset-y-0 right-3 flex items-center text-xs text-nexus-dim">
                       {request.unit}
                     </span>
                   )}
                 </span>
               </label>
               {material && (
-                <label className="space-y-1.5 text-xs font-medium text-[#A9CDEE]">
+                <label className="space-y-1.5 text-xs font-medium text-nexus-soft">
                   {t("offer.quality")}
                   <input
                     id="offer-quality"
@@ -241,7 +241,7 @@ function OfferDialog({ requestId, onClose }: { requestId: string; onClose: () =>
                   />
                 </label>
               )}
-              <label className="space-y-1.5 text-xs font-medium text-[#A9CDEE]">
+              <label className="space-y-1.5 text-xs font-medium text-nexus-soft">
                 {request.unit
                   ? t("fields.pricePer", { unit: request.unit })
                   : t("fields.pricePerUnit")}
@@ -254,14 +254,14 @@ function OfferDialog({ requestId, onClose }: { requestId: string; onClose: () =>
                     className={cn(FIELD, "pr-14 font-mono")}
                     placeholder={t("negotiable")}
                   />
-                  <span className="pointer-events-none absolute inset-y-0 right-3 flex items-center text-xs text-[#7E9FB7]">
+                  <span className="pointer-events-none absolute inset-y-0 right-3 flex items-center text-xs text-nexus-dim">
                     aUEC
                   </span>
                 </span>
               </label>
             </div>
 
-            <label className="block space-y-1.5 text-xs font-medium text-[#A9CDEE]">
+            <label className="block space-y-1.5 text-xs font-medium text-nexus-soft">
               {t("offer.message")}
               <Textarea
                 id="offer-message"
@@ -275,7 +275,7 @@ function OfferDialog({ requestId, onClose }: { requestId: string; onClose: () =>
 
             {error && <p className="text-sm text-red-300">{error}</p>}
 
-            <div className="flex flex-wrap justify-end gap-2 border-t border-[#9ED0FF]/15 pt-4">
+            <div className="flex flex-wrap justify-end gap-2 border-t border-nexus-accent/15 pt-4">
               <button type="button" className={GHOST_BUTTON} onClick={onClose}>
                 {t("cancel")}
               </button>
@@ -306,8 +306,8 @@ function LotChoice({
   return (
     <label
       className={cn(
-        "flex cursor-pointer items-center gap-3 rounded-lg border bg-[#0E2C45] px-3 py-2",
-        checked ? "border-[#7FF0D0]" : "border-[#9ED0FF]/28 hover:border-[#9ED0FF]/50",
+        "flex cursor-pointer items-center gap-3 rounded-lg border bg-nexus-shade-29 px-3 py-2",
+        checked ? "border-[#7FF0D0]" : "border-nexus-accent/28 hover:border-nexus-accent/50",
       )}
     >
       <input
@@ -318,11 +318,11 @@ function LotChoice({
         className="size-4 accent-[#7FF0D0]"
       />
       <span className="min-w-0">
-        <b className="block text-[13px] font-semibold text-[#E3F1FF]">{title}</b>
-        {detail && <small className="block text-xs text-[#A9CDEE]">{detail}</small>}
+        <b className="block text-[13px] font-semibold text-nexus-ink">{title}</b>
+        {detail && <small className="block text-xs text-nexus-soft">{detail}</small>}
       </span>
       {amount && (
-        <span className="ml-auto shrink-0 font-mono text-[12.5px] text-[#E3F1FF]">
+        <span className="ml-auto shrink-0 font-mono text-[12.5px] text-nexus-ink">
           {amount}
         </span>
       )}

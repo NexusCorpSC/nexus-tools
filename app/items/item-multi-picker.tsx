@@ -49,7 +49,7 @@ export function ItemMultiPicker({
           {value.map((item) => (
             <li
               key={item.slug}
-              className="inline-flex items-center gap-1 rounded-full border border-[#9ED0FF]/25 bg-white/5 py-0.5 pl-2.5 pr-1 text-xs"
+              className="inline-flex items-center gap-1 rounded-full border border-nexus-accent/25 bg-white/5 py-0.5 pl-2.5 pr-1 text-xs"
             >
               {item.name}
               <button
@@ -81,7 +81,7 @@ export function ItemMultiPicker({
           />
 
           {open && query.trim() && (
-            <div className="absolute z-30 mt-1 max-h-64 w-full overflow-auto rounded-lg border border-[#9ED0FF]/20 bg-nexus-bg py-1 shadow-md">
+            <div className="absolute z-30 mt-1 max-h-64 w-full overflow-auto rounded-lg border border-nexus-accent/20 bg-nexus-bg py-1 shadow-md">
               {isLoading && (
                 <p className="px-3 py-2 text-xs text-muted-foreground">
                   {t("Admin.searching")}

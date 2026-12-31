@@ -43,9 +43,9 @@ export function PlanCard({
     if (!governs) return null;
 
     return (
-      <div className="flex flex-wrap items-center gap-3 rounded-xl border border-[#9ED0FF]/22 bg-[#061E30]/50 px-3.5 py-3">
-        <Layers className="size-5 shrink-0 text-[#9ED0FF]/80" aria-hidden="true" />
-        <p className="min-w-0 flex-1 text-sm text-[#9ED0FF]/80">
+      <div className="flex flex-wrap items-center gap-3 rounded-xl border border-nexus-accent/22 bg-nexus-deep/50 px-3.5 py-3">
+        <Layers className="size-5 shrink-0 text-nexus-accent/80" aria-hidden="true" />
+        <p className="min-w-0 flex-1 text-sm text-nexus-accent/80">
           {t("noPlan")}
         </p>
         <Button
@@ -65,13 +65,13 @@ export function PlanCard({
   }
 
   return (
-    <div className="flex flex-col gap-3 rounded-xl border border-[#9ED0FF]/22 bg-[#061E30]/50 px-3.5 py-3">
+    <div className="flex flex-col gap-3 rounded-xl border border-nexus-accent/22 bg-nexus-deep/50 px-3.5 py-3">
       {plans.map((plan) => (
         <div key={plan.id} className="flex flex-wrap items-center gap-3">
           <div className="min-w-0 flex-1">
             <div className="flex items-center gap-2">
               <Layers
-                className="size-5 shrink-0 text-[#9ED0FF]/80"
+                className="size-5 shrink-0 text-nexus-accent/80"
                 aria-hidden="true"
               />
               <p className="min-w-0 truncate text-[15px] font-semibold">
@@ -94,13 +94,13 @@ export function PlanCard({
                     "flex h-7 items-center rounded-md border px-2 font-mono text-[10px]",
                     plan.presenter?.phaseId === phase.id
                       ? "border-amber-300/45 bg-amber-300/12 text-amber-300"
-                      : "border-[#9ED0FF]/18 bg-[#061E30]/60 text-[#9ED0FF]/75",
+                      : "border-nexus-accent/18 bg-nexus-deep/60 text-nexus-accent/75",
                   )}
                 >
                   {index + 1}
                 </span>
               ))}
-              <p className="ml-1 min-w-0 truncate text-xs text-[#9ED0FF]/75">
+              <p className="ml-1 min-w-0 truncate text-xs text-nexus-accent/75">
                 {t("phaseCount", { count: plan.phases.length })}
                 {planDurationSec(plan.phases) > 0
                   ? ` · ${formatClock(planDurationSec(plan.phases))}`

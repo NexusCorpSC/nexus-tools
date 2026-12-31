@@ -57,11 +57,11 @@ export function ContributorPanel({
   }
 
   return (
-    <div className="space-y-5 border-t border-[#9ED0FF]/15 pt-4">
+    <div className="space-y-5 border-t border-nexus-accent/15 pt-4">
       {canAdmin ? (
         <>
           <div className="space-y-2">
-            <h3 className="text-xs font-semibold uppercase tracking-wide text-[#F2F7FC]/70">
+            <h3 className="text-xs font-semibold uppercase tracking-wide text-nexus-white/70">
               {t("trust")}
             </h3>
             <div className="flex flex-wrap gap-2">
@@ -89,11 +89,11 @@ export function ContributorPanel({
                 {t("trustSave")}
               </Button>
             </div>
-            <p className="text-xs text-[#F2F7FC]/60">{t("trustHint")}</p>
+            <p className="text-xs text-nexus-white/60">{t("trustHint")}</p>
           </div>
 
           <div className="space-y-2">
-            <h3 className="text-xs font-semibold uppercase tracking-wide text-[#F2F7FC]/70">
+            <h3 className="text-xs font-semibold uppercase tracking-wide text-nexus-white/70">
               {t("adjust")}
             </h3>
             <div className="grid gap-2 sm:grid-cols-[13rem_minmax(0,1fr)_auto]">
@@ -134,11 +134,11 @@ export function ContributorPanel({
           </div>
         </>
       ) : (
-        <p className="text-xs text-[#F2F7FC]/60">{t("adminOnly")}</p>
+        <p className="text-xs text-nexus-white/60">{t("adminOnly")}</p>
       )}
 
       <div className="space-y-2">
-        <h3 className="text-xs font-semibold uppercase tracking-wide text-[#F2F7FC]/70">
+        <h3 className="text-xs font-semibold uppercase tracking-wide text-nexus-white/70">
           {t("sanction")}
         </h3>
         <Input

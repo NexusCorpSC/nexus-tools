@@ -24,8 +24,8 @@ export function DeliveryLine({
   return (
     <div className="space-y-1 text-xs">
       <p className="flex flex-wrap items-center gap-x-2 gap-y-1">
-        <span className="font-semibold text-[#E3F1FF]">{delivery.user.name}</span>
-        <span className="font-mono text-[#E3F1FF]">
+        <span className="font-semibold text-nexus-ink">{delivery.user.name}</span>
+        <span className="font-mono text-nexus-ink">
           {kind === "collect" ? qty(delivery.quantity, unit) : `× ${delivery.quantity}`}
           {delivery.quality !== undefined && ` · Q ${delivery.quality}`}
         </span>
@@ -43,14 +43,14 @@ export function DeliveryLine({
           <span className="font-mono text-[#F5C46B]">{t("review.merit", { merit: format.number(delivery.merit) })}</span>
         )}
         {delivery.reward !== undefined && (
-          <span className="font-mono text-[#E3F1FF]">
+          <span className="font-mono text-nexus-ink">
             {format.number(delivery.reward)} aUEC
             {delivery.paidAt ? ` · ${t("review.paid")}` : ` · ${t("review.unpaid")}`}
           </span>
         )}
       </p>
       {delivery.lotName && <p className={MUTED}>{t("review.lot", { name: delivery.lotName })}</p>}
-      {delivery.note && <p className="text-[#CCE7FF]">« {delivery.note} »</p>}
+      {delivery.note && <p className="text-nexus-bright">« {delivery.note} »</p>}
       {proof?.gameLog && (
         <p className="text-[#7FF0D0]">
           {t("review.proofGameLog", {

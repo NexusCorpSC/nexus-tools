@@ -546,7 +546,7 @@ export function ItemForm({
         onChange={setLinkedBlueprints}
       />
 
-      <fieldset className="space-y-3 rounded-xl border border-[#9ED0FF]/15 p-4">
+      <fieldset className="space-y-3 rounded-xl border border-nexus-accent/15 p-4">
         <legend className="px-1 text-sm font-medium">
           {t("variantsLegend")}
         </legend>
@@ -573,7 +573,7 @@ export function ItemForm({
         </div>
       </fieldset>
 
-      <fieldset className="space-y-3 rounded-xl border border-[#9ED0FF]/15 p-4">
+      <fieldset className="space-y-3 rounded-xl border border-nexus-accent/15 p-4">
         <legend className="px-1 text-sm font-medium">{t("setLegend")}</legend>
         <p className="text-xs text-nexus">{t("setHint")}</p>
         <div className="space-y-1.5">

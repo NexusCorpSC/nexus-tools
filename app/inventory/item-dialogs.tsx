@@ -257,8 +257,8 @@ export function AddItemDialog({
             aria-pressed={orgVisible}
             className={`w-full flex items-center justify-between gap-3 rounded-lg border px-3 py-2.5 text-sm transition-colors ${
               orgVisible
-                ? "border-[#9ED0FF]/60 bg-[#9ED0FF]/12 text-[#CCE7FF]"
-                : "border-[#9ED0FF]/15 hover:bg-[#9ED0FF]/5 text-[#7E9FB7]"
+                ? "border-nexus-accent/60 bg-nexus-accent/12 text-nexus-bright"
+                : "border-nexus-accent/15 hover:bg-nexus-accent/5 text-nexus-dim"
             }`}
           >
             <div className="flex items-center gap-2">
@@ -267,11 +267,11 @@ export function AddItemDialog({
             </div>
             <span
               className={`inline-flex h-5 w-9 shrink-0 items-center rounded-full border-2 border-transparent transition-colors ${
-                orgVisible ? "bg-[#9ED0FF]" : "bg-[#9ED0FF]/20"
+                orgVisible ? "bg-nexus-accent" : "bg-nexus-accent/20"
               }`}
             >
               <span
-                className={`pointer-events-none block h-4 w-4 rounded-full bg-[#061E30] shadow-sm transition-transform ${
+                className={`pointer-events-none block h-4 w-4 rounded-full bg-nexus-deep shadow-sm transition-transform ${
                   orgVisible ? "translate-x-4" : "translate-x-0"
                 }`}
               />

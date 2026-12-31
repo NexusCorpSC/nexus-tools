@@ -19,7 +19,7 @@ import {
 const STATUS_STYLES: Record<TimelineBugStatus, string> = {
   open: "border-[#FFA08C]/45 bg-[#FF8C78]/8 text-[#FFB4A8]",
   workaround: "border-[#F5C46B]/45 bg-[#FCD34D]/10 text-[#F7D68F]",
-  fixed: "border-[#9ED0FF]/28 text-[#A9CDEE]",
+  fixed: "border-nexus-accent/28 text-nexus-soft",
 };
 
 async function send(
@@ -58,7 +58,7 @@ function BugForm({
 
   return (
     <form
-      className="space-y-3 rounded-lg border border-[#9ED0FF]/20 bg-[#030912]/25 p-4"
+      className="space-y-3 rounded-lg border border-nexus-accent/20 bg-nexus-shade-2/25 p-4"
       onSubmit={(event) => {
         event.preventDefault();
         setError(null);
@@ -153,7 +153,7 @@ export function BugsPanel({
   return (
     <section
       aria-labelledby="event-bugs"
-      className="space-y-1 rounded-xl border border-[#9ED0FF]/15 bg-[#0E2C45] p-5"
+      className="space-y-1 rounded-xl border border-nexus-accent/15 bg-nexus-shade-29 p-5"
     >
       <div className="mb-2 flex flex-wrap items-center gap-2.5">
         <h2 id="event-bugs" className="text-lg font-semibold">
@@ -165,7 +165,7 @@ export function BugsPanel({
             <button
               type="button"
               onClick={() => setAdding(true)}
-              className="ml-auto h-8 rounded-lg bg-[#2670D3] px-3 text-[13px] font-semibold text-white hover:bg-[#2569C4]"
+              className="ml-auto h-8 rounded-lg bg-nexus-tint-48 px-3 text-[13px] font-semibold text-white hover:bg-nexus-tint-45"
             >
               {t("report")}
             </button>
@@ -201,11 +201,11 @@ export function BugsPanel({
           return (
             <li
               key={bug.id}
-              className="grid gap-x-4 gap-y-2 border-t border-[#9ED0FF]/12 py-4 first:border-t-0 sm:grid-cols-[minmax(0,1fr)_auto]"
+              className="grid gap-x-4 gap-y-2 border-t border-nexus-accent/12 py-4 first:border-t-0 sm:grid-cols-[minmax(0,1fr)_auto]"
             >
               <div className="min-w-0 space-y-1.5">
                 <div className="flex flex-wrap items-center gap-2">
-                  <h3 className="font-semibold text-[#E3F1FF]">{bug.title}</h3>
+                  <h3 className="font-semibold text-nexus-ink">{bug.title}</h3>
                   <span
                     className={`rounded-full border px-2.5 py-0.5 text-xs font-semibold ${STATUS_STYLES[bug.status]}`}
                   >
@@ -247,7 +247,7 @@ export function BugsPanel({
                           if (result.ok) replace(result.data as TimelineBug);
                         })
                       }
-                      className="h-8 rounded-md border border-[#9ED0FF]/25 bg-[#071E30] px-2 text-xs"
+                      className="h-8 rounded-md border border-nexus-accent/25 bg-nexus-shade-17 px-2 text-xs"
                     >
                       {TIMELINE_BUG_STATUSES.map((status) => (
                         <option key={status} value={status}>
@@ -297,7 +297,7 @@ export function BugsPanel({
                   className={`h-8 whitespace-nowrap rounded-lg border px-3 text-[13px] font-semibold disabled:opacity-60 ${
                     bug.mine
                       ? "border-[#7FF0D0]/50 bg-[#7FF0D0]/10 text-[#7FF0D0]"
-                      : "border-[#9ED0FF]/28 bg-[#0B3A5A]/60 text-[#CCE7FF]"
+                      : "border-nexus-accent/28 bg-nexus-panel/60 text-nexus-bright"
                   }`}
                 >
                   {t("metoo", { count: bug.affected })}

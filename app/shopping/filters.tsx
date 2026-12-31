@@ -13,13 +13,13 @@ import { FAMILY_ICON, IconTile } from "@/app/shopping/ui";
 import { listingFamily, type ListingFamily } from "@/lib/listing-categories";
 
 const SELECT =
-  "h-9 rounded-md border border-[#9ED0FF]/30 bg-[#092F49]/60 px-2 text-sm text-[#C9E4FF]";
+  "h-9 rounded-md border border-nexus-accent/30 bg-nexus-bg/60 px-2 text-sm text-nexus-fg";
 const CHIP =
   "inline-flex h-8 items-center rounded-full border px-3 text-sm whitespace-nowrap transition-colors";
-const CHIP_ON = "border-[#CCE7FF] bg-[#CCE7FF] font-semibold text-[#062338]";
-const CHIP_OFF = "border-[#9ED0FF]/20 text-[#C9E4FF] hover:border-[#9ED0FF]/50";
+const CHIP_ON = "border-nexus-bright bg-nexus-bright font-semibold text-nexus-abyss";
+const CHIP_OFF = "border-nexus-accent/20 text-nexus-fg hover:border-nexus-accent/50";
 const EYEBROW =
-  "text-xs font-semibold tracking-wider text-[#9ED0FF]/80 uppercase";
+  "text-xs font-semibold tracking-wider text-nexus-accent/80 uppercase";
 
 /**
  * Les filtres vivent dans l'adresse : la page serveur les relit, et un
@@ -77,7 +77,7 @@ export function ListingSearchBar() {
       <div className="relative min-w-[220px] flex-[1_1_280px]">
         <MagnifyingGlassIcon
           aria-hidden="true"
-          className="pointer-events-none absolute top-1/2 left-2.5 size-4 -translate-y-1/2 text-[#9ED0FF]/75"
+          className="pointer-events-none absolute top-1/2 left-2.5 size-4 -translate-y-1/2 text-nexus-accent/75"
         />
         <Input
           type="search"
@@ -170,8 +170,8 @@ export function CategoryTiles({
           className={cn(
             "flex shrink-0 items-center gap-2.5 rounded-xl border py-2 pr-4 pl-2 text-left transition-colors",
             tile.on
-              ? "border-[#CCE7FF]/70 bg-[#CCE7FF]/8"
-              : "border-[#9ED0FF]/15 bg-[#0B3A5A]/55 hover:border-[#9ED0FF]/45",
+              ? "border-nexus-bright/70 bg-nexus-bright/8"
+              : "border-nexus-accent/15 bg-nexus-panel/55 hover:border-nexus-accent/45",
           )}
           onClick={() => apply(tile.values)}
         >
@@ -180,10 +180,10 @@ export function CategoryTiles({
             className="size-8"
           />
           <span>
-            <span className="block text-sm font-semibold text-[#C9E4FF]">
+            <span className="block text-sm font-semibold text-nexus-fg">
               {tile.label}
             </span>
-            <span className="block font-mono text-xs text-[#9ED0FF]/75">
+            <span className="block font-mono text-xs text-nexus-accent/75">
               {tile.count}
             </span>
           </span>

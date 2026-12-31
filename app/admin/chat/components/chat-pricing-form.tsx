@@ -103,17 +103,17 @@ export function ChatPricingForm({
         event.preventDefault();
         run(draft, t("saved"));
       }}
-      className="space-y-4 rounded-xl border border-[#9ED0FF]/14 bg-[#092840]/75 p-4"
+      className="space-y-4 rounded-xl border border-nexus-accent/14 bg-nexus-shade-25/75 p-4"
     >
       <div>
-        <h2 className="text-sm font-semibold uppercase tracking-wide text-[#F2F7FC]/70">
+        <h2 className="text-sm font-semibold uppercase tracking-wide text-nexus-white/70">
           {t("title")}
         </h2>
-        <p className="mt-1 text-xs text-[#F2F7FC]/55">{t("intro")}</p>
+        <p className="mt-1 text-xs text-nexus-white/55">{t("intro")}</p>
       </div>
       <div className="overflow-x-auto">
         <table className="text-sm">
-          <thead className="text-left text-xs uppercase tracking-wide text-[#F2F7FC]/60">
+          <thead className="text-left text-xs uppercase tracking-wide text-nexus-white/60">
             <tr>
               <th className="px-2 py-1.5 font-semibold">{t("model")}</th>
               {RATE_KEYS.map((key) => (
@@ -148,8 +148,8 @@ export function ChatPricingForm({
                 }));
               return (
                 <Fragment key={model}>
-                  <tr className="border-t border-[#9ED0FF]/8">
-                    <td className="px-2 py-1.5 text-[#F2F7FC]">
+                  <tr className="border-t border-nexus-accent/8">
+                    <td className="px-2 py-1.5 text-nexus-white">
                       {CHAT_MODEL_LABELS[model]}
                     </td>
                     {RATE_KEYS.map((key) =>
@@ -162,7 +162,7 @@ export function ChatPricingForm({
                   </tr>
                   {long && (
                     <tr>
-                      <td className="px-2 py-1.5 text-xs text-[#F2F7FC]/70">
+                      <td className="px-2 py-1.5 text-xs text-nexus-white/70">
                         <span className="flex items-center gap-1.5">
                           {t("longContext")}
                           <Input

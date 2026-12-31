@@ -124,7 +124,7 @@ export function EventCalendar({
       <div className="flex flex-wrap items-center justify-between gap-3">
         <nav
           aria-label={t("filter")}
-          className="flex gap-1 rounded-xl border border-[#9ED0FF]/15 bg-[#092840]/80 p-1"
+          className="flex gap-1 rounded-xl border border-nexus-accent/15 bg-nexus-shade-25/80 p-1"
         >
           {tabs.map((tab) => (
             <Link
@@ -138,7 +138,7 @@ export function EventCalendar({
               className={cn(
                 "flex h-9 items-center rounded-lg px-3.5 text-sm font-medium",
                 view === tab.view
-                  ? "bg-[#123E60] text-white"
+                  ? "bg-nexus-shade-37 text-white"
                   : "text-white/70 hover:text-white",
               )}
             >
@@ -218,7 +218,7 @@ function WeekStrip({ week, events }: { week: Date[]; events: OrgEventView[] }) {
             <span
               className={cn(
                 "hidden text-xs sm:block",
-                today ? "" : count > 0 ? "text-[#9ED0FF]" : "text-white/50",
+                today ? "" : count > 0 ? "text-nexus-accent" : "text-white/50",
               )}
             >
               {count > 0 ? t("outings", { count }) : "—"}
@@ -228,7 +228,7 @@ function WeekStrip({ week, events }: { week: Date[]; events: OrgEventView[] }) {
                 aria-hidden="true"
                 className={cn(
                   "size-1.5 rounded-full sm:hidden",
-                  today ? "bg-[#06233A]" : "bg-[#9ED0FF]",
+                  today ? "bg-nexus-shade-20" : "bg-nexus-accent",
                 )}
               />
             ) : null}
@@ -237,9 +237,9 @@ function WeekStrip({ week, events }: { week: Date[]; events: OrgEventView[] }) {
         const className = cn(
           "flex flex-col gap-1 rounded-xl p-2 sm:p-2.5",
           today
-            ? "bg-[#9ED0FF] text-[#06233A]"
-            : "border border-[#9ED0FF]/15 bg-[#092840]/75",
-          count > 0 && !today && "hover:border-[#9ED0FF]/45",
+            ? "bg-nexus-accent text-nexus-shade-20"
+            : "border border-nexus-accent/15 bg-nexus-shade-25/75",
+          count > 0 && !today && "hover:border-nexus-accent/45",
         );
         return count > 0 ? (
           <a key={key} href={`#day-${key}`} className={className}>
@@ -330,7 +330,7 @@ export function EventRow({
   return (
     <article
       className={cn(
-        "relative flex flex-wrap items-center gap-x-5 gap-y-3 rounded-[14px] border border-[#9ED0FF]/15 bg-[#092840]/75 px-5 py-4 transition-colors hover:border-[#9ED0FF]/45",
+        "relative flex flex-wrap items-center gap-x-5 gap-y-3 rounded-[14px] border border-nexus-accent/15 bg-nexus-shade-25/75 px-5 py-4 transition-colors hover:border-nexus-accent/45",
         ended && "opacity-80",
       )}
     >
@@ -341,7 +341,7 @@ export function EventRow({
         <div className="flex flex-wrap items-center gap-2">
           <Link
             href={href}
-            className="text-lg font-semibold text-white after:absolute after:inset-0 after:rounded-[14px] hover:text-[#CFE8FF]"
+            className="text-lg font-semibold text-white after:absolute after:inset-0 after:rounded-[14px] hover:text-nexus-tint-92"
           >
             {event.title}
           </Link>
@@ -371,7 +371,7 @@ export function EventRow({
         <div className="flex flex-wrap gap-x-4 gap-y-1 text-sm text-white/70">
           {place ? (
             <span className="inline-flex items-center gap-1.5">
-              <MapPin className="size-3.5 text-[#9ED0FF]" aria-hidden="true" />
+              <MapPin className="size-3.5 text-nexus-accent" aria-hidden="true" />
               {place}
             </span>
           ) : null}
@@ -386,11 +386,11 @@ export function EventRow({
               <Avatar
                 key={participant.userId}
                 name={participant.name}
-                className="-ml-2 border-2 border-[#0A2A44]"
+                className="-ml-2 border-2 border-nexus-shade-28"
               />
             ))}
             {moreFaces > 0 ? (
-              <span className="-ml-2 flex size-7 items-center justify-center rounded-full border-2 border-[#0A2A44] bg-[#123E60] text-[11px] font-semibold">
+              <span className="-ml-2 flex size-7 items-center justify-center rounded-full border-2 border-nexus-shade-28 bg-nexus-shade-37 text-[11px] font-semibold">
                 +{moreFaces}
               </span>
             ) : null}
@@ -407,7 +407,7 @@ export function EventRow({
         {event.canRegister && !registered && !ended ? (
           <Link
             href={`${href}#inscription`}
-            className="relative z-10 inline-flex h-9 items-center rounded-lg border border-[#9ED0FF] px-3.5 text-sm font-semibold text-[#9ED0FF] hover:bg-[#9ED0FF]/10"
+            className="relative z-10 inline-flex h-9 items-center rounded-lg border border-nexus-accent px-3.5 text-sm font-semibold text-nexus-accent hover:bg-nexus-accent/10"
           >
             {t("Registration.register")}
           </Link>
@@ -464,7 +464,7 @@ export function PersonalTag() {
   const t = useTranslations("OrgEvents.Personal");
   return (
     <span
-      className="inline-flex h-5 min-w-6 items-center justify-center rounded-[5px] px-1.5 font-mono text-[10px] font-bold tracking-wide text-[#071A2B]"
+      className="inline-flex h-5 min-w-6 items-center justify-center rounded-[5px] px-1.5 font-mono text-[10px] font-bold tracking-wide text-nexus-shade-12"
       style={{ backgroundColor: PERSONAL_COLOR }}
     >
       {t("tag")}
@@ -486,7 +486,7 @@ function PersonalLine() {
 export function OrgTag({ org }: { org: ColoredOrg }) {
   return (
     <span
-      className="inline-flex h-5 min-w-6 items-center justify-center rounded-[5px] px-1.5 font-mono text-[10px] font-bold tracking-wide text-[#071A2B]"
+      className="inline-flex h-5 min-w-6 items-center justify-center rounded-[5px] px-1.5 font-mono text-[10px] font-bold tracking-wide text-nexus-shade-12"
       style={{ backgroundColor: org.color ?? orgColor(org.id) }}
     >
       {org.tag || org.name.slice(0, 3).toUpperCase()}
@@ -518,7 +518,7 @@ function TimeColumn({
 }) {
   const { time } = useFormats();
   return (
-    <div className="flex w-full items-baseline gap-2 font-mono text-[15px] text-[#9ED0FF] sm:w-16 sm:flex-col sm:gap-0.5">
+    <div className="flex w-full items-baseline gap-2 font-mono text-[15px] text-nexus-accent sm:w-16 sm:flex-col sm:gap-0.5">
       <span>{time.format(new Date(startsAt))}</span>
       <span className="text-xs text-white/60">
         → {time.format(new Date(endsAt))}

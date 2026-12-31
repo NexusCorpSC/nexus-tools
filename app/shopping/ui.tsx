@@ -30,21 +30,21 @@ export const PAGE_SHELL =
 
 /** Une carte de verre, la brique des sections. */
 export const GLASS_CARD =
-  "rounded-2xl border border-[#9ED0FF]/15 bg-[#0B3A5A]/60 shadow-xl shadow-black/20 backdrop-blur-sm";
+  "rounded-2xl border border-nexus-accent/15 bg-nexus-panel/60 shadow-xl shadow-black/20 backdrop-blur-sm";
 
 /** Le conteneur sombre commun à toutes les pages de la marketplace. */
 export const PAGE_PANEL =
-  "m-2 mx-auto space-y-6 rounded-2xl border border-[#9ED0FF]/15 bg-[#0B3A5A]/60 p-6 shadow-xl shadow-black/20 backdrop-blur-sm";
+  "m-2 mx-auto space-y-6 rounded-2xl border border-nexus-accent/15 bg-nexus-panel/60 p-6 shadow-xl shadow-black/20 backdrop-blur-sm";
 
 /** Un bloc de texte (message, réponse) posé sur le conteneur. */
 export const TEXT_BOX =
-  "whitespace-pre-wrap rounded-xl border border-[#9ED0FF]/15 bg-[#092F49]/50 p-4 text-sm";
+  "whitespace-pre-wrap rounded-xl border border-nexus-accent/15 bg-nexus-bg/50 p-4 text-sm";
 
 /** Une ligne cliquable d'une liste (commandes, outils du back-office). */
 export const ROW_LINK =
-  "block rounded-xl border border-[#9ED0FF]/25 bg-[#092F49]/50 px-4 py-3 transition-colors hover:border-[#9ED0FF]/50";
+  "block rounded-xl border border-nexus-accent/25 bg-nexus-bg/50 px-4 py-3 transition-colors hover:border-nexus-accent/50";
 
-export const MUTED = "text-[#9ED0FF]/80";
+export const MUTED = "text-nexus-accent/80";
 
 const STATUS_TONE: Record<OrderStatus, string> = {
   PENDING: "border-amber-300/50 text-amber-200",
@@ -52,9 +52,9 @@ const STATUS_TONE: Record<OrderStatus, string> = {
   CONFIRMED: "border-emerald-300/40 text-emerald-200",
   ACCEPTED: "border-emerald-300/40 text-emerald-200",
   READY: "border-violet-300/40 text-violet-200",
-  DELIVERED: "border-[#9ED0FF]/40 text-[#CCE7FF]",
+  DELIVERED: "border-nexus-accent/40 text-nexus-bright",
   REFUSED: "border-red-300/40 text-red-200",
-  CANCELLED: "border-[#9ED0FF]/25 text-[#9ED0FF]/80",
+  CANCELLED: "border-nexus-accent/25 text-nexus-accent/80",
 };
 
 /** L'état d'une commande, dans la même pastille que les contributions. */
@@ -82,7 +82,7 @@ const TAG_TONE = {
   warn: "bg-amber-300/12 text-amber-200",
   bad: "bg-red-300/12 text-red-200",
   info: "bg-sky-300/12 text-sky-200",
-  dim: "bg-[#9ED0FF]/8 text-[#9ED0FF]/80",
+  dim: "bg-nexus-accent/8 text-nexus-accent/80",
 } as const;
 
 /** Une petite étiquette d'état : stock, type d'annonce. */
@@ -155,7 +155,7 @@ export function ShopLogo({
     <span
       aria-hidden="true"
       className={cn(
-        "grid size-9 shrink-0 place-items-center rounded-lg text-sm font-bold text-[#062338]",
+        "grid size-9 shrink-0 place-items-center rounded-lg text-sm font-bold text-nexus-abyss",
         className,
       )}
       style={{ background: LOGO_TONES[hash % LOGO_TONES.length] }}
@@ -227,12 +227,12 @@ export function ListingVisual({
       <Icon
         strokeWidth={1.4}
         className={cn(
-          "absolute inset-0 m-auto size-[38%] text-[#CCE7FF]/75",
+          "absolute inset-0 m-auto size-[38%] text-nexus-bright/75",
           iconClassName,
         )}
       />
       {caption && (
-        <span className="absolute bottom-2 left-2.5 right-2.5 truncate font-mono text-[10.5px] font-semibold tracking-wider text-[#9ED0FF]/80 uppercase">
+        <span className="absolute bottom-2 left-2.5 right-2.5 truncate font-mono text-[10.5px] font-semibold tracking-wider text-nexus-accent/80 uppercase">
           {caption}
         </span>
       )}
@@ -243,10 +243,10 @@ export function ListingVisual({
 /** La pastille à point lumineux posée au-dessus des titres, comme l'accueil. */
 export function PagePill({ children }: { children: ReactNode }) {
   return (
-    <span className="inline-flex w-fit items-center gap-2 rounded-full border border-[#9ED0FF]/30 bg-[#9ED0FF]/10 px-3.5 py-1 text-xs font-medium text-[#9ED0FF] backdrop-blur-sm">
+    <span className="inline-flex w-fit items-center gap-2 rounded-full border border-nexus-accent/30 bg-nexus-accent/10 px-3.5 py-1 text-xs font-medium text-nexus-accent backdrop-blur-sm">
       <span className="relative flex size-2">
-        <span className="absolute inline-flex size-full rounded-full bg-[#9ED0FF] opacity-75 motion-safe:animate-ping" />
-        <span className="relative inline-flex size-2 rounded-full bg-[#9ED0FF]" />
+        <span className="absolute inline-flex size-full rounded-full bg-nexus-accent opacity-75 motion-safe:animate-ping" />
+        <span className="relative inline-flex size-2 rounded-full bg-nexus-accent" />
       </span>
       {children}
     </span>
@@ -265,7 +265,7 @@ export function IconTile({
     <span
       aria-hidden="true"
       className={cn(
-        "grid size-9 shrink-0 place-items-center rounded-lg border border-[#9ED0FF]/25 bg-[#9ED0FF]/8 text-[#9ED0FF]",
+        "grid size-9 shrink-0 place-items-center rounded-lg border border-nexus-accent/25 bg-nexus-accent/8 text-nexus-accent",
         className,
       )}
     >
@@ -299,7 +299,7 @@ export function ListingCard({
   shop?: { href: string; name: string; logo?: string };
 }) {
   return (
-    <article className="group relative flex flex-col overflow-hidden rounded-2xl border border-[#9ED0FF]/15 bg-[#0B3A5A]/60 transition-colors hover:border-[#9ED0FF]/45">
+    <article className="group relative flex flex-col overflow-hidden rounded-2xl border border-nexus-accent/15 bg-nexus-panel/60 transition-colors hover:border-nexus-accent/45">
       <ListingVisual
         image={image}
         family={family}
@@ -307,7 +307,7 @@ export function ListingCard({
         className="aspect-16/10 w-full"
       />
       <div className="flex flex-1 flex-col gap-1.5 p-3">
-        <h3 className="font-semibold text-[#C9E4FF]">
+        <h3 className="font-semibold text-nexus-fg">
           <Link href={href} className="after:absolute after:inset-0">
             {name}
           </Link>
@@ -320,7 +320,7 @@ export function ListingCard({
           </p>
         )}
         <div className="mt-auto flex items-center justify-between gap-2 pt-1.5">
-          <span className="font-mono font-semibold text-[#CCE7FF]">
+          <span className="font-mono font-semibold text-nexus-bright">
             {price}
           </span>
           <Tag tone={tag.tone}>{tag.label}</Tag>
@@ -330,7 +330,7 @@ export function ListingCard({
         <Link
           href={shop.href}
           className={cn(
-            "relative z-10 flex items-center gap-2 border-t border-[#9ED0FF]/15 px-3 py-2 text-xs transition-colors hover:text-[#CCE7FF]",
+            "relative z-10 flex items-center gap-2 border-t border-nexus-accent/15 px-3 py-2 text-xs transition-colors hover:text-nexus-bright",
             MUTED,
           )}
         >
@@ -361,11 +361,11 @@ export function ShopCard({
   return (
     <Link
       href={href}
-      className="flex items-center gap-3 rounded-2xl border border-[#9ED0FF]/15 bg-[#0B3A5A]/60 px-3.5 py-3 transition-colors hover:border-[#9ED0FF]/45"
+      className="flex items-center gap-3 rounded-2xl border border-nexus-accent/15 bg-nexus-panel/60 px-3.5 py-3 transition-colors hover:border-nexus-accent/45"
     >
       <ShopLogo name={name} logo={logo} className="size-10" />
       <span className="min-w-0">
-        <span className="block truncate font-semibold text-[#C9E4FF]">
+        <span className="block truncate font-semibold text-nexus-fg">
           {name}
         </span>
         <span className={cn("block truncate text-xs", MUTED)}>{meta}</span>
