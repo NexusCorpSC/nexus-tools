@@ -42,7 +42,7 @@ export async function PrivatePlaceView({
     place.proposal?.status === "changesRequested";
 
   return (
-    <div className="m-2 mx-auto max-w-5xl space-y-6 rounded-2xl border border-[#9ED0FF]/15 bg-[#0B3A5A]/60 p-6 shadow-xl shadow-black/20 backdrop-blur-sm">
+    <div className="m-2 mx-auto max-w-5xl space-y-6 rounded-2xl border border-nexus-accent/15 bg-nexus-panel/60 p-6 shadow-xl shadow-black/20 backdrop-blur-sm">
       <PlaceBreadcrumb ancestors={place.ancestors} name={place.name} />
 
       <div className="flex flex-wrap items-center gap-x-4 gap-y-2.5 rounded-xl border border-[#c4b2ff]/45 bg-[#c4b2ff]/10 px-4 py-3">
@@ -87,7 +87,7 @@ export async function PrivatePlaceView({
         </p>
       )}
       {place.proposal?.status === "rejected" && place.isOwner && (
-        <p className="rounded-lg border border-[#9ED0FF]/20 px-3 py-2 text-sm text-muted-foreground">
+        <p className="rounded-lg border border-nexus-accent/20 px-3 py-2 text-sm text-muted-foreground">
           {t("rejected")}
         </p>
       )}

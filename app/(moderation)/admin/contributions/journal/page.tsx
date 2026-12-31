@@ -64,21 +64,21 @@ export default async function ContributionsJournalPage({
     cn(
       "inline-flex h-8 items-center rounded-md border px-3 text-sm",
       active
-        ? "border-[#9ED0FF] bg-[#123E60] text-[#F2F7FC]"
-        : "border-[#9ED0FF]/15 text-[#9ED0FF]/80 hover:text-[#CCE7FF]",
+        ? "border-nexus-accent bg-nexus-shade-37 text-nexus-white"
+        : "border-nexus-accent/15 text-nexus-accent/80 hover:text-nexus-bright",
     );
 
   return (
     <div className="flex min-h-screen justify-center px-4 py-12">
-      <div className="w-full max-w-6xl space-y-6 rounded-2xl border border-[#9ED0FF]/20 bg-[#0B3A5A]/70 p-6 shadow-xl shadow-black/20 backdrop-blur-sm sm:p-8">
+      <div className="w-full max-w-6xl space-y-6 rounded-2xl border border-nexus-accent/20 bg-nexus-panel/70 p-6 shadow-xl shadow-black/20 backdrop-blur-sm sm:p-8">
         <ModerationTabs current="journal" />
 
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div>
-            <h1 className="text-2xl font-bold text-[#CCE7FF]">
+            <h1 className="text-2xl font-bold text-nexus-bright">
               {t("journalTitle")}
             </h1>
-            <p className="mt-1 text-[#9ED0FF]/80">{t("journalHeader")}</p>
+            <p className="mt-1 text-nexus-accent/80">{t("journalHeader")}</p>
           </div>
         </div>
 

@@ -159,7 +159,7 @@ function Chooser({
                 onClick={() => onPick({ slug: place.slug, planId: plan.id })}
                 className="w-full overflow-hidden rounded-lg border border-input text-left transition-colors hover:border-nexus"
               >
-                <span className="relative block aspect-video bg-[#092F49]/45">
+                <span className="relative block aspect-video bg-nexus-bg/45">
                   {planImage(plan) ? (
                     <Image
                       src={planImage(plan)!.url}

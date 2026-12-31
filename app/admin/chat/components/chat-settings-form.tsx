@@ -49,12 +49,12 @@ export function ChatSettingsForm({
   return (
     <form
       onSubmit={save}
-      className="space-y-4 rounded-xl border border-[#9ED0FF]/14 bg-[#092840]/75 p-4"
+      className="space-y-4 rounded-xl border border-nexus-accent/14 bg-nexus-shade-25/75 p-4"
     >
-      <h2 className="text-sm font-semibold uppercase tracking-wide text-[#F2F7FC]/70">
+      <h2 className="text-sm font-semibold uppercase tracking-wide text-nexus-white/70">
         {t("settingsTitle")}
       </h2>
-      <label className="flex items-center gap-2 text-sm text-[#F2F7FC]">
+      <label className="flex items-center gap-2 text-sm text-nexus-white">
         <input
           type="checkbox"
           checked={on}
@@ -64,7 +64,7 @@ export function ChatSettingsForm({
         {t("enabled")}
       </label>
       <div className="flex flex-wrap items-end gap-4">
-        <label className="space-y-1 text-sm text-[#F2F7FC]/80">
+        <label className="space-y-1 text-sm text-nexus-white/80">
           <span className="block">{t("model")}</span>
           <select
             value={selected}
@@ -78,7 +78,7 @@ export function ChatSettingsForm({
             ))}
           </select>
         </label>
-        <label className="space-y-1 text-sm text-[#F2F7FC]/80">
+        <label className="space-y-1 text-sm text-nexus-white/80">
           <span className="block">{t("defaultBudget")}</span>
           <Input
             inputMode="decimal"
@@ -91,7 +91,7 @@ export function ChatSettingsForm({
           {t("save")}
         </Button>
       </div>
-      <p className="text-xs text-[#F2F7FC]/55">{t("modelHint")}</p>
+      <p className="text-xs text-nexus-white/55">{t("modelHint")}</p>
     </form>
   );
 }

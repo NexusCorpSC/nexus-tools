@@ -74,7 +74,7 @@ export function PrivatePlaceCard({ place }: { place: PrivatePlaceSummary }) {
           {tPlaces(`types.${place.type}`)}
           {trail ? ` · ${trail}` : ""}
         </p>
-        <div className="mt-auto flex items-center justify-end gap-2 border-t border-[#9ED0FF]/15 pt-2">
+        <div className="mt-auto flex items-center justify-end gap-2 border-t border-nexus-accent/15 pt-2">
           <span className="truncate text-xs text-[#c4b2ff]">
             {place.isOwner
               ? t("cardMine")

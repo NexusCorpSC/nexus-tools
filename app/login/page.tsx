@@ -70,8 +70,8 @@ export default function Login() {
 
   return (
     <div className="flex min-h-screen items-center justify-center px-4 py-12">
-      <div className="flex w-full max-w-sm flex-col space-y-4 rounded-2xl border border-[#9ED0FF]/20 bg-[#0B3A5A]/70 p-8 shadow-xl shadow-black/20 backdrop-blur-sm">
-        <h1 className="mb-6 text-center text-2xl font-bold text-[#CCE7FF]">
+      <div className="flex w-full max-w-sm flex-col space-y-4 rounded-2xl border border-nexus-accent/20 bg-nexus-panel/70 p-8 shadow-xl shadow-black/20 backdrop-blur-sm">
+        <h1 className="mb-6 text-center text-2xl font-bold text-nexus-bright">
           {t("title")}
         </h1>
         {error && (
@@ -83,7 +83,7 @@ export default function Login() {
           </p>
         )}
         {notice && (
-          <p role="status" className="text-sm text-[#9ED0FF]">
+          <p role="status" className="text-sm text-nexus-accent">
             {notice}
           </p>
         )}
@@ -105,7 +105,7 @@ export default function Login() {
             <div>
               <label
                 htmlFor="email"
-                className="block text-sm font-medium text-[#9ED0FF]/80"
+                className="block text-sm font-medium text-nexus-accent/80"
               >
                 {t("email")}
               </label>
@@ -114,7 +114,7 @@ export default function Login() {
                 id="email"
                 autoComplete="email"
                 name="email"
-                className="mt-1 block w-full rounded-md border border-[#9ED0FF]/25 bg-[#06243A]/70 px-3 py-2 text-[#CCE7FF] shadow-xs placeholder:text-[#9ED0FF]/45 focus:border-[#9ED0FF]/45 focus:outline-hidden focus:ring-[#9ED0FF]/50 sm:text-sm"
+                className="mt-1 block w-full rounded-md border border-nexus-accent/25 bg-nexus-shade-21/70 px-3 py-2 text-nexus-bright shadow-xs placeholder:text-nexus-accent/45 focus:border-nexus-accent/45 focus:outline-hidden focus:ring-nexus-accent/50 sm:text-sm"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 required
@@ -124,7 +124,7 @@ export default function Login() {
             <div>
               <label
                 htmlFor="otp"
-                className="block text-sm font-medium text-[#9ED0FF]/80"
+                className="block text-sm font-medium text-nexus-accent/80"
               >
                 {t("code")}
               </label>
@@ -134,14 +134,14 @@ export default function Login() {
                 inputMode="numeric"
                 autoComplete="one-time-code"
                 name="otp"
-                className="mt-1 block w-full rounded-md border border-[#9ED0FF]/25 bg-[#06243A]/70 px-3 py-2 text-[#CCE7FF] shadow-xs placeholder:text-[#9ED0FF]/45 focus:border-[#9ED0FF]/45 focus:outline-hidden focus:ring-[#9ED0FF]/50 sm:text-sm"
+                className="mt-1 block w-full rounded-md border border-nexus-accent/25 bg-nexus-shade-21/70 px-3 py-2 text-nexus-bright shadow-xs placeholder:text-nexus-accent/45 focus:border-nexus-accent/45 focus:outline-hidden focus:ring-nexus-accent/50 sm:text-sm"
                 value={code}
                 onChange={(e) => setCode(e.target.value)}
                 required
               />
             </div>
 
-            <div className="mt-2 text-xs text-[#9ED0FF]/75">
+            <div className="mt-2 text-xs text-nexus-accent/75">
               <p>
                 {t("privacy")}
               </p>
@@ -169,7 +169,7 @@ export default function Login() {
             <div>
               <label
                 htmlFor="email"
-                className="block text-sm font-medium text-[#9ED0FF]/80"
+                className="block text-sm font-medium text-nexus-accent/80"
               >
                 {t("email")}
               </label>
@@ -178,14 +178,14 @@ export default function Login() {
                 id="email"
                 autoComplete="email"
                 name="email"
-                className="mt-1 block w-full rounded-md border border-[#9ED0FF]/25 bg-[#06243A]/70 px-3 py-2 text-[#CCE7FF] shadow-xs placeholder:text-[#9ED0FF]/45 focus:border-[#9ED0FF]/45 focus:outline-hidden focus:ring-[#9ED0FF]/50 sm:text-sm"
+                className="mt-1 block w-full rounded-md border border-nexus-accent/25 bg-nexus-shade-21/70 px-3 py-2 text-nexus-bright shadow-xs placeholder:text-nexus-accent/45 focus:border-nexus-accent/45 focus:outline-hidden focus:ring-nexus-accent/50 sm:text-sm"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 required
               />
             </div>
 
-            <div className="mt-2 text-xs text-[#9ED0FF]/75">
+            <div className="mt-2 text-xs text-nexus-accent/75">
               <p>
                 {t("privacy")}
               </p>

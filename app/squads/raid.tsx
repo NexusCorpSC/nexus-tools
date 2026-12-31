@@ -53,7 +53,7 @@ export function RaidBoard({
         return (
           <section
             key={squad.id}
-            className="rounded-xl border border-[#9ED0FF]/15 bg-[#061E30]/40 px-3 py-2"
+            className="rounded-xl border border-nexus-accent/15 bg-nexus-deep/40 px-3 py-2"
           >
             <SubSquadHeader
               squad={squad}
@@ -70,7 +70,7 @@ export function RaidBoard({
             />
 
             {open && squad.announcements ? (
-              <p className="mt-1 whitespace-pre-wrap pl-7 text-xs text-[#9ED0FF]/75">
+              <p className="mt-1 whitespace-pre-wrap pl-7 text-xs text-nexus-accent/75">
                 {squad.announcements}
               </p>
             ) : null}
@@ -117,7 +117,7 @@ function SubSquadHeader({
         type="button"
         title={toggleLabel}
         onClick={onToggle}
-        className="flex size-8 shrink-0 items-center justify-center rounded-md text-[#9ED0FF]/80 transition hover:bg-[#9ED0FF]/10 hover:text-[#CCE7FF]"
+        className="flex size-8 shrink-0 items-center justify-center rounded-md text-nexus-accent/80 transition hover:bg-nexus-accent/10 hover:text-nexus-bright"
       >
         <span className="sr-only">{toggleLabel}</span>
         {open ? (
@@ -136,7 +136,7 @@ function SubSquadHeader({
       <span
         className={cn(
           "min-w-0 truncate text-sm font-semibold",
-          mine ? "text-[#CCE7FF]" : "text-[#9ED0FF]",
+          mine ? "text-nexus-bright" : "text-nexus-accent",
         )}
       >
         {squad.name}
@@ -169,13 +169,13 @@ function SubSquadHeader({
                     ? "bg-red-300"
                     : member.ready
                       ? "bg-emerald-300"
-                      : "bg-[#9ED0FF]/35",
+                      : "bg-nexus-accent/35",
                 )}
               />
             ))}
 
           {squad.members.length > PIPS_SHOWN ? (
-            <span className="text-xs text-[#9ED0FF]/75">
+            <span className="text-xs text-nexus-accent/75">
               +{squad.members.length - PIPS_SHOWN}
             </span>
           ) : null}
@@ -189,7 +189,7 @@ function SubSquadHeader({
           "shrink-0 text-xs tabular-nums",
           counts.ready === counts.total
             ? "text-emerald-300"
-            : "text-[#9ED0FF]/80",
+            : "text-nexus-accent/80",
         )}
       >
         {counts.ready}/{counts.total}

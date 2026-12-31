@@ -25,17 +25,17 @@ export default async function SharedPlansPage() {
 
   return (
     <div className="flex min-h-screen justify-center px-4 py-12">
-      <div className="w-full max-w-5xl space-y-6 rounded-2xl border border-[#9ED0FF]/20 bg-[#0B3A5A]/70 p-8 shadow-xl shadow-black/20 backdrop-blur-sm">
+      <div className="w-full max-w-5xl space-y-6 rounded-2xl border border-nexus-accent/20 bg-nexus-panel/70 p-8 shadow-xl shadow-black/20 backdrop-blur-sm">
         <div>
-          <h1 className="text-2xl font-bold text-[#CCE7FF]">
+          <h1 className="text-2xl font-bold text-nexus-bright">
             {t("sharedTitle")}
           </h1>
-          <p className="mt-1 text-[#9ED0FF]/80">{t("sharedHeader")}</p>
+          <p className="mt-1 text-nexus-accent/80">{t("sharedHeader")}</p>
         </div>
 
         <PlanGroups groups={groups} lendable={lendable} />
 
-        <div className="flex gap-2 border-t border-[#9ED0FF]/15 pt-4">
+        <div className="flex gap-2 border-t border-nexus-accent/15 pt-4">
           <Button asChild variant="outline">
             <Link href="/admin/lieux">{t("backToPlaces")}</Link>
           </Button>

@@ -21,7 +21,7 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false },
 };
 
-const BOX = "space-y-4 rounded-xl border border-[#9ED0FF]/15 bg-[#092F49]/35 p-4";
+const BOX = "space-y-4 rounded-xl border border-nexus-accent/15 bg-nexus-bg/35 p-4";
 
 /**
  * Une annonce vue par ses vendeurs : ses informations, la source de son
@@ -56,7 +56,7 @@ export default async function BoListingPage({
     <>
       <ListLink
         href={`/shops/${shopId}/bo/listings`}
-        className="text-sm text-[#CCE7FF] hover:underline"
+        className="text-sm text-nexus-bright hover:underline"
       >
         {t("back")}
       </ListLink>
@@ -79,7 +79,7 @@ export default async function BoListingPage({
         </div>
         <Link
           href={`/shopping/i/${listing.id}`}
-          className="text-sm text-[#CCE7FF] hover:underline"
+          className="text-sm text-nexus-bright hover:underline"
         >
           {t("viewListing")}
         </Link>
@@ -113,10 +113,10 @@ export default async function BoListingPage({
                 ].map(([label, value]) => (
                   <div
                     key={String(label)}
-                    className="rounded-lg border border-[#9ED0FF]/15 px-3 py-2"
+                    className="rounded-lg border border-nexus-accent/15 px-3 py-2"
                   >
                     <dt className={cn("text-xs", MUTED)}>{label}</dt>
-                    <dd className="font-mono text-xl font-bold text-[#CCE7FF]">
+                    <dd className="font-mono text-xl font-bold text-nexus-bright">
                       {value}
                     </dd>
                   </div>
@@ -144,7 +144,7 @@ export default async function BoListingPage({
               </div>
 
               {!linked && (
-                <div className="space-y-2 border-t border-[#9ED0FF]/10 pt-4">
+                <div className="space-y-2 border-t border-nexus-accent/10 pt-4">
                   <h3 className="text-sm font-semibold">{t("linkTitle")}</h3>
                   <p className={cn("text-sm", MUTED)}>{t("linkHelp")}</p>
                   <LotPanel itemId={listing.id} lot={null} linked={false} />
@@ -174,7 +174,7 @@ export default async function BoListingPage({
                 <thead>
                   <tr
                     className={cn(
-                      "border-b border-[#9ED0FF]/30 text-left text-[11px] tracking-wider uppercase",
+                      "border-b border-nexus-accent/30 text-left text-[11px] tracking-wider uppercase",
                       MUTED,
                     )}
                   >
@@ -199,7 +199,7 @@ export default async function BoListingPage({
                   {movements.map((movement) => (
                     <tr
                       key={movement.id}
-                      className="border-b border-[#9ED0FF]/10"
+                      className="border-b border-nexus-accent/10"
                     >
                       <td className="px-2.5 py-2 whitespace-nowrap">
                         {format.dateTime(new Date(movement.at), {
@@ -217,7 +217,7 @@ export default async function BoListingPage({
                             {" · "}
                             <Link
                               href={`/shops/${shopId}/bo/orders/${movement.orderId}`}
-                              className="text-[#CCE7FF] hover:underline"
+                              className="text-nexus-bright hover:underline"
                             >
                               {t("historyOrder")}
                             </Link>

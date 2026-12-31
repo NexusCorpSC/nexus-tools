@@ -86,8 +86,8 @@ export default async function MyOrdersPage({
     >
       <div className="flex items-center justify-between gap-3">
         <div className="min-w-0">
-          <p className="font-semibold text-[#CCE7FF]">
-            <span className="mr-2 font-mono text-xs text-[#9ED0FF]/80">
+          <p className="font-semibold text-nexus-bright">
+            <span className="mr-2 font-mono text-xs text-nexus-accent/80">
               {tOrders("number", { number: orderReference(order) })}
             </span>
             {shopNames.get(order.shopId) ?? t("shop")}
@@ -101,7 +101,7 @@ export default async function MyOrdersPage({
             })}
           </p>
           {order.total !== undefined && (
-            <p className="mt-1 font-mono text-sm font-semibold text-[#CFE8FF]">
+            <p className="mt-1 font-mono text-sm font-semibold text-nexus-tint-92">
               {format.number(order.total)} aUEC
             </p>
           )}
@@ -148,7 +148,7 @@ export default async function MyOrdersPage({
             segment.checkoutId ? (
               <section
                 key={segment.checkoutId}
-                className="space-y-2 rounded-xl border border-[#9ED0FF]/15 bg-[#0B3A5A]/40 p-3"
+                className="space-y-2 rounded-xl border border-nexus-accent/15 bg-nexus-panel/40 p-3"
               >
                 <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 px-1">
                   <h2 className="text-sm font-semibold">

@@ -80,11 +80,11 @@ export function FriendsSection({
   return (
     <section
       id="amis"
-      className="scroll-mt-24 space-y-6 rounded-2xl border border-[#9ED0FF]/15 bg-[#0B3A5A]/60 p-6 sm:p-7"
+      className="scroll-mt-24 space-y-6 rounded-2xl border border-nexus-accent/15 bg-nexus-panel/60 p-6 sm:p-7"
     >
       <div className="flex flex-wrap items-baseline justify-between gap-2">
         <h2 className="text-2xl font-bold">{t("title")}</h2>
-        <p className="text-sm text-[#A9CDEE]">
+        <p className="text-sm text-nexus-soft">
           <span className="font-semibold text-emerald-300">
             {t("playingCount", { count: playing.length })}
           </span>
@@ -107,7 +107,7 @@ export function FriendsSection({
       </div>
 
       {friends.length === 0 ? (
-        <p className="text-sm text-[#A9CDEE]">{t("empty")}</p>
+        <p className="text-sm text-nexus-soft">{t("empty")}</p>
       ) : (
         <>
           <div className="space-y-2">
@@ -115,7 +115,7 @@ export function FriendsSection({
               {t("playingHeading", { count: playing.length })}
             </h3>
             {playing.length === 0 ? (
-              <p className="text-sm text-[#A9CDEE]">{t("nobodyPlaying")}</p>
+              <p className="text-sm text-nexus-soft">{t("nobodyPlaying")}</p>
             ) : (
               <ul className="space-y-2">
                 {playing.map((friend) => (
@@ -132,7 +132,7 @@ export function FriendsSection({
 
           {offline.length > 0 ? (
             <div className="space-y-1">
-              <h3 className="mb-2 text-xs font-semibold tracking-widest text-[#86AED2] uppercase">
+              <h3 className="mb-2 text-xs font-semibold tracking-widest text-nexus-tint-69 uppercase">
                 {t("offlineHeading", { count: offline.length })}
               </h3>
               <ul>
@@ -178,15 +178,15 @@ function FriendCodeCard({
   }
 
   return (
-    <div className="space-y-3 rounded-xl border border-[#9ED0FF]/10 bg-[#061E30]/60 p-4">
+    <div className="space-y-3 rounded-xl border border-nexus-accent/10 bg-nexus-deep/60 p-4">
       <div className="flex items-center gap-2.5">
-        <KeyRoundIcon className="size-4.5 text-[#9ED0FF]" />
+        <KeyRoundIcon className="size-4.5 text-nexus-accent" />
         <h3 className="font-semibold">{t("codeTitle")}</h3>
       </div>
       {code ? (
         <>
           <div className="flex items-center gap-2">
-            <span className="flex h-11 flex-1 items-center rounded-lg border border-dashed border-[#9ED0FF]/40 bg-[#0B3A5A]/70 px-3.5 font-mono text-xl font-medium tracking-[0.12em] text-[#E3F1FF] select-all">
+            <span className="flex h-11 flex-1 items-center rounded-lg border border-dashed border-nexus-accent/40 bg-nexus-panel/70 px-3.5 font-mono text-xl font-medium tracking-[0.12em] text-nexus-ink select-all">
               {formatFriendCode(code)}
             </span>
             <CopyButton
@@ -195,13 +195,13 @@ function FriendCodeCard({
               withText
             />
           </div>
-          <p className="text-xs leading-relaxed text-[#86AED2]">
+          <p className="text-xs leading-relaxed text-nexus-tint-69">
             {t("codeUsage")}
           </p>
         </>
       ) : (
         <>
-          <p className="text-sm leading-relaxed text-[#A9CDEE]">
+          <p className="text-sm leading-relaxed text-nexus-soft">
             {t("codeHint")}
           </p>
           <Button
@@ -259,14 +259,14 @@ function AddFriendCard({ onAdded }: { onAdded: (friend: Friend) => void }) {
 
   return (
     <form
-      className="space-y-3 rounded-xl border border-[#9ED0FF]/10 bg-[#061E30]/60 p-4"
+      className="space-y-3 rounded-xl border border-nexus-accent/10 bg-nexus-deep/60 p-4"
       onSubmit={(event) => {
         event.preventDefault();
         void add();
       }}
     >
       <div className="flex items-center gap-2.5">
-        <UserPlusIcon className="size-4.5 text-[#9ED0FF]" />
+        <UserPlusIcon className="size-4.5 text-nexus-accent" />
         <h3 className="font-semibold">{t("addTitle")}</h3>
       </div>
       <div className="flex gap-2">
@@ -283,10 +283,10 @@ function AddFriendCard({ onAdded }: { onAdded: (friend: Friend) => void }) {
             autoComplete="off"
             spellCheck={false}
             aria-invalid={error ? true : undefined}
-            className={`block h-11 w-full rounded-lg border bg-[#0B3A5A]/70 px-3.5 font-mono text-base tracking-[0.12em] text-[#E3F1FF] uppercase placeholder:text-[#7FA6C8] focus:ring-0 ${
+            className={`block h-11 w-full rounded-lg border bg-nexus-panel/70 px-3.5 font-mono text-base tracking-[0.12em] text-nexus-ink uppercase placeholder:text-nexus-tint-66 focus:ring-0 ${
               error
                 ? "border-red-300 focus:border-red-300"
-                : "border-[#9ED0FF]/20 focus:border-[#9ED0FF]/60"
+                : "border-nexus-accent/20 focus:border-nexus-accent/60"
             }`}
           />
         </label>
@@ -311,7 +311,7 @@ function AddFriendCard({ onAdded }: { onAdded: (friend: Friend) => void }) {
           {t("added", { name: added })}
         </p>
       ) : (
-        <p className="text-xs leading-relaxed text-[#86AED2]">{t("addHint")}</p>
+        <p className="text-xs leading-relaxed text-nexus-tint-69">{t("addHint")}</p>
       )}
     </form>
   );
@@ -334,7 +334,7 @@ function FriendRow({
     <li
       className={
         playing
-          ? "flex items-center gap-3 rounded-xl border border-emerald-300/20 bg-[#061E30]/60 px-3.5 py-3"
+          ? "flex items-center gap-3 rounded-xl border border-emerald-300/20 bg-nexus-deep/60 px-3.5 py-3"
           : "flex items-center gap-3 px-3.5 py-2"
       }
     >
@@ -357,19 +357,19 @@ function FriendRow({
           />
         )}
         {playing ? (
-          <span className="absolute -right-0.5 -bottom-0.5 size-3 rounded-full border-2 border-[#061E30] bg-emerald-300" />
+          <span className="absolute -right-0.5 -bottom-0.5 size-3 rounded-full border-2 border-nexus-deep bg-emerald-300" />
         ) : planned ? (
-          <span className="absolute -right-0.5 -bottom-0.5 size-3 rounded-full border-2 border-[#F2B880] bg-[#061E30]" />
+          <span className="absolute -right-0.5 -bottom-0.5 size-3 rounded-full border-2 border-[#F2B880] bg-nexus-deep" />
         ) : null}
       </div>
 
       <div className="min-w-0 flex-1">
         <p
-          className={`truncate ${playing ? "font-semibold" : "font-medium text-[#CFE4F7]"}`}
+          className={`truncate ${playing ? "font-semibold" : "font-medium text-nexus-tint-91"}`}
         >
           {friend.name}
         </p>
-        <p className="truncate text-sm text-[#86AED2] sm:text-[#A9CDEE]">
+        <p className="truncate text-sm text-nexus-tint-69 sm:text-nexus-soft">
           {playing ? (
             <span className="text-emerald-300 sm:hidden">
               {playing.activity ?? t("noActivity")}
@@ -395,7 +395,7 @@ function FriendRow({
           <span className="hidden max-w-56 truncate rounded-full bg-emerald-300/12 px-2.5 py-1 text-sm font-medium text-emerald-300 sm:inline">
             {playing.activity ?? t("noActivity")}
           </span>
-          <span className="w-16 shrink-0 text-right text-sm text-[#86AED2]">
+          <span className="w-16 shrink-0 text-right text-sm text-nexus-tint-69">
             {formatElapsed(playing.since, now)}
           </span>
         </>
@@ -445,16 +445,16 @@ function RemoveFriendMenu({
           variant="ghost"
           size="icon"
           aria-label={t("options", { name: friend.name })}
-          className="shrink-0 text-[#86AED2] hover:bg-[#9ED0FF]/10 hover:text-[#E3F1FF]"
+          className="shrink-0 text-nexus-tint-69 hover:bg-nexus-accent/10 hover:text-nexus-ink"
         >
           <EllipsisIcon />
         </Button>
       </PopoverTrigger>
       <PopoverContent
         align="end"
-        className="w-72 space-y-3 border-[#9ED0FF]/20 bg-[#0B3A5A] text-[#E3F1FF]"
+        className="w-72 space-y-3 border-nexus-accent/20 bg-nexus-panel text-nexus-ink"
       >
-        <p className="text-sm leading-relaxed text-[#CFE4F7]">
+        <p className="text-sm leading-relaxed text-nexus-tint-91">
           {t("removeConfirm", { name: friend.name })}
         </p>
         <div className="flex justify-end gap-2">

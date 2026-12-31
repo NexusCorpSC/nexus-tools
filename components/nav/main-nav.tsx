@@ -50,11 +50,11 @@ export function CategoryNav({ friendsPlaying }: { friendsPlaying: number }) {
           <Popover key={category.id}>
             <PopoverButton
               className={cn(
-                "group relative flex h-11 items-center gap-2 rounded-lg border px-2.5 text-sm font-medium whitespace-nowrap transition-colors focus:outline-hidden focus-visible:ring-2 focus-visible:ring-[#9ED0FF]/60 lg:px-3",
-                "data-open:border-[#9ED0FF]/40 data-open:bg-[#9ED0FF]/15 data-open:text-[#E3F1FF]",
+                "group relative flex h-11 items-center gap-2 rounded-lg border px-2.5 text-sm font-medium whitespace-nowrap transition-colors focus:outline-hidden focus-visible:ring-2 focus-visible:ring-nexus-accent/60 lg:px-3",
+                "data-open:border-nexus-accent/40 data-open:bg-nexus-accent/15 data-open:text-nexus-ink",
                 holdsCurrent
-                  ? "border-transparent text-[#E3F1FF]"
-                  : "border-transparent text-[#A9CDEE] hover:bg-[#9ED0FF]/8 hover:text-[#E3F1FF]",
+                  ? "border-transparent text-nexus-ink"
+                  : "border-transparent text-nexus-soft hover:bg-nexus-accent/8 hover:text-nexus-ink",
               )}
             >
               <span className="relative">
@@ -69,11 +69,11 @@ export function CategoryNav({ friendsPlaying }: { friendsPlaying: number }) {
                 className="hidden size-3.5 opacity-70 transition-transform group-data-open:rotate-180 lg:block"
               />
               {holdsCurrent ? (
-                <span className="absolute inset-x-2.5 -bottom-px h-0.5 rounded-full bg-[#9ED0FF]" />
+                <span className="absolute inset-x-2.5 -bottom-px h-0.5 rounded-full bg-nexus-accent" />
               ) : null}
             </PopoverButton>
 
-            <PopoverBackdrop className="fixed inset-x-0 top-16 bottom-0 bg-[#041422]/55" />
+            <PopoverBackdrop className="fixed inset-x-0 top-16 bottom-0 bg-nexus-shade-7/55" />
 
             <PopoverPanel className="absolute inset-x-0 top-full z-50 px-2 pt-2 sm:px-4 lg:px-8">
               <CategoryPanel
@@ -102,15 +102,15 @@ function CategoryPanel({
   const Icon = category.icon;
 
   return (
-    <div className="mx-auto grid max-w-7xl gap-4 rounded-2xl border border-[#9ED0FF]/18 bg-[#0E2C45] p-4 shadow-2xl shadow-black/40 lg:grid-cols-[260px_minmax(0,1fr)] lg:gap-8 lg:p-7">
-      <div className="flex items-baseline justify-between gap-4 px-1 lg:flex-col lg:justify-start lg:gap-2.5 lg:border-r lg:border-[#9ED0FF]/12 lg:pr-7">
-        <span className="hidden size-11 items-center justify-center rounded-xl bg-[#9ED0FF]/12 text-[#9ED0FF] lg:flex">
+    <div className="mx-auto grid max-w-7xl gap-4 rounded-2xl border border-nexus-accent/18 bg-nexus-shade-29 p-4 shadow-2xl shadow-black/40 lg:grid-cols-[260px_minmax(0,1fr)] lg:gap-8 lg:p-7">
+      <div className="flex items-baseline justify-between gap-4 px-1 lg:flex-col lg:justify-start lg:gap-2.5 lg:border-r lg:border-nexus-accent/12 lg:pr-7">
+        <span className="hidden size-11 items-center justify-center rounded-xl bg-nexus-accent/12 text-nexus-accent lg:flex">
           <Icon className="size-5.5" aria-hidden />
         </span>
-        <span className="text-xl font-bold text-[#E3F1FF]">
+        <span className="text-xl font-bold text-nexus-ink">
           {t(`categories.${category.id}.label`)}
         </span>
-        <span className="text-right text-sm text-[#A9CDEE] lg:text-left lg:leading-relaxed">
+        <span className="text-right text-sm text-nexus-soft lg:text-left lg:leading-relaxed">
           {t(`categories.${category.id}.blurb`)}
         </span>
       </div>
@@ -123,19 +123,19 @@ function CategoryPanel({
               href={item.href}
               aria-current={item.id === currentItem ? "page" : undefined}
               className={cn(
-                "flex min-h-16 items-center gap-3.5 rounded-xl px-3.5 py-2.5 transition-colors focus:outline-hidden focus-visible:ring-2 focus-visible:ring-[#9ED0FF]/60 md:min-h-18 lg:min-h-16",
+                "flex min-h-16 items-center gap-3.5 rounded-xl px-3.5 py-2.5 transition-colors focus:outline-hidden focus-visible:ring-2 focus-visible:ring-nexus-accent/60 md:min-h-18 lg:min-h-16",
                 item.id === currentItem
-                  ? "bg-[#9ED0FF]/14 ring-1 ring-[#9ED0FF]/30 ring-inset"
-                  : "bg-[#9ED0FF]/4 hover:bg-[#9ED0FF]/10 lg:bg-transparent",
+                  ? "bg-nexus-accent/14 ring-1 ring-nexus-accent/30 ring-inset"
+                  : "bg-nexus-accent/4 hover:bg-nexus-accent/10 lg:bg-transparent",
               )}
             >
               <ItemIcon item={item} current={item.id === currentItem} />
               <span className="min-w-0">
-                <span className="flex items-center gap-2 font-semibold text-[#E3F1FF]">
+                <span className="flex items-center gap-2 font-semibold text-nexus-ink">
                   {t(`items.${item.id}.label`)}
                   <FriendsBadge item={item} count={friendsPlaying} />
                 </span>
-                <span className="block truncate text-sm text-[#A9CDEE]">
+                <span className="block truncate text-sm text-nexus-soft">
                   {t(`items.${item.id}.description`)}
                 </span>
               </span>
@@ -154,8 +154,8 @@ function ItemIcon({ item, current }: { item: NavItem; current: boolean }) {
       className={cn(
         "flex size-10 shrink-0 items-center justify-center rounded-lg md:size-11 lg:size-10",
         current
-          ? "bg-[#CCE7FF] text-[#092F49]"
-          : "bg-[#9ED0FF]/10 text-[#9ED0FF]",
+          ? "bg-nexus-bright text-nexus-bg"
+          : "bg-nexus-accent/10 text-nexus-accent",
       )}
     >
       <Icon className="size-5" aria-hidden />
@@ -201,14 +201,14 @@ export function MobileNav({
         type="button"
         onClick={() => setOpen(true)}
         aria-label={t("openMenu")}
-        className="flex size-11 items-center justify-center rounded-lg border border-[#9ED0FF]/20 bg-[#0B3A5A]/60 text-[#9ED0FF] hover:border-[#9ED0FF]/40 hover:text-[#CCE7FF] focus:outline-hidden focus-visible:ring-2 focus-visible:ring-[#9ED0FF]/60 md:hidden"
+        className="flex size-11 items-center justify-center rounded-lg border border-nexus-accent/20 bg-nexus-panel/60 text-nexus-accent hover:border-nexus-accent/40 hover:text-nexus-bright focus:outline-hidden focus-visible:ring-2 focus-visible:ring-nexus-accent/60 md:hidden"
       >
         <Menu className="size-5.5" aria-hidden />
       </button>
 
       <Dialog open={open} onClose={close} className="relative z-50 md:hidden">
-        <DialogPanel className="fixed inset-0 overflow-y-auto bg-[#0E2C45] text-[#E3F1FF]">
-          <div className="sticky top-0 z-10 flex h-16 items-center gap-3 border-b border-[#9ED0FF]/14 bg-gray-800 px-4">
+        <DialogPanel className="fixed inset-0 overflow-y-auto bg-nexus-shade-29 text-nexus-ink">
+          <div className="sticky top-0 z-10 flex h-16 items-center gap-3 border-b border-nexus-accent/14 bg-gray-800 px-4">
             <Image
               alt=""
               src="/nexus_logo_square.png"
@@ -221,7 +221,7 @@ export function MobileNav({
               type="button"
               onClick={close}
               aria-label={t("closeMenu")}
-              className="flex size-11 items-center justify-center rounded-lg border border-[#9ED0FF]/30 bg-[#9ED0FF]/12 text-[#E3F1FF] focus:outline-hidden focus-visible:ring-2 focus-visible:ring-[#9ED0FF]/60"
+              className="flex size-11 items-center justify-center rounded-lg border border-nexus-accent/30 bg-nexus-accent/12 text-nexus-ink focus:outline-hidden focus-visible:ring-2 focus-visible:ring-nexus-accent/60"
             >
               <X className="size-5" aria-hidden />
             </button>
@@ -232,7 +232,7 @@ export function MobileNav({
               const Icon = category.icon;
               return (
                 <section key={category.id} className="space-y-0.5">
-                  <h2 className="mb-1.5 flex items-center gap-2 px-1 text-xs font-semibold tracking-widest text-[#86AED2] uppercase">
+                  <h2 className="mb-1.5 flex items-center gap-2 px-1 text-xs font-semibold tracking-widest text-nexus-tint-69 uppercase">
                     <Icon className="size-4" aria-hidden />
                     {t(`menu.categories.${category.id}.label`)}
                   </h2>
@@ -248,15 +248,15 @@ export function MobileNav({
                         className={cn(
                           "flex min-h-12 items-center gap-3.5 rounded-xl px-3 text-base font-medium",
                           isCurrent
-                            ? "bg-[#9ED0FF]/14 font-semibold ring-1 ring-[#9ED0FF]/30 ring-inset"
-                            : "hover:bg-[#9ED0FF]/8",
+                            ? "bg-nexus-accent/14 font-semibold ring-1 ring-nexus-accent/30 ring-inset"
+                            : "hover:bg-nexus-accent/8",
                         )}
                       >
                         <ItemIcon
                           aria-hidden
                           className={cn(
                             "size-5 shrink-0",
-                            isCurrent ? "text-[#E3F1FF]" : "text-[#9ED0FF]",
+                            isCurrent ? "text-nexus-ink" : "text-nexus-accent",
                           )}
                         />
                         <span className="flex-1">
@@ -271,7 +271,7 @@ export function MobileNav({
             })}
           </nav>
 
-          <div className="space-y-3 border-t border-[#9ED0FF]/12 px-4 pt-4 pb-8">
+          <div className="space-y-3 border-t border-nexus-accent/12 px-4 pt-4 pb-8">
             {account ? (
               <>
                 <div className="flex items-center gap-3">
@@ -284,7 +284,7 @@ export function MobileNav({
                   />
                   <div className="min-w-0">
                     <p className="truncate font-semibold">{account.name}</p>
-                    <p className="truncate text-sm text-[#A9CDEE]">
+                    <p className="truncate text-sm text-nexus-soft">
                       {account.email}
                     </p>
                   </div>
@@ -293,21 +293,21 @@ export function MobileNav({
                   <Link
                     href="/profile"
                     onClick={close}
-                    className="flex h-11 items-center justify-center rounded-lg border border-[#9ED0FF]/25 text-sm font-medium text-[#CCE7FF] hover:bg-[#9ED0FF]/10"
+                    className="flex h-11 items-center justify-center rounded-lg border border-nexus-accent/25 text-sm font-medium text-nexus-bright hover:bg-nexus-accent/10"
                   >
                     {t("nav.myProfile")}
                   </Link>
                   <Link
                     href="/settings"
                     onClick={close}
-                    className="flex h-11 items-center justify-center rounded-lg border border-[#9ED0FF]/25 text-sm font-medium text-[#CCE7FF] hover:bg-[#9ED0FF]/10"
+                    className="flex h-11 items-center justify-center rounded-lg border border-nexus-accent/25 text-sm font-medium text-nexus-bright hover:bg-nexus-accent/10"
                   >
                     {t("nav.settings")}
                   </Link>
                   <Link
                     href="/contributions"
                     onClick={close}
-                    className="col-span-2 flex h-11 items-center justify-center rounded-lg border border-[#9ED0FF]/25 text-sm font-medium text-[#CCE7FF] hover:bg-[#9ED0FF]/10"
+                    className="col-span-2 flex h-11 items-center justify-center rounded-lg border border-nexus-accent/25 text-sm font-medium text-nexus-bright hover:bg-nexus-accent/10"
                   >
                     {t("nav.myContributions")}
                   </Link>
@@ -315,7 +315,7 @@ export function MobileNav({
                 <form action={signOut}>
                   <button
                     type="submit"
-                    className="h-11 w-full rounded-lg text-sm text-[#A9CDEE] hover:bg-[#9ED0FF]/8 hover:text-[#E3F1FF]"
+                    className="h-11 w-full rounded-lg text-sm text-nexus-soft hover:bg-nexus-accent/8 hover:text-nexus-ink"
                   >
                     {t("nav.signOut")}
                   </button>
@@ -325,7 +325,7 @@ export function MobileNav({
               <Link
                 href="/login"
                 onClick={close}
-                className="flex h-11 items-center justify-center rounded-lg bg-[#CCE7FF] text-sm font-semibold text-[#092F49]"
+                className="flex h-11 items-center justify-center rounded-lg bg-nexus-bright text-sm font-semibold text-nexus-bg"
               >
                 {t("nav.signIn")}
               </Link>

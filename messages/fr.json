@@ -314,6 +314,12 @@
       "privacy": "Confidentialité"
     }
   },
+  "Season": {
+    "countdown": "{year} dans {hours} h {minutes} min {seconds} s",
+    "happyNewYear": "Bonne année {year} !",
+    "turnOff": "Éteindre les lampes",
+    "turnOn": "Allumer les lampes"
+  },
   "Crafting": {
     "home": "Accueil",
     "title": "Artisanat",

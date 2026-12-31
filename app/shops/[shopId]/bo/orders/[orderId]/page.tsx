@@ -35,7 +35,7 @@ export default async function BoOrderDetailPage({
     <>
       <ListLink
         href={`/shops/${shopId}/bo/orders`}
-        className="text-sm text-[#CCE7FF] hover:underline"
+        className="text-sm text-nexus-bright hover:underline"
       >
         {t("backToBoard")}
       </ListLink>

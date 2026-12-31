@@ -127,7 +127,7 @@ export default async function MyContributionsPage({
   const held = standing.level < earned;
 
   return (
-    <div className="m-2 mx-auto max-w-6xl space-y-6 rounded-2xl border border-[#9ED0FF]/15 bg-[#0B3A5A]/60 p-6 shadow-xl shadow-black/20 backdrop-blur-sm">
+    <div className="m-2 mx-auto max-w-6xl space-y-6 rounded-2xl border border-nexus-accent/15 bg-nexus-panel/60 p-6 shadow-xl shadow-black/20 backdrop-blur-sm">
       <div className="space-y-1">
         <h1 className="text-2xl font-bold">{t("title")}</h1>
         <p className="text-sm text-muted-foreground">{t("intro")}</p>
@@ -136,9 +136,9 @@ export default async function MyContributionsPage({
       {toReview !== null && (
         <Link
           href="/contributions/review"
-          className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#9ED0FF]/25 bg-[#092F49]/50 px-4 py-3 text-sm hover:border-[#9ED0FF]/50"
+          className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-nexus-accent/25 bg-nexus-bg/50 px-4 py-3 text-sm hover:border-nexus-accent/50"
         >
-          <span className="font-semibold text-[#CCE7FF]">
+          <span className="font-semibold text-nexus-bright">
             {t("reviewLink")} <PointsChip points={POINTS.review} />
           </span>
           <span className="text-xs text-muted-foreground">
@@ -151,9 +151,9 @@ export default async function MyContributionsPage({
         <div className="min-w-0 flex-[999_1_560px] space-y-6">
           {recent && <AchievementCard achievement={recent} highlight />}
 
-          <section className="flex flex-wrap items-center gap-5 rounded-xl border border-[#9ED0FF]/15 bg-[#092F49]/35 p-4">
-            <span className="flex size-[72px] shrink-0 items-center justify-center rounded-[18px] border-2 border-[#9ED0FF]/60">
-              <b className="font-mono text-2xl font-bold text-[#CFE8FF]">
+          <section className="flex flex-wrap items-center gap-5 rounded-xl border border-nexus-accent/15 bg-nexus-bg/35 p-4">
+            <span className="flex size-[72px] shrink-0 items-center justify-center rounded-[18px] border-2 border-nexus-accent/60">
+              <b className="font-mono text-2xl font-bold text-nexus-tint-92">
                 N{standing.level}
               </b>
             </span>
@@ -172,14 +172,14 @@ export default async function MyContributionsPage({
                 </span>
               </div>
               {standing.nextLevelPoints && (
-                <span className="h-2 overflow-hidden rounded bg-[#9ED0FF]/14">
+                <span className="h-2 overflow-hidden rounded bg-nexus-accent/14">
                   <i
-                    className="block h-full rounded bg-[#9ED0FF]"
+                    className="block h-full rounded bg-nexus-accent"
                     style={{ width: `${progress}%` }}
                   />
                 </span>
               )}
-              <p className="text-[13px] text-[#F2F7FC]/75">
+              <p className="text-[13px] text-nexus-white/75">
                 {held
                   ? t("rateHeld", { rate })
                   : next && standing.nextLevelPoints && standing.level < 5
@@ -300,7 +300,7 @@ export default async function MyContributionsPage({
                 ))}
               </ul>
             ) : (
-              <p className="rounded-xl border border-dashed border-[#9ED0FF]/25 px-4 py-6 text-center text-sm text-muted-foreground">
+              <p className="rounded-xl border border-dashed border-nexus-accent/25 px-4 py-6 text-center text-sm text-muted-foreground">
                 {t("empty")}{" "}
                 <Link href="/lieux" className="text-primary hover:underline">
                   {t("emptyPlaces")}
@@ -325,7 +325,7 @@ export default async function MyContributionsPage({
                 {reporting.reports.map((report) => (
                   <li
                     key={report.id}
-                    className="flex flex-wrap items-center gap-x-3 gap-y-1 rounded-xl border border-[#9ED0FF]/15 bg-[#092F49]/35 px-4 py-3 text-sm"
+                    className="flex flex-wrap items-center gap-x-3 gap-y-1 rounded-xl border border-nexus-accent/15 bg-nexus-bg/35 px-4 py-3 text-sm"
                   >
                     <span
                       className={cn(
@@ -369,7 +369,7 @@ export default async function MyContributionsPage({
         <aside className="flex min-w-0 max-w-[340px] flex-[1_1_280px] flex-col gap-4">
           <section
             aria-label={tBoard("title")}
-            className="space-y-3 rounded-xl border border-[#9ED0FF]/15 bg-[#092F49]/35 p-4"
+            className="space-y-3 rounded-xl border border-nexus-accent/15 bg-nexus-bg/35 p-4"
           >
             <div className="flex items-center justify-between gap-3">
               <h2 className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
@@ -386,7 +386,7 @@ export default async function MyContributionsPage({
                 {tBoard("full")}
               </Link>
             </div>
-            <nav className="flex gap-1 rounded-[10px] bg-[#08243A] p-[3px]">
+            <nav className="flex gap-1 rounded-[10px] bg-nexus-shade-22 p-[3px]">
               {(["players", "orgs"] as const).map((key) => (
                 <Link
                   key={key}
@@ -400,8 +400,8 @@ export default async function MyContributionsPage({
                   className={cn(
                     "inline-flex h-8 flex-1 items-center justify-center rounded-lg text-[13px] font-medium",
                     key === scope
-                      ? "bg-[#123E60] text-[#F2F7FC]"
-                      : "text-[#F2F7FC]/70 hover:text-[#F2F7FC]",
+                      ? "bg-nexus-shade-37 text-nexus-white"
+                      : "text-nexus-white/70 hover:text-nexus-white",
                   )}
                 >
                   {tBoard(key)}
@@ -436,9 +436,9 @@ export default async function MyContributionsPage({
 
 function Stat({ value, label }: { value: number; label: string }) {
   return (
-    <div className="flex flex-col gap-0.5 rounded-xl bg-[#0B2E4A] px-3.5 py-3">
+    <div className="flex flex-col gap-0.5 rounded-xl bg-nexus-shade-31 px-3.5 py-3">
       <b className="font-mono text-[22px] font-bold">{value}</b>
-      <span className="text-[13px] text-[#F2F7FC]/70">{label}</span>
+      <span className="text-[13px] text-nexus-white/70">{label}</span>
     </div>
   );
 }
@@ -464,7 +464,7 @@ async function ContributionRow({
   const date = contribution.updatedAt ?? contribution.createdAt;
 
   return (
-    <li className="space-y-1.5 rounded-xl border border-[#9ED0FF]/15 bg-[#092F49]/35 px-4 py-3 text-sm">
+    <li className="space-y-1.5 rounded-xl border border-nexus-accent/15 bg-nexus-bg/35 px-4 py-3 text-sm">
       <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
         <span
           className={cn(

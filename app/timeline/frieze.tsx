@@ -47,7 +47,7 @@ export async function Frieze({ events }: { events: TimelineEventSummary[] }) {
     Math.min(100, Math.max(0, ((time - from) / span) * 100));
 
   return (
-    <div className="space-y-2 rounded-xl border border-[#9ED0FF]/15 bg-[#0E2C45] px-5 pb-3 pt-4">
+    <div className="space-y-2 rounded-xl border border-nexus-accent/15 bg-nexus-shade-29 px-5 pb-3 pt-4">
       <div className="overflow-x-auto">
         <div
           className="grid grid-cols-[130px_minmax(0,1fr)] gap-x-3"
@@ -55,7 +55,7 @@ export async function Frieze({ events }: { events: TimelineEventSummary[] }) {
         >
           <span />
           <div
-            className="grid border-b border-[#9ED0FF]/20 pb-1.5 font-mono text-xs text-muted-foreground"
+            className="grid border-b border-nexus-accent/20 pb-1.5 font-mono text-xs text-muted-foreground"
             style={{ gridTemplateColumns: `repeat(${years.length}, minmax(0, 1fr))` }}
           >
             {years.map((year) => (
@@ -67,7 +67,7 @@ export async function Frieze({ events }: { events: TimelineEventSummary[] }) {
               <span className="self-center text-xs text-muted-foreground">
                 {t(`lanes.${lane.id}`)}
               </span>
-              <ul className="relative h-9 border-b border-dashed border-[#9ED0FF]/15">
+              <ul className="relative h-9 border-b border-dashed border-nexus-accent/15">
                 {dated
                   .filter((event) => lane.types.includes(event.type))
                   .map((event) => {
@@ -84,9 +84,9 @@ export async function Frieze({ events }: { events: TimelineEventSummary[] }) {
                           href={timelinePath(event.slug)}
                           title={event.name}
                           aria-label={event.name}
-                          className={`absolute top-2.5 h-3.5 min-w-3.5 rounded-full hover:ring-2 hover:ring-[#E3F1FF]/60 focus-visible:ring-2 focus-visible:ring-[#E3F1FF] focus-visible:outline-none ${
+                          className={`absolute top-2.5 h-3.5 min-w-3.5 rounded-full hover:ring-2 hover:ring-nexus-ink/60 focus-visible:ring-2 focus-visible:ring-nexus-ink focus-visible:outline-none ${
                             DOT[event.status] ||
-                            (lane.id === "ingame" ? "bg-[#9ED0FF]" : "bg-[#F7D68F]/80")
+                            (lane.id === "ingame" ? "bg-nexus-accent" : "bg-[#F7D68F]/80")
                           }`}
                           style={{ left: `${left}%`, width: `${width}%` }}
                         />

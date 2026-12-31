@@ -152,9 +152,9 @@ function PlanGroupCard({
     });
 
   return (
-    <section className="space-y-3 rounded-xl border border-[#9ED0FF]/15 p-4">
+    <section className="space-y-3 rounded-xl border border-nexus-accent/15 p-4">
       <div className="flex flex-wrap items-baseline justify-between gap-2">
-        <h2 className="text-lg font-semibold text-[#CCE7FF]">{group.key}</h2>
+        <h2 className="text-lg font-semibold text-nexus-bright">{group.key}</h2>
         <span className="text-xs text-muted-foreground">
           {t("sharedMembers", { count: group.members.length })}
         </span>
@@ -170,7 +170,7 @@ function PlanGroupCard({
             <div className="min-w-64 flex-1 space-y-1.5">
               <label
                 htmlFor={`source-${group.key}`}
-                className="block text-xs font-medium text-[#9ED0FF]/80"
+                className="block text-xs font-medium text-nexus-accent/80"
               >
                 {t("sharedSourceLabel")}
               </label>
@@ -227,7 +227,7 @@ function PlanGroupCard({
             </Button>
           </div>
 
-          <ul className="divide-y divide-[#9ED0FF]/10 overflow-hidden rounded-lg border border-[#9ED0FF]/15">
+          <ul className="divide-y divide-nexus-accent/10 overflow-hidden rounded-lg border border-nexus-accent/15">
             {group.members.map((member) => (
               <MemberRow
                 key={member.slug}
@@ -248,7 +248,7 @@ function PlanGroupCard({
         <p
           className={
             outcome.tone === "ok"
-              ? "text-sm text-[#9ED0FF]"
+              ? "text-sm text-nexus-accent"
               : "text-sm text-amber-400"
           }
         >
@@ -287,7 +287,7 @@ function MemberRow({
     <li className="flex flex-wrap items-center gap-3 px-3 py-2.5">
       <input
         type="checkbox"
-        className="size-4 accent-[#C2E2FF]"
+        className="size-4 accent-nexus-tint-89"
         checked={checked}
         disabled={disabled || isSource || !!already}
         onChange={onToggle}

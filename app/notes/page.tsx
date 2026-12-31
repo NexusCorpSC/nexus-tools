@@ -38,7 +38,7 @@ export default async function NotesPage() {
 
   if (!session?.user?.id) {
     return (
-      <div className="m-2 mx-auto max-w-7xl space-y-4 rounded-2xl border border-[#9ED0FF]/15 bg-[#0B3A5A]/60 p-6 shadow-xl shadow-black/20 backdrop-blur-sm">
+      <div className="m-2 mx-auto max-w-7xl space-y-4 rounded-2xl border border-nexus-accent/15 bg-nexus-panel/60 p-6 shadow-xl shadow-black/20 backdrop-blur-sm">
         <h1 className="mb-4 text-2xl font-bold">{t("title")}</h1>
 
         <p>{t("connectToUse")}</p>
@@ -53,7 +53,7 @@ export default async function NotesPage() {
   const note = await getUserNote(new ObjectId(session.user.id));
 
   return (
-    <div className="m-2 mx-auto max-w-7xl space-y-4 rounded-2xl border border-[#9ED0FF]/15 bg-[#0B3A5A]/60 p-6 shadow-xl shadow-black/20 backdrop-blur-sm">
+    <div className="m-2 mx-auto max-w-7xl space-y-4 rounded-2xl border border-nexus-accent/15 bg-nexus-panel/60 p-6 shadow-xl shadow-black/20 backdrop-blur-sm">
       <Breadcrumb>
         <BreadcrumbList>
           <BreadcrumbItem>
@@ -68,7 +68,7 @@ export default async function NotesPage() {
 
       <h1 className="mb-4 text-2xl font-bold">{t("title")}</h1>
 
-      <p className="text-sm text-[#9ED0FF]/80">
+      <p className="text-sm text-nexus-accent/80">
         {t("instructions")} {t("shortcutHint", { shortcut: t("shortcut") })}
       </p>
 

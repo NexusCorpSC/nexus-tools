@@ -37,10 +37,10 @@ import {
  */
 
 const ICON_BUTTON =
-  "size-7 rounded-md text-[#7E9FB7] hover:bg-[#0B3A5A] hover:text-[#CCE7FF]";
+  "size-7 rounded-md text-nexus-dim hover:bg-nexus-panel hover:text-nexus-bright";
 
 const FIELD =
-  "h-9 w-full rounded-md border border-[#9ED0FF]/20 bg-[#0A2A42] px-3 text-sm text-[#CCE7FF]";
+  "h-9 w-full rounded-md border border-nexus-accent/20 bg-nexus-shade-26 px-3 text-sm text-nexus-bright";
 
 /** Ce que le lot peut vendre : des unités entières, hors colis en attente. */
 export function sellableOf(lot: InventoryItemWithLocation): number {
@@ -160,7 +160,7 @@ export function SellLotButton({
             {onSale && (
               <span
                 aria-hidden
-                className="absolute top-1 right-1 size-1.5 rounded-full bg-emerald-300 ring-2 ring-[#0A2A42]"
+                className="absolute top-1 right-1 size-1.5 rounded-full bg-emerald-300 ring-2 ring-nexus-shade-26"
               />
             )}
           </Button>
@@ -212,24 +212,24 @@ function SalesPanel({
 
   return (
     <>
-      <p className="text-xs font-semibold tracking-wide text-[#7E9FB7] uppercase">
+      <p className="text-xs font-semibold tracking-wide text-nexus-dim uppercase">
         {t("panelTitle")}
       </p>
       <ul className="space-y-2">
         {sales.map((sale) => (
           <li
             key={sale.listingId}
-            className="space-y-1 rounded-md border border-[#9ED0FF]/15 p-2 text-sm"
+            className="space-y-1 rounded-md border border-nexus-accent/15 p-2 text-sm"
           >
             <div className="flex items-baseline justify-between gap-2">
-              <span className="min-w-0 truncate text-[#CCE7FF]">
+              <span className="min-w-0 truncate text-nexus-bright">
                 {sale.shopName}
               </span>
-              <span className="shrink-0 font-mono text-[#CCE7FF] tabular-nums">
+              <span className="shrink-0 font-mono text-nexus-bright tabular-nums">
                 {t("price", { price: number.format(sale.price) })}
               </span>
             </div>
-            <p className="text-xs text-[#7E9FB7]">
+            <p className="text-xs text-nexus-dim">
               {t("saleStock", { stock: sale.stock, reserved: sale.reserved })}
               {sale.lotLimit !== undefined &&
                 ` · ${t("saleLimit", { limit: sale.lotLimit })}`}
@@ -237,7 +237,7 @@ function SalesPanel({
             </p>
             <Link
               href={backOfficeHref(sale.shopId, sale.listingId)}
-              className="text-xs text-[#9ED0FF] hover:underline"
+              className="text-xs text-nexus-accent hover:underline"
             >
               {t("manage")}
             </Link>
@@ -256,7 +256,7 @@ function SalesPanel({
         </Button>
       )}
       {allShopsUsed && (
-        <p className="text-xs text-[#7E9FB7]">{t("allShopsUsed")}</p>
+        <p className="text-xs text-nexus-dim">{t("allShopsUsed")}</p>
       )}
     </>
   );
@@ -266,8 +266,8 @@ function NoShopPanel() {
   const t = useTranslations("Inventory.sell");
   return (
     <>
-      <p className="text-sm font-medium text-[#CCE7FF]">{t("noShopTitle")}</p>
-      <p className="text-xs text-[#7E9FB7]">{t("noShopText")}</p>
+      <p className="text-sm font-medium text-nexus-bright">{t("noShopTitle")}</p>
+      <p className="text-xs text-nexus-dim">{t("noShopText")}</p>
       <Button asChild size="sm">
         <Link prefetch={false} rel="nofollow" href="/shops/new">
           <BuildingStorefrontIcon className="mr-1.5 size-4" />
@@ -384,7 +384,7 @@ function SellLotDialog({
                     ? t("doneTitle", { shop: shop?.name ?? "" })
                     : t("doneHiddenTitle", { shop: shop?.name ?? "" })}
                 </span>
-                <span className="text-sm text-[#A9BFD0]">
+                <span className="text-sm text-nexus-tint-77">
                   {t("doneText", {
                     quantity,
                     price: number.format(priceValue),
@@ -408,16 +408,16 @@ function SellLotDialog({
           </div>
         ) : (
           <form onSubmit={handleSubmit} className="space-y-4">
-            <div className="rounded-lg border border-[#9ED0FF]/15 bg-[#061B2B]/60 px-3 py-2">
-              <p className="text-sm font-semibold text-[#CCE7FF]">
+            <div className="rounded-lg border border-nexus-accent/15 bg-nexus-shade-13/60 px-3 py-2">
+              <p className="text-sm font-semibold text-nexus-bright">
                 {lot.name}
                 {lot.quality != null && (
-                  <span className="ml-2 font-mono text-xs text-[#9ED0FF]">
+                  <span className="ml-2 font-mono text-xs text-nexus-accent">
                     Q {lot.quality}
                   </span>
                 )}
               </p>
-              <p className="text-xs text-[#7E9FB7]">
+              <p className="text-xs text-nexus-dim">
                 {t("source", { quantity: sellable, unit: unitLabel })}
               </p>
             </div>
@@ -427,7 +427,7 @@ function SellLotDialog({
                 {t("shop")}
               </label>
               {shops.length === 1 ? (
-                <p id="sell-shop" className="text-sm text-[#CCE7FF]">
+                <p id="sell-shop" className="text-sm text-nexus-bright">
                   {shops[0].name}
                 </p>
               ) : (
@@ -459,7 +459,7 @@ function SellLotDialog({
                 onChange={(e) => setName(e.target.value)}
                 required
               />
-              <p className="text-xs text-[#7E9FB7]">{t("nameHelp")}</p>
+              <p className="text-xs text-nexus-dim">{t("nameHelp")}</p>
             </div>
 
             <div className="grid gap-4 sm:grid-cols-2">
@@ -479,15 +479,15 @@ function SellLotDialog({
                     required
                     autoFocus
                   />
-                  <span className="pointer-events-none absolute top-1/2 right-3 -translate-y-1/2 font-mono text-xs text-[#7E9FB7]">
+                  <span className="pointer-events-none absolute top-1/2 right-3 -translate-y-1/2 font-mono text-xs text-nexus-dim">
                     aUEC
                   </span>
                 </div>
               </div>
               <div className="space-y-1.5">
                 <p className="text-sm font-medium">{t("pickup")}</p>
-                <p className="flex min-h-9 items-center gap-1.5 text-sm text-[#A9BFD0]">
-                  <MapPinIcon className="size-4 shrink-0 text-[#7E9FB7]" />
+                <p className="flex min-h-9 items-center gap-1.5 text-sm text-nexus-tint-77">
+                  <MapPinIcon className="size-4 shrink-0 text-nexus-dim" />
                   {lot.location
                     ? t("pickupFromLot", { location: lot.location.name })
                     : t("pickupUnknown")}
@@ -503,8 +503,8 @@ function SellLotDialog({
                 className={cn(
                   "flex cursor-pointer gap-2.5 rounded-lg border p-2.5",
                   !capped
-                    ? "border-[#9ED0FF]/60 bg-[#9ED0FF]/5"
-                    : "border-[#9ED0FF]/15",
+                    ? "border-nexus-accent/60 bg-nexus-accent/5"
+                    : "border-nexus-accent/15",
                 )}
               >
                 <input
@@ -512,13 +512,13 @@ function SellLotDialog({
                   name="sell-quantity"
                   checked={!capped}
                   onChange={() => setCapped(false)}
-                  className="mt-1 accent-[#9ED0FF]"
+                  className="mt-1 accent-nexus-accent"
                 />
                 <span>
-                  <span className="block text-sm font-medium text-[#CCE7FF]">
+                  <span className="block text-sm font-medium text-nexus-bright">
                     {t("quantityAll")}
                   </span>
-                  <span className="text-xs text-[#7E9FB7]">
+                  <span className="text-xs text-nexus-dim">
                     {t("quantityAllHelp", { quantity: sellable, unit: unitLabel })}
                   </span>
                 </span>
@@ -527,8 +527,8 @@ function SellLotDialog({
                 className={cn(
                   "flex cursor-pointer gap-2.5 rounded-lg border p-2.5",
                   capped
-                    ? "border-[#9ED0FF]/60 bg-[#9ED0FF]/5"
-                    : "border-[#9ED0FF]/15",
+                    ? "border-nexus-accent/60 bg-nexus-accent/5"
+                    : "border-nexus-accent/15",
                 )}
               >
                 <input
@@ -536,13 +536,13 @@ function SellLotDialog({
                   name="sell-quantity"
                   checked={capped}
                   onChange={() => setCapped(true)}
-                  className="mt-1 accent-[#9ED0FF]"
+                  className="mt-1 accent-nexus-accent"
                 />
                 <span className="space-y-1.5">
-                  <span className="block text-sm font-medium text-[#CCE7FF]">
+                  <span className="block text-sm font-medium text-nexus-bright">
                     {t("quantitySome")}
                   </span>
-                  <span className="block text-xs text-[#7E9FB7]">
+                  <span className="block text-xs text-nexus-dim">
                     {t("quantitySomeHelp")}
                   </span>
                   <span className="flex items-center gap-2">
@@ -559,7 +559,7 @@ function SellLotDialog({
                       }}
                       className="h-8 w-24 font-mono"
                     />
-                    <span className="text-xs text-[#7E9FB7]">
+                    <span className="text-xs text-nexus-dim">
                       {t("quantityOf", { quantity: sellable, unit: unitLabel })}
                     </span>
                   </span>
@@ -572,7 +572,7 @@ function SellLotDialog({
                 type="checkbox"
                 checked={publish}
                 onChange={(e) => setPublish(e.target.checked)}
-                className="size-3.5 accent-[#9ED0FF]"
+                className="size-3.5 accent-nexus-accent"
               />
               {t("publish")}
             </label>
@@ -581,13 +581,13 @@ function SellLotDialog({
 
             <DialogFooter className="items-center gap-2">
               {Number.isInteger(priceValue) && price.trim() !== "" && (
-                <p className="mr-auto text-sm text-[#A9BFD0]">
+                <p className="mr-auto text-sm text-nexus-tint-77">
                   {t.rich("total", {
                     quantity,
                     price: number.format(priceValue),
                     total: number.format(quantity * priceValue),
                     b: (chunks) => (
-                      <b className="font-mono text-[#CCE7FF]">{chunks}</b>
+                      <b className="font-mono text-nexus-bright">{chunks}</b>
                     ),
                   })}
                 </p>

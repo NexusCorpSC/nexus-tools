@@ -300,7 +300,7 @@ export function ReviewQueue({
 
   if (items.length === 0) {
     return (
-      <p className="rounded-xl border border-dashed border-[#9ED0FF]/25 px-6 py-12 text-center text-[#9ED0FF]/80">
+      <p className="rounded-xl border border-dashed border-nexus-accent/25 px-6 py-12 text-center text-nexus-accent/80">
         {t("empty")}
       </p>
     );
@@ -327,10 +327,10 @@ export function ReviewQueue({
       )}
 
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <label className="flex items-center gap-2 text-sm text-[#9ED0FF]/80">
+        <label className="flex items-center gap-2 text-sm text-nexus-accent/80">
           <input
             type="checkbox"
-            className="size-4 accent-[#9ED0FF]"
+            className="size-4 accent-nexus-accent"
             checked={selected.size === items.length}
             onChange={(event) =>
               toggle(
@@ -344,10 +344,10 @@ export function ReviewQueue({
         <div
           role="group"
           aria-label={t("groupBy")}
-          className="flex items-center gap-2 text-sm text-[#9ED0FF]/80"
+          className="flex items-center gap-2 text-sm text-nexus-accent/80"
         >
           {t("groupBy")}
-          <div className="flex gap-0.5 rounded-lg border border-[#9ED0FF]/15 bg-[#08243A] p-0.5">
+          <div className="flex gap-0.5 rounded-lg border border-nexus-accent/15 bg-nexus-shade-22 p-0.5">
             {GROUPINGS.map((entry) => (
               <button
                 key={entry}
@@ -357,8 +357,8 @@ export function ReviewQueue({
                 className={cn(
                   "h-8 rounded-md px-3 text-sm",
                   grouping === entry
-                    ? "bg-[#123E60] text-[#F2F7FC]"
-                    : "text-[#9ED0FF]/80 hover:text-[#CCE7FF]",
+                    ? "bg-nexus-shade-37 text-nexus-white"
+                    : "text-nexus-accent/80 hover:text-nexus-bright",
                 )}
               >
                 {t(`groupings.${entry}`)}
@@ -387,15 +387,15 @@ export function ReviewQueue({
             <section
               key={group.key}
               className={cn(
-                "overflow-hidden rounded-xl border bg-[#092F49]/60",
-                allOn ? "border-[#9ED0FF]" : "border-[#9ED0FF]/15",
+                "overflow-hidden rounded-xl border bg-nexus-bg/60",
+                allOn ? "border-nexus-accent" : "border-nexus-accent/15",
               )}
             >
               <div className="flex flex-wrap items-center gap-x-4 gap-y-2 p-4">
                 <input
                   type="checkbox"
                   aria-label={t("selectGroup", { name: group.title })}
-                  className="size-4.5 accent-[#9ED0FF]"
+                  className="size-4.5 accent-nexus-accent"
                   checked={allOn}
                   onChange={(event) => toggle(ids, event.target.checked)}
                 />
@@ -404,12 +404,12 @@ export function ReviewQueue({
                     {group.targetHref ? (
                       <Link
                         href={group.targetHref}
-                        className="font-semibold text-[#E3F1FF] hover:underline"
+                        className="font-semibold text-nexus-ink hover:underline"
                       >
                         {group.title}
                       </Link>
                     ) : (
-                      <strong className="font-semibold text-[#E3F1FF]">
+                      <strong className="font-semibold text-nexus-ink">
                         {group.title}
                       </strong>
                     )}
@@ -419,7 +419,7 @@ export function ReviewQueue({
                       </span>
                     )}
                   </div>
-                  <p className="text-sm text-[#9ED0FF]/80">
+                  <p className="text-sm text-nexus-accent/80">
                     {t("groupSummary", {
                       contributions: group.items.length,
                       images: mediaCount,
@@ -429,7 +429,7 @@ export function ReviewQueue({
                 <span
                   className={cn(
                     "font-mono text-xs",
-                    isLate ? "text-amber-200" : "text-[#9ED0FF]/75",
+                    isLate ? "text-amber-200" : "text-nexus-accent/75",
                   )}
                 >
                   {now !== null && format.relativeTime(group.oldest, now)}
@@ -463,7 +463,7 @@ export function ReviewQueue({
               </div>
 
               {isOpen && (
-                <ul className="divide-y divide-[#9ED0FF]/8 border-t border-[#9ED0FF]/10">
+                <ul className="divide-y divide-nexus-accent/8 border-t border-nexus-accent/10">
                   {group.items.map((item) => (
                     <li
                       key={item.id}
@@ -472,13 +472,13 @@ export function ReviewQueue({
                       onFocus={() => setFocused(item.id)}
                       className={cn(
                         "flex flex-wrap items-start gap-3 px-4 py-3 outline-none",
-                        focused === item.id && "bg-[#9ED0FF]/[0.04]",
+                        focused === item.id && "bg-nexus-accent/[0.04]",
                       )}
                     >
                       <input
                         type="checkbox"
                         aria-label={t("selectOne")}
-                        className="size-4 accent-[#9ED0FF]"
+                        className="size-4 accent-nexus-accent"
                         checked={selected.has(item.id)}
                         onChange={(event) =>
                           toggle([item.id], event.target.checked)
@@ -486,25 +486,25 @@ export function ReviewQueue({
                       />
                       <div className="min-w-0 flex-1 basis-72 space-y-2 text-sm">
                         <div>
-                          <span className="mr-2 rounded border border-[#9ED0FF]/25 px-1.5 py-px text-[11px] text-[#9ED0FF]/80">
+                          <span className="mr-2 rounded border border-nexus-accent/25 px-1.5 py-px text-[11px] text-nexus-accent/80">
                             {t(`kinds.${item.kind}`)}
                           </span>
                           <Link
                             href={targetHref(item)}
-                            className="font-medium text-[#E3F1FF] hover:underline"
+                            className="font-medium text-nexus-ink hover:underline"
                           >
                             {item.target.name}
                           </Link>
                           {item.kind === "placeCreate" &&
                             item.target.parent && (
-                              <span className="text-xs text-[#9ED0FF]/75">
+                              <span className="text-xs text-nexus-accent/75">
                                 {" "}
                                 {t("inParent", {
                                   name: item.target.parent.name,
                                 })}
                               </span>
                             )}
-                          <p className="text-xs text-[#9ED0FF]/75">
+                          <p className="text-xs text-nexus-accent/75">
                             {[
                               item.userName,
                               now !== null &&
@@ -579,9 +579,9 @@ export function ReviewQueue({
           role="region"
           aria-label={t("selectionLabel")}
           data-bottom-bar
-          className="fixed bottom-6 left-1/2 z-30 flex max-w-[calc(100%-2rem)] -translate-x-1/2 flex-wrap items-center gap-3 rounded-xl border border-[#9ED0FF] bg-[#0E2C45] px-4 py-3 shadow-2xl shadow-black/50"
+          className="fixed bottom-6 left-1/2 z-30 flex max-w-[calc(100%-2rem)] -translate-x-1/2 flex-wrap items-center gap-3 rounded-xl border border-nexus-accent bg-nexus-shade-29 px-4 py-3 shadow-2xl shadow-black/50"
         >
-          <strong className="text-sm text-[#E3F1FF]">
+          <strong className="text-sm text-nexus-ink">
             {t("selection", { count: selected.size, images: selectedMedia })}
           </strong>
           <Button
@@ -665,19 +665,19 @@ function Kpi({
   return (
     <div
       className={cn(
-        "rounded-xl border bg-[#092F49]/70 px-4 py-3",
+        "rounded-xl border bg-nexus-bg/70 px-4 py-3",
         warn ? "border-amber-300/45" : "border-transparent",
       )}
     >
       <div
         className={cn(
           "font-mono text-2xl font-bold",
-          warn ? "text-amber-200" : "text-[#E3F1FF]",
+          warn ? "text-amber-200" : "text-nexus-ink",
         )}
       >
         {value}
       </div>
-      <div className="text-sm text-[#9ED0FF]/80">{label}</div>
+      <div className="text-sm text-nexus-accent/80">{label}</div>
     </div>
   );
 }
@@ -720,7 +720,7 @@ function RejectDialog({
           <DialogDescription>{t("Admin.rejectDescription")}</DialogDescription>
         </DialogHeader>
         <fieldset className="space-y-1.5">
-          <legend className="mb-2 text-sm text-[#9ED0FF]/80">
+          <legend className="mb-2 text-sm text-nexus-accent/80">
             {t("Admin.rejectReason")}
           </legend>
           {REVIEWER_REJECT_REASONS.map((entry) => (
@@ -731,7 +731,7 @@ function RejectDialog({
               <input
                 type="radio"
                 name="reason"
-                className="accent-[#9ED0FF]"
+                className="accent-nexus-accent"
                 checked={reason === entry}
                 onChange={() => setReason(entry)}
               />
@@ -740,7 +740,7 @@ function RejectDialog({
           ))}
         </fieldset>
         <label className="block space-y-1 text-sm">
-          <span className="text-[#9ED0FF]/80">{t("Admin.rejectMessage")}</span>
+          <span className="text-nexus-accent/80">{t("Admin.rejectMessage")}</span>
           <textarea
             rows={3}
             value={message}
@@ -801,7 +801,7 @@ function RequestChangesDialog({
           </DialogDescription>
         </DialogHeader>
         <label className="block space-y-1 text-sm">
-          <span className="text-[#9ED0FF]/80">
+          <span className="text-nexus-accent/80">
             {t("requestChangesMessage")}
           </span>
           <textarea
@@ -867,7 +867,7 @@ function MoveParentDialog({
           </DialogDescription>
         </DialogHeader>
         <div className="space-y-1.5 text-sm">
-          <span className="text-[#9ED0FF]/80">{t("moveParentField")}</span>
+          <span className="text-nexus-accent/80">{t("moveParentField")}</span>
           <PlacePicker
             value={parent?.slug}
             valueLabel={parent?.name}

@@ -30,10 +30,10 @@ export default async function EditRequestPage({
 
   return (
     <div className={cn(PAGE_PANEL, "max-w-2xl")}>
-      <Link href={`/demandes/${id}`} className="text-sm text-[#CCE7FF] hover:underline">
+      <Link href={`/demandes/${id}`} className="text-sm text-nexus-bright hover:underline">
         ← {detail.request.name}
       </Link>
-      <h1 className="text-2xl font-bold text-[#E3F1FF]">{t("form.editTitle")}</h1>
+      <h1 className="text-2xl font-bold text-nexus-ink">{t("form.editTitle")}</h1>
       <RequestForm orgs={orgs} initial={detail.request} />
     </div>
   );

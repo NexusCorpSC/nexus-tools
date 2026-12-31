@@ -33,7 +33,7 @@ export function RsiHandleField({ initial }: { initial: string | null }) {
     <form onSubmit={submit} className="space-y-1.5">
       <label
         htmlFor="rsi-handle"
-        className="block text-xs font-medium tracking-wider text-[#86AED2] uppercase"
+        className="block text-xs font-medium tracking-wider text-nexus-tint-69 uppercase"
       >
         {t("rsiHandle")}
       </label>
@@ -52,7 +52,7 @@ export function RsiHandleField({ initial }: { initial: string | null }) {
           {t("rsiHandleSave")}
         </Button>
       </div>
-      <p className="text-xs text-[#A9CDEE]">{t("rsiHandleHelp")}</p>
+      <p className="text-xs text-nexus-soft">{t("rsiHandleHelp")}</p>
     </form>
   );
 }

@@ -45,7 +45,7 @@ export default async function CompareItemsPage({
   const tItems = await getTranslations("Items");
 
   return (
-    <div className="m-2 mx-auto max-w-7xl space-y-4 rounded-2xl border border-[#9ED0FF]/15 bg-[#0B3A5A]/60 p-6 shadow-xl shadow-black/20 backdrop-blur-sm">
+    <div className="m-2 mx-auto max-w-7xl space-y-4 rounded-2xl border border-nexus-accent/15 bg-nexus-panel/60 p-6 shadow-xl shadow-black/20 backdrop-blur-sm">
       <Breadcrumb>
         <BreadcrumbList>
           <BreadcrumbItem>
@@ -67,7 +67,7 @@ export default async function CompareItemsPage({
       {comparison ? (
         <ComparisonBoard comparison={comparison} />
       ) : (
-        <div className="flex flex-col items-start gap-3 rounded-xl border border-dashed border-[#9ED0FF]/25 bg-white/[0.02] p-6">
+        <div className="flex flex-col items-start gap-3 rounded-xl border border-dashed border-nexus-accent/25 bg-white/[0.02] p-6">
           <h1 className="text-2xl font-bold">{t("title")}</h1>
           <p className="max-w-prose text-sm leading-relaxed text-nexus/75">
             {t("emptyHint")}

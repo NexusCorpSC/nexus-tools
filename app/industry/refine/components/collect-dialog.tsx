@@ -44,7 +44,7 @@ type HeldLot = {
   description?: string;
 };
 
-const LABEL = "text-xs font-semibold tracking-wider text-[#7E9FB7] uppercase";
+const LABEL = "text-xs font-semibold tracking-wider text-nexus-dim uppercase";
 
 function same(a: string | undefined, b: string | undefined) {
   return (a ?? "").trim().toLowerCase() === (b ?? "").trim().toLowerCase();
@@ -195,7 +195,7 @@ export default function CollectDialog({
 
   const outcome = (row: LineDraft) => {
     if (!row.take)
-      return <span className="text-[#7E9FB7]">{t("collectLeft")}</span>;
+      return <span className="text-nexus-dim">{t("collectLeft")}</span>;
     const result = checkDraft(row);
     if (!result.ok || !held) return null;
     const match = held.find(
@@ -208,7 +208,7 @@ export default function CollectDialog({
     return match ? (
       <span className="text-emerald-300">{t("collectMerge")}</span>
     ) : (
-      <span className="text-[#7E9FB7]">{t("collectNew")}</span>
+      <span className="text-nexus-dim">{t("collectNew")}</span>
     );
   };
 
@@ -277,9 +277,9 @@ export default function CollectDialog({
               const file = event.dataTransfer.files[0];
               if (file?.type.startsWith("image/")) void readImage(file);
             }}
-            className="flex flex-wrap items-center gap-3 rounded-lg border border-dashed border-[#9ED0FF]/30 px-3 py-2.5 text-sm text-[#A9BFD0]"
+            className="flex flex-wrap items-center gap-3 rounded-lg border border-dashed border-nexus-accent/30 px-3 py-2.5 text-sm text-nexus-tint-77"
           >
-            <PhotoIcon className="size-5 shrink-0 text-[#9ED0FF]" />
+            <PhotoIcon className="size-5 shrink-0 text-nexus-accent" />
             <span className="min-w-0 flex-1">
               {reading !== null
                 ? t("collectReading", { progress: reading })
@@ -313,7 +313,7 @@ export default function CollectDialog({
           )}
 
           {job.content && (
-            <p className="rounded-md border border-dashed border-[#9ED0FF]/30 px-3 py-2 text-sm text-[#A9BFD0]">
+            <p className="rounded-md border border-dashed border-nexus-accent/30 px-3 py-2 text-sm text-nexus-tint-77">
               {t("legacyContent", { content: job.content })}
             </p>
           )}
@@ -325,7 +325,7 @@ export default function CollectDialog({
             outcome={location ? outcome : undefined}
           />
 
-          <div className="flex flex-wrap items-start gap-x-6 gap-y-3 rounded-xl border border-[#9ED0FF]/14 bg-[#0A2A42] px-4 py-3">
+          <div className="flex flex-wrap items-start gap-x-6 gap-y-3 rounded-xl border border-nexus-accent/14 bg-nexus-shade-26 px-4 py-3">
             <div className="min-w-56 flex-1 space-y-1">
               <span className={LABEL}>{t("collectLocation")}</span>
               <LocationCombobox
@@ -333,15 +333,15 @@ export default function CollectDialog({
                 onChange={setLocation}
                 placeholder={job.location || t("refineryPlaceholder")}
                 aria-label={t("collectLocation")}
-                inputClassName="h-9 bg-[#092F49]"
+                inputClassName="h-9 bg-nexus-bg"
               />
-              <p className="text-xs text-[#7E9FB7]">
+              <p className="text-xs text-nexus-dim">
                 {t("collectLocationHint")}
               </p>
             </div>
             <div className="space-y-1">
               <span className={LABEL}>{t("collectUnit")}</span>
-              <div className="flex h-9 overflow-hidden rounded-md border border-[#9ED0FF]/25">
+              <div className="flex h-9 overflow-hidden rounded-md border border-nexus-accent/25">
                 {(["cSCU", "SCU"] as const).map((option) => (
                   <button
                     key={option}
@@ -351,8 +351,8 @@ export default function CollectDialog({
                     className={cn(
                       "px-3 font-mono text-sm",
                       unit === option
-                        ? "bg-[#9ED0FF]/20 text-[#E6F3FF]"
-                        : "text-[#7E9FB7] hover:bg-[#9ED0FF]/10",
+                        ? "bg-nexus-accent/20 text-nexus-tint-95"
+                        : "text-nexus-dim hover:bg-nexus-accent/10",
                     )}
                   >
                     {option}
@@ -360,12 +360,12 @@ export default function CollectDialog({
                 ))}
               </div>
             </div>
-            <label className="flex h-9 cursor-pointer items-center gap-2 self-end text-sm text-[#C9E4FF] sm:mt-5">
+            <label className="flex h-9 cursor-pointer items-center gap-2 self-end text-sm text-nexus-fg sm:mt-5">
               <input
                 type="checkbox"
                 checked={orgVisible}
                 onChange={(event) => setOrgVisible(event.target.checked)}
-                className="size-3.5 accent-[#9ED0FF]"
+                className="size-3.5 accent-nexus-accent"
               />
               {t("orgVisible")}
             </label>
@@ -379,7 +379,7 @@ export default function CollectDialog({
         </div>
 
         <DialogFooter className="items-center gap-2 sm:justify-between">
-          <p className="text-xs text-[#7E9FB7]">
+          <p className="text-xs text-nexus-dim">
             {!location
               ? t("collectPickLocation")
               : invalid > 0

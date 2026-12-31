@@ -58,7 +58,7 @@ export function BlueprintImageUpload({
             alt="Blueprint preview"
             width={320}
             height={180}
-            className="rounded-lg border border-[#9ED0FF]/15 object-cover w-full"
+            className="rounded-lg border border-nexus-accent/15 object-cover w-full"
           />
           <button
             type="button"
@@ -70,19 +70,19 @@ export function BlueprintImageUpload({
           </button>
         </div>
       ) : (
-        <label className="flex flex-col items-center justify-center gap-2 w-full max-w-xs h-36 rounded-lg border-2 border-dashed border-[#9ED0FF]/15 bg-white/5 cursor-pointer hover:border-gray-400 hover:bg-white/10 transition-colors">
+        <label className="flex flex-col items-center justify-center gap-2 w-full max-w-xs h-36 rounded-lg border-2 border-dashed border-nexus-accent/15 bg-white/5 cursor-pointer hover:border-gray-400 hover:bg-white/10 transition-colors">
           {isUploading ? (
             <>
-              <Loader2 className="h-6 w-6 text-[#9ED0FF]/75 animate-spin" />
-              <span className="text-xs text-[#9ED0FF]/75">Upload en cours…</span>
+              <Loader2 className="h-6 w-6 text-nexus-accent/75 animate-spin" />
+              <span className="text-xs text-nexus-accent/75">Upload en cours…</span>
             </>
           ) : (
             <>
-              <ImagePlus className="h-6 w-6 text-[#9ED0FF]/75" />
-              <span className="text-xs text-[#9ED0FF]/75">
+              <ImagePlus className="h-6 w-6 text-nexus-accent/75" />
+              <span className="text-xs text-nexus-accent/75">
                 Cliquer pour ajouter une image
               </span>
-              <span className="text-xs text-[#9ED0FF]/75">
+              <span className="text-xs text-nexus-accent/75">
                 JPEG, PNG ou WebP · max 8 Mo
               </span>
             </>

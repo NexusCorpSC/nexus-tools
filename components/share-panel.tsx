@@ -150,7 +150,7 @@ export function SharePanel({
 
         <section className="space-y-2">
           <h3 className={label}>{t("invite")}</h3>
-          <label className="flex h-9 items-center gap-2 rounded-md border border-[#7fe3f0]/40 bg-[#092f49] px-2.5 text-sm">
+          <label className="flex h-9 items-center gap-2 rounded-md border border-[#7fe3f0]/40 bg-nexus-bg px-2.5 text-sm">
             <MagnifyingGlassIcon className="size-4 text-white/60" />
             <input
               id={`share-search-${kind}-${id}`}
@@ -162,7 +162,7 @@ export function SharePanel({
             />
           </label>
           {candidates.length > 0 ? (
-            <ul className="divide-y divide-[#9ED0FF]/10 rounded-lg border border-[#9ED0FF]/20 bg-[#0e2c45]">
+            <ul className="divide-y divide-nexus-accent/10 rounded-lg border border-nexus-accent/20 bg-nexus-shade-29">
               {candidates.map((candidate) => (
                 <li
                   key={candidate.userId}
@@ -207,7 +207,7 @@ export function SharePanel({
 
         <section className="space-y-2">
           <h3 className={label}>{t("haveAccess")}</h3>
-          <ul className="divide-y divide-[#9ED0FF]/10 rounded-lg border border-[#9ED0FF]/15">
+          <ul className="divide-y divide-nexus-accent/10 rounded-lg border border-nexus-accent/15">
             {data?.org ? (
               <li className="flex items-center gap-2.5 bg-[#c4b2ff]/5 px-3 py-2 text-sm">
                 <span className="grid size-7 place-items-center rounded-full border border-[#c4b2ff]/40 text-[#c4b2ff]">
@@ -273,7 +273,7 @@ export function SharePanel({
                     readOnly
                     value={data.link.url}
                     onFocus={(event) => event.currentTarget.select()}
-                    className="h-9 min-w-0 flex-1 rounded-md border border-[#7fe3f0]/40 bg-[#092f49] px-2.5 font-mono text-xs text-[#7fe3f0]"
+                    className="h-9 min-w-0 flex-1 rounded-md border border-[#7fe3f0]/40 bg-nexus-bg px-2.5 font-mono text-xs text-[#7fe3f0]"
                   />
                   <Button
                     variant="outline"
@@ -340,7 +340,7 @@ function Avatar({ src }: { src: string | null }) {
       src={src ?? "/avatar_empty.png"}
       width={28}
       height={28}
-      className="size-7 shrink-0 rounded-full border border-[#9ED0FF]/25"
+      className="size-7 shrink-0 rounded-full border border-nexus-accent/25"
     />
   );
 }

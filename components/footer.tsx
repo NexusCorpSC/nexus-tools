@@ -2,6 +2,8 @@ import { IconProps } from "@radix-ui/react-icons/dist/types";
 import Link from "next/link";
 import LocaleSwitcher from "@/components/local-switcher";
 import { useTranslations } from "next-intl";
+import { SeasonToggle } from "@/components/season/season-toggle";
+import type { SeasonState } from "@/lib/season";
 
 const navigation = {
   main: [
@@ -36,13 +38,13 @@ const navigation = {
   ],
 };
 
-export default function Footer() {
+export default function Footer({ season }: { season: SeasonState }) {
   const t = useTranslations("Footer");
 
   return (
     <footer
       data-site-footer
-      className="border-t border-[#9ED0FF]/15 bg-gray-900 backdrop-blur-md"
+      className="border-t border-nexus-accent/15 bg-gray-900 backdrop-blur-md"
     >
       <div className="mx-auto max-w-7xl overflow-hidden px-6 py-20 sm:py-24 lg:px-8">
         <nav
@@ -53,11 +55,12 @@ export default function Footer() {
             <Link
               key={item.name}
               href={item.href}
-              className="text-[#9ED0FF]/80 transition-colors hover:text-[#CCE7FF]"
+              className="text-nexus-accent/80 transition-colors hover:text-nexus-bright"
             >
               {t(`links.${item.name}`)}
             </Link>
           ))}
+          {season.available && <SeasonToggle active={season.active} />}
           <LocaleSwitcher />
         </nav>
         <div className="mt-16 flex justify-center gap-x-10">
@@ -65,14 +68,14 @@ export default function Footer() {
             <Link
               key={item.name}
               href={item.href}
-              className="text-[#9ED0FF]/80 transition-colors hover:text-[#CCE7FF]"
+              className="text-nexus-accent/80 transition-colors hover:text-nexus-bright"
             >
               <span className="sr-only">{item.name}</span>
               <item.icon aria-hidden="true" className="h-6 w-6" />
             </Link>
           ))}
         </div>
-        <p className="mt-10 text-center text-sm/6 text-[#9ED0FF]/75">
+        <p className="mt-10 text-center text-sm/6 text-nexus-accent/75">
           {t("copyright")}
         </p>
       </div>

@@ -60,7 +60,7 @@ export function PlaceAdminMenu({ slug }: { slug: string }) {
         <>
           {/* Overlay to close on outside click */}
           <div className="fixed inset-0 z-10" onClick={() => setOpen(false)} />
-          <div className="absolute right-0 top-full z-20 mt-1 w-56 rounded-lg border border-[#9ED0FF]/20 bg-nexus-bg py-1 shadow-md">
+          <div className="absolute right-0 top-full z-20 mt-1 w-56 rounded-lg border border-nexus-accent/20 bg-nexus-bg py-1 shadow-md">
             <Link
               href={`/admin/lieux/${slug}/edit`}
               className="flex items-center gap-2 px-4 py-2 text-sm transition-colors hover:bg-white/10"

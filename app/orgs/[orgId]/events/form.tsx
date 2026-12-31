@@ -122,10 +122,10 @@ function IconChoice({
         aria-expanded={open}
         onClick={() => setOpen((current) => !current)}
       >
-        <RoleIcon icon={value} className="text-[#9ED0FF]" />
+        <RoleIcon icon={value} className="text-nexus-accent" />
       </Button>
       {open ? (
-        <div className="absolute left-0 top-full z-20 mt-1 w-72 space-y-2 rounded-lg border border-[#9ED0FF]/20 bg-[#0B3A5A] p-2 shadow-xl">
+        <div className="absolute left-0 top-full z-20 mt-1 w-72 space-y-2 rounded-lg border border-nexus-accent/20 bg-nexus-panel p-2 shadow-xl">
           {SQUAD_ROLE_ICON_GROUPS.map((group) => (
             <div key={group.id} className="flex flex-wrap gap-1">
               {group.icons.map((icon) => (
@@ -166,7 +166,7 @@ function Step({
   return (
     <section className={cn(panel, "space-y-4 p-5")}>
       <div className="flex items-center gap-3">
-        <span className="flex size-7 items-center justify-center rounded-full bg-[#9ED0FF]/15 text-sm font-bold text-[#9ED0FF]">
+        <span className="flex size-7 items-center justify-center rounded-full bg-nexus-accent/15 text-sm font-bold text-nexus-accent">
           {number}
         </span>
         <h2 className="text-lg font-semibold">{title}</h2>
@@ -331,7 +331,7 @@ export function EventForm({
 
   const labelClass = "mb-1.5 block text-sm font-medium";
   const hint = "text-sm text-white/65";
-  const field = "h-11 bg-[#071A2B]";
+  const field = "h-11 bg-nexus-shade-12";
 
   return (
     <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_300px]">
@@ -415,7 +415,7 @@ export function EventForm({
             <Textarea
               id="event-description"
               rows={4}
-              className="bg-[#071A2B]"
+              className="bg-nexus-shade-12"
               value={description}
               maxLength={ORG_EVENT_DESCRIPTION_MAX_LENGTH}
               placeholder={t("descriptionPlaceholder")}
@@ -533,7 +533,7 @@ export function EventForm({
             ) : null}
           </fieldset>
 
-          <div className="h-px bg-[#9ED0FF]/10" />
+          <div className="h-px bg-nexus-accent/10" />
 
           <fieldset className="space-y-3">
             <div>
@@ -556,7 +556,7 @@ export function EventForm({
                 <label className="flex shrink-0 items-center gap-1.5 text-sm">
                   <input
                     type="checkbox"
-                    className="size-4 accent-[#9ED0FF]"
+                    className="size-4 accent-nexus-accent"
                     checked={question.required}
                     onChange={(event) =>
                       updateQuestion(index, { required: event.target.checked })
@@ -598,8 +598,8 @@ export function EventForm({
 
         <Step number={4} title={t("stepVisibility")}>
           {orgId === null ? (
-            <div className="flex gap-3 rounded-xl border border-[#9ED0FF] bg-[#9ED0FF]/10 p-3.5">
-              <Lock className="mt-0.5 size-4 shrink-0 text-[#9ED0FF]" />
+            <div className="flex gap-3 rounded-xl border border-nexus-accent bg-nexus-accent/10 p-3.5">
+              <Lock className="mt-0.5 size-4 shrink-0 text-nexus-accent" />
               <span className="flex flex-col gap-0.5">
                 <span className="font-semibold">{tEvents("private")}</span>
                 <span className={hint}>{t("visibilityPersonal")}</span>
@@ -617,23 +617,23 @@ export function EventForm({
                   <label
                     key={option}
                     className={cn(
-                      "flex cursor-pointer gap-3 rounded-xl border p-3.5 has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-[#9ED0FF]/60",
+                      "flex cursor-pointer gap-3 rounded-xl border p-3.5 has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-nexus-accent/60",
                       visibility === option
-                        ? "border-[#9ED0FF] bg-[#9ED0FF]/10"
-                        : "border-[#9ED0FF]/20 hover:border-[#9ED0FF]/45",
+                        ? "border-nexus-accent bg-nexus-accent/10"
+                        : "border-nexus-accent/20 hover:border-nexus-accent/45",
                     )}
                   >
                     <input
                       type="radio"
                       name="visibility"
-                      className="mt-1 size-4 accent-[#9ED0FF]"
+                      className="mt-1 size-4 accent-nexus-accent"
                       value={option}
                       checked={visibility === option}
                       onChange={() => setVisibility(option)}
                     />
                     <span className="flex flex-col gap-0.5">
                       <span className="flex items-center gap-1.5 font-semibold">
-                        <Icon className="size-4 text-[#9ED0FF]" />
+                        <Icon className="size-4 text-nexus-accent" />
                         {tEvents(option)}
                       </span>
                       <span className={hint}>
@@ -676,7 +676,7 @@ export function EventForm({
       >
         <span className={kicker}>{t("preview")}</span>
         <div className={cn(panel, "space-y-2 p-4")}>
-          <span className="block font-mono text-sm text-[#9ED0FF]">
+          <span className="block font-mono text-sm text-nexus-accent">
             {range
               ? `${shortDay.format(new Date(range.startsAt))} · ${time.format(new Date(range.startsAt))} → ${time.format(new Date(range.endsAt))}`
               : "—"}
@@ -686,7 +686,7 @@ export function EventForm({
           </span>
           {meetingPoint || meetingPlace ? (
             <span className="flex items-center gap-1.5 text-sm text-white/70">
-              <MapPin className="size-3.5 text-[#9ED0FF]" />
+              <MapPin className="size-3.5 text-nexus-accent" />
               {[meetingPoint, meetingPlace?.name].filter(Boolean).join(" · ")}
             </span>
           ) : null}
@@ -697,7 +697,7 @@ export function EventForm({
                 .map((role) => (
                   <span
                     key={role.key}
-                    className="inline-flex items-center gap-1 rounded-full border border-[#9ED0FF]/30 px-2 py-0.5 text-xs text-[#BFE0FF]"
+                    className="inline-flex items-center gap-1 rounded-full border border-nexus-accent/30 px-2 py-0.5 text-xs text-nexus-tint-88"
                   >
                     <RoleIcon icon={role.icon} className="size-3" />
                     {role.wanted.trim()
@@ -724,7 +724,7 @@ function SuggestionButton({
     <button
       type="button"
       onClick={onClick}
-      className="inline-flex h-8 items-center gap-1.5 rounded-full border border-dashed border-[#9ED0FF]/40 px-3 text-sm text-[#BFE0FF] hover:border-[#9ED0FF] hover:bg-[#9ED0FF]/10"
+      className="inline-flex h-8 items-center gap-1.5 rounded-full border border-dashed border-nexus-accent/40 px-3 text-sm text-nexus-tint-88 hover:border-nexus-accent hover:bg-nexus-accent/10"
     >
       {children}
     </button>

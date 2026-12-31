@@ -108,7 +108,7 @@ export function PlaceGallery({
               <button
                 type="button"
                 onClick={() => setViewed(image)}
-                className="group relative block aspect-video w-full overflow-hidden rounded-lg border border-[#9ED0FF]/15 focus:outline-hidden focus-visible:ring-2 focus-visible:ring-[#9ED0FF]/60"
+                className="group relative block aspect-video w-full overflow-hidden rounded-lg border border-nexus-accent/15 focus:outline-hidden focus-visible:ring-2 focus-visible:ring-nexus-accent/60"
                 aria-label={image.caption ?? t("open")}
               >
                 <Image
@@ -126,7 +126,7 @@ export function PlaceGallery({
           ))}
         </ul>
       ) : (
-        <p className="rounded-lg border border-dashed border-[#9ED0FF]/25 bg-[#092F49]/35 px-4 py-6 text-center text-sm text-muted-foreground">
+        <p className="rounded-lg border border-dashed border-nexus-accent/25 bg-nexus-bg/35 px-4 py-6 text-center text-sm text-muted-foreground">
           {t("empty")}
         </p>
       )}
@@ -379,7 +379,7 @@ function AddMediaDialog({
               <img
                 src={draft.preview}
                 alt=""
-                className="size-full rounded-md border border-[#9ED0FF]/20 object-cover"
+                className="size-full rounded-md border border-nexus-accent/20 object-cover"
               />
               <button
                 type="button"
@@ -393,7 +393,7 @@ function AddMediaDialog({
             </div>
           ))}
           {drafts.length < MAX_MEDIA_PER_CONTRIBUTION && (
-            <label className="flex aspect-video cursor-pointer flex-col items-center justify-center gap-1 rounded-md border-2 border-dashed border-[#9ED0FF]/30 text-xs text-nexus hover:border-[#9ED0FF]/60 hover:bg-white/5">
+            <label className="flex aspect-video cursor-pointer flex-col items-center justify-center gap-1 rounded-md border-2 border-dashed border-nexus-accent/30 text-xs text-nexus hover:border-nexus-accent/60 hover:bg-white/5">
               <ImagePlus className="size-5" />
               {t("pick")}
               <input
@@ -454,7 +454,7 @@ function AddMediaDialog({
           </label>
         </div>
 
-        <p className="rounded-md bg-[#9ED0FF]/8 p-3 text-xs leading-relaxed text-nexus">
+        <p className="rounded-md bg-nexus-accent/8 p-3 text-xs leading-relaxed text-nexus">
           {t("rules")}
         </p>
 

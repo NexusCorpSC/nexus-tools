@@ -119,7 +119,7 @@ export default async function LorePage({
           name="category"
           aria-label={t("category")}
           defaultValue={category ?? ""}
-          className="h-9 rounded-md border border-input bg-[#071E30] px-3 text-sm"
+          className="h-9 rounded-md border border-input bg-nexus-shade-17 px-3 text-sm"
         >
           <option value="">{t("allCategories")}</option>
           {categories.map((entry) => (
@@ -130,7 +130,7 @@ export default async function LorePage({
         </select>
         <button
           type="submit"
-          className="h-9 rounded-md bg-[#2670D3] px-4 text-sm font-medium text-white hover:bg-[#2C7BE5]/85"
+          className="h-9 rounded-md bg-nexus-tint-48 px-4 text-sm font-medium text-white hover:bg-nexus-tint-52/85"
         >
           {t("searchButton")}
         </button>
@@ -157,7 +157,7 @@ export default async function LorePage({
           {page.page > 1 && (
             <Link
               href={href(search, page.page - 1)}
-              className="rounded-md border border-[#9ED0FF]/20 px-3 py-1 hover:bg-[#0B2A42]"
+              className="rounded-md border border-nexus-accent/20 px-3 py-1 hover:bg-nexus-shade-27"
             >
               {t("previous")}
             </Link>
@@ -168,7 +168,7 @@ export default async function LorePage({
           {page.page < pages && (
             <Link
               href={href(search, page.page + 1)}
-              className="rounded-md border border-[#9ED0FF]/20 px-3 py-1 hover:bg-[#0B2A42]"
+              className="rounded-md border border-nexus-accent/20 px-3 py-1 hover:bg-nexus-shade-27"
             >
               {t("next")}
             </Link>
@@ -198,10 +198,10 @@ export default async function LorePage({
                   .filter(Boolean)
                   .join(" · ")}
                 className={
-                  "rounded-lg border px-2.5 py-1 text-sm transition-colors hover:border-[#9ED0FF]/40 hover:bg-[#0B2A42] " +
+                  "rounded-lg border px-2.5 py-1 text-sm transition-colors hover:border-nexus-accent/40 hover:bg-nexus-shade-27 " +
                   (system.status === "P"
-                    ? "border-[#9ED0FF]/20 bg-[#071E30]/60"
-                    : "border-dashed border-[#9ED0FF]/15 text-muted-foreground")
+                    ? "border-nexus-accent/20 bg-nexus-shade-17/60"
+                    : "border-dashed border-nexus-accent/15 text-muted-foreground")
                 }
               >
                 {system.name}

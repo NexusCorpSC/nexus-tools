@@ -64,7 +64,7 @@ export async function PlaceRow({ place }: { place: PlaceSummary }) {
   return (
     <Link
       href={`/lieux/${place.slug}`}
-      className="flex items-center gap-3 rounded-lg border border-[#9ED0FF]/15 p-2.5 transition-colors hover:border-primary/40 hover:bg-white/5"
+      className="flex items-center gap-3 rounded-lg border border-nexus-accent/15 p-2.5 transition-colors hover:border-primary/40 hover:bg-white/5"
     >
       <span className="flex size-12 shrink-0 items-center justify-center overflow-hidden rounded-md bg-white/5">
         {place.imageUrl ? (
@@ -123,9 +123,9 @@ export async function ServiceChips({ services }: { services: PlaceService[] }) {
         return (
           <div
             key={service}
-            className="flex items-center gap-2.5 rounded-lg border border-[#9ED0FF]/15 bg-[#092F49]/35 px-3 py-2.5"
+            className="flex items-center gap-2.5 rounded-lg border border-nexus-accent/15 bg-nexus-bg/35 px-3 py-2.5"
           >
-            <span className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-[#9ED0FF]/12 text-nexus-primary">
+            <span className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-nexus-accent/12 text-nexus-primary">
               <ServiceIcon className="size-4" />
             </span>
             <span className="text-[13px] font-semibold text-nexus">
@@ -141,7 +141,7 @@ export async function ServiceChips({ services }: { services: PlaceService[] }) {
 /** L'invite qu'affiche une section que personne n'a encore remplie. */
 export async function PlaceEmpty({ children }: { children: React.ReactNode }) {
   return (
-    <p className="rounded-lg border border-dashed border-[#9ED0FF]/25 bg-[#092F49]/35 px-4 py-6 text-center text-sm text-muted-foreground">
+    <p className="rounded-lg border border-dashed border-nexus-accent/25 bg-nexus-bg/35 px-4 py-6 text-center text-sm text-muted-foreground">
       {children}
     </p>
   );
@@ -199,7 +199,7 @@ export async function PlacePositionSection({
         {t("sectionTitle")}
       </SectionTitle>
       {position ? (
-        <div className="space-y-2 rounded-xl border border-[#9ED0FF]/15 bg-[#092F49]/35 p-4 text-sm">
+        <div className="space-y-2 rounded-xl border border-nexus-accent/15 bg-nexus-bg/35 p-4 text-sm">
           <p className="text-muted-foreground">
             {position.body
               ? t("onBodyOf", { body: body?.name ?? position.body })

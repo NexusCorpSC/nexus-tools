@@ -72,12 +72,12 @@ export default async function BoLayout({
           <ShopLogo name={shop.name} logo={shop.logo} className="size-10" />
           <div>
             <h1 className="text-2xl font-bold">{shop.name}</h1>
-            <p className="text-sm text-[#9ED0FF]/80">{t("title")}</p>
+            <p className="text-sm text-nexus-accent/80">{t("title")}</p>
           </div>
         </div>
         <Link
           href={`/shops/${shop.id}`}
-          className="text-sm text-[#CCE7FF] hover:underline"
+          className="text-sm text-nexus-bright hover:underline"
         >
           {t("viewShop")}
         </Link>

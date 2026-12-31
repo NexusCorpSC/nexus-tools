@@ -88,7 +88,7 @@ export function ScratchPadPanel() {
         type="button"
         onClick={open}
         title={`${t("open")} (${t("shortcut")})`}
-        className="relative shrink-0 rounded-full border border-[#9ED0FF]/20 bg-[#0B3A5A]/60 p-1 text-[#9ED0FF] hover:border-[#9ED0FF]/40 hover:text-[#CCE7FF] focus:outline-hidden focus:ring-2 focus:ring-[#9ED0FF]/60 focus:ring-offset-2 focus:ring-offset-[#06243A]"
+        className="relative shrink-0 rounded-full border border-nexus-accent/20 bg-nexus-panel/60 p-1 text-nexus-accent hover:border-nexus-accent/40 hover:text-nexus-bright focus:outline-hidden focus:ring-2 focus:ring-nexus-accent/60 focus:ring-offset-2 focus:ring-offset-nexus-shade-21"
       >
         <span className="absolute -inset-1.5" />
         <span className="sr-only">{t("open")}</span>
@@ -105,15 +105,15 @@ export function ScratchPadPanel() {
           <div className="pointer-events-none fixed inset-y-0 right-0 flex max-w-full pl-10">
             <DialogPanel
               transition
-              className="pointer-events-auto flex w-screen max-w-md transform flex-col border-l border-[#9ED0FF]/20 bg-[#06243A] shadow-xl shadow-black/40 transition duration-300 ease-in-out data-closed:translate-x-full"
+              className="pointer-events-auto flex w-screen max-w-md transform flex-col border-l border-nexus-accent/20 bg-nexus-shade-21 shadow-xl shadow-black/40 transition duration-300 ease-in-out data-closed:translate-x-full"
             >
-              <div className="flex items-center justify-between gap-2 border-b border-[#9ED0FF]/15 px-4 py-3">
-                <DialogTitle className="text-base font-semibold text-[#CCE7FF]">
+              <div className="flex items-center justify-between gap-2 border-b border-nexus-accent/15 px-4 py-3">
+                <DialogTitle className="text-base font-semibold text-nexus-bright">
                   {t("title")}
                 </DialogTitle>
 
                 <div className="flex items-center gap-1">
-                  <span className="hidden text-xs text-[#9ED0FF]/75 sm:inline">
+                  <span className="hidden text-xs text-nexus-accent/75 sm:inline">
                     {t("shortcut")}
                   </span>
 
@@ -121,7 +121,7 @@ export function ScratchPadPanel() {
                     href="/notes"
                     onClick={() => void close()}
                     title={t("openFullPage")}
-                    className="rounded-lg p-1.5 text-[#9ED0FF]/75 hover:bg-[#9ED0FF]/10 hover:text-[#CCE7FF]"
+                    className="rounded-lg p-1.5 text-nexus-accent/75 hover:bg-nexus-accent/10 hover:text-nexus-bright"
                   >
                     <span className="sr-only">{t("openFullPage")}</span>
                     <ArrowTopRightOnSquareIcon
@@ -134,7 +134,7 @@ export function ScratchPadPanel() {
                     type="button"
                     onClick={() => void close()}
                     title={t("close")}
-                    className="rounded-lg p-1.5 text-[#9ED0FF]/75 hover:bg-[#9ED0FF]/10 hover:text-[#CCE7FF]"
+                    className="rounded-lg p-1.5 text-nexus-accent/75 hover:bg-nexus-accent/10 hover:text-nexus-bright"
                   >
                     <span className="sr-only">{t("close")}</span>
                     <XMarkIcon aria-hidden="true" className="h-5 w-5" />
@@ -144,7 +144,7 @@ export function ScratchPadPanel() {
 
               <div className="flex min-h-0 flex-1 flex-col p-4">
                 {isLoading || !note ? (
-                  <p className="text-sm text-[#9ED0FF]/75">{t("loading")}</p>
+                  <p className="text-sm text-nexus-accent/75">{t("loading")}</p>
                 ) : (
                   <NoteEditor
                     initialNote={note}

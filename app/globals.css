@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@import "./season.css";
 @plugin '@tailwindcss/typography';
 
 @custom-variant dark (&:is(.dark *));
@@ -45,9 +46,95 @@
 
   /* Custom Nexus colors */
   --color-nexus-bg: #092f49;
-  --color-nexus-fg: #c9e4ff;
   --color-nexus-primary: #cce7ff;
   --color-nexus-border: #9ed0ff;
+
+  /* Toutes les teintes bleues du site, à utiliser à la place d'un code couleur
+     (`text-nexus-accent/80`) : un habillage de saison (`season.css`) n'a qu'à
+     les redéfinir. Les douze premières ont un rôle, les mêmes noms que dans
+     l'app quand il existe. Les autres sont rangées par clarté : `tint` pour
+     les claires, `shade` pour les fonds. */
+  --color-nexus-white: #f2f7fc;
+  --color-nexus-ink: #e3f1ff;
+  --color-nexus-bright: #cce7ff;
+  --color-nexus-fg: #c9e4ff;
+  --color-nexus-accent: #9ed0ff;
+  --color-nexus-soft: #a9cdee;
+  --color-nexus-muted: #86a9c8;
+  --color-nexus-dim: #7e9fb7;
+  --color-nexus-panel: #0b3a5a;
+  --color-nexus-abyss: #062338;
+  --color-nexus-deep: #061e30;
+  --color-nexus-tint-97: #eaf5ff;
+  --color-nexus-tint-96: #eaf3ff;
+  --color-nexus-tint-95: #e6f3ff;
+  --color-nexus-tint-94: #dbe9fa;
+  --color-nexus-tint-93: #cfe9ff;
+  --color-nexus-tint-92: #cfe8ff;
+  --color-nexus-tint-91: #cfe4f7;
+  --color-nexus-tint-90: #cfe2f7;
+  --color-nexus-tint-89: #c2e2ff;
+  --color-nexus-tint-88: #bfe0ff;
+  --color-nexus-tint-81: #8fd0ff;
+  --color-nexus-tint-77: #a9bfd0;
+  --color-nexus-tint-76: #8cbeff;
+  --color-nexus-tint-75: #9fbdd3;
+  --color-nexus-tint-72: #8fb6d6;
+  --color-nexus-tint-71: #8fb1d6;
+  --color-nexus-tint-69: #86aed2;
+  --color-nexus-tint-66: #7fa6c8;
+  --color-nexus-tint-64: #7f9db8;
+  --color-nexus-tint-63: #3aa0dc;
+  --color-nexus-tint-60: #6e93bc;
+  --color-nexus-tint-54: #2386c8;
+  --color-nexus-tint-52: #2c7be5;
+  --color-nexus-tint-51: #5f7c96;
+  --color-nexus-tint-50: #5c7b96;
+  --color-nexus-tint-48: #2670d3;
+  --color-nexus-tint-47: #4f7390;
+  --color-nexus-tint-46: #3f6f92;
+  --color-nexus-tint-45: #2569c4;
+  --color-nexus-shade-44: #1e6aa8;
+  --color-nexus-shade-43: #1f5a86;
+  --color-nexus-shade-42: #1f4f72;
+  --color-nexus-shade-41: #0e4569;
+  --color-nexus-shade-40: #0e4468;
+  --color-nexus-shade-39: #163f5e;
+  --color-nexus-shade-38: #123f5f;
+  --color-nexus-shade-37: #123e60;
+  --color-nexus-shade-36: #143b57;
+  --color-nexus-shade-35: #0b3856;
+  --color-nexus-shade-34: #12384f;
+  --color-nexus-shade-33: #0b3652;
+  --color-nexus-shade-32: #0e3352;
+  --color-nexus-shade-31: #0b2e4a;
+  --color-nexus-shade-30: #092e49;
+  --color-nexus-shade-29: #0e2c45;
+  --color-nexus-shade-28: #0a2a44;
+  --color-nexus-shade-27: #0b2a42;
+  --color-nexus-shade-26: #0a2a42;
+  --color-nexus-shade-25: #092840;
+  --color-nexus-shade-24: #08283f;
+  --color-nexus-shade-23: #0a2340;
+  --color-nexus-shade-22: #08243a;
+  --color-nexus-shade-21: #06243a;
+  --color-nexus-shade-20: #06233a;
+  --color-nexus-shade-19: #0b2238;
+  --color-nexus-shade-18: #0b2030;
+  --color-nexus-shade-17: #071e30;
+  --color-nexus-shade-16: #061e2f;
+  --color-nexus-shade-15: #071e2e;
+  --color-nexus-shade-14: #0b1d2e;
+  --color-nexus-shade-13: #061b2b;
+  --color-nexus-shade-12: #071a2b;
+  --color-nexus-shade-11: #061a2b;
+  --color-nexus-shade-10: #06192b;
+  --color-nexus-shade-9: #05192a;
+  --color-nexus-shade-8: #061427;
+  --color-nexus-shade-7: #041422;
+  --color-nexus-shade-6: #06121e;
+  --color-nexus-shade-5: #04121d;
+  --color-nexus-shade-2: #030912;
 }
 
 /*

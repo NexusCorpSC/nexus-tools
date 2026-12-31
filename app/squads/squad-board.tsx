@@ -128,7 +128,7 @@ export function SquadBoard({
             onChange={setPinned}
           />
         ) : (
-          <Users className="size-5 shrink-0 text-[#9ED0FF]/80" aria-hidden="true" />
+          <Users className="size-5 shrink-0 text-nexus-accent/80" aria-hidden="true" />
         )}
 
         <Title
@@ -308,7 +308,7 @@ export function SquadBoard({
         </>
       )}
 
-      <p className="text-xs text-[#9ED0FF]/75">{t("appHint")}</p>
+      <p className="text-xs text-nexus-accent/75">{t("appHint")}</p>
 
       {rolesTarget ? (
         <RolesSheet
@@ -372,7 +372,7 @@ function NoSquad({
 
   return (
     <div className="space-y-4">
-      <p className="text-sm text-[#9ED0FF]/75">{t("noSquad")}</p>
+      <p className="text-sm text-nexus-accent/75">{t("noSquad")}</p>
 
       <Button className="w-full sm:w-auto" disabled={busy} onClick={onCreate}>
         {busy ? <Loader2 className="animate-spin" /> : <Plus />}
@@ -426,7 +426,7 @@ function ViewSwitch({
     <div
       role="group"
       aria-label={t("view")}
-      className="grid w-full grid-cols-2 rounded-lg border border-[#9ED0FF]/20 bg-[#061E30]/50 p-0.5 sm:inline-flex sm:w-auto"
+      className="grid w-full grid-cols-2 rounded-lg border border-nexus-accent/20 bg-nexus-deep/50 p-0.5 sm:inline-flex sm:w-auto"
     >
       <Segment active={view === "squad"} onClick={() => onChange("squad")}>
         <Users className="size-4" aria-hidden="true" />
@@ -457,8 +457,8 @@ function Segment({
       className={cn(
         "flex min-h-9 items-center justify-center gap-1.5 rounded-md px-3 text-sm font-medium transition",
         active
-          ? "bg-[#9ED0FF]/25 text-[#CCE7FF]"
-          : "text-[#9ED0FF]/75 hover:text-[#CCE7FF]",
+          ? "bg-nexus-accent/25 text-nexus-bright"
+          : "text-nexus-accent/75 hover:text-nexus-bright",
       )}
     >
       {children}
@@ -581,7 +581,7 @@ function SquadSwitcher({
         </Button>
       </PopoverTrigger>
       <PopoverContent align="start" className="w-64 p-1">
-        <p className="px-2 py-1 text-[10px] font-medium uppercase tracking-wider text-[#9ED0FF]/75">
+        <p className="px-2 py-1 text-[10px] font-medium uppercase tracking-wider text-nexus-accent/75">
           {t("mySquads")}
         </p>
         {memberships.map((membership) => (
@@ -592,12 +592,12 @@ function SquadSwitcher({
               onPick(membership.id);
               setOpen(false);
             }}
-            className="flex min-h-10 w-full items-center gap-2 rounded-md px-2 text-left text-sm text-[#CCE7FF] transition hover:bg-[#9ED0FF]/10"
+            className="flex min-h-10 w-full items-center gap-2 rounded-md px-2 text-left text-sm text-nexus-bright transition hover:bg-nexus-accent/10"
           >
             <Users
               className={cn(
                 "size-4 shrink-0",
-                membership.id === current ? "text-[#CCE7FF]" : "text-[#9ED0FF]/75",
+                membership.id === current ? "text-nexus-bright" : "text-nexus-accent/75",
               )}
               aria-hidden="true"
             />
@@ -645,7 +645,7 @@ function Announcement({
     "rounded-lg border-l-2 px-3 py-2",
     tone === "raid"
       ? "border-amber-300/60 bg-amber-300/[0.07]"
-      : "border-[#9ED0FF]/40 bg-[#9ED0FF]/[0.06]",
+      : "border-nexus-accent/40 bg-nexus-accent/[0.06]",
   );
 
   if (editing) {
@@ -702,14 +702,14 @@ function Announcement({
       <Megaphone
         className={cn(
           "mt-0.5 size-4 shrink-0",
-          tone === "raid" ? "text-amber-300/80" : "text-[#9ED0FF]/75",
+          tone === "raid" ? "text-amber-300/80" : "text-nexus-accent/75",
         )}
         aria-hidden="true"
       />
       <span
         className={cn(
           "min-w-0 flex-1 whitespace-pre-wrap text-sm leading-relaxed",
-          value ? "text-[#CCE7FF]" : "text-[#9ED0FF]/75",
+          value ? "text-nexus-bright" : "text-nexus-accent/75",
         )}
       >
         {value || placeholder}
@@ -729,10 +729,10 @@ function Announcement({
         setDraft(value);
         setEditing(true);
       }}
-      className={cn(frame, "flex w-full items-start gap-2 text-left transition hover:bg-[#9ED0FF]/10")}
+      className={cn(frame, "flex w-full items-start gap-2 text-left transition hover:bg-nexus-accent/10")}
     >
       {body}
-      <Pencil className="mt-0.5 size-4 shrink-0 text-[#9ED0FF]/75" aria-hidden="true" />
+      <Pencil className="mt-0.5 size-4 shrink-0 text-nexus-accent/75" aria-hidden="true" />
     </button>
   );
 }
@@ -747,8 +747,8 @@ function Footer({
   const t = useTranslations("Squads");
 
   return (
-    <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[#9ED0FF]/10 pt-3">
-      <p className="text-sm text-[#9ED0FF]/80">
+    <div className="flex flex-wrap items-center justify-between gap-3 border-t border-nexus-accent/10 pt-3">
+      <p className="text-sm text-nexus-accent/80">
         {t("readyCount", { ready: counts.ready, total: counts.total })}
         {counts.down ? (
           <span className="text-red-300">

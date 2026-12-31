@@ -107,7 +107,7 @@ function ItemSearch({
             key={item.slug}
             type="button"
             onClick={() => onPick(item)}
-            className="flex w-full items-center gap-2.5 rounded-lg border border-[#9ED0FF]/15 bg-white/[0.02] p-2 text-left transition-colors hover:border-primary/40 hover:bg-white/[0.06] max-sm:min-h-14"
+            className="flex w-full items-center gap-2.5 rounded-lg border border-nexus-accent/15 bg-white/[0.02] p-2 text-left transition-colors hover:border-primary/40 hover:bg-white/[0.06] max-sm:min-h-14"
           >
             <span className="flex size-9 shrink-0 items-center justify-center overflow-hidden rounded-md bg-white/5">
               <ImageCover
@@ -409,7 +409,7 @@ export function ComparisonBoard({
       )}
 
       {comparison.missing.length > 0 && (
-        <p className="rounded-lg border border-dashed border-[#9ED0FF]/25 px-4 py-2.5 text-sm text-nexus/70">
+        <p className="rounded-lg border border-dashed border-nexus-accent/25 px-4 py-2.5 text-sm text-nexus/70">
           {t("missingItems", {
             count: comparison.missing.length,
             slugs: comparison.missing.join(", "),
@@ -417,9 +417,9 @@ export function ComparisonBoard({
         </p>
       )}
 
-      <div className="flex flex-wrap items-center gap-x-4 gap-y-3 rounded-xl border border-[#9ED0FF]/15 bg-white/[0.025] px-4 py-3">
+      <div className="flex flex-wrap items-center gap-x-4 gap-y-3 rounded-xl border border-nexus-accent/15 bg-white/[0.025] px-4 py-3">
         <span
-          className="rounded-full px-2.5 py-1 text-[11px] font-bold uppercase tracking-[0.1em] text-[#0B2030]"
+          className="rounded-full px-2.5 py-1 text-[11px] font-bold uppercase tracking-[0.1em] text-nexus-shade-18"
           style={{ backgroundColor: accent }}
         >
           {tItems(`kinds.${comparison.kind}`)}
@@ -463,8 +463,8 @@ export function ComparisonBoard({
               className={cn(
                 "flex h-10 w-full items-center justify-center gap-1.5 rounded-[10px] border border-dashed text-xs font-medium transition-colors",
                 isFull
-                  ? "cursor-not-allowed border-[#9ED0FF]/15 text-nexus/35"
-                  : "border-[#9ED0FF]/30 text-nexus/75 hover:border-primary/50 hover:bg-white/5",
+                  ? "cursor-not-allowed border-nexus-accent/15 text-nexus/35"
+                  : "border-nexus-accent/30 text-nexus/75 hover:border-primary/50 hover:bg-white/5",
               )}
             >
               <PlusIcon className="size-4" />
@@ -476,12 +476,12 @@ export function ComparisonBoard({
         />
       </div>
 
-      <div className="hidden rounded-xl border border-[#9ED0FF]/15 bg-[#0B3856] sm:block">
+      <div className="hidden rounded-xl border border-nexus-accent/15 bg-nexus-shade-35 sm:block">
         <div className="overflow-x-auto p-4">
           <div className="min-w-full" style={{ width: "max-content" }}>
             {/* En-têtes de colonnes */}
             <div className="flex items-stretch">
-              <div className="sticky left-0 z-20 flex w-60 shrink-0 flex-col justify-end bg-[#0B3856] pr-4">
+              <div className="sticky left-0 z-20 flex w-60 shrink-0 flex-col justify-end bg-nexus-shade-35 pr-4">
                 <p className="text-[11px] font-semibold uppercase tracking-wider text-nexus/60">
                   {t("characteristic")}
                 </p>
@@ -587,8 +587,8 @@ export function ComparisonBoard({
                     className={cn(
                       "flex h-full min-h-26 w-full flex-col items-center justify-center gap-1.5 rounded-xl border border-dashed px-2 text-center transition-colors",
                       isFull
-                        ? "cursor-not-allowed border-[#9ED0FF]/15 text-nexus/35"
-                        : "border-[#9ED0FF]/30 text-nexus/75 hover:border-primary/50 hover:bg-white/5",
+                        ? "cursor-not-allowed border-nexus-accent/15 text-nexus/35"
+                        : "border-nexus-accent/30 text-nexus/75 hover:border-primary/50 hover:bg-white/5",
                     )}
                   >
                     <PlusIcon className="size-5" />
@@ -606,21 +606,21 @@ export function ComparisonBoard({
             {rendered.map((group) => (
               <div key={group.key}>
                 <div className="flex items-center gap-3 pb-1.5 pt-6">
-                  <div className="sticky left-0 z-10 w-60 shrink-0 bg-[#0B3856]">
+                  <div className="sticky left-0 z-10 w-60 shrink-0 bg-nexus-shade-35">
                     <span className="text-[11px] font-semibold uppercase tracking-[0.1em] text-nexus-primary">
                       {t(`groups.${group.key}`)}
                     </span>
                   </div>
-                  <span className="h-px flex-1 bg-[#9ED0FF]/15" />
+                  <span className="h-px flex-1 bg-nexus-accent/15" />
                 </div>
 
                 {group.rows.map(({ row, cells }) => {
                   return (
                     <div
                       key={row.key}
-                      className="flex items-stretch border-t border-[#9ED0FF]/10"
+                      className="flex items-stretch border-t border-nexus-accent/10"
                     >
-                      <div className="sticky left-0 z-10 w-60 shrink-0 bg-[#0B3856] py-2.5 pr-4">
+                      <div className="sticky left-0 z-10 w-60 shrink-0 bg-nexus-shade-35 py-2.5 pr-4">
                         <p className="text-[13px] font-medium leading-snug text-nexus">
                           {rowLabel(row)}
                         </p>
@@ -654,7 +654,7 @@ export function ComparisonBoard({
                                   value === null
                                     ? "text-nexus/40"
                                     : isBest
-                                      ? "text-[#F2F7FC]"
+                                      ? "text-nexus-white"
                                       : "text-nexus-primary",
                                 )}
                               >
@@ -697,7 +697,7 @@ export function ComparisonBoard({
             )}
 
             {hiddenRows > 0 && (
-              <p className="sticky left-0 mt-4 flex w-fit items-center gap-2 rounded-lg border border-dashed border-[#9ED0FF]/20 px-3 py-2 text-xs text-nexus/65">
+              <p className="sticky left-0 mt-4 flex w-fit items-center gap-2 rounded-lg border border-dashed border-nexus-accent/20 px-3 py-2 text-xs text-nexus/65">
                 <EyeSlashIcon className="size-4 shrink-0" />
                 {t("hiddenRows", { count: hiddenRows })}
               </p>
@@ -782,7 +782,7 @@ function PhoneBoard({
   };
 
   return (
-    <div className="rounded-xl border border-[#9ED0FF]/15 bg-[#0B3856] p-3">
+    <div className="rounded-xl border border-nexus-accent/15 bg-nexus-shade-35 p-3">
       {dense && (
         <div className="mb-2.5 flex flex-wrap gap-1.5">
           {columns.map((column, index) => {
@@ -839,7 +839,7 @@ function PhoneBoard({
       )}
 
       <div
-        className="sticky top-0 z-10 -mx-3 grid gap-1.5 bg-[#0B3856] px-3 pb-2.5"
+        className="sticky top-0 z-10 -mx-3 grid gap-1.5 bg-nexus-shade-35 px-3 pb-2.5"
         style={gridStyle}
       >
         {columns.map((column, index) => {
@@ -949,13 +949,13 @@ function PhoneBoard({
             <span className="text-[11px] font-semibold uppercase tracking-[0.1em] text-nexus-primary">
               {t(`groups.${group.key}`)}
             </span>
-            <span className="h-px flex-1 bg-[#9ED0FF]/15" />
+            <span className="h-px flex-1 bg-nexus-accent/15" />
           </div>
 
           {group.rows.map(({ row, cells }) => (
             <div
               key={row.key}
-              className="flex flex-col gap-1.5 border-t border-[#9ED0FF]/10 py-2.5"
+              className="flex flex-col gap-1.5 border-t border-nexus-accent/10 py-2.5"
             >
               <div>
                 <p className="text-[13px] font-medium leading-snug text-nexus">
@@ -994,7 +994,7 @@ function PhoneBoard({
                         value === null
                           ? "text-nexus/40"
                           : isBest
-                            ? "text-[#F2F7FC]"
+                            ? "text-nexus-white"
                             : "text-nexus-primary",
                       )}
                     >
@@ -1050,7 +1050,7 @@ function PhoneBoard({
       )}
 
       {hiddenRows > 0 && (
-        <p className="mt-3 flex w-fit items-center gap-2 rounded-lg border border-dashed border-[#9ED0FF]/20 px-3 py-2 text-xs text-nexus/65">
+        <p className="mt-3 flex w-fit items-center gap-2 rounded-lg border border-dashed border-nexus-accent/20 px-3 py-2 text-xs text-nexus/65">
           <EyeSlashIcon className="size-4 shrink-0" />
           {t("hiddenRows", { count: hiddenRows })}
         </p>
@@ -1077,7 +1077,7 @@ function ToggleChip({
         "inline-flex h-8 items-center gap-2 rounded-md border px-2.5 text-[13px] font-medium transition-colors",
         active
           ? "border-primary/45 bg-primary/12 text-nexus-primary"
-          : "border-[#9ED0FF]/22 text-nexus/75 hover:bg-white/5",
+          : "border-nexus-accent/22 text-nexus/75 hover:bg-white/5",
       )}
     >
       <span
@@ -1085,7 +1085,7 @@ function ToggleChip({
           "flex size-4 items-center justify-center rounded-[4px] border",
           active
             ? "border-primary bg-primary text-primary-foreground"
-            : "border-[#9ED0FF]/45",
+            : "border-nexus-accent/45",
         )}
       >
         {active && <CheckIcon className="size-3 stroke-[3]" />}

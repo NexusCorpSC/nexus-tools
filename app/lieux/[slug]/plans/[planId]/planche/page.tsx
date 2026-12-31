@@ -54,7 +54,7 @@ export default async function PlatePage({
   );
 
   return (
-    <div className="min-h-screen bg-[#05192A] p-4 print:p-0">
+    <div className="min-h-screen bg-nexus-shade-9 p-4 print:p-0">
       <div className="mx-auto max-w-[1600px] space-y-3">
         <div className="flex items-center justify-between print:hidden">
           <p className="text-sm text-muted-foreground">{t("plateHint")}</p>

@@ -395,7 +395,7 @@ export function CollectionDialog({
       className={`flex cursor-pointer items-center gap-2 rounded-lg border px-3 py-2 text-sm ${
         orgId === value
           ? "border-[#c4b2ff] text-foreground"
-          : "border-[#9ED0FF]/25 text-muted-foreground"
+          : "border-nexus-accent/25 text-muted-foreground"
       }`}
     >
       <input
@@ -447,7 +447,7 @@ export function CollectionDialog({
                   />
                   <span
                     aria-hidden
-                    className="block size-7 rounded-full ring-offset-2 ring-offset-[#0e2c45] peer-checked:ring-2 peer-focus-visible:outline-2 peer-focus-visible:outline-offset-4 peer-focus-visible:outline-[#9ed0ff]"
+                    className="block size-7 rounded-full ring-offset-2 ring-offset-nexus-shade-29 peer-checked:ring-2 peer-focus-visible:outline-2 peer-focus-visible:outline-offset-4 peer-focus-visible:outline-nexus-accent"
                     style={{
                       background: one,
                       ["--tw-ring-color" as string]: one,

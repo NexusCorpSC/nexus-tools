@@ -36,7 +36,7 @@ export async function ConnectedApps() {
       <h2 id="applications" className="scroll-mt-20 pt-4 text-xl font-semibold">
         {t("title")}
       </h2>
-      <p className="text-sm text-[#9ED0FF]/80">{t("intro")}</p>
+      <p className="text-sm text-nexus-accent/80">{t("intro")}</p>
       {apps.length === 0 ? (
         <p>{t("empty")}</p>
       ) : (
@@ -44,18 +44,18 @@ export async function ConnectedApps() {
           {apps.map(({ consent, name }) => (
             <li
               key={consent.id}
-              className="flex flex-col gap-2 rounded-lg border border-[#9ED0FF]/15 p-3 sm:flex-row sm:items-center sm:justify-between"
+              className="flex flex-col gap-2 rounded-lg border border-nexus-accent/15 p-3 sm:flex-row sm:items-center sm:justify-between"
             >
               <div className="min-w-0">
                 <p className="font-medium">{name}</p>
-                <p className="text-sm text-[#9ED0FF]/80">
+                <p className="text-sm text-nexus-accent/80">
                   {t("since", {
                     date: new Date(consent.createdAt).toLocaleDateString(
                       locale,
                     ),
                   })}
                 </p>
-                <p className="text-sm text-[#9ED0FF]/80">
+                <p className="text-sm text-nexus-accent/80">
                   {t("scopes", {
                     scopes: consent.scopes.map(scopeLabel).join(", "),
                   })}

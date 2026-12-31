@@ -45,8 +45,8 @@ export function CopyHandle({ handle }: { handle: string }) {
   const [copied, setCopied] = useState(false);
   const Icon = copied ? CheckIcon : CopyIcon;
   return (
-    <span className="flex h-10 items-center gap-2 rounded-lg bg-[#061E30]/70 pr-1 pl-3">
-      <span className="flex-1 truncate font-mono text-sm text-[#CCE7FF]">
+    <span className="flex h-10 items-center gap-2 rounded-lg bg-nexus-deep/70 pr-1 pl-3">
+      <span className="flex-1 truncate font-mono text-sm text-nexus-bright">
         {handle}
       </span>
       <Button
@@ -139,7 +139,7 @@ export function MeetingEditor({
       }}
     >
       <label className="block space-y-1 text-xs">
-        <span className="text-[#9ED0FF]/80">{t("meeting.when")}</span>
+        <span className="text-nexus-accent/80">{t("meeting.when")}</span>
         <Input
           type="datetime-local"
           value={when}
@@ -147,7 +147,7 @@ export function MeetingEditor({
         />
       </label>
       <label className="block space-y-1 text-xs">
-        <span className="text-[#9ED0FF]/80">{t("meeting.spot")}</span>
+        <span className="text-nexus-accent/80">{t("meeting.spot")}</span>
         <Input
           value={where}
           maxLength={120}

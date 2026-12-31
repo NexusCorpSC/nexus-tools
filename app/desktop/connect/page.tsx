@@ -19,7 +19,7 @@ function first(value: string | string[] | undefined): string | undefined {
 function Card({ children }: { children: React.ReactNode }) {
   return (
     <div className="flex min-h-screen items-center justify-center px-4 py-12">
-      <div className="w-full max-w-sm rounded-2xl border border-[#9ED0FF]/20 bg-[#0B3A5A]/70 p-8 text-center shadow-xl shadow-black/20 backdrop-blur-sm">
+      <div className="w-full max-w-sm rounded-2xl border border-nexus-accent/20 bg-nexus-panel/70 p-8 text-center shadow-xl shadow-black/20 backdrop-blur-sm">
         {children}
       </div>
     </div>
@@ -54,10 +54,10 @@ export default async function DesktopConnectPage({
   if (!params) {
     return (
       <Card>
-        <h1 className="mb-4 text-2xl font-bold text-[#CCE7FF]">
+        <h1 className="mb-4 text-2xl font-bold text-nexus-bright">
           {t("invalidTitle")}
         </h1>
-        <p className="text-sm text-[#9ED0FF]/80">{t("invalidBody")}</p>
+        <p className="text-sm text-nexus-accent/80">{t("invalidBody")}</p>
       </Card>
     );
   }
@@ -75,18 +75,18 @@ export default async function DesktopConnectPage({
 
   return (
     <Card>
-      <h1 className="mb-4 text-2xl font-bold text-[#CCE7FF]">{t("title")}</h1>
-      <p className="mb-2 text-sm text-[#9ED0FF]/80">
+      <h1 className="mb-4 text-2xl font-bold text-nexus-bright">{t("title")}</h1>
+      <p className="mb-2 text-sm text-nexus-accent/80">
         {t("body", { name: session.user.name || session.user.email })}
       </p>
-      <p className="mb-6 text-xs text-[#9ED0FF]/75">{t("warning")}</p>
+      <p className="mb-6 text-xs text-nexus-accent/75">{t("warning")}</p>
       <form action={confirmDesktopConnectAction}>
         <input type="hidden" name="port" value={params.port} />
         <input type="hidden" name="state" value={params.state} />
         <input type="hidden" name="challenge" value={params.challenge} />
         <button
           type="submit"
-          className="h-10 w-full rounded-md bg-[#2670D3] px-4 text-sm font-medium text-white hover:bg-[#2C7BE5]/85"
+          className="h-10 w-full rounded-md bg-nexus-tint-48 px-4 text-sm font-medium text-white hover:bg-nexus-tint-52/85"
         >
           {t("confirm")}
         </button>

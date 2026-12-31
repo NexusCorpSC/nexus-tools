@@ -359,7 +359,7 @@ export function PlanViewer({
         <div
           role="img"
           aria-label={`${t("planPlate")} — ${data.name}`}
-          className="overflow-hidden rounded-xl border border-[#9ED0FF]/15 bg-[#05192A] [&>svg]:h-auto [&>svg]:w-full"
+          className="overflow-hidden rounded-xl border border-nexus-accent/15 bg-nexus-shade-9 [&>svg]:h-auto [&>svg]:w-full"
           // Chaîne produite par `lib/plan-render.ts` à partir de données déjà
           // normalisées, et dont chaque texte passe par `esc()`.
           dangerouslySetInnerHTML={{ __html: plateSvg }}
@@ -371,7 +371,7 @@ export function PlanViewer({
           tabIndex={0}
           role="group"
           aria-label={`${t("planTitle")} — ${data.name}`}
-          className="relative h-[420px] overflow-hidden rounded-xl border border-[#9ED0FF]/15 bg-[#092F49]/45 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:h-[560px]"
+          className="relative h-[420px] overflow-hidden rounded-xl border border-nexus-accent/15 bg-nexus-bg/45 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:h-[560px]"
         >
           <div
             {...stageProps}
@@ -463,7 +463,7 @@ export function PlanViewer({
           </div>
 
           {plan.note && (
-            <p className="absolute bottom-3 left-3 z-10 rounded-md border border-[#9ED0FF]/15 bg-[#0B3A5A]/80 px-2.5 py-1 text-xs text-nexus">
+            <p className="absolute bottom-3 left-3 z-10 rounded-md border border-nexus-accent/15 bg-nexus-panel/80 px-2.5 py-1 text-xs text-nexus">
               {plan.note}
             </p>
           )}
@@ -513,10 +513,10 @@ export function PlanViewer({
               t(`services.${service}`),
             );
             const dot = {
-              service: "bg-[#9ED0FF]",
+              service: "bg-nexus-accent",
               shop: "bg-[#F0C193]",
-              place: "border border-[#C2E2FF]",
-              unmapped: "border border-[#8FB6D6]",
+              place: "border border-nexus-tint-89",
+              unmapped: "border border-nexus-tint-72",
             }[tone];
 
             return (

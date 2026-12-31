@@ -11,7 +11,7 @@ function initials(name: string): string {
 }
 
 const AVATAR_TONES = [
-  "bg-[#9ED0FF]",
+  "bg-nexus-accent",
   "bg-[#F5C46B]",
   "bg-[#8FD3B8]",
   "bg-[#F2B880]",
@@ -35,7 +35,7 @@ export async function FicheCredits({
   return (
     <section
       aria-label={t("title")}
-      className="space-y-3 rounded-xl border border-[#9ED0FF]/15 bg-[#092F49]/35 p-4"
+      className="space-y-3 rounded-xl border border-nexus-accent/15 bg-nexus-bg/35 p-4"
     >
       <h2 className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
         {t("title")}
@@ -48,7 +48,7 @@ export async function FicheCredits({
           >
             <span
               aria-hidden
-              className={`flex size-7 shrink-0 items-center justify-center rounded-full text-[11px] font-bold text-[#071A2B] ${AVATAR_TONES[index % AVATAR_TONES.length]}`}
+              className={`flex size-7 shrink-0 items-center justify-center rounded-full text-[11px] font-bold text-nexus-shade-12 ${AVATAR_TONES[index % AVATAR_TONES.length]}`}
             >
               {initials(contributor.name)}
             </span>

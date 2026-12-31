@@ -24,11 +24,11 @@ import {
 import HaloMap from "./halo-map";
 
 const SELECT =
-  "h-10 w-full rounded-md border border-[#9ED0FF]/20 bg-[#0B1D2E] px-3 text-sm text-[#F2F7FC] focus:border-[#9ED0FF]/60 focus:outline-none";
+  "h-10 w-full rounded-md border border-nexus-accent/20 bg-nexus-shade-14 px-3 text-sm text-nexus-white focus:border-nexus-accent/60 focus:outline-none";
 
 const WINDOW_TONE = {
   narrow: "border-amber-300/40 bg-amber-300/10 text-amber-100",
-  normal: "border-[#9ED0FF]/30 bg-[#9ED0FF]/10 text-[#CCE7FF]",
+  normal: "border-nexus-accent/30 bg-nexus-accent/10 text-nexus-bright",
   wide: "border-emerald-300/40 bg-emerald-300/10 text-emerald-100",
 } as const;
 
@@ -60,7 +60,7 @@ function PointSelect({
 }) {
   return (
     <label className="block space-y-1">
-      <span className="text-sm font-medium text-[#CCE7FF]">{label}</span>
+      <span className="text-sm font-medium text-nexus-bright">{label}</span>
       <select
         value={value}
         onChange={(event) => onChange(event.target.value)}
@@ -95,7 +95,7 @@ function BandPicker({
   const t = useTranslations("AaronHalo");
   return (
     <div className="space-y-1">
-      <span className="text-sm font-medium text-[#CCE7FF]">
+      <span className="text-sm font-medium text-nexus-bright">
         {t("bandLabel")}
       </span>
       <div
@@ -115,14 +115,14 @@ function BandPicker({
             onClick={() => onChange(band.id)}
             className={`flex flex-col items-center gap-1 rounded-md border px-1 pt-1.5 pb-1 text-sm transition-colors ${
               value === band.id
-                ? "border-[#9ED0FF]/60 bg-[#9ED0FF]/20 text-[#F2F7FC]"
-                : "border-[#9ED0FF]/15 text-[#9ED0FF]/80 hover:bg-[#9ED0FF]/10"
+                ? "border-nexus-accent/60 bg-nexus-accent/20 text-nexus-white"
+                : "border-nexus-accent/15 text-nexus-accent/80 hover:bg-nexus-accent/10"
             }`}
           >
             <span className="font-mono">{band.id}</span>
-            <span className="h-1 w-full overflow-hidden rounded-full bg-[#9ED0FF]/10">
+            <span className="h-1 w-full overflow-hidden rounded-full bg-nexus-accent/10">
               <span
-                className="block h-full rounded-full bg-[#9ED0FF]"
+                className="block h-full rounded-full bg-nexus-accent"
                 style={{ width: `${Math.max(4, band.density * 100)}%` }}
               />
             </span>
@@ -227,7 +227,7 @@ export default function HaloNavigator({
             onClick={swap}
             disabled={!to}
             title={t("swap")}
-            className="flex h-10 shrink-0 items-center justify-center rounded-md border border-[#9ED0FF]/20 px-3 text-[#CCE7FF] transition-colors hover:bg-[#9ED0FF]/10 disabled:opacity-40"
+            className="flex h-10 shrink-0 items-center justify-center rounded-md border border-nexus-accent/20 px-3 text-nexus-bright transition-colors hover:bg-nexus-accent/10 disabled:opacity-40"
           >
             <span className="sr-only">{t("swap")}</span>
             <ArrowLeftRight className="size-4" />
@@ -235,11 +235,11 @@ export default function HaloNavigator({
         </div>
 
         <div className="space-y-2">
-          <h2 className="text-sm font-semibold text-[#CCE7FF]">
+          <h2 className="text-sm font-semibold text-nexus-bright">
             {t("candidates", { band: band.id, from: from.label })}
           </h2>
           {candidates.length > 0 ? (
-            <ul className="max-h-80 divide-y divide-[#9ED0FF]/10 overflow-y-auto rounded-lg border border-[#9ED0FF]/15">
+            <ul className="max-h-80 divide-y divide-nexus-accent/10 overflow-y-auto rounded-lg border border-nexus-accent/15">
               {candidates.map((candidate) => {
                 const size = haloWindowSize(candidate.pass.width);
                 const selected = candidate.to.id === to?.id;
@@ -250,14 +250,14 @@ export default function HaloNavigator({
                       onClick={() => setToId(candidate.to.id)}
                       aria-pressed={selected}
                       className={`flex w-full items-center justify-between gap-3 px-3 py-2 text-left transition-colors ${
-                        selected ? "bg-[#9ED0FF]/15" : "hover:bg-[#9ED0FF]/5"
+                        selected ? "bg-nexus-accent/15" : "hover:bg-nexus-accent/5"
                       }`}
                     >
                       <span className="min-w-0">
-                        <span className="block truncate font-medium text-[#F2F7FC]">
+                        <span className="block truncate font-medium text-nexus-white">
                           {candidate.to.label}
                         </span>
-                        <span className="block text-xs text-[#9ED0FF]/80">
+                        <span className="block text-xs text-nexus-accent/80">
                           {t("cutAtShort", {
                             distance: gm(candidate.pass.targetRemaining),
                           })}
@@ -274,7 +274,7 @@ export default function HaloNavigator({
               })}
             </ul>
           ) : (
-            <p className="text-sm text-[#9ED0FF]/80">
+            <p className="text-sm text-nexus-accent/80">
               {t("noCandidate", { band: band.id, from: from.label })}
             </p>
           )}
@@ -284,8 +284,8 @@ export default function HaloNavigator({
       <section className="space-y-4">
         {route && to ? (
           pass ? (
-            <div className="space-y-3 rounded-xl border border-[#9ED0FF]/25 bg-[#0B1D2E]/70 p-4">
-              <p className="text-sm text-[#9ED0FF]/80">
+            <div className="space-y-3 rounded-xl border border-nexus-accent/25 bg-nexus-shade-14/70 p-4">
+              <p className="text-sm text-nexus-accent/80">
                 {t("routeLine", {
                   from: from.label,
                   to: to.label,
@@ -293,10 +293,10 @@ export default function HaloNavigator({
                 })}
               </p>
               <div>
-                <p className="text-sm text-[#CCE7FF]">
+                <p className="text-sm text-nexus-bright">
                   {t("cutAt", { band: band.id, to: to.label })}
                 </p>
-                <p className="font-mono text-5xl font-semibold tracking-wide text-[#F2F7FC]">
+                <p className="font-mono text-5xl font-semibold tracking-wide text-nexus-white">
                   {gm(pass.targetRemaining)}
                 </p>
               </div>
@@ -308,7 +308,7 @@ export default function HaloNavigator({
                     width: mm(pass.width),
                   })}
                 </span>
-                <span className="text-[#9ED0FF]/80">
+                <span className="text-nexus-accent/80">
                   {t("between", {
                     enter: gm(pass.enterRemaining),
                     exit: gm(pass.exitRemaining),
@@ -316,9 +316,9 @@ export default function HaloNavigator({
                 </span>
               </div>
               {passes.length > 1 && (
-                <p className="text-xs text-[#9ED0FF]/80">{t("twice")}</p>
+                <p className="text-xs text-nexus-accent/80">{t("twice")}</p>
               )}
-              <p className="text-xs text-[#9ED0FF]/75">
+              <p className="text-xs text-nexus-accent/75">
                 {t("travelled", { distance: gm(pass.targetTravelled) })}
               </p>
             </div>
@@ -345,26 +345,26 @@ export default function HaloNavigator({
 
         {route && route.passes.length > 0 && (
           <div className="space-y-2">
-            <h2 className="text-sm font-semibold text-[#CCE7FF]">
+            <h2 className="text-sm font-semibold text-nexus-bright">
               {t("allBands")}
             </h2>
             <table className="w-full text-sm">
               <thead>
-                <tr className="text-left text-xs text-[#9ED0FF]/80">
+                <tr className="text-left text-xs text-nexus-accent/80">
                   <th className="py-1 font-normal">{t("table.band")}</th>
                   <th className="py-1 font-normal">{t("table.cut")}</th>
                   <th className="py-1 font-normal">{t("table.window")}</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#9ED0FF]/10">
+              <tbody className="divide-y divide-nexus-accent/10">
                 {route.passes.map((one, index) => (
                   <tr
                     key={`${one.band.id}-${index}`}
                     onClick={() => setBandId(one.band.id)}
                     className={`cursor-pointer ${
                       one.band.id === band.id
-                        ? "bg-[#9ED0FF]/10 text-[#F2F7FC]"
-                        : "text-[#F2F7FC]/80 hover:bg-[#9ED0FF]/5"
+                        ? "bg-nexus-accent/10 text-nexus-white"
+                        : "text-nexus-white/80 hover:bg-nexus-accent/5"
                     }`}
                   >
                     <td className="py-1.5 font-mono">{one.band.id}</td>
@@ -379,9 +379,9 @@ export default function HaloNavigator({
           </div>
         )}
 
-        <div className="space-y-2 rounded-lg border border-[#9ED0FF]/15 p-3">
+        <div className="space-y-2 rounded-lg border border-nexus-accent/15 p-3">
           <label className="block space-y-1">
-            <span className="text-sm font-medium text-[#CCE7FF]">
+            <span className="text-sm font-medium text-nexus-bright">
               {t("whereAmI")}
             </span>
             <Textarea
@@ -404,7 +404,7 @@ export default function HaloNavigator({
                 })}
               </p>
             ) : (
-              <p className="text-sm text-[#CCE7FF]">
+              <p className="text-sm text-nexus-bright">
                 {t(placement.towards === "out" ? "beforeBand" : "afterBand", {
                   band: placement.nearest.id,
                   gap: mm(placement.gap),
@@ -414,8 +414,8 @@ export default function HaloNavigator({
             ))}
         </div>
 
-        <div className="space-y-1 text-xs text-[#9ED0FF]/80">
-          <p className="font-semibold text-[#CCE7FF]">{t("howTitle")}</p>
+        <div className="space-y-1 text-xs text-nexus-accent/80">
+          <p className="font-semibold text-nexus-bright">{t("howTitle")}</p>
           <ol className="list-decimal space-y-0.5 pl-4">
             <li>{t("how1", { to: to?.label ?? "…" })}</li>
             <li>{t("how2")}</li>

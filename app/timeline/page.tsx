@@ -59,7 +59,7 @@ async function LiveHero({ event }: { event: TimelineEventSummary }) {
   const t = await getTranslations("Timeline");
   const [range, left] = await Promise.all([dateRange(event), remaining(event)]);
   return (
-    <div className="grid overflow-hidden rounded-xl border border-[#9ED0FF]/15 bg-[#0E2C45] lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)]">
+    <div className="grid overflow-hidden rounded-xl border border-nexus-accent/15 bg-nexus-shade-29 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)]">
       <BannerArt
         banner={event.banner}
         alt=""
@@ -77,19 +77,19 @@ async function LiveHero({ event }: { event: TimelineEventSummary }) {
           {range && (
             <p className="font-mono text-xs text-muted-foreground">{range}</p>
           )}
-          <h3 className="text-2xl font-bold text-[#E3F1FF]">{event.name}</h3>
+          <h3 className="text-2xl font-bold text-nexus-ink">{event.name}</h3>
           <p className="text-nexus">{event.summary}</p>
         </div>
         <dl className="grid grid-cols-2 gap-2.5 sm:grid-cols-3">
           {left && (
-            <div className="rounded-lg border border-[#9ED0FF]/12 bg-[#030912]/30 px-3 py-2">
+            <div className="rounded-lg border border-nexus-accent/12 bg-nexus-shade-2/30 px-3 py-2">
               <dt className="text-xs text-muted-foreground">{t("endsIn")}</dt>
-              <dd className="font-mono text-lg font-semibold text-[#E3F1FF]">{left}</dd>
+              <dd className="font-mono text-lg font-semibold text-nexus-ink">{left}</dd>
             </div>
           )}
-          <div className="rounded-lg border border-[#9ED0FF]/12 bg-[#030912]/30 px-3 py-2">
+          <div className="rounded-lg border border-nexus-accent/12 bg-nexus-shade-2/30 px-3 py-2">
             <dt className="text-xs text-muted-foreground">{t("rewards")}</dt>
-            <dd className="font-mono text-lg font-semibold text-[#E3F1FF]">
+            <dd className="font-mono text-lg font-semibold text-nexus-ink">
               {event.rewardCount}
             </dd>
           </div>
@@ -98,13 +98,13 @@ async function LiveHero({ event }: { event: TimelineEventSummary }) {
         <div className="mt-auto flex flex-wrap gap-2">
           <Link
             href={timelinePath(event.slug)}
-            className="inline-flex h-10 items-center rounded-lg bg-[#2670D3] px-4 text-sm font-semibold text-white hover:bg-[#2569C4]"
+            className="inline-flex h-10 items-center rounded-lg bg-nexus-tint-48 px-4 text-sm font-semibold text-white hover:bg-nexus-tint-45"
           >
             {t("open")}
           </Link>
           <Link
             href={`${timelinePath(event.slug)}?tab=rewards`}
-            className="inline-flex h-10 items-center rounded-lg border border-[#9ED0FF]/28 bg-[#0B3A5A]/60 px-4 text-sm font-semibold text-[#CCE7FF] hover:bg-[#0B3A5A]"
+            className="inline-flex h-10 items-center rounded-lg border border-nexus-accent/28 bg-nexus-panel/60 px-4 text-sm font-semibold text-nexus-bright hover:bg-nexus-panel"
           >
             {t("rewardsAndMissions")}
           </Link>
@@ -120,13 +120,13 @@ async function EventCard({ event }: { event: TimelineEventSummary }) {
   return (
     <Link
       href={timelinePath(event.slug)}
-      className="flex items-center gap-3.5 rounded-xl border border-[#9ED0FF]/15 bg-[#0E2C45] p-3.5 transition-colors hover:border-[#9ED0FF]/35"
+      className="flex items-center gap-3.5 rounded-xl border border-nexus-accent/15 bg-nexus-shade-29 p-3.5 transition-colors hover:border-nexus-accent/35"
     >
       <BannerArt
         banner={event.banner}
         alt=""
         sizes="72px"
-        className="h-11 w-18 shrink-0 rounded-lg border border-[#9ED0FF]/20"
+        className="h-11 w-18 shrink-0 rounded-lg border border-nexus-accent/20"
       />
       <span className="min-w-0 space-y-0.5">
         <span className="flex flex-wrap items-center gap-2">
@@ -135,7 +135,7 @@ async function EventCard({ event }: { event: TimelineEventSummary }) {
             <span className="font-mono text-xs text-muted-foreground">{range}</span>
           )}
         </span>
-        <span className="block font-semibold text-[#E3F1FF]">{event.name}</span>
+        <span className="block font-semibold text-nexus-ink">{event.name}</span>
         <span className="block text-xs text-muted-foreground">
           {tType(event.type)}
         </span>
@@ -152,7 +152,7 @@ async function HistoryRow({ event }: { event: TimelineEventSummary }) {
     <li>
       <Link
         href={timelinePath(event.slug)}
-        className="grid gap-x-4 gap-y-1 border-t border-[#9ED0FF]/12 px-4 py-3.5 transition-colors hover:bg-[#9ED0FF]/5 sm:grid-cols-[130px_minmax(0,1fr)_auto] sm:items-center"
+        className="grid gap-x-4 gap-y-1 border-t border-nexus-accent/12 px-4 py-3.5 transition-colors hover:bg-nexus-accent/5 sm:grid-cols-[130px_minmax(0,1fr)_auto] sm:items-center"
       >
         <span className="font-mono text-xs text-muted-foreground">{range}</span>
         <span className="flex min-w-0 items-center gap-3.5">
@@ -160,11 +160,11 @@ async function HistoryRow({ event }: { event: TimelineEventSummary }) {
             banner={event.banner}
             alt=""
             sizes="72px"
-            className="hidden h-11 w-18 shrink-0 rounded-lg border border-[#9ED0FF]/20 sm:block"
+            className="hidden h-11 w-18 shrink-0 rounded-lg border border-nexus-accent/20 sm:block"
           />
           <span className="min-w-0">
             <span className="flex flex-wrap items-center gap-2">
-              <span className="font-semibold text-[#E3F1FF]">{event.name}</span>
+              <span className="font-semibold text-nexus-ink">{event.name}</span>
               <StatusBadge status={event.status} />
               {event.patch && <Tag>{event.patch}</Tag>}
             </span>
@@ -208,8 +208,8 @@ export default async function TimelinePage({
   const chip = (active: boolean) =>
     `inline-flex h-8 items-center rounded-full border px-3 text-[12.5px] ${
       active
-        ? "border-[#CCE7FF] bg-[#CCE7FF] font-semibold text-[#062338]"
-        : "border-[#9ED0FF]/28 text-nexus hover:border-[#9ED0FF]/50"
+        ? "border-nexus-bright bg-nexus-bright font-semibold text-nexus-abyss"
+        : "border-nexus-accent/28 text-nexus hover:border-nexus-accent/50"
     }`;
 
   return (
@@ -222,7 +222,7 @@ export default async function TimelinePage({
         </div>
         <Link
           href="/timeline/nouveau"
-          className="inline-flex h-10 items-center gap-2 rounded-lg border border-[#9ED0FF]/28 bg-[#0B3A5A]/60 px-4 text-sm font-semibold text-[#CCE7FF] hover:bg-[#0B3A5A]"
+          className="inline-flex h-10 items-center gap-2 rounded-lg border border-nexus-accent/28 bg-nexus-panel/60 px-4 text-sm font-semibold text-nexus-bright hover:bg-nexus-panel"
         >
           <PlusIcon className="size-4" />
           {t("add")}
@@ -297,7 +297,7 @@ export default async function TimelinePage({
           </div>
           <button
             type="submit"
-            className="h-9 rounded-md bg-[#2670D3] px-4 text-sm font-medium text-white hover:bg-[#2C7BE5]/85"
+            className="h-9 rounded-md bg-nexus-tint-48 px-4 text-sm font-medium text-white hover:bg-nexus-tint-52/85"
           >
             {t("searchButton")}
           </button>
@@ -316,7 +316,7 @@ export default async function TimelinePage({
               {tType(type)}
             </Link>
           ))}
-          <span className="mx-1 w-px self-stretch bg-[#9ED0FF]/15" aria-hidden="true" />
+          <span className="mx-1 w-px self-stretch bg-nexus-accent/15" aria-hidden="true" />
           {TIMELINE_SYSTEMS.map((system) => (
             <Link
               key={system}
@@ -345,11 +345,11 @@ export default async function TimelinePage({
             {filtering ? t("noResults") : t("empty")}
           </p>
         ) : (
-          <div className="overflow-hidden rounded-xl border border-[#9ED0FF]/15 bg-[#0E2C45]">
+          <div className="overflow-hidden rounded-xl border border-nexus-accent/15 bg-nexus-shade-29">
             {[...years.entries()].map(([year, list]) => (
               <div key={year}>
                 <div className="flex items-baseline gap-3 px-4 pb-2 pt-5">
-                  <h3 className="font-mono text-xl font-semibold text-[#E3F1FF]">
+                  <h3 className="font-mono text-xl font-semibold text-nexus-ink">
                     {year}
                   </h3>
                   <span className="text-xs text-muted-foreground">

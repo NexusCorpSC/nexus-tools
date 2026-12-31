@@ -188,7 +188,7 @@ function ProposeDialog({
           <span>{t("proposeNotice", { points: POINTS.placeCreate })}</span>
         </div>
 
-        <dl className="divide-y divide-[#9ED0FF]/15 rounded-lg border border-[#9ED0FF]/15 text-sm">
+        <dl className="divide-y divide-nexus-accent/15 rounded-lg border border-nexus-accent/15 text-sm">
           {rows.map(([label, value]) => (
             <div key={label} className="flex justify-between gap-3 px-3 py-2">
               <dt className="text-muted-foreground">{label}</dt>
@@ -223,19 +223,19 @@ function ProposeDialog({
         </div>
 
         <ul className="grid gap-2 text-xs text-muted-foreground sm:grid-cols-3">
-          <li className="rounded-lg border border-[#9ED0FF]/15 p-2.5">
+          <li className="rounded-lg border border-nexus-accent/15 p-2.5">
             <b className="block text-[13px] text-foreground">
               {t("stepPendingTitle")}
             </b>
             {t("stepPending")}
           </li>
-          <li className="rounded-lg border border-[#9ED0FF]/15 p-2.5">
+          <li className="rounded-lg border border-nexus-accent/15 p-2.5">
             <b className="block text-[13px] text-foreground">
               {t("stepPublishedTitle")}
             </b>
             {t("stepPublished")}
           </li>
-          <li className="rounded-lg border border-[#9ED0FF]/15 p-2.5">
+          <li className="rounded-lg border border-nexus-accent/15 p-2.5">
             <b className="block text-[13px] text-foreground">
               {t("stepRejectedTitle")}
             </b>

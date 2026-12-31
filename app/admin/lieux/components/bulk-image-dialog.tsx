@@ -82,7 +82,7 @@ export function BulkImageDialog({
 
         <SharedPlaceImageUpload imageUrl={imageUrl} onChange={setImageUrl} />
 
-        <ul className="max-h-60 divide-y divide-[#9ED0FF]/10 overflow-y-auto rounded-lg border border-[#9ED0FF]/15">
+        <ul className="max-h-60 divide-y divide-nexus-accent/10 overflow-y-auto rounded-lg border border-nexus-accent/15">
           {places.map((place) => (
             <li
               key={place.slug}

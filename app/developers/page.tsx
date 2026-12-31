@@ -20,11 +20,11 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 const CARD =
-  "rounded-2xl border border-[#9ED0FF]/15 bg-[#0B3A5A]/60 p-6 shadow-xl shadow-black/20 backdrop-blur-sm space-y-3";
+  "rounded-2xl border border-nexus-accent/15 bg-nexus-panel/60 p-6 shadow-xl shadow-black/20 backdrop-blur-sm space-y-3";
 
 function Code({ children }: { children: string }) {
   return (
-    <pre className="overflow-x-auto rounded-lg border border-[#9ED0FF]/15 bg-black/40 p-3 text-sm">
+    <pre className="overflow-x-auto rounded-lg border border-nexus-accent/15 bg-black/40 p-3 text-sm">
       <code>{children}</code>
     </pre>
   );
@@ -42,7 +42,7 @@ function ToolList({
       {tools.map((tool) => (
         <li key={tool.name}>
           <div className="flex flex-wrap items-center gap-2">
-            <code className="font-semibold text-[#9ED0FF]">{tool.name}</code>
+            <code className="font-semibold text-nexus-accent">{tool.name}</code>
             <span className="text-sm">{tool.title}</span>
             {tool.writes && (
               <span className="rounded-full border border-amber-300/40 px-2 text-xs text-amber-200">
@@ -50,7 +50,7 @@ function ToolList({
               </span>
             )}
             {tool.view && (
-              <span className="rounded-full border border-[#9ED0FF]/40 px-2 text-xs text-[#9ED0FF]">
+              <span className="rounded-full border border-nexus-accent/40 px-2 text-xs text-nexus-accent">
                 {labels.view}
               </span>
             )}
@@ -101,7 +101,7 @@ export default async function DevelopersPage() {
         <h2 className="text-xl font-semibold">{t("server.title")}</h2>
         <p>{t("server.url")}</p>
         <div className="flex flex-wrap items-center gap-2">
-          <code className="rounded-lg bg-black/40 px-3 py-2 text-[#9ED0FF]">
+          <code className="rounded-lg bg-black/40 px-3 py-2 text-nexus-accent">
             {url}
           </code>
           <CopyButton
@@ -132,7 +132,7 @@ export default async function DevelopersPage() {
         <ul className="list-disc space-y-1 pl-6">
           {[...OIDC_SCOPES, ...MCP_SCOPES].map((scope) => (
             <li key={scope}>
-              <code className="text-[#9ED0FF]">{scope}</code> — {scopes(scope)}
+              <code className="text-nexus-accent">{scope}</code> — {scopes(scope)}
             </li>
           ))}
         </ul>
@@ -164,7 +164,7 @@ export default async function DevelopersPage() {
         <p>{t("limits.items")}</p>
         <p>
           {t("limits.fair")}{" "}
-          <Link href="/cgu#api" className="text-[#9ED0FF] underline">
+          <Link href="/cgu#api" className="text-nexus-accent underline">
             {t("cgu")}
           </Link>
         </p>

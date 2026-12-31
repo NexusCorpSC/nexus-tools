@@ -152,10 +152,10 @@ export function PresenceCard({ initial }: { initial: MyPresence }) {
 
   const listId = "profile-presence-activities";
   const field =
-    "block h-11 w-full rounded-lg border border-[#9ED0FF]/20 bg-[#061E30]/70 px-3 text-sm text-[#E3F1FF] placeholder:text-[#7FA6C8] focus:border-[#9ED0FF]/60 focus:ring-0";
+    "block h-11 w-full rounded-lg border border-nexus-accent/20 bg-nexus-deep/70 px-3 text-sm text-nexus-ink placeholder:text-nexus-tint-66 focus:border-nexus-accent/60 focus:ring-0";
 
   return (
-    <section className="space-y-4 rounded-2xl border border-[#9ED0FF]/15 bg-[#0B3A5A]/60 p-6">
+    <section className="space-y-4 rounded-2xl border border-nexus-accent/15 bg-nexus-panel/60 p-6">
       <div className="flex items-center justify-between gap-4">
         <h2 className="text-lg font-semibold">{t("title")}</h2>
         {status === "playing" && mine.since ? (
@@ -171,8 +171,8 @@ export function PresenceCard({ initial }: { initial: MyPresence }) {
             })}
           </span>
         ) : (
-          <span className="flex items-center gap-2 text-sm text-[#A9CDEE]">
-            <span className="size-2 rounded-full bg-[#9ED0FF]/35" />
+          <span className="flex items-center gap-2 text-sm text-nexus-soft">
+            <span className="size-2 rounded-full bg-nexus-accent/35" />
             {t("notPlaying")}
           </span>
         )}
@@ -181,7 +181,7 @@ export function PresenceCard({ initial }: { initial: MyPresence }) {
       <div
         role="radiogroup"
         aria-label={t("modeLabel")}
-        className="grid grid-cols-3 gap-1 rounded-xl bg-[#061E30]/70 p-1"
+        className="grid grid-cols-3 gap-1 rounded-xl bg-nexus-deep/70 p-1"
       >
         {(["playing", "planned", "off"] as const).map((option) => (
           <button
@@ -192,8 +192,8 @@ export function PresenceCard({ initial }: { initial: MyPresence }) {
             onClick={() => setMode(option)}
             className={
               mode === option
-                ? "h-10 rounded-lg bg-[#123E60] text-sm font-semibold text-[#E3F1FF]"
-                : "h-10 rounded-lg text-sm font-medium text-[#A9CDEE] hover:text-[#E3F1FF]"
+                ? "h-10 rounded-lg bg-nexus-shade-37 text-sm font-semibold text-nexus-ink"
+                : "h-10 rounded-lg text-sm font-medium text-nexus-soft hover:text-nexus-ink"
             }
           >
             {t(`modes.${option}`)}
@@ -218,7 +218,7 @@ export function PresenceCard({ initial }: { initial: MyPresence }) {
           }}
         >
           <label className="block space-y-1.5">
-            <span className="text-sm text-[#A9CDEE]">{t("activityLabel")}</span>
+            <span className="text-sm text-nexus-soft">{t("activityLabel")}</span>
             <input
               value={activity}
               onChange={(event) => setActivity(event.target.value)}
@@ -266,7 +266,7 @@ export function PresenceCard({ initial }: { initial: MyPresence }) {
               })}
             </p>
           ) : null}
-          <p className="text-xs leading-relaxed text-[#86AED2]">
+          <p className="text-xs leading-relaxed text-nexus-tint-69">
             {t("hint", { hours: PRESENCE_TTL_HOURS })}
           </p>
         </form>
@@ -280,7 +280,7 @@ export function PresenceCard({ initial }: { initial: MyPresence }) {
         >
           <div className="grid grid-cols-[130px_minmax(0,1fr)] gap-2">
             <label className="block space-y-1.5">
-              <span className="text-sm text-[#A9CDEE]">{t("plannedTime")}</span>
+              <span className="text-sm text-nexus-soft">{t("plannedTime")}</span>
               <input
                 type="time"
                 required
@@ -290,7 +290,7 @@ export function PresenceCard({ initial }: { initial: MyPresence }) {
               />
             </label>
             <label className="block space-y-1.5">
-              <span className="text-sm text-[#A9CDEE]">
+              <span className="text-sm text-nexus-soft">
                 {t("plannedActivity")}
               </span>
               <input
@@ -316,7 +316,7 @@ export function PresenceCard({ initial }: { initial: MyPresence }) {
 
           {events.length > 0 ? (
             <div className="space-y-1.5">
-              <span className="text-sm text-[#A9CDEE]">{t("fromEvent")}</span>
+              <span className="text-sm text-nexus-soft">{t("fromEvent")}</span>
               {events.map((event) => {
                 const picked = mine.planned?.event?.eventId === event.eventId;
                 return (
@@ -341,15 +341,15 @@ export function PresenceCard({ initial }: { initial: MyPresence }) {
                     }
                     className={
                       picked
-                        ? "flex min-h-11 w-full items-center gap-2.5 rounded-lg border border-[#9ED0FF] bg-[#9ED0FF]/12 px-3 py-2 text-left text-sm text-[#E3F1FF]"
-                        : "flex min-h-11 w-full items-center gap-2.5 rounded-lg border border-[#9ED0FF]/20 px-3 py-2 text-left text-sm text-[#CFE4F7] hover:border-[#9ED0FF]/45"
+                        ? "flex min-h-11 w-full items-center gap-2.5 rounded-lg border border-nexus-accent bg-nexus-accent/12 px-3 py-2 text-left text-sm text-nexus-ink"
+                        : "flex min-h-11 w-full items-center gap-2.5 rounded-lg border border-nexus-accent/20 px-3 py-2 text-left text-sm text-nexus-tint-91 hover:border-nexus-accent/45"
                     }
                   >
-                    <CalendarClock className="size-4 shrink-0 text-[#9ED0FF]" />
+                    <CalendarClock className="size-4 shrink-0 text-nexus-accent" />
                     <span className="min-w-0 flex-1 truncate">
                       {event.title}
                       {event.orgName ? (
-                        <span className="text-[#86AED2]">
+                        <span className="text-nexus-tint-69">
                           {" "}
                           · {event.orgName}
                         </span>
@@ -383,13 +383,13 @@ export function PresenceCard({ initial }: { initial: MyPresence }) {
               </Button>
             ) : null}
           </div>
-          <p className="text-xs leading-relaxed text-[#86AED2]">
+          <p className="text-xs leading-relaxed text-nexus-tint-69">
             {t("plannedHint", { hours: PLANNED_SESSION_GRACE_HOURS })}
           </p>
         </form>
       ) : (
         <div className="space-y-3">
-          <p className="text-sm text-[#A9CDEE]">
+          <p className="text-sm text-nexus-soft">
             {mine.playing || mine.planned ? t("offHint") : t("offNow")}
           </p>
           {mine.playing || mine.planned ? (
@@ -438,8 +438,8 @@ function ActivityChips({
             onClick={() => onChange(suggestion)}
             className={
               selected
-                ? "h-8 rounded-full border border-[#9ED0FF] bg-[#9ED0FF]/15 px-3 text-sm text-[#E3F1FF]"
-                : "h-8 rounded-full border border-[#9ED0FF]/20 px-3 text-sm text-[#A9CDEE] hover:border-[#9ED0FF]/45 hover:text-[#E3F1FF]"
+                ? "h-8 rounded-full border border-nexus-accent bg-nexus-accent/15 px-3 text-sm text-nexus-ink"
+                : "h-8 rounded-full border border-nexus-accent/20 px-3 text-sm text-nexus-soft hover:border-nexus-accent/45 hover:text-nexus-ink"
             }
           >
             {suggestion}

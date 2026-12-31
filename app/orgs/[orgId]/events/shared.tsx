@@ -18,10 +18,10 @@ import type {
 
 /** Le bouton principal, sur l'accent du site. */
 export const primaryButton =
-  "bg-[#9ED0FF] text-[#06233A] hover:bg-[#CFE8FF] font-semibold";
+  "bg-nexus-accent text-nexus-shade-20 hover:bg-nexus-tint-92 font-semibold";
 
 /** Un panneau posé sur le fond de la page. */
-export const panel = "rounded-2xl border border-[#9ED0FF]/15 bg-[#092840]/75";
+export const panel = "rounded-2xl border border-nexus-accent/15 bg-nexus-shade-25/75";
 
 /** Le petit titre en capitales au-dessus d'une valeur. */
 export const kicker =
@@ -211,7 +211,7 @@ export function RoleTag({ role }: { role: OrgEventRole | null }) {
   const t = useTranslations("OrgEvents.Summary");
   return (
     <span className="inline-flex items-center gap-1.5">
-      <RoleIcon icon={role?.icon} className="size-3.5 text-[#9ED0FF]" />
+      <RoleIcon icon={role?.icon} className="size-3.5 text-nexus-accent" />
       {role?.label ?? t("noRole")}
     </span>
   );
@@ -232,7 +232,7 @@ export function Chip({
     <span
       className={cn(
         "inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-xs leading-[18px]",
-        tone === "default" && "border-[#9ED0FF]/30 text-[#BFE0FF]",
+        tone === "default" && "border-nexus-accent/30 text-nexus-tint-88",
         tone === "registered" && "border-[#2E8A5A] bg-[#1D5A3A] text-[#D5F5E3]",
         tone === "missing" && "border-[#F2B880]/50 text-[#F7D2AE]",
         tone === "live" && "border-[#5BD69A]/60 text-[#A8EBC8]",
@@ -318,7 +318,7 @@ export function Avatar({
     <span
       aria-hidden="true"
       className={cn(
-        "flex size-7 shrink-0 items-center justify-center rounded-full text-[11px] font-bold text-[#071A2B]",
+        "flex size-7 shrink-0 items-center justify-center rounded-full text-[11px] font-bold text-nexus-shade-12",
         className,
       )}
       style={{ background: AVATAR_COLORS[hash % AVATAR_COLORS.length] }}

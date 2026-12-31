@@ -74,7 +74,7 @@ export async function AchievementCard({
     <div
       className={cn(
         "flex items-center gap-3 rounded-xl border p-3",
-        done ? "border-[#F5C46B]/45 bg-[#F5C46B]/6" : "border-[#9ED0FF]/14",
+        done ? "border-[#F5C46B]/45 bg-[#F5C46B]/6" : "border-nexus-accent/14",
         highlight && "border-[#F5C46B]/55 p-4",
       )}
     >
@@ -85,7 +85,7 @@ export async function AchievementCard({
           highlight ? "size-14" : "size-11",
           done
             ? "border border-[#F5C46B]/40 bg-[#F5C46B]/14 text-[#F7D68F]"
-            : "bg-[#0E3352] text-[#F2F7FC]/40",
+            : "bg-nexus-shade-32 text-nexus-white/40",
         )}
       >
         <Icon className={highlight ? "size-7" : "size-[22px]"} />
@@ -99,7 +99,7 @@ export async function AchievementCard({
         <strong className={highlight ? "text-[17px]" : "text-[15px]"}>
           {title}
         </strong>
-        <span className="text-[13px] text-[#F2F7FC]/70">
+        <span className="text-[13px] text-nexus-white/70">
           {done && !highlight
             ? t("unlockedOn", { date: new Date(achievement.at!) })
             : description}
@@ -108,9 +108,9 @@ export async function AchievementCard({
           )}
         </span>
         {!done && progress && progress.goal > 1 && (
-          <span className="h-1.5 overflow-hidden rounded bg-[#9ED0FF]/14">
+          <span className="h-1.5 overflow-hidden rounded bg-nexus-accent/14">
             <i
-              className="block h-full rounded bg-[#9ED0FF]"
+              className="block h-full rounded bg-nexus-accent"
               style={{
                 width: `${Math.round((progress.current / progress.goal) * 100)}%`,
               }}

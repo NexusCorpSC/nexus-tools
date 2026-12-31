@@ -35,7 +35,7 @@ export async function TimelineShell({
 }) {
   const t = await getTranslations("Timeline");
   return (
-    <div className="m-2 mx-auto max-w-7xl space-y-6 rounded-2xl border border-[#9ED0FF]/15 bg-[#0B3A5A]/60 p-4 shadow-xl shadow-black/20 backdrop-blur-sm sm:p-6">
+    <div className="m-2 mx-auto max-w-7xl space-y-6 rounded-2xl border border-nexus-accent/15 bg-nexus-panel/60 p-4 shadow-xl shadow-black/20 backdrop-blur-sm sm:p-6">
       <Breadcrumb>
         <BreadcrumbList>
           <BreadcrumbItem>
@@ -82,7 +82,7 @@ const STATUS_STYLES: Record<TimelineStatus, string> = {
   live: "border-[#7FF0D0]/45 bg-[#7FF0D0]/10 text-[#7FF0D0]",
   upcoming: "border-[#F5C46B]/45 bg-[#FCD34D]/10 text-[#F7D68F]",
   announced: "border-[#F5C46B]/45 bg-[#FCD34D]/10 text-[#F7D68F]",
-  ended: "border-[#9ED0FF]/28 text-[#A9CDEE]",
+  ended: "border-nexus-accent/28 text-nexus-soft",
 };
 
 export async function StatusBadge({
@@ -108,7 +108,7 @@ export async function StatusBadge({
 
 export function Tag({ children }: { children: React.ReactNode }) {
   return (
-    <span className="whitespace-nowrap rounded-md bg-[#9ED0FF]/12 px-2 py-0.5 font-mono text-xs text-[#CCE7FF]">
+    <span className="whitespace-nowrap rounded-md bg-nexus-accent/12 px-2 py-0.5 font-mono text-xs text-nexus-bright">
       {children}
     </span>
   );
@@ -134,7 +134,7 @@ export function BannerArt({
   children?: React.ReactNode;
 }) {
   return (
-    <div className={`relative overflow-hidden bg-[#06192B] ${className}`}>
+    <div className={`relative overflow-hidden bg-nexus-shade-10 ${className}`}>
       {banner ? (
         <Image
           src={banner.url}
@@ -147,13 +147,13 @@ export function BannerArt({
       ) : (
         <div aria-hidden="true">
           <span className="absolute -left-20 -top-40 size-[420px] rounded-full bg-[#F7D68F]/15 blur-[70px]" />
-          <span className="absolute -bottom-48 right-10 size-[360px] rounded-full bg-[#9ED0FF]/15 blur-[60px]" />
+          <span className="absolute -bottom-48 right-10 size-[360px] rounded-full bg-nexus-accent/15 blur-[60px]" />
           <span className="absolute -right-10 top-4 size-56 rounded-full bg-[radial-gradient(circle_at_35%_35%,#3c6f96_0%,#173a5a_55%,#081a2b_100%)] shadow-[0_0_60px_rgba(158,208,255,0.25)]" />
-          <span className="absolute -right-28 top-24 h-20 w-96 -rotate-[14deg] rounded-[50%] border-2 border-[#CCE7FF]/30" />
+          <span className="absolute -right-28 top-24 h-20 w-96 -rotate-[14deg] rounded-[50%] border-2 border-nexus-bright/30" />
         </div>
       )}
       {banner?.credit && (
-        <span className="absolute right-2 top-2 z-10 rounded bg-[#030912]/65 px-1.5 py-0.5 font-mono text-[10.5px] text-[#CCE7FF]">
+        <span className="absolute right-2 top-2 z-10 rounded bg-nexus-shade-2/65 px-1.5 py-0.5 font-mono text-[10.5px] text-nexus-bright">
           {banner.credit}
         </span>
       )}

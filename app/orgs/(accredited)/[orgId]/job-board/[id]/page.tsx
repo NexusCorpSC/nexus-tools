@@ -27,7 +27,7 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false },
 };
 
-const SECTION = "space-y-3 rounded-xl border border-[#9ED0FF]/15 bg-[#163F5E] p-4";
+const SECTION = "space-y-3 rounded-xl border border-nexus-accent/15 bg-nexus-shade-39 p-4";
 
 export default async function ContractPage({
   params,
@@ -70,7 +70,7 @@ export default async function ContractPage({
       <header className="flex flex-wrap items-start gap-3">
         <KindIcon kind={contract.kind} className="mt-1.5 size-5" />
         <div className="min-w-0 flex-1">
-          <h1 className="text-2xl font-bold text-[#E3F1FF]">{contract.title}</h1>
+          <h1 className="text-2xl font-bold text-nexus-ink">{contract.title}</h1>
           <p className={cn("text-sm", MUTED)}>
             {t(`kinds.${contract.kind}`)} · {t(`modes.${contract.mode}`)}
             {contract.recurrence && ` · ${t("recurring", { days: contract.recurrence.periodDays })}`}
@@ -138,7 +138,7 @@ export default async function ContractPage({
             </div>
             <div className="space-y-1">
               <ContractProgress contract={contract} label={t("progress.label")} />
-              <p className="flex flex-wrap gap-x-3 font-mono text-xs text-[#A9CDEE]">
+              <p className="flex flex-wrap gap-x-3 font-mono text-xs text-nexus-soft">
                 <span className="text-[#F5C46B]">
                   {t("progress.validated", { value: qty(contract.validated), target: qty(contract.target, contract.unit) })}
                 </span>
@@ -147,14 +147,14 @@ export default async function ContractPage({
                 <span>{t("progress.remaining", { value: qty(contract.remaining, contract.unit) })}</span>
               </p>
             </div>
-            {contract.note && <p className="text-sm whitespace-pre-line text-[#CCE7FF]">{contract.note}</p>}
+            {contract.note && <p className="text-sm whitespace-pre-line text-nexus-bright">{contract.note}</p>}
             {contract.status === "FILLED" && <p className="text-xs text-emerald-200">{t("filledHint")}</p>}
           </section>
 
           {contract.slots && contract.slots.length > 0 && (
             <section className={SECTION}>
-              <h2 className="text-sm font-semibold text-[#E3F1FF]">{t("slots.title")}</h2>
-              <ul className="divide-y divide-[#9ED0FF]/10">
+              <h2 className="text-sm font-semibold text-nexus-ink">{t("slots.title")}</h2>
+              <ul className="divide-y divide-nexus-accent/10">
                 {contract.slots.map((slot) => {
                   const mine = slot.takenBy?.id === viewerId;
                   const declared = deliveries.find(
@@ -166,7 +166,7 @@ export default async function ContractPage({
                   );
                   return (
                     <li key={slot.id} className="flex flex-wrap items-center gap-3 py-2 text-sm">
-                      <span className="font-mono text-[#E3F1FF]">
+                      <span className="font-mono text-nexus-ink">
                         {slotTime(slot.start)} → {format.dateTime(new Date(slot.end), { hour: "2-digit", minute: "2-digit" })}
                       </span>
                       <span className={mine ? "text-[#F5C46B]" : MUTED}>
@@ -190,13 +190,13 @@ export default async function ContractPage({
           )}
 
           <section className={SECTION}>
-            <h2 className="text-sm font-semibold text-[#E3F1FF]">
+            <h2 className="text-sm font-semibold text-nexus-ink">
               {t("partsTitle", { count: parts.length })}
             </h2>
             {parts.length === 0 ? (
               <p className={cn("text-sm", MUTED)}>{t("nobody")}</p>
             ) : (
-              <ul className="divide-y divide-[#9ED0FF]/10">
+              <ul className="divide-y divide-nexus-accent/10">
                 {parts.map((part) => (
                   <li key={part.id} className="flex flex-wrap items-center gap-3 py-2 text-sm">
                     <Image
@@ -206,8 +206,8 @@ export default async function ContractPage({
                       height={24}
                       className="size-6 rounded-full object-cover"
                     />
-                    <span className="text-[#E3F1FF]">{part.user.name}</span>
-                    <span className="ml-auto font-mono text-xs text-[#A9CDEE]">
+                    <span className="text-nexus-ink">{part.user.name}</span>
+                    <span className="ml-auto font-mono text-xs text-nexus-soft">
                       {t("partLine", {
                         validated: qty(part.validated),
                         pending: qty(part.pending),
@@ -221,11 +221,11 @@ export default async function ContractPage({
           </section>
 
           <section className={SECTION}>
-            <h2 className="text-sm font-semibold text-[#E3F1FF]">{t("deliveriesTitle")}</h2>
+            <h2 className="text-sm font-semibold text-nexus-ink">{t("deliveriesTitle")}</h2>
             {deliveries.length === 0 ? (
               <p className={cn("text-sm", MUTED)}>{t("noDeliveries")}</p>
             ) : (
-              <ul className="divide-y divide-[#9ED0FF]/10">
+              <ul className="divide-y divide-nexus-accent/10">
                 {deliveries.map((delivery) => (
                   <li
                     key={delivery.id}
@@ -245,7 +245,7 @@ export default async function ContractPage({
 
         <aside className="space-y-4">
           <section className={SECTION}>
-            <h2 className="text-sm font-semibold text-[#E3F1FF]">{t("yourPart")}</h2>
+            <h2 className="text-sm font-semibold text-nexus-ink">{t("yourPart")}</h2>
             {contract.myPart && (
               <p className="text-xs text-[#F5C46B]">
                 {t("myPart", {
@@ -263,13 +263,13 @@ export default async function ContractPage({
           </section>
           {(contract.status === "OPEN" || (contract.status === "TAKEN" && contract.myPart?.engaged)) && (
             <section className={SECTION}>
-              <h2 className="text-sm font-semibold text-[#E3F1FF]">{t("declare.title")}</h2>
+              <h2 className="text-sm font-semibold text-nexus-ink">{t("declare.title")}</h2>
               <DeclareForm detail={detail} />
             </section>
           )}
           {contract.canManage && (
             <section className={SECTION}>
-              <h2 className="text-sm font-semibold text-[#E3F1FF]">{t("owner.title")}</h2>
+              <h2 className="text-sm font-semibold text-nexus-ink">{t("owner.title")}</h2>
               <OwnerActions contract={contract} />
             </section>
           )}

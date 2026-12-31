@@ -43,7 +43,7 @@ export default async function RefinePage() {
   }
 
   return (
-    <div className="m-2 mx-auto max-w-7xl space-y-4 rounded-2xl border border-[#9ED0FF]/15 bg-[#0B3A5A]/60 p-6 shadow-xl shadow-black/20 backdrop-blur-sm">
+    <div className="m-2 mx-auto max-w-7xl space-y-4 rounded-2xl border border-nexus-accent/15 bg-nexus-panel/60 p-6 shadow-xl shadow-black/20 backdrop-blur-sm">
       <Breadcrumb>
         <BreadcrumbList>
           <BreadcrumbItem>
@@ -62,7 +62,7 @@ export default async function RefinePage() {
 
       <div>
         <h1 className="text-2xl font-bold">{t("title")}</h1>
-        <p className="mt-1 max-w-3xl text-sm text-[#A9BFD0]">
+        <p className="mt-1 max-w-3xl text-sm text-nexus-tint-77">
           {t("description")}
         </p>
       </div>
@@ -70,11 +70,11 @@ export default async function RefinePage() {
       {session ? (
         <RefiningBoard jobs={jobs} now={renderedAt()} />
       ) : (
-        <div className="mt-6 rounded-xl border border-dashed border-[#9ED0FF]/25 p-6 text-center">
-          <p className="mb-4 text-[#C9E4FF]">{t("pleaseLogIn")}</p>
+        <div className="mt-6 rounded-xl border border-dashed border-nexus-accent/25 p-6 text-center">
+          <p className="mb-4 text-nexus-fg">{t("pleaseLogIn")}</p>
           <Link
             href="/login"
-            className="font-medium text-[#9ED0FF] hover:text-[#CCE7FF]"
+            className="font-medium text-nexus-accent hover:text-nexus-bright"
           >
             {t("logIn")}
           </Link>

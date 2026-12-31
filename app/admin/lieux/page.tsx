@@ -16,13 +16,13 @@ export default async function AdminPlacesPage() {
 
   return (
     <div className="flex min-h-screen justify-center px-4 py-12">
-      <div className="w-full max-w-5xl space-y-6 rounded-2xl border border-[#9ED0FF]/20 bg-[#0B3A5A]/70 p-8 shadow-xl shadow-black/20 backdrop-blur-sm">
+      <div className="w-full max-w-5xl space-y-6 rounded-2xl border border-nexus-accent/20 bg-nexus-panel/70 p-8 shadow-xl shadow-black/20 backdrop-blur-sm">
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div>
-            <h1 className="text-2xl font-bold text-[#CCE7FF]">
+            <h1 className="text-2xl font-bold text-nexus-bright">
               {t("managerTitle")}
             </h1>
-            <p className="mt-1 text-[#9ED0FF]/80">{t("managerHeader")}</p>
+            <p className="mt-1 text-nexus-accent/80">{t("managerHeader")}</p>
           </div>
           <div className="flex flex-wrap gap-2">
             <Button asChild variant="outline">
@@ -42,7 +42,7 @@ export default async function AdminPlacesPage() {
 
         <PlacesManager />
 
-        <div className="border-t border-[#9ED0FF]/15 pt-4">
+        <div className="border-t border-nexus-accent/15 pt-4">
           <Button asChild variant="outline">
             <Link href="/admin">{t("backToAdmin")}</Link>
           </Button>

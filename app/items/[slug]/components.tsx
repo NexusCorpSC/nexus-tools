@@ -59,7 +59,7 @@ export function ItemAdminMenu({ slug }: { slug: string }) {
         <>
           {/* Overlay to close on outside click */}
           <div className="fixed inset-0 z-10" onClick={() => setOpen(false)} />
-          <div className="absolute right-0 top-full mt-1 z-20 w-48 rounded-lg border border-[#9ED0FF]/20 shadow-md py-1 bg-nexus-bg">
+          <div className="absolute right-0 top-full mt-1 z-20 w-48 rounded-lg border border-nexus-accent/20 shadow-md py-1 bg-nexus-bg">
             <Link
               href={`/admin/items/${slug}/edit`}
               className="flex items-center gap-2 px-4 py-2 text-sm hover:bg-white/10 transition-colors"

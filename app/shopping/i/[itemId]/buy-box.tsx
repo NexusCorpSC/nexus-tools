@@ -93,10 +93,10 @@ export function BuyBox({
         <label htmlFor="buy-quantity" className="text-sm font-medium">
           {t("quantity")}
         </label>
-        <div className="flex items-center overflow-hidden rounded-md border border-[#9ED0FF]/30">
+        <div className="flex items-center overflow-hidden rounded-md border border-nexus-accent/30">
           <button
             type="button"
-            className="px-2 py-1.5 hover:bg-[#9ED0FF]/10 disabled:opacity-40"
+            className="px-2 py-1.5 hover:bg-nexus-accent/10 disabled:opacity-40"
             onClick={() => setQuantity((value) => clamp(value - 1))}
             disabled={quantity <= 1 || isPending}
           >
@@ -110,12 +110,12 @@ export function BuyBox({
             max={available}
             value={quantity}
             onChange={(event) => setQuantity(clamp(Number(event.target.value)))}
-            className="w-14 border-x border-[#9ED0FF]/30 bg-transparent py-1.5 text-center font-mono"
+            className="w-14 border-x border-nexus-accent/30 bg-transparent py-1.5 text-center font-mono"
             disabled={isPending}
           />
           <button
             type="button"
-            className="px-2 py-1.5 hover:bg-[#9ED0FF]/10 disabled:opacity-40"
+            className="px-2 py-1.5 hover:bg-nexus-accent/10 disabled:opacity-40"
             onClick={() => setQuantity((value) => clamp(value + 1))}
             disabled={quantity >= available || isPending}
           >
@@ -133,8 +133,8 @@ export function BuyBox({
               className={cn(
                 RADIO,
                 !proposeOther
-                  ? "border-[#CCE7FF] bg-[#CCE7FF]/6"
-                  : "border-[#9ED0FF]/20",
+                  ? "border-nexus-bright bg-nexus-bright/6"
+                  : "border-nexus-accent/20",
               )}
             >
               <input
@@ -146,7 +146,7 @@ export function BuyBox({
               />
               <span>
                 <span className="block">{pickupName}</span>
-                <span className="text-xs text-[#9ED0FF]/80">
+                <span className="text-xs text-nexus-accent/80">
                   {t("pickupListing")}
                 </span>
               </span>
@@ -156,8 +156,8 @@ export function BuyBox({
             className={cn(
               RADIO,
               proposeOther
-                ? "border-[#CCE7FF] bg-[#CCE7FF]/6"
-                : "border-[#9ED0FF]/20",
+                ? "border-nexus-bright bg-nexus-bright/6"
+                : "border-nexus-accent/20",
             )}
           >
             <input
@@ -169,7 +169,7 @@ export function BuyBox({
             />
             <span className="flex-1 space-y-2">
               <span className="block">{t("pickupOther")}</span>
-              <span className="block text-xs text-[#9ED0FF]/80">
+              <span className="block text-xs text-nexus-accent/80">
                 {t("pickupOtherHelp")}
               </span>
               {proposeOther && (
@@ -202,9 +202,9 @@ export function BuyBox({
         </div>
       )}
 
-      <div className="flex items-baseline justify-between border-t border-[#9ED0FF]/15 pt-3">
+      <div className="flex items-baseline justify-between border-t border-nexus-accent/15 pt-3">
         <span>{t("total")}</span>
-        <span className="font-mono text-xl font-bold text-[#CFE8FF]">
+        <span className="font-mono text-xl font-bold text-nexus-tint-92">
           {format.number(unitPrice * quantity)} aUEC
         </span>
       </div>
@@ -218,7 +218,7 @@ export function BuyBox({
           {t("addedToCart", { count: added, name })}
           <Link
             href="/shopping/cart"
-            className="font-semibold text-[#CCE7FF] hover:underline"
+            className="font-semibold text-nexus-bright hover:underline"
           >
             {t("viewCart")}
           </Link>
@@ -243,7 +243,7 @@ export function BuyBox({
           >
             {t("orderNowBack")}
           </Button>
-          <p className="text-xs text-[#9ED0FF]/80">{t("orderHelp")}</p>
+          <p className="text-xs text-nexus-accent/80">{t("orderHelp")}</p>
         </>
       ) : (
         <>
@@ -267,7 +267,7 @@ export function BuyBox({
           >
             {isPending ? t("adding") : t("addToCart")}
           </Button>
-          <p className="text-xs text-[#9ED0FF]/80">{t("orderNowHelp")}</p>
+          <p className="text-xs text-nexus-accent/80">{t("orderNowHelp")}</p>
         </>
       )}
     </form>

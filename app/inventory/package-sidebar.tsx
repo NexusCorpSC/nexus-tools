@@ -121,20 +121,20 @@ export function PackageSidebar({
   };
 
   return (
-    <aside className="w-72 shrink-0 sticky top-4 rounded-xl border border-[#9ED0FF]/25 bg-[#0A2A42] p-4 space-y-3 shadow-lg shadow-black/20">
+    <aside className="w-72 shrink-0 sticky top-4 rounded-xl border border-nexus-accent/25 bg-nexus-shade-26 p-4 space-y-3 shadow-lg shadow-black/20">
       {/* Header */}
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-2">
-          <ArchiveBoxIcon className="size-5 text-[#9ED0FF]" />
-          <h2 className="font-semibold text-[#CCE7FF]">{t("packageTitle")}</h2>
-          <span className="text-xs font-medium px-1.5 py-0.5 rounded-full bg-[#9ED0FF]/15 text-[#9ED0FF]">
+          <ArchiveBoxIcon className="size-5 text-nexus-accent" />
+          <h2 className="font-semibold text-nexus-bright">{t("packageTitle")}</h2>
+          <span className="text-xs font-medium px-1.5 py-0.5 rounded-full bg-nexus-accent/15 text-nexus-accent">
             {items.length}
           </span>
         </div>
         <button
           type="button"
           onClick={() => onUpdate([])}
-          className="text-xs text-[#7E9FB7] hover:text-[#CCE7FF] transition-colors"
+          className="text-xs text-nexus-dim hover:text-nexus-bright transition-colors"
         >
           {t("packageClear")}
         </button>
@@ -145,19 +145,19 @@ export function PackageSidebar({
         {items.map((pi) => (
           <div
             key={pi.item.id}
-            className="flex items-center gap-2 text-sm py-1.5 border-b border-[#9ED0FF]/10 last:border-0"
+            className="flex items-center gap-2 text-sm py-1.5 border-b border-nexus-accent/10 last:border-0"
           >
             <div className="flex-1 min-w-0">
-              <p className="truncate font-medium text-xs text-[#CCE7FF]">
+              <p className="truncate font-medium text-xs text-nexus-bright">
                 {pi.item.name}
                 {pi.item.quality != null && (
-                  <span className="ml-1.5 text-[#7E9FB7]">
+                  <span className="ml-1.5 text-nexus-dim">
                     Q{pi.item.quality}
                   </span>
                 )}
               </p>
               {pi.item.location && (
-                <p className="text-xs text-[#7E9FB7] truncate">
+                <p className="text-xs text-nexus-dim truncate">
                   {pi.item.location.name}
                 </p>
               )}
@@ -175,7 +175,7 @@ export function PackageSidebar({
               className="w-16 h-7 text-xs px-2"
             />
             {pi.item.unit && (
-              <span className="text-xs text-[#7E9FB7] shrink-0">
+              <span className="text-xs text-nexus-dim shrink-0">
                 {pi.item.unit}
               </span>
             )}
@@ -183,7 +183,7 @@ export function PackageSidebar({
               type="button"
               onClick={() => handleRemoveItem(pi.item.id)}
               aria-label={t("packageRemoveItem")}
-              className="text-[#7E9FB7] hover:text-red-300 transition-colors shrink-0"
+              className="text-nexus-dim hover:text-red-300 transition-colors shrink-0"
             >
               <XMarkIcon className="size-4" />
             </button>
@@ -194,7 +194,7 @@ export function PackageSidebar({
       {error && <p className="text-xs text-red-300">{error}</p>}
 
       {/* Actions */}
-      <div className="space-y-2 pt-2 border-t border-[#9ED0FF]/15">
+      <div className="space-y-2 pt-2 border-t border-nexus-accent/15">
         {/* Send to another player */}
         <Button
           type="button"
@@ -206,7 +206,7 @@ export function PackageSidebar({
           <PaperAirplaneIcon className="size-4 mr-1.5" />
           {tParcels("send")}
         </Button>
-        <p className="text-xs text-[#7E9FB7]">{tParcels("sendHint")}</p>
+        <p className="text-xs text-nexus-dim">{tParcels("sendHint")}</p>
 
         {/* Delete */}
         <Popover

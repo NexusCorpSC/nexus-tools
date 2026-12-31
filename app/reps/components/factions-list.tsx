@@ -41,19 +41,19 @@ type View = "all" | "started" | "todo";
 const VIEWS: View[] = ["all", "started", "todo"];
 
 const PANEL =
-  "rounded-2xl border border-[#9ED0FF]/15 bg-[#092840]/75 shadow-xl shadow-black/20";
+  "rounded-2xl border border-nexus-accent/15 bg-nexus-shade-25/75 shadow-xl shadow-black/20";
 
 const TONE_FILL = {
   below: "bg-[#F2B880]",
-  default: "bg-[#9ED0FF]/45",
-  progress: "bg-[#9ED0FF]",
+  default: "bg-nexus-accent/45",
+  progress: "bg-nexus-accent",
   top: "bg-[#F5C46B]",
 };
 
 const TONE_TEXT = {
   below: "text-[#F7D2AE]",
   default: "text-white/60",
-  progress: "text-[#CFE8FF]",
+  progress: "text-nexus-tint-92",
   top: "text-[#F7D68F]",
 };
 
@@ -192,8 +192,8 @@ export function FactionsList({
         </div>
       </dl>
 
-      <div className="sticky top-0 z-10 flex flex-wrap items-center gap-2.5 rounded-2xl border border-[#9ED0FF]/15 bg-[#0B2E4A]/95 p-3 backdrop-blur-sm">
-        <label className="flex h-10 min-w-0 flex-[1_1_260px] items-center gap-2 rounded-lg border border-[#9ED0FF]/20 bg-[#08243A] px-3">
+      <div className="sticky top-0 z-10 flex flex-wrap items-center gap-2.5 rounded-2xl border border-nexus-accent/15 bg-nexus-shade-31/95 p-3 backdrop-blur-sm">
+        <label className="flex h-10 min-w-0 flex-[1_1_260px] items-center gap-2 rounded-lg border border-nexus-accent/20 bg-nexus-shade-22 px-3">
           <Search aria-hidden className="size-4 shrink-0 text-white/55" />
           <span className="sr-only">{t("searchLabel")}</span>
           <input
@@ -208,7 +208,7 @@ export function FactionsList({
         <div
           role="group"
           aria-label={t("viewLabel")}
-          className="flex gap-0.5 rounded-lg border border-[#9ED0FF]/15 bg-[#08243A] p-0.5"
+          className="flex gap-0.5 rounded-lg border border-nexus-accent/15 bg-nexus-shade-22 p-0.5"
         >
           {(["all", "started", "todo"] as const).map((option) => (
             <button
@@ -219,7 +219,7 @@ export function FactionsList({
               className={cn(
                 "h-8 rounded-md px-2.5 text-xs font-medium text-white/60 hover:text-white",
                 view === option &&
-                  "bg-[#9ED0FF] text-[#06233A] hover:text-[#06233A]",
+                  "bg-nexus-accent text-nexus-shade-20 hover:text-nexus-shade-20",
               )}
             >
               {t(`view.${option}`)}
@@ -240,9 +240,9 @@ export function FactionsList({
                 aria-pressed={family === option}
                 onClick={() => setFamily(option)}
                 className={cn(
-                  "h-9 rounded-full border border-[#9ED0FF]/20 px-3.5 text-[13px] font-medium text-white/80 hover:border-[#9ED0FF]/45",
+                  "h-9 rounded-full border border-nexus-accent/20 px-3.5 text-[13px] font-medium text-white/80 hover:border-nexus-accent/45",
                   family === option &&
-                    "border-[#9ED0FF] bg-[#9ED0FF]/10 text-[#9ED0FF]",
+                    "border-nexus-accent bg-nexus-accent/10 text-nexus-accent",
                 )}
               >
                 {t(`family.${option}`)}
@@ -253,7 +253,7 @@ export function FactionsList({
       </div>
 
       {groups.length === 0 ? (
-        <div className="flex flex-col items-center gap-1.5 rounded-2xl border border-dashed border-[#9ED0FF]/25 p-10 text-center">
+        <div className="flex flex-col items-center gap-1.5 rounded-2xl border border-dashed border-nexus-accent/25 p-10 text-center">
           <strong>{t("noMatchTitle")}</strong>
           <span className="text-sm text-white/70">{t("noMatchHint")}</span>
         </div>
@@ -341,7 +341,7 @@ function FactionCard({
       className={cn(
         PANEL,
         "flex flex-col gap-3.5 rounded-xl p-4 shadow-none",
-        started && "border-[#9ED0FF]/30",
+        started && "border-nexus-accent/30",
         maxed && "border-[#F5C46B]/45",
       )}
     >
@@ -350,7 +350,7 @@ function FactionCard({
           <button
             type="button"
             onClick={onOpen}
-            className="text-left text-base font-semibold hover:text-[#CFE8FF] hover:underline"
+            className="text-left text-base font-semibold hover:text-nexus-tint-92 hover:underline"
           >
             {faction.name}
           </button>
@@ -423,7 +423,7 @@ function CareerLadder({
             if (picked) onLevel(picked);
           }}
           className={cn(
-            "h-8 max-w-56 cursor-pointer rounded-md border border-transparent bg-transparent text-right text-[13px] font-semibold hover:border-[#9ED0FF]/30 focus:border-[#9ED0FF]/60 focus:outline-none [&>option]:bg-[#0B2E4A] [&>option]:text-white",
+            "h-8 max-w-56 cursor-pointer rounded-md border border-transparent bg-transparent text-right text-[13px] font-semibold hover:border-nexus-accent/30 focus:border-nexus-accent/60 focus:outline-none [&>option]:bg-nexus-shade-31 [&>option]:text-white",
             TONE_TEXT[tone],
           )}
         >
@@ -455,9 +455,9 @@ function CareerLadder({
             >
               <span
                 className={cn(
-                  "block h-2.5 w-full rounded-full bg-[#9ED0FF]/12 group-hover:outline group-hover:outline-2 group-hover:outline-offset-2 group-hover:outline-[#9ED0FF]/55 group-focus-visible:outline group-focus-visible:outline-2 group-focus-visible:outline-offset-2 group-focus-visible:outline-[#9ED0FF]",
+                  "block h-2.5 w-full rounded-full bg-nexus-accent/12 group-hover:outline group-hover:outline-2 group-hover:outline-offset-2 group-hover:outline-nexus-accent/55 group-focus-visible:outline group-focus-visible:outline-2 group-focus-visible:outline-offset-2 group-focus-visible:outline-nexus-accent",
                   position === defaultIndex &&
-                    "ring-1 ring-inset ring-[#9ED0FF]/35",
+                    "ring-1 ring-inset ring-nexus-accent/35",
                   filled && TONE_FILL[tone],
                 )}
               />
@@ -505,7 +505,7 @@ function FactionDetail({
     reputations[faction.name]?.standing ?? faction.defaultStanding;
 
   return (
-    <DialogContent className="max-h-[90vh] overflow-y-auto border-[#9ED0FF]/20 bg-[#0B2E4A] text-white sm:max-w-lg">
+    <DialogContent className="max-h-[90vh] overflow-y-auto border-nexus-accent/20 bg-nexus-shade-31 text-white sm:max-w-lg">
       <DialogHeader>
         <DialogTitle className="text-xl">{faction.name}</DialogTitle>
         {meta && (
@@ -534,11 +534,11 @@ function FactionDetail({
                 aria-pressed={standing === option}
                 onClick={() => onStanding(option)}
                 className={cn(
-                  "h-10 flex-1 rounded-lg border border-[#9ED0FF]/20 text-[13px] font-medium text-white/75",
+                  "h-10 flex-1 rounded-lg border border-nexus-accent/20 text-[13px] font-medium text-white/75",
                   standing === option &&
                     (option === "Hostile"
                       ? "border-[#F2B880] bg-[#F2B880]/10 text-[#F7D2AE]"
-                      : "border-[#9ED0FF] bg-[#9ED0FF]/10 text-[#CFE8FF]"),
+                      : "border-nexus-accent bg-nexus-accent/10 text-nexus-tint-92"),
                 )}
               >
                 {option}
@@ -575,8 +575,8 @@ function FactionDetail({
                 <label
                   key={option.name}
                   className={cn(
-                    "flex min-h-12 cursor-pointer items-center gap-3 rounded-lg border border-transparent px-3.5 text-sm hover:bg-[#9ED0FF]/5 has-[:focus-visible]:border-[#9ED0FF]",
-                    checked && "border-[#9ED0FF] bg-[#9ED0FF]/10 font-semibold",
+                    "flex min-h-12 cursor-pointer items-center gap-3 rounded-lg border border-transparent px-3.5 text-sm hover:bg-nexus-accent/5 has-[:focus-visible]:border-nexus-accent",
+                    checked && "border-nexus-accent bg-nexus-accent/10 font-semibold",
                     checked && tone === "top" && "border-[#F5C46B]",
                   )}
                 >
@@ -590,7 +590,7 @@ function FactionDetail({
                   <span
                     aria-hidden
                     className={cn(
-                      "size-2.5 shrink-0 rounded-full ring-2 ring-inset ring-[#9ED0FF]/30",
+                      "size-2.5 shrink-0 rounded-full ring-2 ring-inset ring-nexus-accent/30",
                       reached && cn(TONE_FILL[tone], "ring-0"),
                     )}
                   />

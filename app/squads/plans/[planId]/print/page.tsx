@@ -116,7 +116,7 @@ export default async function PrintPlanPage({
 
           <svg
             viewBox={`0 0 ${PLAN_GRID} ${PLAN_GRID}`}
-            className="mb-4 w-full rounded border border-slate-300 bg-[#061E30]"
+            className="mb-4 w-full rounded border border-slate-300 bg-nexus-deep"
           >
             {background ? (
               <image

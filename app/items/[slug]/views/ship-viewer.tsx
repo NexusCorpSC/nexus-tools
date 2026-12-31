@@ -266,7 +266,7 @@ export function ShipViewer({ url, accent }: { url: string; accent: string }) {
           ) : (
             <>
               <p>{t("holoLoading")}</p>
-              <div className="h-0.5 w-32 overflow-hidden rounded-full bg-[#9ED0FF]/15">
+              <div className="h-0.5 w-32 overflow-hidden rounded-full bg-nexus-accent/15">
                 <div
                   className="h-full transition-[width] duration-200"
                   style={{ width: `${progress}%`, backgroundColor: accent }}

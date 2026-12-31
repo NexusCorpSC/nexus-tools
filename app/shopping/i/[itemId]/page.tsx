@@ -153,7 +153,7 @@ export default async function ShopItemDetailsPage({
             alt={item.name}
             family={listingFamily(item)}
             caption={tShopping(`families.${listingFamily(item)}`)}
-            className="aspect-16/10 w-full rounded-2xl border border-[#9ED0FF]/15"
+            className="aspect-16/10 w-full rounded-2xl border border-nexus-accent/15"
             iconClassName="size-[30%]"
             width={700}
             height={525}
@@ -161,11 +161,11 @@ export default async function ShopItemDetailsPage({
           {specs.length > 0 && (
             <div className="space-y-3">
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <h2 className="font-semibold text-[#C9E4FF]">{t("specs")}</h2>
+                <h2 className="font-semibold text-nexus-fg">{t("specs")}</h2>
                 {item.itemSlug && (
                   <Link
                     href={`/items/${item.itemSlug}`}
-                    className="text-sm text-[#CCE7FF] hover:underline"
+                    className="text-sm text-nexus-bright hover:underline"
                   >
                     {t("catalogueLink")}
                   </Link>
@@ -175,12 +175,12 @@ export default async function ShopItemDetailsPage({
                 {specs.map(([label, value, mono]) => (
                   <div
                     key={label}
-                    className="rounded-xl border border-[#9ED0FF]/15 bg-[#0B3A5A]/60 px-3 py-2.5"
+                    className="rounded-xl border border-nexus-accent/15 bg-nexus-panel/60 px-3 py-2.5"
                   >
                     <dt className={cn("text-xs", MUTED)}>{label}</dt>
                     <dd
                       className={cn(
-                        "mt-0.5 font-semibold break-words text-[#C9E4FF]",
+                        "mt-0.5 font-semibold break-words text-nexus-fg",
                         mono && "font-mono text-lg",
                       )}
                     >
@@ -206,7 +206,7 @@ export default async function ShopItemDetailsPage({
               <Tag tone="dim">{t(`types.${item.type}`)}</Tag>
             </div>
             <div className="flex items-start justify-between gap-3">
-              <h1 className="text-3xl font-bold tracking-tight text-[#CCE7FF] sm:text-4xl">
+              <h1 className="text-3xl font-bold tracking-tight text-nexus-bright sm:text-4xl">
                 {item.name}
               </h1>
               {!isSeller && (
@@ -221,9 +221,9 @@ export default async function ShopItemDetailsPage({
             </p>
           )}
 
-          <div className="space-y-4 rounded-xl border border-[#9ED0FF]/30 bg-[#062338]/45 p-4">
+          <div className="space-y-4 rounded-xl border border-nexus-accent/30 bg-nexus-abyss/45 p-4">
             <div className="flex items-baseline justify-between gap-2">
-              <span className="font-mono text-2xl font-bold text-[#CFE8FF]">
+              <span className="font-mono text-2xl font-bold text-nexus-tint-92">
                 {format.number(Number(item.price))} aUEC
               </span>
               <span className={cn("text-sm", MUTED)}>{t("perUnit")}</span>
@@ -232,10 +232,10 @@ export default async function ShopItemDetailsPage({
               <p className="flex items-start gap-2 text-sm">
                 <MapPinIcon
                   aria-hidden="true"
-                  className="mt-0.5 size-4 shrink-0 text-[#9ED0FF]"
+                  className="mt-0.5 size-4 shrink-0 text-nexus-accent"
                 />
                 <span>
-                  <span className="text-[#C9E4FF]">{item.location.name}</span>
+                  <span className="text-nexus-fg">{item.location.name}</span>
                   {item.location.system && (
                     <span className={MUTED}> · {item.location.system}</span>
                   )}
@@ -286,7 +286,7 @@ export default async function ShopItemDetailsPage({
                       {t("askShopShort")}{" "}
                       <Link
                         href={`/shops/${item.shop.id}#commander`}
-                        className="font-semibold text-[#CCE7FF] hover:underline"
+                        className="font-semibold text-nexus-bright hover:underline"
                       >
                         {t("askShop")}
                       </Link>
@@ -310,7 +310,7 @@ export default async function ShopItemDetailsPage({
             )}
           </div>
 
-          <div className="flex flex-wrap items-center gap-4 rounded-2xl border border-[#9ED0FF]/15 bg-[#0B3A5A]/60 p-4">
+          <div className="flex flex-wrap items-center gap-4 rounded-2xl border border-nexus-accent/15 bg-nexus-panel/60 p-4">
             <ShopLogo
               name={item.shop.name}
               logo={item.shop.logo}
@@ -318,7 +318,7 @@ export default async function ShopItemDetailsPage({
             />
             <div className="min-w-0 flex-1 space-y-1.5">
               <p className={cn("text-xs", MUTED)}>{t("soldBy")}</p>
-              <p className="truncate font-semibold text-[#C9E4FF]">
+              <p className="truncate font-semibold text-nexus-fg">
                 {item.shop.name}
               </p>
               <dl
@@ -330,7 +330,7 @@ export default async function ShopItemDetailsPage({
                     key={figure.label}
                     className="flex items-baseline gap-1.5"
                   >
-                    <dd className="font-mono text-sm font-semibold text-[#CCE7FF]">
+                    <dd className="font-mono text-sm font-semibold text-nexus-bright">
                       {figure.value}
                     </dd>
                     <dt className={cn("text-xs", MUTED)}>{figure.label}</dt>

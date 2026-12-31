@@ -64,15 +64,15 @@ export function PhaseRail({
   return (
     <div
       className={cn(
-        "flex items-center gap-3 border-t border-[#9ED0FF]/15 bg-[#0B3A5A] px-3 py-2",
+        "flex items-center gap-3 border-t border-nexus-accent/15 bg-nexus-panel px-3 py-2",
         className,
       )}
     >
       <div className="hidden w-32 shrink-0 lg:block">
-        <p className="text-[10px] font-medium uppercase tracking-wider text-[#9ED0FF]/75">
+        <p className="text-[10px] font-medium uppercase tracking-wider text-nexus-accent/75">
           {t("phases")}
         </p>
-        <p className="mt-0.5 text-[13px] text-[#9ED0FF]/85">
+        <p className="mt-0.5 text-[13px] text-nexus-accent/85">
           {t("phaseCount", { count: ordered.length })}
         </p>
       </div>
@@ -89,16 +89,16 @@ export function PhaseRail({
               className={cn(
                 "flex h-14 shrink-0 items-center gap-2.5 rounded-lg border px-3 text-left transition",
                 active
-                  ? "border-[#9ED0FF]/45 bg-[#9ED0FF]/12"
-                  : "border-[#9ED0FF]/15 bg-[#061E30]/45 hover:bg-[#061E30]/70",
+                  ? "border-nexus-accent/45 bg-nexus-accent/12"
+                  : "border-nexus-accent/15 bg-nexus-deep/45 hover:bg-nexus-deep/70",
               )}
             >
               <span
                 className={cn(
                   "flex size-6 shrink-0 items-center justify-center rounded-md font-mono text-xs",
                   active
-                    ? "bg-[#9ED0FF]/20 text-[#CCE7FF]"
-                    : "bg-[#9ED0FF]/10 text-[#9ED0FF]/80",
+                    ? "bg-nexus-accent/20 text-nexus-bright"
+                    : "bg-nexus-accent/10 text-nexus-accent/80",
                 )}
               >
                 {index + 1}
@@ -108,7 +108,7 @@ export function PhaseRail({
                 <span
                   className={cn(
                     "flex items-center gap-1.5 truncate text-[13px] font-semibold",
-                    active ? "text-[#CCE7FF]" : "text-[#9ED0FF]",
+                    active ? "text-nexus-bright" : "text-nexus-accent",
                   )}
                 >
                   {phase.name}
@@ -119,7 +119,7 @@ export function PhaseRail({
                     />
                   ) : null}
                 </span>
-                <span className="font-mono text-[10px] text-[#9ED0FF]/75">
+                <span className="font-mono text-[10px] text-nexus-accent/75">
                   {formatClock(phaseStartSec(ordered, phase.id))}
                 </span>
               </span>
@@ -133,7 +133,7 @@ export function PhaseRail({
             disabled={busy}
             onClick={() => onAdd(ordered.at(-1)?.id ?? null)}
             title={t("addPhaseHint")}
-            className="flex h-14 w-24 shrink-0 flex-col items-center justify-center gap-0.5 rounded-lg border border-dashed border-[#9ED0FF]/28 text-[11px] text-[#9ED0FF]/75 transition hover:border-[#9ED0FF]/45 hover:text-[#CCE7FF]"
+            className="flex h-14 w-24 shrink-0 flex-col items-center justify-center gap-0.5 rounded-lg border border-dashed border-nexus-accent/28 text-[11px] text-nexus-accent/75 transition hover:border-nexus-accent/45 hover:text-nexus-bright"
           >
             <Plus className="size-4" aria-hidden="true" />
             {t("addPhase")}
@@ -148,8 +148,8 @@ export function PhaseRail({
           aria-pressed={ghosting}
           onClick={onToggleGhost}
           className={cn(
-            "border-[#9ED0FF]/25",
-            ghosting && "border-[#9ED0FF]/45 bg-[#9ED0FF]/14 text-[#CCE7FF]",
+            "border-nexus-accent/25",
+            ghosting && "border-nexus-accent/45 bg-nexus-accent/14 text-nexus-bright",
           )}
         >
           <Layers />
@@ -173,13 +173,13 @@ export function PhaseRail({
               </MenuItem>
 
               <MenuItem
-                icon={<Copy className="size-4 text-[#9ED0FF]/80" />}
+                icon={<Copy className="size-4 text-nexus-accent/80" />}
                 onClick={() => onAdd(current.id)}
               >
                 {t("duplicatePhase")}
               </MenuItem>
 
-              <div className="my-1 h-px bg-[#9ED0FF]/15" />
+              <div className="my-1 h-px bg-nexus-accent/15" />
 
               <ConfirmButton
                 variant="ghost"
@@ -225,7 +225,7 @@ function MenuItem({
     <button
       type="button"
       onClick={onClick}
-      className="flex min-h-10 w-full items-center gap-2 rounded-md px-2 text-left text-sm text-[#CCE7FF] transition hover:bg-[#9ED0FF]/10"
+      className="flex min-h-10 w-full items-center gap-2 rounded-md px-2 text-left text-sm text-nexus-bright transition hover:bg-nexus-accent/10"
     >
       {icon}
       {children}

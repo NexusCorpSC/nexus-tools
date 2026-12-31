@@ -99,7 +99,7 @@ export function BlueprintOrgOwnersClient({
   };
 
   return (
-    <div className="rounded-xl border border-[#9ED0FF]/15 p-5 space-y-4">
+    <div className="rounded-xl border border-nexus-accent/15 p-5 space-y-4">
       <div className="flex items-center gap-2">
         <UserGroupIcon className="size-5  shrink-0" />
         <h2 className="text-sm font-semibold ">{sectionTitle}</h2>
@@ -112,7 +112,7 @@ export function BlueprintOrgOwnersClient({
           <select
             value={selectedOrgId}
             onChange={(e) => handleOrgChange(e.target.value)}
-            className="w-full max-w-xs rounded-md border border-[#9ED0FF]/15  px-3 py-2 text-sm shadow-xs focus:outline-hidden focus:ring-2 focus:ring-indigo-500"
+            className="w-full max-w-xs rounded-md border border-nexus-accent/15  px-3 py-2 text-sm shadow-xs focus:outline-hidden focus:ring-2 focus:ring-indigo-500"
           >
             {organizations.map((org) => (
               <option key={org.id} value={org.id}>
@@ -196,7 +196,7 @@ export function AdminBlueprintMenu({
         <>
           {/* Overlay to close on outside click */}
           <div className="fixed inset-0 z-10" onClick={() => setOpen(false)} />
-          <div className="absolute right-0 top-full mt-1 z-20 w-44 rounded-lg border border-[#9ED0FF]/15  shadow-md py-1 bg-nexus-bg">
+          <div className="absolute right-0 top-full mt-1 z-20 w-44 rounded-lg border border-nexus-accent/15  shadow-md py-1 bg-nexus-bg">
             <Link
               href={`/crafting/blueprints/${blueprintSlug}/edit`}
               className="flex items-center gap-2 px-4 py-2 text-sm  hover:bg-white/10 transition-colors"
@@ -314,7 +314,7 @@ function LocationCombobox({
         onFocus={() => setOpen(true)}
       />
       {open && suggestions.length > 0 && (
-        <div className="absolute z-50 mt-1 w-full min-w-52  border border-[#9ED0FF]/15 rounded-md shadow-lg max-h-52 overflow-auto">
+        <div className="absolute z-50 mt-1 w-full min-w-52  border border-nexus-accent/15 rounded-md shadow-lg max-h-52 overflow-auto">
           {suggestions.map((loc) => (
             <button
               key={loc.id}
@@ -505,7 +505,7 @@ export function CraftFromInventoryClient({
         </div>
         <button
           onClick={() => setOpen(false)}
-          className=" hover:text-[#CCE7FF] transition-colors text-lg leading-none"
+          className=" hover:text-nexus-bright transition-colors text-lg leading-none"
           aria-label="Close"
         >
           ✕
@@ -525,7 +525,7 @@ export function CraftFromInventoryClient({
               className={`px-3 py-1.5 rounded-full text-sm font-medium transition-colors ${
                 qualityType === type
                   ? "bg-indigo-600 text-white"
-                  : "  border border-[#9ED0FF]/15 hover:bg-white/10"
+                  : "  border border-nexus-accent/15 hover:bg-white/10"
               }`}
             >
               {type === "max"
@@ -569,10 +569,10 @@ export function CraftFromInventoryClient({
             return (
               <div
                 key={match.componentName}
-                className="rounded-lg border border-[#9ED0FF]/15  overflow-hidden"
+                className="rounded-lg border border-nexus-accent/15  overflow-hidden"
               >
                 {/* Component header */}
-                <div className="flex flex-wrap items-center justify-between gap-2 px-4 py-2.5 bg-nexus-bg border-b border-[#9ED0FF]/15">
+                <div className="flex flex-wrap items-center justify-between gap-2 px-4 py-2.5 bg-nexus-bg border-b border-nexus-accent/15">
                   <div className="flex items-center gap-2">
                     <span className="font-medium ">{match.componentName}</span>
                     {match.recipeMinQuality !== undefined && (

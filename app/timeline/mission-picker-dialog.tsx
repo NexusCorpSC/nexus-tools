@@ -151,12 +151,12 @@ export function MissionPickerDialog({
 
   const tabClass = (active: boolean) =>
     `rounded-md px-3 py-1.5 text-sm ${
-      active ? "bg-[#9ED0FF]/15 text-[#E3F1FF]" : "text-muted-foreground hover:text-nexus"
+      active ? "bg-nexus-accent/15 text-nexus-ink" : "text-muted-foreground hover:text-nexus"
     }`;
 
   return (
     <Dialog open onOpenChange={(open) => !open && onClose()}>
-      <DialogContent className="max-w-2xl border-[#9ED0FF]/25 bg-[#0E2C45]">
+      <DialogContent className="max-w-2xl border-nexus-accent/25 bg-nexus-shade-29">
         <DialogHeader>
           <DialogTitle>{t("title")}</DialogTitle>
           <DialogDescription>
@@ -195,7 +195,7 @@ export function MissionPickerDialog({
             setText(event.target.value);
             setExcluded(new Set());
           }}
-          className="h-9 w-full rounded-md border border-[#9ED0FF]/25 bg-[#071E30] px-2.5 text-sm text-[#E3F1FF]"
+          className="h-9 w-full rounded-md border border-nexus-accent/25 bg-nexus-shade-17 px-2.5 text-sm text-nexus-ink"
         />
 
         {fresh.length > 0 && !results.loading && (
@@ -210,7 +210,7 @@ export function MissionPickerDialog({
           </div>
         )}
 
-        <div className="max-h-[45vh] min-h-24 overflow-auto rounded-md border border-[#9ED0FF]/15 bg-[#030912]/25 p-1">
+        <div className="max-h-[45vh] min-h-24 overflow-auto rounded-md border border-nexus-accent/15 bg-nexus-shade-2/25 p-1">
           {text.trim().length < 2 ? (
             <p className="p-3 text-sm text-muted-foreground">{t("typeMore")}</p>
           ) : results.loading ? (
@@ -229,7 +229,7 @@ export function MissionPickerDialog({
                   <li key={mission._id}>
                     <label
                       className={`flex items-center gap-2 rounded px-2 py-1.5 text-sm ${
-                        linked ? "opacity-60" : "cursor-pointer hover:bg-[#9ED0FF]/10"
+                        linked ? "opacity-60" : "cursor-pointer hover:bg-nexus-accent/10"
                       }`}
                     >
                       <input
@@ -269,7 +269,7 @@ export function MissionPickerDialog({
             aria-label={t("track")}
             value={track}
             onChange={(event) => setTrack(event.target.value)}
-            className="h-9 rounded-md border border-[#9ED0FF]/25 bg-[#071E30] px-2.5 text-sm text-[#E3F1FF]"
+            className="h-9 rounded-md border border-nexus-accent/25 bg-nexus-shade-17 px-2.5 text-sm text-nexus-ink"
           >
             <option value="">{t("noTrack")}</option>
             {trackNames.map((name) => (

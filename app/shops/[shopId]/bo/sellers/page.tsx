@@ -38,7 +38,7 @@ export default async function BoSellersPage({
         {sellers.map((seller) => (
           <li
             key={seller.id}
-            className="flex items-center justify-between gap-3 rounded-xl border border-[#9ED0FF]/15 bg-[#092F49]/50 px-3 py-2"
+            className="flex items-center justify-between gap-3 rounded-xl border border-nexus-accent/15 bg-nexus-bg/50 px-3 py-2"
           >
             <span className="flex items-center gap-2">
               {seller.name}

@@ -62,7 +62,7 @@ export default async function ContributePlacePage({
   ]);
 
   return (
-    <div className="m-2 mx-auto max-w-3xl space-y-6 rounded-2xl border border-[#9ED0FF]/15 bg-[#0B3A5A]/60 p-6 shadow-xl shadow-black/20 backdrop-blur-sm">
+    <div className="m-2 mx-auto max-w-3xl space-y-6 rounded-2xl border border-nexus-accent/15 bg-nexus-panel/60 p-6 shadow-xl shadow-black/20 backdrop-blur-sm">
       <PlaceBreadcrumb
         ancestors={[...place.ancestors, place]}
         name={t("editPlaceCrumb")}

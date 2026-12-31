@@ -186,7 +186,7 @@ function Tags({ player }: { player: PlayerInGame }) {
         <span
           key={org.id}
           title={org.name}
-          className="rounded border border-[#9ED0FF]/30 px-1 font-mono text-[10px] font-bold text-[#a9cdee]"
+          className="rounded border border-nexus-accent/30 px-1 font-mono text-[10px] font-bold text-nexus-soft"
         >
           {org.tag ?? org.name}
         </span>
@@ -215,7 +215,7 @@ export function PlayersSection({
     <section className="px-4 pt-3">
       <h3 className="mb-1.5 flex items-baseline justify-between text-[11px] font-semibold tracking-[0.1em] text-[#ff9f7a] uppercase">
         {t("title")}
-        <small className="font-mono font-normal text-[#5c7b96]">
+        <small className="font-mono font-normal text-nexus-tint-50">
           {players.length}
         </small>
       </h3>
@@ -236,7 +236,7 @@ export function PlayersSection({
                   <span className="truncate">{player.name}</span>
                   <Tags player={player} />
                 </span>
-                <span className="truncate text-[11.5px] text-[#86a9c8]">
+                <span className="truncate text-[11.5px] text-nexus-muted">
                   {[player.activity, placeOf(player)]
                     .filter(Boolean)
                     .join(" · ")}
@@ -249,7 +249,7 @@ export function PlayersSection({
                   </span>
                 )}
                 <span
-                  className={`text-[11px] ${stale ? "text-[#5c7b96]" : "text-[#7ff0d0]"}`}
+                  className={`text-[11px] ${stale ? "text-nexus-tint-50" : "text-[#7ff0d0]"}`}
                 >
                   {mounted
                     ? format.relativeTime(new Date(player.at), now)
@@ -296,8 +296,8 @@ export function PlayerCard({
       : t("kindOrg");
 
   return (
-    <div className="grid gap-2 border-b border-[#9ED0FF]/20 px-4 pt-4 pb-3">
-      <p className="font-mono text-[10.5px] tracking-[0.12em] text-[#86a9c8] uppercase">
+    <div className="grid gap-2 border-b border-nexus-accent/20 px-4 pt-4 pb-3">
+      <p className="font-mono text-[10.5px] tracking-[0.12em] text-nexus-muted uppercase">
         {kindLabel}
       </p>
       <div className="flex items-center gap-3">
@@ -310,7 +310,7 @@ export function PlayerCard({
         </div>
       </div>
       <dl className="grid grid-cols-[auto_minmax(0,1fr)] gap-x-3 gap-y-1 text-[13px]">
-        <dt className="text-[#5c7b96]">{t("activity")}</dt>
+        <dt className="text-nexus-tint-50">{t("activity")}</dt>
         <dd>
           {mounted
             ? t("playingSince", {
@@ -319,11 +319,11 @@ export function PlayerCard({
               })
             : (player.activity ?? t("noActivity"))}
         </dd>
-        <dt className="text-[#5c7b96]">{t("where")}</dt>
+        <dt className="text-nexus-tint-50">{t("where")}</dt>
         <dd>{placeOf(player)}</dd>
-        <dt className="text-[#5c7b96]">{t("reading")}</dt>
+        <dt className="text-nexus-tint-50">{t("reading")}</dt>
         <dd>
-          <span className={stale ? "text-[#5c7b96]" : "text-[#7ff0d0]"}>
+          <span className={stale ? "text-nexus-tint-50" : "text-[#7ff0d0]"}>
             {mounted ? format.relativeTime(new Date(player.at), now) : ""}
           </span>
           {" · "}
@@ -331,7 +331,7 @@ export function PlayerCard({
         </dd>
         {away !== null && (
           <>
-            <dt className="text-[#5c7b96]">{t("fromYou")}</dt>
+            <dt className="text-nexus-tint-50">{t("fromYou")}</dt>
             <dd className="font-mono tabular-nums">{distance(away)}</dd>
           </>
         )}
@@ -340,7 +340,7 @@ export function PlayerCard({
         <button
           type="button"
           onClick={onClose}
-          className="rounded-md border border-[#9ED0FF]/50 px-2.5 py-1 text-xs font-medium hover:bg-[#9ED0FF]/15"
+          className="rounded-md border border-nexus-accent/50 px-2.5 py-1 text-xs font-medium hover:bg-nexus-accent/15"
         >
           {t("close")}
         </button>
@@ -517,7 +517,7 @@ export function MyPositionDialog({
                 />
                 {org.name}
                 {org.tag && (
-                  <span className="rounded border border-[#9ED0FF]/30 px-1 font-mono text-[10px] font-bold">
+                  <span className="rounded border border-nexus-accent/30 px-1 font-mono text-[10px] font-bold">
                     {org.tag}
                   </span>
                 )}

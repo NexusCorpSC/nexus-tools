@@ -33,7 +33,7 @@ export function ContributionMetaFields({
   const t = useTranslations("Contributions.Form");
 
   return (
-    <div className="grid gap-4 rounded-xl border border-[#9ED0FF]/15 bg-[#092F49]/35 p-4 sm:grid-cols-[minmax(0,1fr)_160px]">
+    <div className="grid gap-4 rounded-xl border border-nexus-accent/15 bg-nexus-bg/35 p-4 sm:grid-cols-[minmax(0,1fr)_160px]">
       <div className="space-y-1.5">
         <Label htmlFor="contribution-source">{t("source")}</Label>
         <Input

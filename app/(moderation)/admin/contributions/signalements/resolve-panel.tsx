@@ -89,9 +89,9 @@ export function ResolvePanel({
   }
 
   return (
-    <div className="space-y-4 border-t border-[#9ED0FF]/15 pt-4">
+    <div className="space-y-4 border-t border-nexus-accent/15 pt-4">
       <fieldset className="space-y-2">
-        <legend className="mb-2 text-xs font-semibold uppercase tracking-wide text-[#F2F7FC]/70">
+        <legend className="mb-2 text-xs font-semibold uppercase tracking-wide text-nexus-white/70">
           {t("decision")}
         </legend>
         {available.map((entry) => (
@@ -100,8 +100,8 @@ export function ResolvePanel({
             className={cn(
               "flex cursor-pointer items-start gap-3 rounded-lg border px-3 py-2 text-sm",
               action === entry
-                ? "border-[#9ED0FF] bg-[#9ED0FF]/8"
-                : "border-[#9ED0FF]/16",
+                ? "border-nexus-accent bg-nexus-accent/8"
+                : "border-nexus-accent/16",
             )}
           >
             <input
@@ -113,11 +113,11 @@ export function ResolvePanel({
                 setConfirming(false);
                 setConflict(false);
               }}
-              className="mt-0.5 size-4 accent-[#9ED0FF]"
+              className="mt-0.5 size-4 accent-nexus-accent"
             />
             <span>
               {t(`actions.${entry}.label`)}
-              <small className="mt-0.5 block text-xs text-[#F2F7FC]/60">
+              <small className="mt-0.5 block text-xs text-nexus-white/60">
                 {t(`actions.${entry}.hint`)}
               </small>
             </span>

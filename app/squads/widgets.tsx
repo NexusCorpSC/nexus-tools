@@ -32,15 +32,15 @@ export function CodeChip({ code, tone }: { code: string; tone?: "raid" }) {
           .catch(() => undefined);
       }}
       className={cn(
-        "inline-flex h-8 shrink-0 items-center gap-1.5 rounded-md border bg-[#061E30]/60 px-2 font-mono text-xs tracking-widest text-[#CCE7FF] transition hover:bg-[#061E30]/90",
-        tone === "raid" ? "border-amber-300/40" : "border-[#9ED0FF]/25",
+        "inline-flex h-8 shrink-0 items-center gap-1.5 rounded-md border bg-nexus-deep/60 px-2 font-mono text-xs tracking-widest text-nexus-bright transition hover:bg-nexus-deep/90",
+        tone === "raid" ? "border-amber-300/40" : "border-nexus-accent/25",
       )}
     >
       {code}
       {copied ? (
         <Check className="size-3.5 text-emerald-300" aria-hidden="true" />
       ) : (
-        <Copy className="size-3.5 text-[#9ED0FF]/75" aria-hidden="true" />
+        <Copy className="size-3.5 text-nexus-accent/75" aria-hidden="true" />
       )}
     </button>
   );

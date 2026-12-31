@@ -160,7 +160,7 @@ export default function SignaturesManager({
   return (
     <div className="space-y-8">
       <section className="space-y-3">
-        <h2 className="text-lg font-semibold text-[#CCE7FF]">
+        <h2 className="text-lg font-semibold text-nexus-bright">
           Ajouter une signature
         </h2>
 
@@ -208,7 +208,7 @@ export default function SignaturesManager({
 
       <section className="space-y-3">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <h2 className="text-lg font-semibold text-[#CCE7FF]">
+          <h2 className="text-lg font-semibold text-nexus-bright">
             Signatures enregistrées
           </h2>
 
@@ -223,7 +223,7 @@ export default function SignaturesManager({
         </div>
 
         {usesDefaults && (
-          <p className="rounded-lg border border-[#9ED0FF]/20 bg-[#0B3A5A]/40 px-3 py-2 text-sm text-[#9ED0FF]/80">
+          <p className="rounded-lg border border-nexus-accent/20 bg-nexus-panel/40 px-3 py-2 text-sm text-nexus-accent/80">
             Aucune signature enregistrée : le scanner compare pour
             l&apos;instant la liste par défaut (patch 4.10.3). Importez-la pour
             la corriger ici ; elle est aussi importée d&apos;office au premier
@@ -232,21 +232,21 @@ export default function SignaturesManager({
         )}
 
         {signatures.length === 0 ? (
-          <p className="py-6 text-center text-sm text-[#9ED0FF]/80">
+          <p className="py-6 text-center text-sm text-nexus-accent/80">
             Aucune signature enregistrée pour le moment.
           </p>
         ) : (
-          <ul className="divide-y divide-[#9ED0FF]/10 rounded-lg border border-[#9ED0FF]/15">
+          <ul className="divide-y divide-nexus-accent/10 rounded-lg border border-nexus-accent/15">
             {signatures.map((signature) => (
               <li
                 key={signature.id}
                 className="flex items-center justify-between gap-3 px-4 py-3"
               >
                 <div className="min-w-0">
-                  <p className="truncate font-medium text-[#CCE7FF]">
+                  <p className="truncate font-medium text-nexus-bright">
                     {signature.name}
                   </p>
-                  <p className="text-xs text-[#9ED0FF]/75">
+                  <p className="text-xs text-nexus-accent/75">
                     {signature.value} · {CATEGORY_LABELS[signature.category]} ·
                     id {signature.id}
                   </p>

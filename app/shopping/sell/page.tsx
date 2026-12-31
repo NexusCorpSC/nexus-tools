@@ -75,7 +75,7 @@ export default async function SellPage({
   return (
     <div className={PAGE_SHELL}>
       <div className="space-y-1">
-        <h1 className="text-3xl font-bold tracking-tight text-[#C9E4FF]">
+        <h1 className="text-3xl font-bold tracking-tight text-nexus-fg">
           {t("title")}
         </h1>
       </div>

@@ -37,7 +37,7 @@ async function signOut() {
 }
 
 const iconButton =
-  "relative flex size-10 shrink-0 items-center justify-center rounded-full border border-[#9ED0FF]/20 bg-[#0B3A5A]/60 text-[#9ED0FF] hover:border-[#9ED0FF]/40 hover:text-[#CCE7FF] focus:outline-hidden focus-visible:ring-2 focus-visible:ring-[#9ED0FF]/60";
+  "relative flex size-10 shrink-0 items-center justify-center rounded-full border border-nexus-accent/20 bg-nexus-panel/60 text-nexus-accent hover:border-nexus-accent/40 hover:text-nexus-bright focus:outline-hidden focus-visible:ring-2 focus-visible:ring-nexus-accent/60";
 
 /**
  * One row: the logo (the way home), the menu's four categories, then what is
@@ -47,7 +47,7 @@ const iconButton =
  * block of the menu's fixed backdrop, which would then no longer cover the
  * page.
  */
-export default async function Topbar() {
+export default async function Topbar({ season }: { season: boolean }) {
   const t = await getTranslations("TopBar");
   const session = await auth.api.getSession({
     headers: await headers(),
@@ -78,21 +78,21 @@ export default async function Topbar() {
       : [0, null, 0, 0, 0, { unseen: 0, inOrg: false }];
 
   return (
-    <header className="relative z-40 border-b border-[#9ED0FF]/15 bg-gray-800">
+    <header className="relative z-40 border-b border-nexus-accent/15 bg-gray-800">
       <div className="mx-auto flex h-16 max-w-7xl items-center gap-2 px-3 sm:px-4 lg:px-8">
         <Link
           href="/"
           aria-label={t("home")}
-          className="mr-1 flex shrink-0 items-center gap-2.5 rounded-lg p-1.5 focus:outline-hidden focus-visible:ring-2 focus-visible:ring-[#9ED0FF]/60 lg:mr-4"
+          className={`mr-1 flex shrink-0 items-center gap-2.5 rounded-lg p-1.5 focus:outline-hidden focus-visible:ring-2 focus-visible:ring-nexus-accent/60 lg:mr-4 ${season ? "season-tab" : ""}`}
         >
           <Image
             alt=""
-            src="/nexus_logo_square.png"
-            className="size-8"
-            width={32}
-            height={32}
+            src={season ? "/season/logo.png" : "/nexus_logo_square.png"}
+            className={season ? "size-10" : "size-8"}
+            width={season ? 40 : 32}
+            height={season ? 40 : 32}
           />
-          <span className="font-bold text-[#E3F1FF] md:hidden xl:inline">
+          <span className="season-display font-bold text-nexus-ink md:hidden xl:inline">
             Nexus Tools
           </span>
         </Link>
@@ -109,7 +109,7 @@ export default async function Topbar() {
             <div className="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3">
               <MagnifyingGlassIcon
                 aria-hidden="true"
-                className="h-5 w-5 text-[#9ED0FF]/75"
+                className="h-5 w-5 text-nexus-accent/75"
               />
             </div>
             <input
@@ -117,7 +117,7 @@ export default async function Topbar() {
               name="search"
               type="search"
               placeholder={t("search")}
-              className="block w-full rounded-lg border border-[#9ED0FF]/20 bg-[#0B3A5A]/60 py-1.5 pr-3 pl-10 text-[#CCE7FF] placeholder:text-[#9ED0FF]/45 focus:border-[#9ED0FF]/50 focus:bg-[#0B3A5A]/80 focus:ring-0 focus:placeholder:text-[#9ED0FF]/60 sm:text-sm/6"
+              className="block w-full rounded-lg border border-nexus-accent/20 bg-nexus-panel/60 py-1.5 pr-3 pl-10 text-nexus-bright placeholder:text-nexus-accent/45 focus:border-nexus-accent/50 focus:bg-nexus-panel/80 focus:ring-0 focus:placeholder:text-nexus-accent/60 sm:text-sm/6"
             />
           </div>
         </div>
@@ -151,7 +151,7 @@ export default async function Topbar() {
             >
               <ShoppingCartIcon aria-hidden="true" className="size-5.5" />
               {cartCount > 0 && (
-                <span className="absolute -top-1 -right-1 flex h-5 min-w-5 items-center justify-center rounded-full bg-[#CCE7FF] px-1 text-xs font-bold text-[#062338]">
+                <span className="absolute -top-1 -right-1 flex h-5 min-w-5 items-center justify-center rounded-full bg-nexus-bright px-1 text-xs font-bold text-nexus-abyss">
                   {cartCount > 99 ? "99+" : cartCount}
                 </span>
               )}
@@ -189,7 +189,7 @@ export default async function Topbar() {
             />
 
             <Menu as="div" className="relative hidden shrink-0 md:block">
-              <MenuButton className="relative flex rounded-full border border-[#9ED0FF]/20 bg-[#0B3A5A]/60 text-sm text-[#CCE7FF] focus:outline-hidden focus-visible:ring-2 focus-visible:ring-[#9ED0FF]/60">
+              <MenuButton className="relative flex rounded-full border border-nexus-accent/20 bg-nexus-panel/60 text-sm text-nexus-bright focus:outline-hidden focus-visible:ring-2 focus-visible:ring-nexus-accent/60">
                 <span className="absolute -inset-1.5" />
                 <span className="sr-only">{t("openUserMenu")}</span>
                 <Image
@@ -202,13 +202,13 @@ export default async function Topbar() {
               </MenuButton>
               <MenuItems
                 transition
-                className="absolute right-0 z-50 mt-2 w-52 origin-top-right rounded-lg border border-[#9ED0FF]/20 bg-[#0B3A5A]/95 py-1 shadow-xl shadow-black/20 ring-1 ring-[#9ED0FF]/10 backdrop-blur-md transition focus:outline-hidden data-closed:scale-95 data-closed:transform data-closed:opacity-0 data-enter:duration-100 data-enter:ease-out data-leave:duration-75 data-leave:ease-in"
+                className="absolute right-0 z-50 mt-2 w-52 origin-top-right rounded-lg border border-nexus-accent/20 bg-nexus-panel/95 py-1 shadow-xl shadow-black/20 ring-1 ring-nexus-accent/10 backdrop-blur-md transition focus:outline-hidden data-closed:scale-95 data-closed:transform data-closed:opacity-0 data-enter:duration-100 data-enter:ease-out data-leave:duration-75 data-leave:ease-in"
               >
                 {userNavigation.map((item) => (
                   <MenuItem key={item.name}>
                     <Link
                       href={item.href}
-                      className="block px-4 py-2.5 text-sm text-[#9ED0FF]/80 data-focus:bg-[#9ED0FF]/15 data-focus:text-[#CCE7FF]"
+                      className="block px-4 py-2.5 text-sm text-nexus-accent/80 data-focus:bg-nexus-accent/15 data-focus:text-nexus-bright"
                     >
                       {t(`nav.${item.name}`)}
                     </Link>
@@ -218,7 +218,7 @@ export default async function Topbar() {
                   <MenuItem>
                     <button
                       type="submit"
-                      className="block w-full px-4 py-2.5 text-left text-sm text-[#9ED0FF]/80 data-focus:bg-[#9ED0FF]/15 data-focus:text-[#CCE7FF]"
+                      className="block w-full px-4 py-2.5 text-left text-sm text-nexus-accent/80 data-focus:bg-nexus-accent/15 data-focus:text-nexus-bright"
                     >
                       {t("nav.signOut")}
                     </button>

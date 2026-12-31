@@ -28,7 +28,7 @@ export default async function ProfilePage() {
   ]);
 
   return (
-    <div className="m-2 mx-auto max-w-7xl space-y-4 rounded-2xl border border-[#9ED0FF]/15 bg-[#0B3A5A]/60 p-6 shadow-xl shadow-black/20 backdrop-blur-sm">
+    <div className="m-2 mx-auto max-w-7xl space-y-4 rounded-2xl border border-nexus-accent/15 bg-nexus-panel/60 p-6 shadow-xl shadow-black/20 backdrop-blur-sm">
       <h1 className="text-2xl font-bold mb-4">Paramètres</h1>
 
       <h2 className="text-xl font-semibold">Passkeys/WebAuthN</h2>
@@ -40,7 +40,7 @@ export default async function ProfilePage() {
           {passKeys.map((pk) => (
             <li key={pk.id} className="flex items-center justify-between">
               <span>{pk.name}</span>
-              <span className="text-sm text-[#9ED0FF]/75">
+              <span className="text-sm text-nexus-accent/75">
                 Enregistré le{" "}
                 {new Date(pk.createdAt).toLocaleDateString("fr-FR", {
                   day: "2-digit",

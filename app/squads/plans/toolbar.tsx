@@ -100,7 +100,7 @@ export function Toolbar({
     <nav
       aria-label={t("tools")}
       className={cn(
-        "flex shrink-0 items-center gap-1 border-[#9ED0FF]/15 bg-[#0B3A5A] p-1",
+        "flex shrink-0 items-center gap-1 border-nexus-accent/15 bg-nexus-panel p-1",
         "overflow-x-auto border-t md:h-full md:flex-col md:overflow-y-auto md:overflow-x-visible md:border-r md:border-t-0 md:py-2",
         className,
       )}
@@ -121,7 +121,7 @@ export function Toolbar({
           onClick={run}
           className={cn(
             "flex size-11 shrink-0 items-center justify-center rounded-lg transition md:size-10",
-            "text-[#9ED0FF]/75 hover:bg-[#9ED0FF]/10 hover:text-[#CCE7FF]",
+            "text-nexus-accent/75 hover:bg-nexus-accent/10 hover:text-nexus-bright",
             !live && "cursor-default opacity-30 hover:bg-transparent",
           )}
         >
@@ -130,7 +130,7 @@ export function Toolbar({
         </button>
       ))}
 
-      <span className="mx-1 h-6 w-px shrink-0 bg-[#9ED0FF]/15 md:mx-0 md:my-1 md:h-px md:w-6" />
+      <span className="mx-1 h-6 w-px shrink-0 bg-nexus-accent/15 md:mx-0 md:my-1 md:h-px md:w-6" />
 
       {TOOLS.map(({ tool: candidate, icon: Icon, key }) => {
         const chosen = candidate === tool;
@@ -148,8 +148,8 @@ export function Toolbar({
             className={cn(
               "flex size-11 shrink-0 items-center justify-center rounded-lg transition md:size-10",
               chosen
-                ? "bg-[#9ED0FF]/25 text-[#CCE7FF]"
-                : "text-[#9ED0FF]/75 hover:bg-[#9ED0FF]/10 hover:text-[#CCE7FF]",
+                ? "bg-nexus-accent/25 text-nexus-bright"
+                : "text-nexus-accent/75 hover:bg-nexus-accent/10 hover:text-nexus-bright",
               !usable && "cursor-default opacity-30 hover:bg-transparent",
             )}
           >
@@ -159,7 +159,7 @@ export function Toolbar({
         );
       })}
 
-      <span className="mx-1 h-6 w-px shrink-0 bg-[#9ED0FF]/15 md:mx-0 md:my-1 md:h-px md:w-6" />
+      <span className="mx-1 h-6 w-px shrink-0 bg-nexus-accent/15 md:mx-0 md:my-1 md:h-px md:w-6" />
 
       {inkSwatches(mySquadId, hues).map((swatch) => (
         <button
@@ -171,7 +171,7 @@ export function Toolbar({
           onClick={() => onInk(swatch.ink)}
           className={cn(
             "flex size-11 shrink-0 items-center justify-center rounded-lg transition md:size-10",
-            swatch.ink === ink ? "bg-[#9ED0FF]/20" : "hover:bg-[#9ED0FF]/10",
+            swatch.ink === ink ? "bg-nexus-accent/20" : "hover:bg-nexus-accent/10",
             !editable && "cursor-default opacity-30",
           )}
         >
@@ -189,7 +189,7 @@ export function Toolbar({
         </button>
       ))}
 
-      <span className="mx-1 h-6 w-px shrink-0 bg-[#9ED0FF]/15 md:mx-0 md:my-1 md:h-px md:w-6" />
+      <span className="mx-1 h-6 w-px shrink-0 bg-nexus-accent/15 md:mx-0 md:my-1 md:h-px md:w-6" />
 
       {STROKE_WIDTHS.map((candidate) => (
         <button
@@ -202,8 +202,8 @@ export function Toolbar({
           className={cn(
             "flex size-11 shrink-0 items-center justify-center rounded-lg transition md:size-10",
             candidate === width
-              ? "bg-[#9ED0FF]/20 text-[#CCE7FF]"
-              : "text-[#9ED0FF]/75 hover:bg-[#9ED0FF]/10",
+              ? "bg-nexus-accent/20 text-nexus-bright"
+              : "text-nexus-accent/75 hover:bg-nexus-accent/10",
             !editable && "cursor-default opacity-30",
           )}
         >
@@ -215,7 +215,7 @@ export function Toolbar({
         </button>
       ))}
 
-      <span className="mx-1 h-6 w-px shrink-0 bg-[#9ED0FF]/15 md:mx-0 md:my-1 md:h-px md:w-6" />
+      <span className="mx-1 h-6 w-px shrink-0 bg-nexus-accent/15 md:mx-0 md:my-1 md:h-px md:w-6" />
 
       {STROKE_DASHES.map((candidate) => {
         // A label, a token and a marker wear no dash: the group goes quiet
@@ -233,8 +233,8 @@ export function Toolbar({
             className={cn(
               "flex size-11 shrink-0 items-center justify-center rounded-lg transition md:size-10",
               candidate === dash
-                ? "bg-[#9ED0FF]/20 text-[#CCE7FF]"
-                : "text-[#9ED0FF]/75 hover:bg-[#9ED0FF]/10",
+                ? "bg-nexus-accent/20 text-nexus-bright"
+                : "text-nexus-accent/75 hover:bg-nexus-accent/10",
               !usable && "cursor-default opacity-30",
             )}
           >

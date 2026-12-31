@@ -314,6 +314,12 @@
       "privacy": "Privacidad"
     }
   },
+  "Season": {
+    "countdown": "{year} en {hours} h {minutes} min {seconds} s",
+    "happyNewYear": "¡Feliz año {year}!",
+    "turnOff": "Apagar las lámparas",
+    "turnOn": "Encender las lámparas"
+  },
   "Crafting": {
     "home": "Inicio",
     "title": "Fabricación",

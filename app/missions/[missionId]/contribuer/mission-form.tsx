@@ -78,7 +78,7 @@ export function MissionForm({
             {places.map((place) => (
               <li
                 key={place.slug}
-                className="inline-flex items-center gap-1 rounded-full border border-[#9ED0FF]/25 bg-white/5 py-0.5 pl-2.5 pr-1 text-xs"
+                className="inline-flex items-center gap-1 rounded-full border border-nexus-accent/25 bg-white/5 py-0.5 pl-2.5 pr-1 text-xs"
               >
                 {place.name}
                 <button
@@ -129,7 +129,7 @@ export function MissionForm({
 
       {error && <p className="text-sm text-red-400">{error}</p>}
 
-      <div className="flex items-center gap-2 border-t border-[#9ED0FF]/15 pt-4">
+      <div className="flex items-center gap-2 border-t border-nexus-accent/15 pt-4">
         <Button type="submit" disabled={pending}>
           {tForm("submit")}
         </Button>

@@ -17,9 +17,9 @@ export default function LinkButton({
 
   const variants = {
     primary:
-      "bg-[#9ED0FF] text-[#092F49] shadow-lg shadow-[#9ED0FF]/20 hover:bg-[#CCE7FF]",
+      "bg-nexus-accent text-nexus-bg shadow-lg shadow-nexus-accent/20 hover:bg-nexus-bright",
     ghost:
-      "border border-[#9ED0FF]/30 bg-[#9ED0FF]/10 text-[#C9E4FF] hover:bg-[#9ED0FF]/20 backdrop-blur-sm",
+      "border border-nexus-accent/30 bg-nexus-accent/10 text-nexus-fg hover:bg-nexus-accent/20 backdrop-blur-sm",
   };
 
   return (

@@ -270,13 +270,13 @@ function DateBlock({ startsAt }: { startsAt: string }) {
   return (
     <div
       aria-hidden="true"
-      className="flex w-[72px] shrink-0 flex-col items-center rounded-2xl border border-[#9ED0FF]/30 bg-[#0B2E4A] py-2"
+      className="flex w-[72px] shrink-0 flex-col items-center rounded-2xl border border-nexus-accent/30 bg-nexus-shade-31 py-2"
     >
       {now === null ? (
         <span className="h-[62px]" />
       ) : (
         <>
-          <span className="text-xs font-semibold text-[#9ED0FF]">
+          <span className="text-xs font-semibold text-nexus-accent">
             {part({ month: "short" })}
           </span>
           <span className="text-[28px] font-bold leading-tight">
@@ -304,7 +304,7 @@ function Fact({
 }) {
   return (
     <div className={cn(panel, "flex gap-3 p-4")}>
-      <span className="mt-0.5 text-[#9ED0FF]">{icon}</span>
+      <span className="mt-0.5 text-nexus-accent">{icon}</span>
       <div className="flex min-w-0 flex-col gap-0.5">
         <span className={kicker}>{label}</span>
         <span className="text-[17px] font-semibold">{value}</span>
@@ -350,7 +350,7 @@ function Facts({ event }: { event: OrgEventView }) {
         {event.meetingPlace ? (
           <Link
             href={`/lieux/${event.meetingPlace.slug}`}
-            className="text-[#9ED0FF] hover:text-[#CFE8FF]"
+            className="text-nexus-accent hover:text-nexus-tint-92"
           >
             {event.meetingPoint
               ? t("seePlaceNamed", { place: event.meetingPlace.name })
@@ -381,7 +381,7 @@ function Person({
         "inline-flex items-center gap-2 rounded-full border py-1 pl-1 pr-3 text-sm",
         me
           ? "border-[#2E8A5A] bg-[#1D5A3A]/60"
-          : "border-[#9ED0FF]/15 bg-[#071A2B]/60",
+          : "border-nexus-accent/15 bg-nexus-shade-12/60",
       )}
     >
       <Avatar name={participant.name} className="size-6 text-[10px]" />
@@ -447,7 +447,7 @@ function WhoComes({ event }: { event: OrgEventView }) {
           )
         ) : null
       ) : (
-        <div className={cn(panel, "divide-y divide-[#9ED0FF]/10")}>
+        <div className={cn(panel, "divide-y divide-nexus-accent/10")}>
           {groups.map(({ role, people }) => {
             const count = role
               ? (event.roleCounts[role.id] ?? 0)
@@ -458,7 +458,7 @@ function WhoComes({ event }: { event: OrgEventView }) {
                 <div className="flex items-center gap-2">
                   <RoleIcon
                     icon={role?.icon}
-                    className="size-4 text-[#9ED0FF]"
+                    className="size-4 text-nexus-accent"
                   />
                   <span className="font-semibold">
                     {role?.label ?? t("Summary.noRole")}
@@ -525,7 +525,7 @@ function RegistrationPanel({
   const [shownAsPlanned, setShownAsPlanned] = useState(false);
 
   const box =
-    "space-y-4 rounded-2xl border border-[#9ED0FF]/25 bg-[#0B2E4A] p-5";
+    "space-y-4 rounded-2xl border border-nexus-accent/25 bg-nexus-shade-31 p-5";
 
   if (ended || !event.canRegister) {
     return (
@@ -632,7 +632,7 @@ function RegistrationPanel({
           </Link>
         ) : null}
         {shownAsPlanned ? (
-          <p className="rounded-xl bg-[#071A2B]/70 px-3 py-2.5 text-sm text-[#F7D2AE]">
+          <p className="rounded-xl bg-nexus-shade-12/70 px-3 py-2.5 text-sm text-[#F7D2AE]">
             {t("shownAsPlanned")}
           </p>
         ) : (
@@ -697,10 +697,10 @@ function RegistrationPanel({
                 <label
                   key={candidate.id}
                   className={cn(
-                    "flex min-h-16 cursor-pointer flex-col items-start gap-1 rounded-xl border px-3 py-2.5 has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-[#9ED0FF]/60",
+                    "flex min-h-16 cursor-pointer flex-col items-start gap-1 rounded-xl border px-3 py-2.5 has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-nexus-accent/60",
                     checked
-                      ? "border-[#9ED0FF] bg-[#9ED0FF]/15"
-                      : "border-[#9ED0FF]/20 hover:border-[#9ED0FF]/45",
+                      ? "border-nexus-accent bg-nexus-accent/15"
+                      : "border-nexus-accent/20 hover:border-nexus-accent/45",
                   )}
                 >
                   <input
@@ -715,7 +715,7 @@ function RegistrationPanel({
                   <span className="flex items-center gap-1.5 font-semibold">
                     <RoleIcon
                       icon={candidate.icon}
-                      className="size-4 text-[#9ED0FF]"
+                      className="size-4 text-nexus-accent"
                     />
                     {candidate.label}
                   </span>
@@ -754,7 +754,7 @@ function RegistrationPanel({
             rows={2}
             required={question.required}
             maxLength={ORG_EVENT_ANSWER_MAX_LENGTH}
-            className="bg-[#071A2B]"
+            className="bg-nexus-shade-12"
             value={answers[question.id] ?? ""}
             onChange={(changed) =>
               setAnswers((current) => ({
@@ -811,7 +811,7 @@ function MobileBar({ event, ended }: { event: OrgEventView; ended: boolean }) {
   return (
     <div
       data-bottom-bar
-      className="fixed inset-x-0 bottom-0 z-30 flex items-center gap-3 border-t border-[#9ED0FF]/25 bg-[#0B2E4A] px-4 pb-6 pt-3 lg:hidden"
+      className="fixed inset-x-0 bottom-0 z-30 flex items-center gap-3 border-t border-nexus-accent/25 bg-nexus-shade-31 px-4 pb-6 pt-3 lg:hidden"
     >
       <div className="flex min-w-0 flex-1 flex-col">
         <span className="truncate text-sm font-semibold">
@@ -826,7 +826,7 @@ function MobileBar({ event, ended }: { event: OrgEventView; ended: boolean }) {
         className={cn(
           "inline-flex h-12 items-center rounded-xl px-5 text-base",
           active
-            ? "border border-[#9ED0FF] font-semibold text-[#9ED0FF]"
+            ? "border border-nexus-accent font-semibold text-nexus-accent"
             : primaryButton,
         )}
       >

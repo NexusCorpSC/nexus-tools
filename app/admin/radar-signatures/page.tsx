@@ -16,12 +16,12 @@ export default async function AdminRadarSignaturesPage() {
 
   return (
     <div className="flex min-h-screen justify-center px-4 py-12">
-      <div className="w-full max-w-3xl space-y-6 rounded-2xl border border-[#9ED0FF]/20 bg-[#0B3A5A]/70 p-8 shadow-xl shadow-black/20 backdrop-blur-sm">
+      <div className="w-full max-w-3xl space-y-6 rounded-2xl border border-nexus-accent/20 bg-nexus-panel/70 p-8 shadow-xl shadow-black/20 backdrop-blur-sm">
         <div>
-          <h1 className="text-2xl font-bold text-[#CCE7FF]">
+          <h1 className="text-2xl font-bold text-nexus-bright">
             Signatures radar
           </h1>
-          <p className="mt-1 text-[#9ED0FF]/80">
+          <p className="mt-1 text-nexus-accent/80">
             La signature d&apos;un seul élément (rocher, astéroïde, panneau
             d&apos;épave) : le scanner du site{" "}
             <Link href="/industry/radar" className="underline">
@@ -37,7 +37,7 @@ export default async function AdminRadarSignaturesPage() {
           usesDefaults={signatures.length === 0}
         />
 
-        <div className="border-t border-[#9ED0FF]/15 pt-4">
+        <div className="border-t border-nexus-accent/15 pt-4">
           <Button asChild variant="outline">
             <Link href="/admin">Retour à l&apos;administration</Link>
           </Button>

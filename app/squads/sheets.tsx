@@ -42,7 +42,7 @@ import { CodeChip, ConfirmButton } from "./widgets";
  * native sheet does; from `sm` up it is the ordinary centred dialog.
  */
 const SHEET =
-  "max-h-[calc(100dvh-2rem)] overflow-y-auto border-[#9ED0FF]/20 bg-[#0B3A5A] max-sm:top-auto max-sm:bottom-0 max-sm:max-w-none max-sm:translate-y-0 max-sm:rounded-t-2xl max-sm:rounded-b-none max-sm:data-[state=open]:slide-in-from-bottom-4 max-sm:data-[state=closed]:slide-out-to-bottom-4";
+  "max-h-[calc(100dvh-2rem)] overflow-y-auto border-nexus-accent/20 bg-nexus-panel max-sm:top-auto max-sm:bottom-0 max-sm:max-w-none max-sm:translate-y-0 max-sm:rounded-t-2xl max-sm:rounded-b-none max-sm:data-[state=open]:slide-in-from-bottom-4 max-sm:data-[state=closed]:slide-out-to-bottom-4";
 
 /* ------------------------------------------------------------------ */
 /* Roles                                                               */
@@ -130,14 +130,14 @@ export function RolesSheet({
           />
         ) : (
           <div className="space-y-3">
-            <ul className="divide-y divide-[#9ED0FF]/10">
+            <ul className="divide-y divide-nexus-accent/10">
               {squad.roles.map((role) => (
                 <li key={role.id} className="flex min-h-11 items-center gap-3">
-                  <RoleIcon icon={role.icon} className="size-5 shrink-0 text-[#CCE7FF]" />
-                  <span className="min-w-0 flex-1 truncate text-sm text-[#CCE7FF]">
+                  <RoleIcon icon={role.icon} className="size-5 shrink-0 text-nexus-bright" />
+                  <span className="min-w-0 flex-1 truncate text-sm text-nexus-bright">
                     {role.label}
                   </span>
-                  <span className="shrink-0 text-[10px] uppercase tracking-wider text-[#9ED0FF]/75">
+                  <span className="shrink-0 text-[10px] uppercase tracking-wider text-nexus-accent/75">
                     {role.base ? t("baseRole") : t("customRole")}
                   </span>
 
@@ -259,8 +259,8 @@ function RoleEditor({
               className={cn(
                 "rounded-full px-3 py-1 text-xs transition",
                 candidate.id === group.id
-                  ? "bg-[#9ED0FF]/25 text-[#CCE7FF]"
-                  : "bg-[#061E30]/60 text-[#9ED0FF]/80 hover:text-[#CCE7FF]",
+                  ? "bg-nexus-accent/25 text-nexus-bright"
+                  : "bg-nexus-deep/60 text-nexus-accent/80 hover:text-nexus-bright",
               )}
             >
               {t(`roleGroups.${candidate.id}`)}
@@ -278,8 +278,8 @@ function RoleEditor({
               className={cn(
                 "flex h-11 items-center justify-center rounded-md border transition",
                 icon === draft.icon
-                  ? "border-[#9ED0FF]/60 bg-[#9ED0FF]/20 text-[#CCE7FF]"
-                  : "border-[#9ED0FF]/15 bg-[#061E30]/50 text-[#9ED0FF]/80 hover:text-[#CCE7FF]",
+                  ? "border-nexus-accent/60 bg-nexus-accent/20 text-nexus-bright"
+                  : "border-nexus-accent/15 bg-nexus-deep/50 text-nexus-accent/80 hover:text-nexus-bright",
               )}
             >
               <span className="sr-only">{icon}</span>
@@ -359,10 +359,10 @@ export function RaidSheet({
           <div className="space-y-4">
             <div>
               <div className="mb-1 flex items-baseline justify-between">
-                <span className="text-xs font-medium uppercase tracking-wider text-[#9ED0FF]/75">
+                <span className="text-xs font-medium uppercase tracking-wider text-nexus-accent/75">
                   {t("linkedSquads")}
                 </span>
-                <span className="text-xs text-[#9ED0FF]/75">
+                <span className="text-xs text-nexus-accent/75">
                   {raid.squads.length} ·{" "}
                   {t("players", {
                     count: raid.squads.reduce(
@@ -382,12 +382,12 @@ export function RaidSheet({
                   return (
                     <li
                       key={sub.id}
-                      className="flex min-h-11 items-center gap-2 rounded-lg border border-[#9ED0FF]/15 bg-[#061E30]/50 px-3 py-1.5"
+                      className="flex min-h-11 items-center gap-2 rounded-lg border border-nexus-accent/15 bg-nexus-deep/50 px-3 py-1.5"
                     >
                       <span
                         className={cn(
                           "min-w-0 truncate text-sm font-semibold",
-                          mine ? "text-[#CCE7FF]" : "text-[#9ED0FF]",
+                          mine ? "text-nexus-bright" : "text-nexus-accent",
                         )}
                       >
                         {sub.name}
@@ -400,7 +400,7 @@ export function RaidSheet({
                         </span>
                       ) : null}
 
-                      <span className="min-w-0 flex-1 truncate text-xs text-[#9ED0FF]/75">
+                      <span className="min-w-0 flex-1 truncate text-xs text-nexus-accent/75">
                         {t("players", { count: sub.members.length })}
                       </span>
 
@@ -454,7 +454,7 @@ export function RaidSheet({
                   {busy ? <Loader2 className="animate-spin" /> : <Plus />}
                   {t("newSquad")}
                 </Button>
-                <p className="text-xs text-[#9ED0FF]/75">
+                <p className="text-xs text-nexus-accent/75">
                   {full
                     ? t("raidFull", { max: RAID_MAX_SQUADS })
                     : t("newSquadHint")}
@@ -462,8 +462,8 @@ export function RaidSheet({
               </div>
             ) : null}
 
-            <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[#9ED0FF]/10 pt-3">
-              <p className="flex items-center gap-2 text-sm text-[#9ED0FF]/80">
+            <div className="flex flex-wrap items-center justify-between gap-3 border-t border-nexus-accent/10 pt-3">
+              <p className="flex items-center gap-2 text-sm text-nexus-accent/80">
                 <Copy className="size-4" aria-hidden="true" />
                 {t("raidCode")}
                 <CodeChip code={raid.code} tone="raid" />
@@ -517,7 +517,7 @@ export function RaidSheet({
             </form>
           </div>
         ) : (
-          <p className="text-sm text-[#9ED0FF]/80">{t("onlyCommandersRaid")}</p>
+          <p className="text-sm text-nexus-accent/80">{t("onlyCommandersRaid")}</p>
         )}
       </DialogContent>
     </Dialog>

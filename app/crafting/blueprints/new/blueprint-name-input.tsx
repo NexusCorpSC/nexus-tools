@@ -51,7 +51,7 @@ export function BlueprintNameInput() {
         autoComplete="off"
       />
       {isLoading && (
-        <p className="text-xs text-[#9ED0FF]/75">Recherche en cours…</p>
+        <p className="text-xs text-nexus-accent/75">Recherche en cours…</p>
       )}
       {!isLoading && suggestions.length > 0 && (
         <div className="space-y-2">
@@ -69,13 +69,13 @@ export function BlueprintNameInput() {
                 href={`/crafting/blueprints/${bp.slug}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="rounded-lg border border-[#9ED0FF]/15 bg-white/5 px-4 py-3 hover:border-amber-400 hover:bg-amber-400/10 transition-colors group"
+                className="rounded-lg border border-nexus-accent/15 bg-white/5 px-4 py-3 hover:border-amber-400 hover:bg-amber-400/10 transition-colors group"
               >
-                <p className="text-sm font-semibold text-[#CCE7FF] group-hover:text-amber-300 leading-tight">
+                <p className="text-sm font-semibold text-nexus-bright group-hover:text-amber-300 leading-tight">
                   {bp.name}
                 </p>
                 {bp.category && (
-                  <p className="text-xs text-[#9ED0FF]/75 mt-0.5">
+                  <p className="text-xs text-nexus-accent/75 mt-0.5">
                     {bp.subcategory
                       ? `${bp.category} › ${bp.subcategory}`
                       : bp.category}

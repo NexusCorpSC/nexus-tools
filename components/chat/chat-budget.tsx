@@ -29,9 +29,9 @@ export function ChatBudget({
 
   return (
     <div className="space-y-1.5">
-      <div className="flex items-baseline justify-between gap-2 text-xs text-[#8FB1D6]">
+      <div className="flex items-baseline justify-between gap-2 text-xs text-nexus-tint-71">
         <span>{t("label")}</span>
-        <span className="whitespace-nowrap font-mono text-[#CFE2F7]">
+        <span className="whitespace-nowrap font-mono text-nexus-tint-90">
           {t("spent", {
             spent: formatUsd(status.spentMicros, locale),
             budget: formatUsd(status.monthlyBudgetMicros, locale),
@@ -39,7 +39,7 @@ export function ChatBudget({
         </span>
       </div>
       <div
-        className="h-0.5 overflow-hidden rounded-full bg-[#8FD0FF]/12"
+        className="h-0.5 overflow-hidden rounded-full bg-nexus-tint-81/12"
         role="progressbar"
         aria-label={t("label")}
         aria-valuemin={0}
@@ -47,11 +47,11 @@ export function ChatBudget({
         aria-valuenow={Math.round(ratio * 100)}
       >
         <div
-          className={`h-full rounded-full ${ratio >= 0.9 ? "bg-[#F7D2AE]" : "bg-[#8FD0FF]"}`}
+          className={`h-full rounded-full ${ratio >= 0.9 ? "bg-[#F7D2AE]" : "bg-nexus-tint-81"}`}
           style={{ width: `${ratio * 100}%` }}
         />
       </div>
-      <p className={showReset ? "text-[11px] text-[#8FB1D6]" : "sr-only"}>
+      <p className={showReset ? "text-[11px] text-nexus-tint-71" : "sr-only"}>
         {t("resets", { date: resets })}
       </p>
     </div>

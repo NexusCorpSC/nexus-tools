@@ -23,14 +23,14 @@ export function AccountDataSection({ email }: { email: string }) {
       <h2 id="donnees" className="scroll-mt-20 pt-4 text-xl font-semibold">
         {t("title")}
       </h2>
-      <p className="text-sm text-[#9ED0FF]/80">{t("exportIntro")}</p>
+      <p className="text-sm text-nexus-accent/80">{t("exportIntro")}</p>
       <Button asChild variant="outline">
         {/* Un fichier servi par une route : pas une page à précharger. */}
         <a href="/api/me/export" download>
           {t("export")}
         </a>
       </Button>
-      <p className="pt-2 text-sm text-[#9ED0FF]/80">{t("deleteIntro")}</p>
+      <p className="pt-2 text-sm text-nexus-accent/80">{t("deleteIntro")}</p>
       <DeleteAccountDialog email={email} />
     </section>
   );

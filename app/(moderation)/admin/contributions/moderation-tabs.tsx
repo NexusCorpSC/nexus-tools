@@ -61,8 +61,8 @@ export async function ModerationTabs({
           className={cn(
             "inline-flex h-10 items-center gap-2 rounded-lg px-3.5 text-sm font-medium transition-colors",
             tab.key === current
-              ? "bg-[#123E60] text-[#F2F7FC]"
-              : "text-[#F2F7FC]/70 hover:text-[#F2F7FC]",
+              ? "bg-nexus-shade-37 text-nexus-white"
+              : "text-nexus-white/70 hover:text-nexus-white",
           )}
         >
           {tab.label}
@@ -72,7 +72,7 @@ export async function ModerationTabs({
                 "inline-flex h-5 min-w-5 items-center justify-center rounded-full px-1.5 font-mono text-[11px] font-bold",
                 tab.warn
                   ? "bg-[#F2B880] text-[#2A1606]"
-                  : "bg-[#9ED0FF] text-[#06233A]",
+                  : "bg-nexus-accent text-nexus-shade-20",
               )}
             >
               {tab.count}

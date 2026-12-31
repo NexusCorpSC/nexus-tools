@@ -139,9 +139,9 @@ export function OrgInventoryGrid({ orgId }: { orgId: string }) {
       <div className="flex flex-wrap gap-2.5 items-center">
         <label className="relative flex-1 min-w-48">
           <span className="sr-only">{t("searchPlaceholder")}</span>
-          <MagnifyingGlassIcon className="absolute left-3 top-1/2 -translate-y-1/2 size-4 text-[#7E9FB7] pointer-events-none" />
+          <MagnifyingGlassIcon className="absolute left-3 top-1/2 -translate-y-1/2 size-4 text-nexus-dim pointer-events-none" />
           <Input
-            className="h-10 pl-9 bg-[#0A2A42] border-[#9ED0FF]/20"
+            className="h-10 pl-9 bg-nexus-shade-26 border-nexus-accent/20"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder={t("searchPlaceholder")}
@@ -150,7 +150,7 @@ export function OrgInventoryGrid({ orgId }: { orgId: string }) {
 
         {members.length > 1 && (
           <Select value={ownerFilter} onValueChange={setOwnerFilter}>
-            <SelectTrigger className="h-10 w-48 bg-[#0A2A42] border-[#9ED0FF]/20">
+            <SelectTrigger className="h-10 w-48 bg-nexus-shade-26 border-nexus-accent/20">
               <SelectValue placeholder={t("orgInventoryFilterAllMembers")} />
             </SelectTrigger>
             <SelectContent>
@@ -166,8 +166,8 @@ export function OrgInventoryGrid({ orgId }: { orgId: string }) {
           </Select>
         )}
 
-        <label className="flex h-10 items-center gap-2 rounded-md border border-[#9ED0FF]/20 bg-[#0A2A42] pl-3 pr-1.5 text-sm">
-          <span className="text-[#7E9FB7] whitespace-nowrap">
+        <label className="flex h-10 items-center gap-2 rounded-md border border-nexus-accent/20 bg-nexus-shade-26 pl-3 pr-1.5 text-sm">
+          <span className="text-nexus-dim whitespace-nowrap">
             {t("filterQualityLabel")}
           </span>
           <Input
@@ -184,7 +184,7 @@ export function OrgInventoryGrid({ orgId }: { orgId: string }) {
               type="button"
               onClick={() => setQualityFilter("")}
               aria-label={t("filterQualityClear")}
-              className="text-[#7E9FB7] hover:text-[#CCE7FF]"
+              className="text-nexus-dim hover:text-nexus-bright"
             >
               <XMarkIcon className="size-4" />
             </button>
@@ -206,8 +206,8 @@ export function OrgInventoryGrid({ orgId }: { orgId: string }) {
                 className={cn(
                   "flex h-8 items-center gap-1.5 rounded-full border px-3.5 text-[13px] transition-colors",
                   on
-                    ? "border-[#9ED0FF] bg-[#9ED0FF] font-semibold text-[#061E30]"
-                    : "border-[#9ED0FF]/25 text-[#C9E4FF] hover:border-[#9ED0FF]/55",
+                    ? "border-nexus-accent bg-nexus-accent font-semibold text-nexus-deep"
+                    : "border-nexus-accent/25 text-nexus-fg hover:border-nexus-accent/55",
                 )}
               >
                 {chip.label}
@@ -225,15 +225,15 @@ export function OrgInventoryGrid({ orgId }: { orgId: string }) {
           {Array.from({ length: 8 }).map((_, i) => (
             <div
               key={i}
-              className="h-36 rounded-xl animate-pulse bg-[#0A2A42]"
+              className="h-36 rounded-xl animate-pulse bg-nexus-shade-26"
             />
           ))}
         </div>
       ) : items.length === 0 ? (
         <div className="text-center py-16">
-          <CubeIcon className="size-10 mx-auto mb-3 text-[#7E9FB7]" />
+          <CubeIcon className="size-10 mx-auto mb-3 text-nexus-dim" />
           <p className="font-medium">{t("orgInventoryEmpty")}</p>
-          <p className="text-sm mt-1 text-[#7E9FB7]">
+          <p className="text-sm mt-1 text-nexus-dim">
             {t("orgInventoryEmptySubtitle")}
           </p>
         </div>
@@ -242,16 +242,16 @@ export function OrgInventoryGrid({ orgId }: { orgId: string }) {
           {shown.map((section) => (
             <section key={section.key} className="space-y-3">
               <div className="flex items-center gap-2.5">
-                <MapPinIcon className="size-4 shrink-0 text-[#7E9FB7]" />
-                <h2 className="text-[15px] font-semibold text-[#CCE7FF]">
+                <MapPinIcon className="size-4 shrink-0 text-nexus-dim" />
+                <h2 className="text-[15px] font-semibold text-nexus-bright">
                   {section.location?.name ?? t("locationUnknown")}
                 </h2>
-                <span className="font-mono text-xs text-[#7E9FB7]">
+                <span className="font-mono text-xs text-nexus-dim">
                   {t("sectionCount", { count: section.count })}
                   {section.scu > 0 &&
                     ` · ${number.format(roundQty(section.scu))} SCU`}
                 </span>
-                <span className="h-px flex-1 bg-[#9ED0FF]/12" />
+                <span className="h-px flex-1 bg-nexus-accent/12" />
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3 items-start">
                 {section.groups.map((group) => (
@@ -301,23 +301,23 @@ function OrgInventoryGroupCard({
   );
 
   return (
-    <article className="flex flex-col gap-3 rounded-xl border border-[#9ED0FF]/12 bg-[#0A2A42] p-4 transition-colors hover:border-[#9ED0FF]/35">
+    <article className="flex flex-col gap-3 rounded-xl border border-nexus-accent/12 bg-nexus-shade-26 p-4 transition-colors hover:border-nexus-accent/35">
       <header className="flex items-start justify-between gap-3">
         <div className="min-w-0">
-          <h3 className="line-clamp-2 text-sm font-semibold break-words text-[#CCE7FF]">
+          <h3 className="line-clamp-2 text-sm font-semibold break-words text-nexus-bright">
             {group.name}
           </h3>
-          <p className="mt-1 text-xs text-[#7E9FB7]">
+          <p className="mt-1 text-xs text-nexus-dim">
             {multi && <>{t("lotsCount", { count: group.lots.length })} · </>}
             {t("updatedAt", { date: date.format(new Date(latest.updatedAt)) })}
           </p>
         </div>
         <p className="shrink-0 text-right leading-none whitespace-nowrap">
-          <span className="font-mono text-xl font-bold tracking-tight text-[#9ED0FF] tabular-nums">
+          <span className="font-mono text-xl font-bold tracking-tight text-nexus-accent tabular-nums">
             ×{number.format(total)}
           </span>
           {group.unit && (
-            <span className="ml-1 text-xs font-semibold text-[#7E9FB7]">
+            <span className="ml-1 text-xs font-semibold text-nexus-dim">
               {group.unit}
             </span>
           )}
@@ -325,7 +325,7 @@ function OrgInventoryGroupCard({
       </header>
 
       {!multi && group.lots[0].description && (
-        <p className="line-clamp-2 text-xs text-[#A9BFD0]">
+        <p className="line-clamp-2 text-xs text-nexus-tint-77">
           {group.lots[0].description}
         </p>
       )}
@@ -339,17 +339,17 @@ function OrgInventoryGroupCard({
             {lot.quality != null ? (
               <QualityBadge quality={lot.quality} />
             ) : (
-              <span className="text-xs text-[#7E9FB7]">{t("noQuality")}</span>
+              <span className="text-xs text-nexus-dim">{t("noQuality")}</span>
             )}
             <span
-              className="flex min-w-0 flex-1 items-center gap-1 text-xs text-[#A9BFD0]"
+              className="flex min-w-0 flex-1 items-center gap-1 text-xs text-nexus-tint-77"
               title={t("orgInventoryOwner")}
             >
-              <UserIcon className="size-3.5 shrink-0 text-[#7E9FB7]" />
+              <UserIcon className="size-3.5 shrink-0 text-nexus-dim" />
               <span className="truncate">{lot.ownerName}</span>
             </span>
             {multi && (
-              <span className="font-mono text-[13px] font-semibold text-[#C9E4FF] tabular-nums">
+              <span className="font-mono text-[13px] font-semibold text-nexus-fg tabular-nums">
                 ×{number.format(toDisplayQty(lot.quantity, lot.unit))}
               </span>
             )}

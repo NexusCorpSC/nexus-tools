@@ -322,7 +322,7 @@ export function PlanBoard({
 
   if (!plan || !current) {
     return (
-      <div className="flex h-dvh items-center justify-center text-sm text-[#9ED0FF]/80">
+      <div className="flex h-dvh items-center justify-center text-sm text-nexus-accent/80">
         {t("gone")}
       </div>
     );
@@ -337,8 +337,8 @@ export function PlanBoard({
     : null;
 
   return (
-    <div className="flex h-dvh flex-col bg-[#092F49] text-[#CCE7FF]">
-      <header className="flex h-13 shrink-0 items-center gap-2 border-b border-[#9ED0FF]/15 bg-[#0B3A5A] px-2 sm:px-3">
+    <div className="flex h-dvh flex-col bg-nexus-bg text-nexus-bright">
+      <header className="flex h-13 shrink-0 items-center gap-2 border-b border-nexus-accent/15 bg-nexus-panel px-2 sm:px-3">
         <Button variant="ghost" size="icon-sm" asChild title={t("backToSquad")}>
           <Link href="/squads">
             <span className="sr-only">{t("backToSquad")}</span>
@@ -365,7 +365,7 @@ export function PlanBoard({
               place: plan.backgroundFrom.placeName,
               plan: plan.backgroundFrom.planName,
             })}
-            className="hidden shrink-0 items-center gap-1 text-xs text-[#9ED0FF]/80 underline-offset-2 hover:text-[#CCE7FF] hover:underline sm:flex"
+            className="hidden shrink-0 items-center gap-1 text-xs text-nexus-accent/80 underline-offset-2 hover:text-nexus-bright hover:underline sm:flex"
           >
             <MapPin className="size-3.5" />
             <span className="max-w-40 truncate">
@@ -486,7 +486,7 @@ export function PlanBoard({
 
           {presenter ? (
             <div className="pointer-events-none absolute inset-x-0 bottom-3 flex justify-center px-3">
-              <div className="pointer-events-auto flex items-center gap-2.5 rounded-lg border border-amber-300/45 bg-[#0B3A5A]/95 px-3 py-2 shadow-lg shadow-black/35">
+              <div className="pointer-events-auto flex items-center gap-2.5 rounded-lg border border-amber-300/45 bg-nexus-panel/95 px-3 py-2 shadow-lg shadow-black/35">
                 <span className="size-2 shrink-0 rounded-full bg-amber-300" />
                 <span className="text-[13px]">
                   {following
@@ -501,7 +501,7 @@ export function PlanBoard({
                 <Button
                   variant="outline"
                   size="xs"
-                  className="border-[#9ED0FF]/30"
+                  className="border-nexus-accent/30"
                   onClick={() => {
                     if (following) setPicked(currentId);
                     setBrokeFrom(following ? (presenter.userId ?? null) : null);
@@ -587,8 +587,8 @@ function Banner({
         className={cn(
           "rounded-lg border px-3 py-1.5 text-xs",
           tone === "amber"
-            ? "border-amber-300/45 bg-[#0B3A5A]/95 text-amber-300"
-            : "border-[#9ED0FF]/25 bg-[#0B3A5A]/95 text-[#9ED0FF]/85",
+            ? "border-amber-300/45 bg-nexus-panel/95 text-amber-300"
+            : "border-nexus-accent/25 bg-nexus-panel/95 text-nexus-accent/85",
         )}
       >
         {children}

@@ -30,15 +30,15 @@ export async function RequestCard({ request }: { request: PlayerRequest }) {
   return (
     <article
       className={cn(
-        "flex min-w-0 flex-col gap-2.5 rounded-xl border bg-[#163F5E] p-3.5",
+        "flex min-w-0 flex-col gap-2.5 rounded-xl border bg-nexus-shade-39 p-3.5",
         request.supply
           ? "border-[#7FF0D0] shadow-[inset_0_0_0_1px_rgba(127,240,208,0.25)]"
-          : "border-[#9ED0FF]/15",
+          : "border-nexus-accent/15",
       )}
     >
       <div className="flex items-start gap-2">
         <div className="min-w-0">
-          <h3 className="text-base leading-tight font-semibold text-[#E3F1FF]">
+          <h3 className="text-base leading-tight font-semibold text-nexus-ink">
             <Link
               href={`/demandes/${request.id}`}
               className="hover:underline focus:outline-hidden focus-visible:underline"
@@ -46,7 +46,7 @@ export async function RequestCard({ request }: { request: PlayerRequest }) {
               {request.name}
             </Link>
           </h3>
-          <span className="text-[11.5px] text-[#7E9FB7]">
+          <span className="text-[11.5px] text-nexus-dim">
             {t(`kinds.${request.kind}`)}
           </span>
         </div>
@@ -86,11 +86,11 @@ export async function RequestCard({ request }: { request: PlayerRequest }) {
         })}
       />
 
-      <div className="flex flex-wrap gap-x-3 gap-y-1 text-xs text-[#A9CDEE]">
+      <div className="flex flex-wrap gap-x-3 gap-y-1 text-xs text-nexus-soft">
         <span>
           {t.rich("remaining", {
             quantity: quantityLabel(request.remaining, request.unit),
-            b: (chunks) => <b className="font-mono text-[#E3F1FF]">{chunks}</b>,
+            b: (chunks) => <b className="font-mono text-nexus-ink">{chunks}</b>,
           })}
         </span>
         {request.location && <span>{t("pickupAt", { place: request.location.name })}</span>}
@@ -122,7 +122,7 @@ export async function RequestCard({ request }: { request: PlayerRequest }) {
       )}
 
       <div className="mt-auto flex flex-wrap items-center gap-2">
-        <span className="flex min-w-0 items-center gap-2 text-[12.5px] text-[#A9CDEE]">
+        <span className="flex min-w-0 items-center gap-2 text-[12.5px] text-nexus-soft">
           <Image
             src={request.userAvatar ?? "/avatar_empty.png"}
             alt=""
@@ -130,21 +130,21 @@ export async function RequestCard({ request }: { request: PlayerRequest }) {
             height={22}
             className="size-5.5 shrink-0 rounded-full"
           />
-          <b className="truncate font-semibold text-[#E3F1FF]">{request.userName}</b>
+          <b className="truncate font-semibold text-nexus-ink">{request.userName}</b>
           <span className="shrink-0">
             · {format.relativeTime(new Date(request.createdAt), now)}
           </span>
         </span>
         <span className="ml-auto flex items-center gap-2">
           {request.activeOffers > 0 && (
-            <span className="rounded-full border border-[#9ED0FF]/28 px-2 text-[11px] text-[#A9CDEE]">
+            <span className="rounded-full border border-nexus-accent/28 px-2 text-[11px] text-nexus-soft">
               {t("offerCount", { count: request.activeOffers })}
             </span>
           )}
           {request.mine ? (
             <Link
               href={`/demandes/${request.id}`}
-              className="text-xs font-medium text-[#CCE7FF] hover:underline"
+              className="text-xs font-medium text-nexus-bright hover:underline"
             >
               {t("openMine")}
             </Link>
@@ -152,7 +152,7 @@ export async function RequestCard({ request }: { request: PlayerRequest }) {
             (request.myOffer.status === "NEW" || request.myOffer.status === "KEPT") ? (
             <Link
               href={`/demandes/${request.id}#offre-${request.myOffer.id}`}
-              className="text-xs font-medium text-[#CCE7FF] hover:underline"
+              className="text-xs font-medium text-nexus-bright hover:underline"
             >
               {t("openMyOffer")}
             </Link>

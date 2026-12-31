@@ -38,10 +38,10 @@ export function ChatAccessPanel({
 
   return (
     <div className="mx-auto max-w-lg space-y-4 py-10 text-center">
-      <h2 className="text-lg font-semibold text-[#CCE7FF]">
+      <h2 className="text-lg font-semibold text-nexus-bright">
         {t(`${state}.title`)}
       </h2>
-      <p className="text-sm text-[#F2F7FC]/70">{t(`${state}.body`)}</p>
+      <p className="text-sm text-nexus-white/70">{t(`${state}.body`)}</p>
       {state === "none" && (
         <Button onClick={request} disabled={sending}>
           {t("request")}

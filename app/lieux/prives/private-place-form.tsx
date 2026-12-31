@@ -275,7 +275,7 @@ export function PrivatePlaceForm({
 
       {error && <p className="text-sm text-red-500">{error}</p>}
 
-      <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[#9ED0FF]/15 pt-4">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-t border-nexus-accent/15 pt-4">
         <p className="text-xs text-muted-foreground">
           {place ? "" : t("laterPublic")}
         </p>
@@ -314,8 +314,8 @@ function ShareOption({
     <label
       className={`flex cursor-pointer items-center gap-2 rounded-lg border px-3 py-2 text-sm transition-colors ${
         checked
-          ? "border-[#c4b2ff] text-[#e3f1ff]"
-          : "border-[#9ED0FF]/25 text-muted-foreground hover:bg-white/5"
+          ? "border-[#c4b2ff] text-nexus-ink"
+          : "border-nexus-accent/25 text-muted-foreground hover:bg-white/5"
       }`}
     >
       <input

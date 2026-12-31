@@ -84,8 +84,8 @@ export function ChatAccessManager({
 
   return (
     <div className="space-y-6">
-      <section className="space-y-3 rounded-xl border border-[#9ED0FF]/14 bg-[#092840]/75 p-4">
-        <h2 className="text-sm font-semibold uppercase tracking-wide text-[#F2F7FC]/70">
+      <section className="space-y-3 rounded-xl border border-nexus-accent/14 bg-nexus-shade-25/75 p-4">
+        <h2 className="text-sm font-semibold uppercase tracking-wide text-nexus-white/70">
           {t("addTitle")}
         </h2>
         <form onSubmit={search} className="flex gap-2">
@@ -101,22 +101,22 @@ export function ChatAccessManager({
         </form>
         {candidates !== null &&
           (candidates.length === 0 ? (
-            <p className="text-sm text-[#F2F7FC]/60">{t("noCandidate")}</p>
+            <p className="text-sm text-nexus-white/60">{t("noCandidate")}</p>
           ) : (
-            <ul className="divide-y divide-[#9ED0FF]/8">
+            <ul className="divide-y divide-nexus-accent/8">
               {candidates.map((candidate) => (
                 <li
                   key={candidate.id}
                   className="flex flex-wrap items-center justify-between gap-2 py-2"
                 >
-                  <span className="text-sm text-[#F2F7FC]">
+                  <span className="text-sm text-nexus-white">
                     {candidate.name}
                     {candidate.email && (
-                      <span className="ml-2 text-xs text-[#F2F7FC]/50">
+                      <span className="ml-2 text-xs text-nexus-white/50">
                         {candidate.email}
                       </span>
                     )}
-                    <span className="ml-2 text-xs text-[#F2F7FC]/60">
+                    <span className="ml-2 text-xs text-nexus-white/60">
                       {t(`status.${candidate.status}`)}
                     </span>
                   </span>
@@ -148,22 +148,22 @@ export function ChatAccessManager({
       </section>
 
       <section className="space-y-3">
-        <h2 className="text-sm font-semibold uppercase tracking-wide text-[#F2F7FC]/70">
+        <h2 className="text-sm font-semibold uppercase tracking-wide text-nexus-white/70">
           {t("requestsTitle", { count: requested.length })}
         </h2>
         {requested.length === 0 ? (
-          <p className="text-sm text-[#F2F7FC]/60">{t("noRequest")}</p>
+          <p className="text-sm text-nexus-white/60">{t("noRequest")}</p>
         ) : (
-          <ul className="divide-y divide-[#9ED0FF]/8 rounded-xl border border-[#9ED0FF]/14 bg-[#092840]/75">
+          <ul className="divide-y divide-nexus-accent/8 rounded-xl border border-nexus-accent/14 bg-nexus-shade-25/75">
             {requested.map((row) => (
               <li
                 key={row.id}
                 className="flex flex-wrap items-center justify-between gap-2 px-3 py-2"
               >
-                <span className="text-sm text-[#F2F7FC]">
+                <span className="text-sm text-nexus-white">
                   {row.name}
                   {row.requestedAt && (
-                    <span className="ml-2 text-xs text-[#F2F7FC]/50">
+                    <span className="ml-2 text-xs text-nexus-white/50">
                       {t("requestedOn", { date: new Date(row.requestedAt) })}
                     </span>
                   )}
@@ -207,15 +207,15 @@ export function ChatAccessManager({
       </section>
 
       <section className="space-y-3">
-        <h2 className="text-sm font-semibold uppercase tracking-wide text-[#F2F7FC]/70">
+        <h2 className="text-sm font-semibold uppercase tracking-wide text-nexus-white/70">
           {t("grantedTitle", { count: granted.length })}
         </h2>
         {granted.length === 0 ? (
-          <p className="text-sm text-[#F2F7FC]/60">{t("noGranted")}</p>
+          <p className="text-sm text-nexus-white/60">{t("noGranted")}</p>
         ) : (
-          <div className="overflow-x-auto rounded-xl border border-[#9ED0FF]/14 bg-[#092840]/75">
+          <div className="overflow-x-auto rounded-xl border border-nexus-accent/14 bg-nexus-shade-25/75">
             <table className="w-full text-sm">
-              <thead className="text-left text-xs uppercase tracking-wide text-[#F2F7FC]/60">
+              <thead className="text-left text-xs uppercase tracking-wide text-nexus-white/60">
                 <tr>
                   <th className="px-3 py-2 font-semibold">{t("colName")}</th>
                   <th className="px-3 py-2 text-right font-semibold">
@@ -230,10 +230,10 @@ export function ChatAccessManager({
                   const budgetUsd = row.monthlyBudgetMicros / 1_000_000;
                   const over = row.spentMicros >= row.monthlyBudgetMicros;
                   return (
-                    <tr key={row.id} className="border-t border-[#9ED0FF]/8">
-                      <td className="px-3 py-2 text-[#F2F7FC]">{row.name}</td>
+                    <tr key={row.id} className="border-t border-nexus-accent/8">
+                      <td className="px-3 py-2 text-nexus-white">{row.name}</td>
                       <td
-                        className={`px-3 py-2 text-right font-mono ${over ? "text-[#F7D2AE]" : "text-[#F2F7FC]"}`}
+                        className={`px-3 py-2 text-right font-mono ${over ? "text-[#F7D2AE]" : "text-nexus-white"}`}
                       >
                         {formatUsd(row.spentMicros, locale)} /{" "}
                         {formatUsd(row.monthlyBudgetMicros, locale)}
@@ -289,16 +289,16 @@ export function ChatAccessManager({
 
       {revoked.length > 0 && (
         <section className="space-y-3">
-          <h2 className="text-sm font-semibold uppercase tracking-wide text-[#F2F7FC]/70">
+          <h2 className="text-sm font-semibold uppercase tracking-wide text-nexus-white/70">
             {t("revokedTitle", { count: revoked.length })}
           </h2>
-          <ul className="divide-y divide-[#9ED0FF]/8 rounded-xl border border-[#9ED0FF]/14 bg-[#092840]/75">
+          <ul className="divide-y divide-nexus-accent/8 rounded-xl border border-nexus-accent/14 bg-nexus-shade-25/75">
             {revoked.map((row) => (
               <li
                 key={row.id}
                 className="flex flex-wrap items-center justify-between gap-2 px-3 py-2"
               >
-                <span className="text-sm text-[#F2F7FC]/80">{row.name}</span>
+                <span className="text-sm text-nexus-white/80">{row.name}</span>
                 <span className="flex items-center gap-2">
                   {budgetInput(row.id, defaultBudgetUsd)}
                   <Button

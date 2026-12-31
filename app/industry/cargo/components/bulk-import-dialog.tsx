@@ -61,7 +61,7 @@ export default function BulkImportDialog({ onImport }: BulkImportDialogProps) {
         </DialogHeader>
 
         <div className="space-y-2">
-          <code className="block rounded-md bg-[#0B3A5A]/60 px-3 py-2 text-xs text-[#9ED0FF]">
+          <code className="block rounded-md bg-nexus-panel/60 px-3 py-2 text-xs text-nexus-accent">
             {t("bulkFormat")}
           </code>
 
@@ -75,7 +75,7 @@ export default function BulkImportDialog({ onImport }: BulkImportDialogProps) {
           />
 
           <div className="flex flex-wrap gap-x-4 text-xs">
-            <span className="text-[#9ED0FF]/80">
+            <span className="text-nexus-accent/80">
               {t("bulkReady", { count: parsed.length })}
             </span>
             {invalid.length > 0 && (

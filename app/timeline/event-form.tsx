@@ -85,7 +85,7 @@ function numberOrUndefined(value: string): number | undefined {
 }
 
 const inputClass =
-  "h-9 rounded-md border border-[#9ED0FF]/25 bg-[#071E30] px-2.5 text-sm text-[#E3F1FF]";
+  "h-9 rounded-md border border-nexus-accent/25 bg-nexus-shade-17 px-2.5 text-sm text-nexus-ink";
 
 function Section({
   id,
@@ -102,7 +102,7 @@ function Section({
     <section
       id={id}
       aria-labelledby={`${id}-title`}
-      className="scroll-mt-24 space-y-4 rounded-xl border border-[#9ED0FF]/15 bg-[#0E2C45] p-5"
+      className="scroll-mt-24 space-y-4 rounded-xl border border-nexus-accent/15 bg-nexus-shade-29 p-5"
     >
       <div className="space-y-1">
         <h2 id={`${id}-title`} className="text-base font-semibold">
@@ -171,12 +171,12 @@ function RewardField({
     <div ref={containerRef} className="relative flex flex-wrap items-center gap-2">
       {reward.itemSlug ? (
         <span className="flex min-w-0 flex-1 items-center gap-2 rounded-md border border-[#7FF0D0]/30 bg-[#7FF0D0]/5 py-1 pl-1 pr-2">
-          <span className="relative size-8 shrink-0 overflow-hidden rounded border border-[#9ED0FF]/25 bg-[#0b2238]">
+          <span className="relative size-8 shrink-0 overflow-hidden rounded border border-nexus-accent/25 bg-nexus-shade-19">
             {item?.imageUrl && (
               <Image src={item.imageUrl} alt="" fill sizes="32px" className="object-cover" />
             )}
           </span>
-          <span className="min-w-0 truncate text-sm text-[#E3F1FF]">
+          <span className="min-w-0 truncate text-sm text-nexus-ink">
             {item?.name ?? reward.itemSlug}
           </span>
           <button
@@ -209,7 +209,7 @@ function RewardField({
             <ul
               id={listId}
               role="listbox"
-              className="absolute z-20 mt-1 max-h-72 w-full overflow-auto rounded-md border border-[#9ED0FF]/25 bg-[#071E30] p-1 shadow-xl"
+              className="absolute z-20 mt-1 max-h-72 w-full overflow-auto rounded-md border border-nexus-accent/25 bg-nexus-shade-17 p-1 shadow-xl"
             >
               {results.map((result) => (
                 <li key={result.slug} role="option" aria-selected={false}>
@@ -220,9 +220,9 @@ function RewardField({
                       onChange({ ...reward, itemSlug: result.slug, name: "" });
                       setOpen(false);
                     }}
-                    className="flex w-full items-center gap-2 rounded p-1.5 text-left text-sm hover:bg-[#9ED0FF]/10"
+                    className="flex w-full items-center gap-2 rounded p-1.5 text-left text-sm hover:bg-nexus-accent/10"
                   >
-                    <span className="relative size-8 shrink-0 overflow-hidden rounded border border-[#9ED0FF]/25 bg-[#0b2238]">
+                    <span className="relative size-8 shrink-0 overflow-hidden rounded border border-nexus-accent/25 bg-nexus-shade-19">
                       {result.imageUrl && (
                         <Image src={result.imageUrl} alt="" fill sizes="32px" className="object-cover" />
                       )}
@@ -301,7 +301,7 @@ function MissionField({
   const results = useMissionSearch(mission.name, open && !mission.missionId);
 
   return (
-    <li className="space-y-2 rounded-lg border border-[#9ED0FF]/14 bg-[#030912]/25 p-3">
+    <li className="space-y-2 rounded-lg border border-nexus-accent/14 bg-nexus-shade-2/25 p-3">
       <div className="flex items-center gap-2">
         {mission.missionId ? (
           <span className="flex min-w-0 flex-1 items-center gap-2 rounded-md border border-[#7FF0D0]/30 bg-[#7FF0D0]/5 px-2.5 py-1.5 text-sm">
@@ -341,7 +341,7 @@ function MissionField({
               <ul
                 id={listId}
                 role="listbox"
-                className="absolute z-20 mt-1 max-h-60 w-full overflow-auto rounded-md border border-[#9ED0FF]/25 bg-[#071E30] p-1 shadow-xl"
+                className="absolute z-20 mt-1 max-h-60 w-full overflow-auto rounded-md border border-nexus-accent/25 bg-nexus-shade-17 p-1 shadow-xl"
               >
                 {results.map((result) => (
                   <li key={result._id} role="option" aria-selected={false}>
@@ -357,7 +357,7 @@ function MissionField({
                         });
                         setOpen(false);
                       }}
-                      className="w-full rounded px-2 py-1.5 text-left text-sm hover:bg-[#9ED0FF]/10"
+                      className="w-full rounded px-2 py-1.5 text-left text-sm hover:bg-nexus-accent/10"
                     >
                       {result.title}
                     </button>
@@ -795,19 +795,19 @@ export function EventForm({
 
       <Section id="banner" title={t("banner")} hint={t("bannerHint")}>
         {banner && (
-          <div className="relative aspect-[16/5] overflow-hidden rounded-lg border border-[#9ED0FF]/20">
+          <div className="relative aspect-[16/5] overflow-hidden rounded-lg border border-nexus-accent/20">
             <Image src={banner.url} alt="" fill unoptimized className="object-cover" />
             <button
               type="button"
               onClick={() => setBanner(undefined)}
-              className="absolute right-2 top-2 rounded-md bg-[#030912]/70 px-2 py-1 text-xs"
+              className="absolute right-2 top-2 rounded-md bg-nexus-shade-2/70 px-2 py-1 text-xs"
             >
               {t("bannerRemove")}
             </button>
           </div>
         )}
         <div className="flex flex-wrap items-center gap-3">
-          <label className="inline-flex h-9 cursor-pointer items-center rounded-lg border border-[#9ED0FF]/28 bg-[#0B3A5A]/60 px-3 text-sm font-semibold text-[#CCE7FF]">
+          <label className="inline-flex h-9 cursor-pointer items-center rounded-lg border border-nexus-accent/28 bg-nexus-panel/60 px-3 text-sm font-semibold text-nexus-bright">
             {uploading ? t("bannerUploading") : t("bannerUpload")}
             <input
               type="file"
@@ -978,7 +978,7 @@ export function EventForm({
           {tracks.map((track) => (
             <div
               key={track.key}
-              className="space-y-3 rounded-lg border border-[#9ED0FF]/14 bg-[#030912]/25 p-3"
+              className="space-y-3 rounded-lg border border-nexus-accent/14 bg-nexus-shade-2/25 p-3"
             >
               <div className="flex items-center gap-2">
                 <input
@@ -1003,7 +1003,7 @@ export function EventForm({
               </div>
               <ol className="space-y-3">
                 {track.tiers.map((tier) => (
-                  <li key={tier.key} className="space-y-2 border-l-2 border-[#9ED0FF]/20 pl-3">
+                  <li key={tier.key} className="space-y-2 border-l-2 border-nexus-accent/20 pl-3">
                     <div className="flex items-center gap-2">
                       <input
                         aria-label={t("tierPoints")}
@@ -1206,7 +1206,7 @@ export function EventForm({
             {related.map((slug) => (
               <li
                 key={slug}
-                className="inline-flex items-center gap-1 rounded-full border border-[#9ED0FF]/25 bg-white/5 py-0.5 pl-2.5 pr-1 text-xs"
+                className="inline-flex items-center gap-1 rounded-full border border-nexus-accent/25 bg-white/5 py-0.5 pl-2.5 pr-1 text-xs"
               >
                 {eventOptions.find((option) => option.slug === slug)?.name ?? slug}
                 <RemoveButton
@@ -1245,7 +1245,7 @@ export function EventForm({
 
       {error && <p className="text-sm text-red-400">{error}</p>}
 
-      <div className="flex items-center gap-2 border-t border-[#9ED0FF]/15 pt-4">
+      <div className="flex items-center gap-2 border-t border-nexus-accent/15 pt-4">
         <Button type="submit" disabled={pending || uploading}>
           {mode === "create" ? t("submitCreate") : tForm("submit")}
         </Button>

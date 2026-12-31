@@ -36,9 +36,9 @@ function RewardItem({
     return (
       <Link
         href={`/items/${item.slug}`}
-        className="group -m-1 flex items-center gap-2 rounded-lg p-1 no-underline hover:bg-[#9ED0FF]/8"
+        className="group -m-1 flex items-center gap-2 rounded-lg p-1 no-underline hover:bg-nexus-accent/8"
       >
-        <span className="relative size-11 shrink-0 overflow-hidden rounded-lg border border-[#9ED0FF]/25 bg-[radial-gradient(circle_at_30%_25%,#2f5f86,#0b2238_75%)]">
+        <span className="relative size-11 shrink-0 overflow-hidden rounded-lg border border-nexus-accent/25 bg-[radial-gradient(circle_at_30%_25%,#2f5f86,#0b2238_75%)]">
           {item.imageUrl && (
             <Image
               src={item.imageUrl}
@@ -50,7 +50,7 @@ function RewardItem({
           )}
         </span>
         <span className="min-w-0 text-[12.5px] leading-tight">
-          <span className="block font-medium text-[#E3F1FF] group-hover:underline">
+          <span className="block font-medium text-nexus-ink group-hover:underline">
             {item.name}
           </span>
           {reward.note && (
@@ -66,10 +66,10 @@ function RewardItem({
     <span className="flex items-center gap-2">
       <span
         aria-hidden="true"
-        className="size-11 shrink-0 rounded-lg border border-dashed border-[#9ED0FF]/30"
+        className="size-11 shrink-0 rounded-lg border border-dashed border-nexus-accent/30"
       />
       <span className="min-w-0 text-[12.5px] leading-tight">
-        <span className="block text-[#E3F1FF]">{reward.name ?? reward.itemSlug}</span>
+        <span className="block text-nexus-ink">{reward.name ?? reward.itemSlug}</span>
         <span className="block text-[11.5px] text-muted-foreground">
           {[reward.note, t("noPage")].filter(Boolean).join(" · ")}
         </span>
@@ -179,7 +179,7 @@ export function RewardTracks({
 
   if (tracks.length === 0) {
     return (
-      <section className="rounded-xl border border-[#9ED0FF]/15 bg-[#0E2C45] p-5">
+      <section className="rounded-xl border border-nexus-accent/15 bg-nexus-shade-29 p-5">
         <p className="text-sm text-muted-foreground">{t("none")}</p>
         <Link prefetch={false} rel="nofollow" href={`/timeline/${slug}/modifier#rewards`} className="mt-2 inline-block text-sm">
           {t("addTrack")}
@@ -192,7 +192,7 @@ export function RewardTracks({
     <div className="space-y-5">
       <section
         aria-labelledby="my-progress"
-        className="space-y-3 rounded-xl border border-[#9ED0FF]/15 bg-[#0E2C45] p-5"
+        className="space-y-3 rounded-xl border border-nexus-accent/15 bg-nexus-shade-29 p-5"
       >
         <div className="flex flex-wrap items-baseline gap-2">
           <h2 id="my-progress" className="text-base font-semibold">
@@ -222,7 +222,7 @@ export function RewardTracks({
                         [track.id]: event.target.value,
                       }));
                     }}
-                    className="h-9 rounded-lg border border-[#9ED0FF]/25 bg-[#071E30] px-2.5 font-mono text-sm text-[#E3F1FF]"
+                    className="h-9 rounded-lg border border-nexus-accent/25 bg-nexus-shade-17 px-2.5 font-mono text-sm text-nexus-ink"
                   />
                 </label>
               ))}
@@ -232,7 +232,7 @@ export function RewardTracks({
                 type="button"
                 disabled={pending || !dirty}
                 onClick={save}
-                className="h-8 rounded-lg bg-[#2670D3] px-3 text-[13px] font-semibold text-white hover:bg-[#2569C4] disabled:opacity-50"
+                className="h-8 rounded-lg bg-nexus-tint-48 px-3 text-[13px] font-semibold text-white hover:bg-nexus-tint-45 disabled:opacity-50"
               >
                 {t("save")}
               </button>
@@ -280,10 +280,10 @@ export function RewardTracks({
             return (
               <article
                 key={track.id}
-                className="space-y-3.5 rounded-xl border border-[#9ED0FF]/15 bg-[#0E2C45] p-5"
+                className="space-y-3.5 rounded-xl border border-nexus-accent/15 bg-nexus-shade-29 p-5"
               >
                 <div className="flex items-baseline justify-between gap-2">
-                  <h3 className="font-semibold text-[#E3F1FF]">{track.name}</h3>
+                  <h3 className="font-semibold text-nexus-ink">{track.name}</h3>
                   <span className="font-mono text-xs text-muted-foreground">
                     {signedIn
                       ? `${format.number(current)} / ${format.number(max)}`
@@ -291,7 +291,7 @@ export function RewardTracks({
                   </span>
                 </div>
                 <div
-                  className="relative h-2.5 rounded-full bg-[#9ED0FF]/15"
+                  className="relative h-2.5 rounded-full bg-nexus-accent/15"
                   role="img"
                   aria-label={t("barLabel", {
                     points: format.number(current),
@@ -305,7 +305,7 @@ export function RewardTracks({
                   {track.tiers.map((tier, index) => (
                     <span
                       key={index}
-                      className="absolute -top-1 h-[18px] w-0.5 rounded-sm bg-[#CCE7FF]"
+                      className="absolute -top-1 h-[18px] w-0.5 rounded-sm bg-nexus-bright"
                       style={{ left: `calc(${percent(tier.points)}% - 1px)` }}
                     />
                   ))}
@@ -319,10 +319,10 @@ export function RewardTracks({
                         className={`flex flex-col gap-2 rounded-lg border p-2.5 ${
                           reached
                             ? "border-[#7FF0D0]/45 bg-[#7FF0D0]/6"
-                            : "border-[#9ED0FF]/14 bg-[#030912]/25"
+                            : "border-nexus-accent/14 bg-nexus-shade-2/25"
                         }`}
                       >
-                        <span className="font-mono text-xs text-[#CCE7FF]">
+                        <span className="font-mono text-xs text-nexus-bright">
                           {format.number(tier.points)}
                           {reached && (
                             <span className="text-[#7FF0D0]"> ✓<span className="sr-only">{t("reached")}</span></span>

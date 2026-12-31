@@ -62,14 +62,14 @@ export function PickerShell({
           // réclame une description séparée à chaque ouverture.
           aria-describedby={undefined}
           className={cn(
-            "top-auto bottom-0 flex max-h-[85dvh] w-full max-w-none translate-y-0 flex-col gap-0 rounded-t-2xl rounded-b-none border-[#9ED0FF]/20 bg-[#0B3A5A] p-3 pt-4",
+            "top-auto bottom-0 flex max-h-[85dvh] w-full max-w-none translate-y-0 flex-col gap-0 rounded-t-2xl rounded-b-none border-nexus-accent/20 bg-nexus-panel p-3 pt-4",
             "data-[state=open]:slide-in-from-bottom-4 data-[state=closed]:slide-out-to-bottom-4 data-[state=open]:zoom-in-100 data-[state=closed]:zoom-out-100 data-[state=open]:slide-in-from-left-0 data-[state=closed]:slide-out-to-left-0 data-[state=open]:slide-in-from-top-0 data-[state=closed]:slide-out-to-top-0",
           )}
         >
           <DialogTitle className="sr-only">{title}</DialogTitle>
           <span
             aria-hidden="true"
-            className="mx-auto mb-3 h-1 w-9 shrink-0 rounded-full bg-[#9ED0FF]/30"
+            className="mx-auto mb-3 h-1 w-9 shrink-0 rounded-full bg-nexus-accent/30"
           />
           {children}
         </DialogContent>

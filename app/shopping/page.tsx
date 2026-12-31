@@ -150,7 +150,7 @@ export default async function ShoppingPage({
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div className="max-w-2xl space-y-3">
               <PagePill>{t("heroPill")}</PagePill>
-              <h1 className="text-3xl font-bold tracking-tight text-[#C9E4FF] sm:text-4xl">
+              <h1 className="text-3xl font-bold tracking-tight text-nexus-fg sm:text-4xl">
                 {t("heroTitle")}
               </h1>
               <p className={cn("text-sm sm:text-base", MUTED)}>
@@ -162,7 +162,7 @@ export default async function ShoppingPage({
                 <Link href="/shopping/my-orders">
                   {t("myOrders")}
                   {openOrders > 0 && (
-                    <span className="rounded-full bg-[#9ED0FF]/15 px-1.5 font-mono text-xs">
+                    <span className="rounded-full bg-nexus-accent/15 px-1.5 font-mono text-xs">
                       {openOrders}
                     </span>
                   )}
@@ -187,8 +187,8 @@ export default async function ShoppingPage({
           <h2 className="sr-only">{t("latestTitle")}</h2>
           <aside aria-label={t("filtersLabel")}>
             {/* Sur mobile, les filtres se replient pour laisser voir les annonces. */}
-            <details className="group rounded-xl border border-[#9ED0FF]/15 bg-[#0B3A5A]/60 lg:hidden">
-              <summary className="flex cursor-pointer items-center justify-between px-4 py-2.5 text-sm font-semibold text-[#C9E4FF]">
+            <details className="group rounded-xl border border-nexus-accent/15 bg-nexus-panel/60 lg:hidden">
+              <summary className="flex cursor-pointer items-center justify-between px-4 py-2.5 text-sm font-semibold text-nexus-fg">
                 {t("filtersLabel")}
                 <span
                   aria-hidden="true"
@@ -287,12 +287,12 @@ export default async function ShoppingPage({
 
         <section className="space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <h2 className="text-xl font-bold text-[#C9E4FF]">{t("shops")}</h2>
+            <h2 className="text-xl font-bold text-nexus-fg">{t("shops")}</h2>
             <Link
               prefetch={false}
               rel="nofollow"
               href="/shops/new"
-              className="text-sm text-[#CCE7FF] hover:underline"
+              className="text-sm text-nexus-bright hover:underline"
             >
               {t("openShop")}
             </Link>

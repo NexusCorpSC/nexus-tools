@@ -106,7 +106,7 @@ function Pager({
   const t = useTranslations("StarMap");
   if (pages <= 1) return null;
   const button =
-    "rounded-md border border-[#9ED0FF]/30 px-2 py-0.5 hover:bg-[#9ED0FF]/15 disabled:opacity-35 disabled:hover:bg-transparent";
+    "rounded-md border border-nexus-accent/30 px-2 py-0.5 hover:bg-nexus-accent/15 disabled:opacity-35 disabled:hover:bg-transparent";
   return (
     <nav
       aria-label={t("pager.label")}
@@ -120,7 +120,7 @@ function Pager({
       >
         {t("pager.previous")}
       </button>
-      <span className="font-mono text-[11.5px] text-[#86a9c8] tabular-nums">
+      <span className="font-mono text-[11.5px] text-nexus-muted tabular-nums">
         {t("pager.page", { page: page + 1, pages })}
       </span>
       <button
@@ -166,13 +166,13 @@ function ChildRow({
       onPointerLeave={() => onPreview(null)}
       onFocus={() => onPreview(place.slug)}
       onBlur={() => onPreview(null)}
-      className="-mx-2 flex min-w-0 items-center gap-2 rounded-md px-2 py-1.5 text-left text-[13.5px] hover:bg-[#9ED0FF]/10"
+      className="-mx-2 flex min-w-0 items-center gap-2 rounded-md px-2 py-1.5 text-left text-[13.5px] hover:bg-nexus-accent/10"
     >
       <PlaceMarker place={place} />
       <span className="min-w-0 flex-1 truncate">{place.name}</span>
       {lots > 0 && <Chip count={lots} />}
       {meta && (
-        <span className="font-mono text-[11.5px] text-[#86a9c8]">{meta}</span>
+        <span className="font-mono text-[11.5px] text-nexus-muted">{meta}</span>
       )}
     </button>
   );
@@ -851,10 +851,10 @@ export function StarMap({
       })),
     });
   const mapButton =
-    "grid size-9 place-items-center text-lg hover:bg-[#9ED0FF]/15";
+    "grid size-9 place-items-center text-lg hover:bg-nexus-accent/15";
 
   return (
-    <div className="star-map-root relative h-[calc(100dvh-4rem-1px)] min-h-[520px] overflow-hidden overscroll-none bg-[#030912] text-[#c9e4ff]">
+    <div className="star-map-root relative h-[calc(100dvh-4rem-1px)] min-h-[520px] overflow-hidden overscroll-none bg-nexus-shade-2 text-nexus-fg">
       <canvas
         ref={canvas}
         className="absolute inset-0 block size-full touch-none"
@@ -866,14 +866,14 @@ export function StarMap({
       />
 
       {!ready && (
-        <div className="absolute inset-0 grid place-items-center text-sm text-[#86a9c8]">
+        <div className="absolute inset-0 grid place-items-center text-sm text-nexus-muted">
           {failed ? t("failed") : t("loading")}
         </div>
       )}
 
       {/* En-tête : chercher, où l'on est, les systèmes, les calques */}
       <div className="pointer-events-none absolute inset-x-3 top-3 z-10 md:right-auto md:w-[25rem]">
-        <div className="pointer-events-auto grid gap-2 rounded-xl border border-[#9ED0FF]/20 bg-[#092f49]/80 px-3 py-2.5 backdrop-blur-md">
+        <div className="pointer-events-auto grid gap-2 rounded-xl border border-nexus-accent/20 bg-nexus-bg/80 px-3 py-2.5 backdrop-blur-md">
           <div className="flex items-center gap-3">
             <h1 className="shrink-0 text-[15px] font-semibold tracking-wide">
               {t("title")}
@@ -888,26 +888,26 @@ export function StarMap({
           </div>
           <nav
             aria-label={t("trail")}
-            className="-mx-1.5 flex flex-wrap items-center text-[13px] text-[#86a9c8]"
+            className="-mx-1.5 flex flex-wrap items-center text-[13px] text-nexus-muted"
           >
             <button
               type="button"
               onClick={() => select(null)}
               aria-current={!current || undefined}
-              className="rounded px-1.5 py-0.5 hover:bg-[#9ED0FF]/10 hover:text-[#c9e4ff] aria-[current]:font-semibold aria-[current]:text-[#c9e4ff]"
+              className="rounded px-1.5 py-0.5 hover:bg-nexus-accent/10 hover:text-nexus-fg aria-[current]:font-semibold aria-[current]:text-nexus-fg"
             >
               {t("verse")}
             </button>
             {trail.map((place, index) => (
               <span key={place.slug} className="flex items-center">
-                <span aria-hidden className="text-[11px] text-[#5c7b96]">
+                <span aria-hidden className="text-[11px] text-nexus-tint-50">
                   ›
                 </span>
                 <button
                   type="button"
                   onClick={() => select(place.slug)}
                   aria-current={index === trail.length - 1 || undefined}
-                  className="rounded px-1.5 py-0.5 text-left hover:bg-[#9ED0FF]/10 hover:text-[#c9e4ff] aria-[current]:font-semibold aria-[current]:text-[#c9e4ff]"
+                  className="rounded px-1.5 py-0.5 text-left hover:bg-nexus-accent/10 hover:text-nexus-fg aria-[current]:font-semibold aria-[current]:text-nexus-fg"
                 >
                   {place.name}
                 </button>
@@ -923,7 +923,7 @@ export function StarMap({
                     type="button"
                     onClick={() => select(slug)}
                     aria-pressed={current?.system === slug}
-                    className="flex items-center gap-1.5 rounded-md border border-transparent px-2 py-1 text-[12.5px] font-medium text-[#86a9c8] hover:border-[#9ED0FF]/20 hover:text-[#c9e4ff] aria-pressed:border-[#9ED0FF]/50 aria-pressed:bg-[#9ED0FF]/15 aria-pressed:text-[#c9e4ff]"
+                    className="flex items-center gap-1.5 rounded-md border border-transparent px-2 py-1 text-[12.5px] font-medium text-nexus-muted hover:border-nexus-accent/20 hover:text-nexus-fg aria-pressed:border-nexus-accent/50 aria-pressed:bg-nexus-accent/15 aria-pressed:text-nexus-fg"
                   >
                     <i
                       aria-hidden
@@ -969,7 +969,7 @@ export function StarMap({
 
       {/* Zoom, recadrage et échelle, à côté du panneau */}
       <div className="pointer-events-none absolute right-3 bottom-[calc(42%+1.5rem)] flex flex-col items-end gap-2 md:top-3 md:right-[21.5rem] md:bottom-3 md:justify-between">
-        <div className="pointer-events-auto grid overflow-hidden rounded-xl border border-[#9ED0FF]/20 bg-[#092f49]/80 backdrop-blur-md">
+        <div className="pointer-events-auto grid overflow-hidden rounded-xl border border-nexus-accent/20 bg-nexus-bg/80 backdrop-blur-md">
           <button
             type="button"
             aria-label={t("zoomIn")}
@@ -984,7 +984,7 @@ export function StarMap({
             aria-label={t("zoomOut")}
             title={t("zoomOut")}
             onClick={() => scene.current?.zoomBy(1 / 0.6)}
-            className={`${mapButton} border-t border-[#9ED0FF]/20`}
+            className={`${mapButton} border-t border-nexus-accent/20`}
           >
             −
           </button>
@@ -993,7 +993,7 @@ export function StarMap({
             aria-label={t("recenter")}
             title={t("recenter")}
             onClick={() => scene.current?.recenter()}
-            className={`${mapButton} border-t border-[#9ED0FF]/20`}
+            className={`${mapButton} border-t border-nexus-accent/20`}
           >
             <svg
               viewBox="0 0 16 16"
@@ -1014,7 +1014,7 @@ export function StarMap({
       <aside
         ref={panel}
         aria-live="polite"
-        className="absolute inset-x-3 bottom-3 flex max-h-[42%] flex-col overflow-hidden rounded-xl border border-[#9ED0FF]/20 bg-[#092f49]/80 backdrop-blur-md md:inset-x-auto md:top-3 md:right-3 md:max-h-none md:w-80"
+        className="absolute inset-x-3 bottom-3 flex max-h-[42%] flex-col overflow-hidden rounded-xl border border-nexus-accent/20 bg-nexus-bg/80 backdrop-blur-md md:inset-x-auto md:top-3 md:right-3 md:max-h-none md:w-80"
       >
         {followed ? (
           <PlayerCard
@@ -1023,16 +1023,16 @@ export function StarMap({
             onClose={() => setPlayerId(null)}
           />
         ) : (
-          <div className="relative grid grid-cols-[minmax(0,1fr)] gap-1.5 border-b border-[#9ED0FF]/20 px-4 pt-4 pb-3">
+          <div className="relative grid grid-cols-[minmax(0,1fr)] gap-1.5 border-b border-nexus-accent/20 px-4 pt-4 pb-3">
             <button
               type="button"
               aria-expanded={!folded}
               onClick={() => setFolded(!folded)}
-              className="absolute top-2.5 right-3 rounded-md border border-[#9ED0FF]/25 px-2 py-1 text-xs text-[#86a9c8] md:hidden"
+              className="absolute top-2.5 right-3 rounded-md border border-nexus-accent/25 px-2 py-1 text-xs text-nexus-muted md:hidden"
             >
               {folded ? t("unfold") : t("fold")}
             </button>
-            <p className="flex items-center gap-2 pr-16 font-mono text-[10.5px] tracking-[0.12em] text-[#86a9c8] uppercase">
+            <p className="flex items-center gap-2 pr-16 font-mono text-[10.5px] tracking-[0.12em] text-nexus-muted uppercase">
               <i
                 aria-hidden
                 className="size-2 rounded-full"
@@ -1051,7 +1051,7 @@ export function StarMap({
               <dl className="flex flex-wrap gap-x-4 gap-y-1">
                 {facts.map(([value, label]) => (
                   <div key={label} className="grid">
-                    <dt className="order-2 text-[10.5px] tracking-[0.08em] text-[#5c7b96] uppercase">
+                    <dt className="order-2 text-[10.5px] tracking-[0.08em] text-nexus-tint-50 uppercase">
                       {label}
                     </dt>
                     <dd className="font-mono text-[13px] tabular-nums">
@@ -1070,7 +1070,7 @@ export function StarMap({
             )}
             {current?.marker && (
               <div className="grid gap-1.5 text-[13px]">
-                <p className="flex w-fit items-center gap-1.5 rounded-full border border-[#9ED0FF]/25 px-2 py-0.5 text-[11.5px]">
+                <p className="flex w-fit items-center gap-1.5 rounded-full border border-nexus-accent/25 px-2 py-0.5 text-[11.5px]">
                   <i
                     aria-hidden
                     className="size-2 rounded-full"
@@ -1088,7 +1088,7 @@ export function StarMap({
                     {current.marker.note}
                   </p>
                 )}
-                <p className="text-xs text-[#86a9c8]">
+                <p className="text-xs text-nexus-muted">
                   {current.marker.owner
                     ? t("markerBy", {
                         owner: current.marker.owner,
@@ -1107,10 +1107,10 @@ export function StarMap({
               </div>
             )}
             {current?.approx && (
-              <p className="text-xs text-[#86a9c8]">{t("approx")}</p>
+              <p className="text-xs text-nexus-muted">{t("approx")}</p>
             )}
             {current && !current.world && (
-              <p className="text-xs text-[#86a9c8]">{t("unplaced")}</p>
+              <p className="text-xs text-nexus-muted">{t("unplaced")}</p>
             )}
             {current && (
               <div className="mt-1 flex flex-wrap gap-1.5">
@@ -1123,7 +1123,7 @@ export function StarMap({
                         : null,
                     )
                   }
-                  className="rounded-md border border-[#9ED0FF]/50 px-2.5 py-1 text-xs font-medium hover:bg-[#9ED0FF]/15"
+                  className="rounded-md border border-nexus-accent/50 px-2.5 py-1 text-xs font-medium hover:bg-nexus-accent/15"
                 >
                   {t("up")}
                 </button>
@@ -1131,14 +1131,14 @@ export function StarMap({
                   href={
                     current.marker ? "/marqueurs" : `/lieux/${current.slug}`
                   }
-                  className="rounded-md border border-[#9ED0FF]/20 px-2.5 py-1 text-xs font-medium text-[#86a9c8] hover:bg-[#9ED0FF]/15 hover:text-[#c9e4ff]"
+                  className="rounded-md border border-nexus-accent/20 px-2.5 py-1 text-xs font-medium text-nexus-muted hover:bg-nexus-accent/15 hover:text-nexus-fg"
                 >
                   {current.marker ? t("openMarkers") : t("openPlace")}
                 </Link>
                 {surfaceHref && (current === body || current.normal) && (
                   <Link
                     href={surfaceHref}
-                    className="rounded-md border border-[#9ED0FF]/50 bg-[#9ED0FF]/15 px-2.5 py-1 text-xs font-semibold hover:bg-[#9ED0FF]/25"
+                    className="rounded-md border border-nexus-accent/50 bg-nexus-accent/15 px-2.5 py-1 text-xs font-semibold hover:bg-nexus-accent/25"
                   >
                     {t("surfaceMap")}
                   </Link>
@@ -1148,7 +1148,7 @@ export function StarMap({
             {current && rank >= 0 && siblings.length > 1 && (
               <nav
                 aria-label={t("siblings")}
-                className="mt-1 flex items-center justify-between gap-2 text-xs text-[#86a9c8]"
+                className="mt-1 flex items-center justify-between gap-2 text-xs text-nexus-muted"
               >
                 {([-1, 1] as const).map((offset) => (
                   <button
@@ -1157,7 +1157,7 @@ export function StarMap({
                     onClick={() => select(sibling(offset)!.slug)}
                     onPointerEnter={() => highlight(sibling(offset)!.slug)}
                     onPointerLeave={() => highlight(null)}
-                    className={`flex min-w-0 flex-1 items-center gap-1 rounded-md px-1.5 py-1 hover:bg-[#9ED0FF]/10 hover:text-[#c9e4ff] ${offset < 0 ? "-ml-1.5" : "order-3 -mr-1.5 flex-row-reverse"}`}
+                    className={`flex min-w-0 flex-1 items-center gap-1 rounded-md px-1.5 py-1 hover:bg-nexus-accent/10 hover:text-nexus-fg ${offset < 0 ? "-ml-1.5" : "order-3 -mr-1.5 flex-row-reverse"}`}
                     title={sibling(offset)!.name}
                   >
                     <span aria-hidden>{offset < 0 ? "‹" : "›"}</span>
@@ -1209,7 +1209,7 @@ export function StarMap({
                   <h3 className="mb-2 flex items-baseline justify-between text-[11px] font-semibold tracking-[0.1em] text-[#ffc76a] uppercase">
                     {t("yourItems")}
                     {inventory && lotCount > 0 && (
-                      <small className="font-mono text-[11px] font-normal tracking-normal text-[#5c7b96] normal-case">
+                      <small className="font-mono text-[11px] font-normal tracking-normal text-nexus-tint-50 normal-case">
                         {t("lotsSummary", {
                           lots: lotCount,
                           places: lots.length,
@@ -1218,17 +1218,17 @@ export function StarMap({
                     )}
                   </h3>
                   {!inventory ? (
-                    <div className="grid gap-2.5 rounded-lg border border-dashed border-[#9ED0FF]/40 p-3 text-[13px] leading-relaxed text-[#86a9c8]">
+                    <div className="grid gap-2.5 rounded-lg border border-dashed border-nexus-accent/40 p-3 text-[13px] leading-relaxed text-nexus-muted">
                       {t("signInHint")}
                       <Link
                         href="/login"
-                        className="justify-self-start rounded-md border border-[#9ED0FF]/50 px-2.5 py-1 text-xs font-medium text-[#c9e4ff] hover:bg-[#9ED0FF]/15"
+                        className="justify-self-start rounded-md border border-nexus-accent/50 px-2.5 py-1 text-xs font-medium text-nexus-fg hover:bg-nexus-accent/15"
                       >
                         {t("signIn")}
                       </Link>
                     </div>
                   ) : lotCount === 0 ? (
-                    <p className="text-[13px] text-[#86a9c8]">
+                    <p className="text-[13px] text-nexus-muted">
                       {current
                         ? t("noItemsHere", { place: current.name })
                         : t("noItems")}
@@ -1239,7 +1239,7 @@ export function StarMap({
                         group.best !== undefined ? (
                           <div
                             key={group.key}
-                            className="grid gap-1.5 border-b border-[#9ED0FF]/10 py-2"
+                            className="grid gap-1.5 border-b border-nexus-accent/10 py-2"
                           >
                             <div className="flex items-baseline justify-between gap-2">
                               <span className="min-w-0 truncate text-[13.5px] font-medium">
@@ -1248,14 +1248,14 @@ export function StarMap({
                               <span className="shrink-0 font-mono text-[12.5px] tabular-nums">
                                 {format.number(group.total)}
                                 {group.unit ? ` ${group.unit}` : ""}
-                                <span className="text-[#5c7b96]">
+                                <span className="text-nexus-tint-50">
                                   {" · "}
                                   {t("bestQuality", { quality: group.best })}
                                 </span>
                               </span>
                             </div>
                             {/* La qualité de 0 à 1000 ; un trait par lot, plus épais quand il pèse plus. */}
-                            <div className="relative h-2.5 rounded-[3px] bg-[#9ED0FF]/[0.08]">
+                            <div className="relative h-2.5 rounded-[3px] bg-nexus-accent/[0.08]">
                               {group.lots.map((entry) => {
                                 const { lot, quantity } = entry;
                                 const width =
@@ -1304,7 +1304,7 @@ export function StarMap({
                         ),
                       )}
                       {pageRows.some((group) => group.best !== undefined) && (
-                        <p className="mt-1.5 font-mono text-[10.5px] text-[#5c7b96]">
+                        <p className="mt-1.5 font-mono text-[10.5px] text-nexus-tint-50">
                           {t("qualityLegend")}
                         </p>
                       )}
@@ -1314,11 +1314,11 @@ export function StarMap({
                     <Pager page={page} pages={pages} onPage={setPage} />
                   )}
                   {inventory && !current && offMap > 0 && (
-                    <p className="mt-2 text-xs text-[#5c7b96]">
+                    <p className="mt-2 text-xs text-nexus-tint-50">
                       {t("offMap", { count: offMap })}{" "}
                       <Link
                         href="/inventory"
-                        className="underline hover:text-[#c9e4ff]"
+                        className="underline hover:text-nexus-fg"
                       >
                         {t("openInventory")}
                       </Link>
@@ -1336,14 +1336,14 @@ export function StarMap({
                 )}
 
                 <section className="px-4 pt-4">
-                  <h3 className="mb-1 flex items-baseline justify-between text-[11px] font-semibold tracking-[0.1em] text-[#86a9c8] uppercase">
+                  <h3 className="mb-1 flex items-baseline justify-between text-[11px] font-semibold tracking-[0.1em] text-nexus-muted uppercase">
                     {t("contains")}
-                    <small className="font-mono font-normal text-[#5c7b96]">
+                    <small className="font-mono font-normal text-nexus-tint-50">
                       {children.length}
                     </small>
                   </h3>
                   {children.length === 0 ? (
-                    <p className="text-[13px] leading-relaxed text-[#86a9c8]">
+                    <p className="text-[13px] leading-relaxed text-nexus-muted">
                       {biome ? t("nothingInBiome") : t("nothingInside")}
                     </p>
                   ) : (
@@ -1359,7 +1359,7 @@ export function StarMap({
                         : group.slice(0, GROUP_PREVIEW);
                       return (
                         <div key={type}>
-                          <p className="mt-2.5 mb-1 flex justify-between text-[11.5px] text-[#5c7b96]">
+                          <p className="mt-2.5 mb-1 flex justify-between text-[11.5px] text-nexus-tint-50">
                             <span>
                               {type !== "region"
                                 ? t(`groups.${type}`)
@@ -1400,7 +1400,7 @@ export function StarMap({
                                   new Set(previous).add(key),
                                 )
                               }
-                              className="py-1 text-xs text-[#9ed0ff] hover:underline"
+                              className="py-1 text-xs text-nexus-accent hover:underline"
                             >
                               {t("showMore", {
                                 count: group.length - shown.length,
@@ -1419,7 +1419,7 @@ export function StarMap({
       </aside>
 
       {/* Légende */}
-      <div className="pointer-events-none absolute bottom-3 left-3 hidden gap-1.5 rounded-xl border border-[#9ED0FF]/20 bg-[#092f49]/75 px-3 py-2.5 text-xs text-[#86a9c8] backdrop-blur-md md:grid">
+      <div className="pointer-events-none absolute bottom-3 left-3 hidden gap-1.5 rounded-xl border border-nexus-accent/20 bg-nexus-bg/75 px-3 py-2.5 text-xs text-nexus-muted backdrop-blur-md md:grid">
         <div className="flex flex-wrap gap-x-3 gap-y-1">
           <span className="inline-flex items-center gap-1.5">
             <i
@@ -1481,13 +1481,13 @@ export function StarMap({
             {t("legend.items")}
           </span>
         </div>
-        <p className="text-[11.5px] text-[#5c7b96]">{t("legend.hint")}</p>
+        <p className="text-[11.5px] text-nexus-tint-50">{t("legend.hint")}</p>
       </div>
       {tip &&
         createPortal(
           <div
             role="tooltip"
-            className="pointer-events-none fixed z-50 -translate-y-full rounded-md border border-[#ffc76a]/40 bg-[#061a2b] px-2 py-1 font-mono text-[11.5px] whitespace-nowrap text-[#c9e4ff] shadow-lg"
+            className="pointer-events-none fixed z-50 -translate-y-full rounded-md border border-[#ffc76a]/40 bg-nexus-shade-11 px-2 py-1 font-mono text-[11.5px] whitespace-nowrap text-nexus-fg shadow-lg"
             // Près du bord droit de l'écran, l'infobulle s'aligne à droite du
             // trait plutôt que de déborder.
             style={

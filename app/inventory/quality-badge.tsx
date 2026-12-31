@@ -11,9 +11,9 @@ function qualityTier(quality: number) {
     return { pill: "bg-amber-400/12 text-amber-300", bar: "bg-amber-300" };
   }
   if (quality >= 500) {
-    return { pill: "bg-[#9ED0FF]/12 text-[#9ED0FF]", bar: "bg-[#9ED0FF]" };
+    return { pill: "bg-nexus-accent/12 text-nexus-accent", bar: "bg-nexus-accent" };
   }
-  return { pill: "bg-[#7E9FB7]/15 text-[#A9BFD0]", bar: "bg-[#A9BFD0]" };
+  return { pill: "bg-nexus-dim/15 text-nexus-tint-77", bar: "bg-nexus-tint-77" };
 }
 
 export function QualityBadge({ quality }: { quality: number }) {
@@ -35,7 +35,7 @@ export function QualityBadge({ quality }: { quality: number }) {
       </span>
       <span
         aria-hidden
-        className="h-1 w-12 overflow-hidden rounded-full bg-[#9ED0FF]/12"
+        className="h-1 w-12 overflow-hidden rounded-full bg-nexus-accent/12"
       >
         <span
           className={cn("block h-full rounded-full", tier.bar)}

@@ -92,7 +92,7 @@ async function Presentation({
   return (
     <section
       aria-labelledby="event-presentation"
-      className="space-y-4 rounded-xl border border-[#9ED0FF]/15 bg-[#0E2C45] p-5"
+      className="space-y-4 rounded-xl border border-nexus-accent/15 bg-nexus-shade-29 p-5"
     >
       <div className="flex flex-wrap items-baseline gap-2.5">
         <h2 id="event-presentation" className="text-lg font-semibold">
@@ -109,10 +109,10 @@ async function Presentation({
         {facts.map((fact) => (
           <div
             key={fact.label}
-            className="flex flex-col rounded-lg border border-[#9ED0FF]/12 bg-[#030912]/30 px-3 py-2"
+            className="flex flex-col rounded-lg border border-nexus-accent/12 bg-nexus-shade-2/30 px-3 py-2"
           >
             <dt className="text-xs text-muted-foreground">{fact.label}</dt>
-            <dd className="font-semibold text-[#E3F1FF]">{fact.value}</dd>
+            <dd className="font-semibold text-nexus-ink">{fact.value}</dd>
             {fact.extra}
           </div>
         ))}
@@ -133,7 +133,7 @@ async function Guide({
   return (
     <section
       aria-labelledby="event-guide"
-      className="space-y-5 rounded-xl border border-[#9ED0FF]/15 bg-[#0E2C45] p-5"
+      className="space-y-5 rounded-xl border border-nexus-accent/15 bg-nexus-shade-29 p-5"
     >
       <div className="flex flex-wrap items-center gap-3">
         <div className="min-w-60 flex-1 space-y-0.5">
@@ -146,7 +146,7 @@ async function Guide({
         </div>
         <Link
           href={`${guidePath}?section=new`}
-          className="inline-flex h-8 items-center gap-1.5 rounded-lg bg-[#2670D3] px-3 text-[13px] font-semibold text-white hover:bg-[#2569C4]"
+          className="inline-flex h-8 items-center gap-1.5 rounded-lg bg-nexus-tint-48 px-3 text-[13px] font-semibold text-white hover:bg-nexus-tint-45"
         >
           <PencilSquareIcon className="size-4" />
           {t("addSection")}
@@ -154,7 +154,7 @@ async function Guide({
       </div>
 
       {event.guide.length === 0 ? (
-        <p className="rounded-lg border border-dashed border-[#9ED0FF]/28 p-4 text-sm text-nexus">
+        <p className="rounded-lg border border-dashed border-nexus-accent/28 p-4 text-sm text-nexus">
           {t("guideEmpty")}
         </p>
       ) : (
@@ -165,7 +165,7 @@ async function Guide({
                 <a
                   key={section.id}
                   href={`#g-${section.id}`}
-                  className="rounded-full border border-[#9ED0FF]/28 px-3 py-1 text-[12.5px] text-nexus no-underline hover:border-[#9ED0FF]/50"
+                  className="rounded-full border border-nexus-accent/28 px-3 py-1 text-[12.5px] text-nexus no-underline hover:border-nexus-accent/50"
                 >
                   {section.title}
                 </a>
@@ -176,10 +176,10 @@ async function Guide({
             <article
               key={section.id}
               id={`g-${section.id}`}
-              className="scroll-mt-4 space-y-2 border-t border-[#9ED0FF]/12 pt-4"
+              className="scroll-mt-4 space-y-2 border-t border-nexus-accent/12 pt-4"
             >
               <div className="flex flex-wrap items-baseline gap-2.5">
-                <h3 className="font-semibold text-[#E3F1FF]">{section.title}</h3>
+                <h3 className="font-semibold text-nexus-ink">{section.title}</h3>
                 <Link
                   href={`${guidePath}?section=${section.id}`}
                   className="ml-auto text-xs"
@@ -211,7 +211,7 @@ async function Missions({
   return (
     <section
       aria-labelledby="event-missions"
-      className="space-y-3 rounded-xl border border-[#9ED0FF]/15 bg-[#0E2C45] p-5"
+      className="space-y-3 rounded-xl border border-nexus-accent/15 bg-nexus-shade-29 p-5"
     >
       <div className="flex flex-wrap items-center gap-2.5">
         <h2 id="event-missions" className="text-lg font-semibold">
@@ -222,7 +222,7 @@ async function Missions({
           prefetch={false}
           rel="nofollow"
           href={`${timelinePath(event.slug)}/modifier#missions`}
-          className="ml-auto inline-flex h-8 items-center rounded-lg border border-[#9ED0FF]/28 px-3 text-[13px] font-semibold text-[#CCE7FF] hover:bg-[#0B3A5A]"
+          className="ml-auto inline-flex h-8 items-center rounded-lg border border-nexus-accent/28 px-3 text-[13px] font-semibold text-nexus-bright hover:bg-nexus-panel"
         >
           {t("addMission")}
         </Link>
@@ -233,7 +233,7 @@ async function Missions({
         <div className="overflow-x-auto">
           <table className="w-full min-w-[640px] text-left text-[13px]">
             <thead className="text-muted-foreground">
-              <tr className="border-b border-[#9ED0FF]/20">
+              <tr className="border-b border-nexus-accent/20">
                 <th className="px-2.5 py-2 font-medium">{t("contract")}</th>
                 <th className="px-2.5 py-2 font-medium">{t("track")}</th>
                 <th className="px-2.5 py-2 font-medium">{t("conditions")}</th>
@@ -243,24 +243,24 @@ async function Missions({
             </thead>
             <tbody>
               {missions.map((mission, index) => (
-                <tr key={index} className="border-b border-[#9ED0FF]/10 align-top">
+                <tr key={index} className="border-b border-nexus-accent/10 align-top">
                   <td className="px-2.5 py-2.5">
                     {mission.missionId && titles[mission.missionId] ? (
                       <Link href={`/missions/${mission.missionId}`}>
                         {titles[mission.missionId]}
                       </Link>
                     ) : (
-                      <span className="text-[#E3F1FF]">{mission.name ?? "—"}</span>
+                      <span className="text-nexus-ink">{mission.name ?? "—"}</span>
                     )}
                   </td>
                   <td className="px-2.5 py-2.5">{mission.track ?? "—"}</td>
                   <td className="px-2.5 py-2.5 text-muted-foreground">
                     {mission.conditions ?? "—"}
                   </td>
-                  <td className="px-2.5 py-2.5 text-right font-mono text-[#E3F1FF]">
+                  <td className="px-2.5 py-2.5 text-right font-mono text-nexus-ink">
                     {mission.points !== undefined ? format.number(mission.points) : "—"}
                   </td>
-                  <td className="px-2.5 py-2.5 text-right font-mono text-[#E3F1FF]">
+                  <td className="px-2.5 py-2.5 text-right font-mono text-nexus-ink">
                     {mission.auec !== undefined ? format.number(mission.auec) : "—"}
                   </td>
                 </tr>
@@ -331,7 +331,7 @@ export default async function TimelineEventPage({ params, searchParams }: Props)
         priority
         className="flex min-h-64 flex-col justify-end rounded-2xl sm:min-h-72"
       >
-        <div className="relative z-10 flex flex-col gap-2.5 bg-gradient-to-t from-[#030912]/85 to-transparent p-5 sm:p-7">
+        <div className="relative z-10 flex flex-col gap-2.5 bg-gradient-to-t from-nexus-shade-2/85 to-transparent p-5 sm:p-7">
           <div className="flex flex-wrap gap-2">
             <StatusBadge
               status={status}
@@ -347,11 +347,11 @@ export default async function TimelineEventPage({ params, searchParams }: Props)
             ))}
             <Tag>{tType(event.type)}</Tag>
           </div>
-          <h1 className="text-3xl font-bold leading-tight text-[#E3F1FF] sm:text-4xl">
+          <h1 className="text-3xl font-bold leading-tight text-nexus-ink sm:text-4xl">
             {event.name}
           </h1>
           {event.startAt && (
-            <p className="font-mono text-sm text-[#CCE7FF]">
+            <p className="font-mono text-sm text-nexus-bright">
               {range} ·{" "}
               {tTimeline("verseYear", {
                 year: new Date(event.startAt).getUTCFullYear() + 930,
@@ -369,7 +369,7 @@ export default async function TimelineEventPage({ params, searchParams }: Props)
 
       <nav
         aria-label={t("sections")}
-        className="flex gap-0.5 overflow-x-auto border-b border-[#9ED0FF]/18"
+        className="flex gap-0.5 overflow-x-auto border-b border-nexus-accent/18"
       >
         {tabs.map((entry) => (
           <Link
@@ -379,8 +379,8 @@ export default async function TimelineEventPage({ params, searchParams }: Props)
             aria-current={tab === entry.id ? "page" : undefined}
             className={`-mb-px whitespace-nowrap border-b-2 px-3.5 py-2.5 font-medium no-underline ${
               tab === entry.id
-                ? "border-[#9ED0FF] text-[#E3F1FF]"
-                : "border-transparent text-nexus hover:text-[#E3F1FF]"
+                ? "border-nexus-accent text-nexus-ink"
+                : "border-transparent text-nexus hover:text-nexus-ink"
             }`}
           >
             {entry.label}
@@ -433,7 +433,7 @@ export default async function TimelineEventPage({ params, searchParams }: Props)
         <aside className="flex flex-[1_1_300px] flex-col gap-4">
           <section
             aria-labelledby="event-dates"
-            className="space-y-2.5 rounded-xl border border-[#9ED0FF]/15 bg-[#0E2C45] p-5"
+            className="space-y-2.5 rounded-xl border border-nexus-accent/15 bg-nexus-shade-29 p-5"
           >
             <h2 id="event-dates" className="text-[15px] font-semibold">
               {t("dates")}
@@ -468,14 +468,14 @@ export default async function TimelineEventPage({ params, searchParams }: Props)
           {event.sources.length > 0 && (
             <section
               aria-labelledby="event-sources"
-              className="rounded-xl border border-[#9ED0FF]/15 bg-[#0E2C45] p-5"
+              className="rounded-xl border border-nexus-accent/15 bg-nexus-shade-29 p-5"
             >
               <h2 id="event-sources" className="mb-1.5 text-[15px] font-semibold">
                 {t("sources")}
               </h2>
               <ul>
                 {event.sources.map((source) => (
-                  <li key={source.url} className="border-t border-[#9ED0FF]/10 first:border-t-0">
+                  <li key={source.url} className="border-t border-nexus-accent/10 first:border-t-0">
                     <a
                       href={source.url}
                       target="_blank"
@@ -484,7 +484,7 @@ export default async function TimelineEventPage({ params, searchParams }: Props)
                     >
                       <Tag>{tSource(source.kind)}</Tag>
                       <span className="min-w-0">
-                        <span className="block font-medium text-[#E3F1FF]">
+                        <span className="block font-medium text-nexus-ink">
                           {source.title}
                           <ArrowTopRightOnSquareIcon className="ml-1 inline size-3.5 align-[-2px] text-muted-foreground" />
                         </span>
@@ -501,7 +501,7 @@ export default async function TimelineEventPage({ params, searchParams }: Props)
 
           <section
             aria-labelledby="event-authors"
-            className="space-y-2.5 rounded-xl border border-[#9ED0FF]/15 bg-[#0E2C45] p-5"
+            className="space-y-2.5 rounded-xl border border-nexus-accent/15 bg-nexus-shade-29 p-5"
           >
             <h2 id="event-authors" className="text-[15px] font-semibold">
               {t("authors")}
@@ -513,7 +513,7 @@ export default async function TimelineEventPage({ params, searchParams }: Props)
                 {authors.map((author) => (
                   <li
                     key={author.userId}
-                    className="rounded-full border border-[#9ED0FF]/25 px-2.5 py-0.5 text-xs"
+                    className="rounded-full border border-nexus-accent/25 px-2.5 py-0.5 text-xs"
                   >
                     {author.name}
                   </li>
@@ -522,7 +522,7 @@ export default async function TimelineEventPage({ params, searchParams }: Props)
             )}
             <Link
               href={`${base}/guide?section=new`}
-              className="flex h-8 items-center justify-center rounded-lg bg-[#2670D3] px-3 text-[13px] font-semibold text-white no-underline hover:bg-[#2569C4]"
+              className="flex h-8 items-center justify-center rounded-lg bg-nexus-tint-48 px-3 text-[13px] font-semibold text-white no-underline hover:bg-nexus-tint-45"
             >
               {t("contribute")}
             </Link>
@@ -532,7 +532,7 @@ export default async function TimelineEventPage({ params, searchParams }: Props)
           {Object.keys(refs.related).length > 0 && (
             <section
               aria-labelledby="event-related"
-              className="space-y-2 rounded-xl border border-[#9ED0FF]/15 bg-[#0E2C45] p-5"
+              className="space-y-2 rounded-xl border border-nexus-accent/15 bg-nexus-shade-29 p-5"
             >
               <h2 id="event-related" className="text-[15px] font-semibold">
                 {t("related")}

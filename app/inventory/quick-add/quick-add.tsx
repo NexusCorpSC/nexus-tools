@@ -59,10 +59,10 @@ type Status =
   | { kind: "merge"; row: QuickAddRow; from: number; to: number };
 
 const CELL =
-  "h-10 w-full rounded-none border-0 bg-transparent px-3 text-sm shadow-none dark:bg-transparent focus-visible:bg-[#0B3A5A] focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#9ED0FF]";
+  "h-10 w-full rounded-none border-0 bg-transparent px-3 text-sm shadow-none dark:bg-transparent focus-visible:bg-nexus-panel focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-nexus-accent";
 
 const KBD =
-  "rounded bg-[#0B3A5A] px-1.5 py-0.5 font-mono text-[11px] text-[#C9E4FF]";
+  "rounded bg-nexus-panel px-1.5 py-0.5 font-mono text-[11px] text-nexus-fg";
 
 /**
  * A number as a French spreadsheet writes it too: "1 234,5", thousands split
@@ -467,11 +467,11 @@ export function QuickAddTable() {
       <TooltipCapture onLots={addCaptured} />
 
       {/* Defaults */}
-      <div className="flex flex-wrap items-center gap-x-6 gap-y-3 rounded-xl border border-[#9ED0FF]/14 bg-[#0A2A42] px-4 py-3">
-        <span className="text-xs font-semibold tracking-wider text-[#7E9FB7] uppercase">
+      <div className="flex flex-wrap items-center gap-x-6 gap-y-3 rounded-xl border border-nexus-accent/14 bg-nexus-shade-26 px-4 py-3">
+        <span className="text-xs font-semibold tracking-wider text-nexus-dim uppercase">
           {t("quickAddDefaults")}
         </span>
-        <div className="flex items-center gap-2 text-sm text-[#7E9FB7]">
+        <div className="flex items-center gap-2 text-sm text-nexus-dim">
           <span id="quick-add-default-location">{t("fieldLocation")}</span>
           <div className="w-64">
             <LocationCombobox
@@ -479,11 +479,11 @@ export function QuickAddTable() {
               onChange={setDefaultLocation}
               placeholder={t("fieldLocationPlaceholder")}
               aria-label={t("fieldLocation")}
-              inputClassName="h-8 bg-[#092F49]"
+              inputClassName="h-8 bg-nexus-bg"
             />
           </div>
         </div>
-        <label className="flex items-center gap-2 text-sm text-[#7E9FB7]">
+        <label className="flex items-center gap-2 text-sm text-nexus-dim">
           {t("fieldQuality")}
           <Input
             inputMode="numeric"
@@ -491,28 +491,28 @@ export function QuickAddTable() {
             onChange={(e) => setDefaultQuality(e.target.value)}
             placeholder="—"
             aria-invalid={!defaultQualityValid || undefined}
-            className="h-8 w-20 bg-[#092F49] text-right font-mono"
+            className="h-8 w-20 bg-nexus-bg text-right font-mono"
           />
         </label>
-        <label className="flex items-center gap-2 text-sm text-[#7E9FB7]">
+        <label className="flex items-center gap-2 text-sm text-nexus-dim">
           {t("fieldUnit")}
           <Input
             value={defaultUnit}
             onChange={(e) => setDefaultUnit(e.target.value)}
             placeholder={t("fieldUnitPlaceholder")}
-            className="h-8 w-28 bg-[#092F49]"
+            className="h-8 w-28 bg-nexus-bg"
           />
         </label>
-        <label className="flex items-center gap-2 text-sm text-[#7E9FB7]">
+        <label className="flex items-center gap-2 text-sm text-nexus-dim">
           {t("fieldDescription")}
           <Input
             value={defaultDescription}
             onChange={(e) => setDefaultDescription(e.target.value)}
             placeholder={t("fieldDescriptionPlaceholder")}
-            className="h-8 w-72 bg-[#092F49]"
+            className="h-8 w-72 bg-nexus-bg"
           />
         </label>
-        <label className="flex cursor-pointer items-center gap-2 text-sm text-[#C9E4FF]">
+        <label className="flex cursor-pointer items-center gap-2 text-sm text-nexus-fg">
           <input
             type="checkbox"
             checked={defaultOrg}
@@ -521,11 +521,11 @@ export function QuickAddTable() {
               setDefaultOrg(next);
               setRows((prev) => prev.map((row) => ({ ...row, orgVisible: next })));
             }}
-            className="size-3.5 accent-[#9ED0FF]"
+            className="size-3.5 accent-nexus-accent"
           />
           {t("orgVisibleShort")}
         </label>
-        <div className="ml-auto flex flex-wrap gap-x-4 gap-y-1 text-xs text-[#7E9FB7]">
+        <div className="ml-auto flex flex-wrap gap-x-4 gap-y-1 text-xs text-nexus-dim">
           <span>
             <kbd className={KBD}>Tab</kbd> {t("quickAddHintTab")}
           </span>
@@ -542,10 +542,10 @@ export function QuickAddTable() {
       </div>
 
       {/* Table */}
-      <div className="overflow-x-auto rounded-xl border border-[#9ED0FF]/18 bg-[#0A2A42] lg:overflow-visible">
+      <div className="overflow-x-auto rounded-xl border border-nexus-accent/18 bg-nexus-shade-26 lg:overflow-visible">
         <table className="w-full min-w-[1000px] border-collapse text-sm">
           <thead>
-            <tr className="border-b border-[#9ED0FF]/18 bg-[#092F49] text-left text-xs font-semibold tracking-wide text-[#7E9FB7] uppercase">
+            <tr className="border-b border-nexus-accent/18 bg-nexus-bg text-left text-xs font-semibold tracking-wide text-nexus-dim uppercase">
               <th scope="col" className="w-10 py-2.5 text-center font-semibold">
                 #
               </th>
@@ -584,11 +584,11 @@ export function QuickAddTable() {
                   key={row.key}
                   onKeyDown={handleRowKeyDown(row, index)}
                   className={cn(
-                    "border-b border-[#9ED0FF]/10 [&>td+td]:border-l [&>td+td]:border-[#9ED0FF]/10",
+                    "border-b border-nexus-accent/10 [&>td+td]:border-l [&>td+td]:border-nexus-accent/10",
                     status.kind === "error" && "bg-red-400/5",
                   )}
                 >
-                  <td className="text-center font-mono text-xs text-[#4F7390]">
+                  <td className="text-center font-mono text-xs text-nexus-tint-47">
                     {index + 1}
                   </td>
                   <td>
@@ -670,7 +670,7 @@ export function QuickAddTable() {
                         update(row.key, { orgVisible: e.target.checked })
                       }
                       aria-label={t("orgVisibleShort")}
-                      className="size-3.5 accent-[#9ED0FF]"
+                      className="size-3.5 accent-nexus-accent"
                     />
                   </td>
                   <td className="px-3 text-xs">
@@ -681,7 +681,7 @@ export function QuickAddTable() {
                       type="button"
                       onClick={() => removeRow(row.key)}
                       aria-label={t("quickAddRemoveRow")}
-                      className="inline-flex size-8 items-center justify-center rounded-md text-[#7E9FB7] hover:bg-red-400/10 hover:text-red-300"
+                      className="inline-flex size-8 items-center justify-center rounded-md text-nexus-dim hover:bg-red-400/10 hover:text-red-300"
                     >
                       <XMarkIcon className="size-4" />
                     </button>
@@ -694,7 +694,7 @@ export function QuickAddTable() {
         <button
           type="button"
           onClick={addRow}
-          className="flex h-11 w-full items-center gap-2 px-4 text-sm text-[#7E9FB7] hover:bg-[#9ED0FF]/5 hover:text-[#CCE7FF]"
+          className="flex h-11 w-full items-center gap-2 px-4 text-sm text-nexus-dim hover:bg-nexus-accent/5 hover:text-nexus-bright"
         >
           <PlusIcon className="size-4" />
           {t("quickAddAddRow")}
@@ -702,7 +702,7 @@ export function QuickAddTable() {
       </div>
 
       {/* Summary */}
-      <div className="sticky bottom-4 flex flex-wrap items-center gap-x-5 gap-y-3 rounded-xl border border-[#9ED0FF]/20 bg-[#092F49] px-4 py-3 shadow-lg shadow-black/30">
+      <div className="sticky bottom-4 flex flex-wrap items-center gap-x-5 gap-y-3 rounded-xl border border-nexus-accent/20 bg-nexus-bg px-4 py-3 shadow-lg shadow-black/30">
         <div className="flex flex-wrap gap-4 text-sm">
           <span>
             <strong className="text-emerald-300">{ready.length}</strong>{" "}
@@ -717,19 +717,19 @@ export function QuickAddTable() {
             {t("quickAddSummaryErrors", { count: errors })}
           </span>
         </div>
-        <p className="flex-1 text-xs text-[#7E9FB7]">
+        <p className="flex-1 text-xs text-nexus-dim">
           {error ? (
             <span className="text-red-300">{error}</span>
           ) : errors > 0 ? (
             t("quickAddErrorsKept")
           ) : null}
         </p>
-        <Button asChild variant="outline" className="border-[#9ED0FF]/35 bg-transparent">
+        <Button asChild variant="outline" className="border-nexus-accent/35 bg-transparent">
           <Link href="/inventory">{t("cancel")}</Link>
         </Button>
         <Button onClick={submit} disabled={ready.length === 0 || submitting}>
           {submitting ? t("saving") : t("quickAddSubmit", { count: ready.length })}
-          <kbd className="rounded bg-[#061E30]/15 px-1.5 py-0.5 font-mono text-[11px]">
+          <kbd className="rounded bg-nexus-deep/15 px-1.5 py-0.5 font-mono text-[11px]">
             Ctrl ↵
           </kbd>
         </Button>
@@ -771,7 +771,7 @@ function RowStatus({
       );
     case "new":
       return (
-        <span className="flex items-center gap-1.5 text-[#7E9FB7]">
+        <span className="flex items-center gap-1.5 text-nexus-dim">
           <CheckIcon className="size-4 shrink-0 text-emerald-300" />
           <span className="truncate">{status.message}</span>
         </span>

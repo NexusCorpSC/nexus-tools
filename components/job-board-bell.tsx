@@ -84,16 +84,16 @@ export function JobBoardBell({
           </span>
           <BriefcaseIcon aria-hidden="true" className="size-5.5" />
           {unseen > 0 && (
-            <span className="absolute -top-1 -right-1 flex h-5 min-w-5 items-center justify-center rounded-full bg-[#F5C46B] px-1 text-xs font-bold text-[#062338]">
+            <span className="absolute -top-1 -right-1 flex h-5 min-w-5 items-center justify-center rounded-full bg-[#F5C46B] px-1 text-xs font-bold text-nexus-abyss">
               {unseen > 9 ? "9+" : unseen}
             </span>
           )}
         </button>
       </PopoverTrigger>
       <PopoverContent align="end" className="w-96 max-w-[calc(100vw-2rem)] p-0">
-        <div className="flex items-center justify-between border-b border-[#9ED0FF]/15 px-4 py-2.5">
+        <div className="flex items-center justify-between border-b border-nexus-accent/15 px-4 py-2.5">
           <span className="text-sm font-semibold">{t("title")}</span>
-          <Link href="/orgs" className="text-xs text-[#CCE7FF] hover:underline">
+          <Link href="/orgs" className="text-xs text-nexus-bright hover:underline">
             {t("openOrgs")}
           </Link>
         </div>
@@ -104,13 +104,13 @@ export function JobBoardBell({
         ) : data.notices.length === 0 ? (
           <p className="px-4 py-3 text-sm text-white/60">{t("empty")}</p>
         ) : (
-          <ul className="max-h-[60vh] divide-y divide-[#9ED0FF]/10 overflow-y-auto">
+          <ul className="max-h-[60vh] divide-y divide-nexus-accent/10 overflow-y-auto">
             {data.notices.map((notice) => (
               <li key={notice.id}>
                 <Link
                   href={notice.path}
                   className={cn(
-                    "block space-y-1 px-4 py-3 text-sm hover:bg-[#9ED0FF]/8",
+                    "block space-y-1 px-4 py-3 text-sm hover:bg-nexus-accent/8",
                     !notice.seen && "bg-[#F5C46B]/8",
                   )}
                 >
@@ -127,7 +127,7 @@ export function JobBoardBell({
           </ul>
         )}
         {data && (
-          <label className="flex cursor-pointer items-start gap-2 border-t border-[#9ED0FF]/15 px-4 py-2.5 text-xs text-[#A9CDEE]">
+          <label className="flex cursor-pointer items-start gap-2 border-t border-nexus-accent/15 px-4 py-2.5 text-xs text-nexus-soft">
             <input
               type="checkbox"
               checked={!data.alertsOff}

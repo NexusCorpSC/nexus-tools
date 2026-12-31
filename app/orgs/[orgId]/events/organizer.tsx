@@ -132,7 +132,7 @@ export function OrganizerSummary({
         <div className="space-y-1.5">
           <Link
             href={eventHref(event)}
-            className="inline-flex items-center gap-1.5 text-sm text-[#9ED0FF] hover:text-[#CFE8FF]"
+            className="inline-flex items-center gap-1.5 text-sm text-nexus-accent hover:text-nexus-tint-92"
           >
             <ArrowLeft className="size-4" />
             {event.title}
@@ -279,7 +279,7 @@ export function OrganizerSummary({
                 {shown.map((registration) => (
                   <tr
                     key={registration.userId}
-                    className="border-t border-[#9ED0FF]/10 align-top"
+                    className="border-t border-nexus-accent/10 align-top"
                   >
                     <td className="py-2.5 pr-4 font-medium">
                       {registration.name}
@@ -314,7 +314,7 @@ export function OrganizerSummary({
         )}
 
         {summary.withdrawn.length > 0 ? (
-          <details className="rounded-xl bg-[#071A2B]/60 px-4 py-3 text-sm">
+          <details className="rounded-xl bg-nexus-shade-12/60 px-4 py-3 text-sm">
             <summary className="cursor-pointer text-white/75">
               {t("withdrawn", { count: summary.withdrawn.length })}
             </summary>
@@ -408,7 +408,7 @@ function SquadCard({
           <h2 className="text-lg font-semibold">{t("squadCreated")}</h2>
           <p className="text-sm text-white/70">
             {t("squadCreatedDetail", { name: squad.name, count: squadCount })}{" "}
-            <span className="rounded-md bg-[#071A2B] px-2 py-0.5 font-mono text-[#9ED0FF]">
+            <span className="rounded-md bg-nexus-shade-12 px-2 py-0.5 font-mono text-nexus-accent">
               {squad.code}
             </span>
           </p>
@@ -428,7 +428,7 @@ function SquadCard({
   return (
     <section
       id="escouade"
-      className="flex scroll-mt-6 flex-wrap items-center justify-between gap-4 rounded-2xl border border-dashed border-[#9ED0FF]/35 p-5"
+      className="flex scroll-mt-6 flex-wrap items-center justify-between gap-4 rounded-2xl border border-dashed border-nexus-accent/35 p-5"
     >
       <div className="max-w-xl space-y-1">
         <h2 className="text-lg font-semibold">{t("squadTitle")}</h2>
@@ -488,7 +488,7 @@ function RoleBar({
       <span className="truncate text-sm">
         <RoleTag role={role} />
       </span>
-      <div className="relative h-2.5 overflow-hidden rounded-full bg-[#071A2B]">
+      <div className="relative h-2.5 overflow-hidden rounded-full bg-nexus-shade-12">
         {role?.wanted ? (
           <div
             className="absolute inset-y-0 left-0 rounded-full border border-dashed border-[#F2B880]/50"
@@ -498,7 +498,7 @@ function RoleBar({
         <div
           className={cn(
             "absolute inset-y-0 left-0 rounded-full",
-            missing > 0 ? "bg-[#F2B880]" : "bg-[#9ED0FF]",
+            missing > 0 ? "bg-[#F2B880]" : "bg-nexus-accent",
           )}
           style={{ width: `${(count / max) * 100}%` }}
         />
@@ -532,8 +532,8 @@ function FilterPill({
       className={cn(
         "h-8 rounded-full border px-3 text-sm",
         pressed
-          ? "border-[#9ED0FF] bg-[#9ED0FF]/15 text-white"
-          : "border-[#9ED0FF]/20 text-white/75 hover:border-[#9ED0FF]/45",
+          ? "border-nexus-accent bg-nexus-accent/15 text-white"
+          : "border-nexus-accent/20 text-white/75 hover:border-nexus-accent/45",
       )}
     >
       {children}

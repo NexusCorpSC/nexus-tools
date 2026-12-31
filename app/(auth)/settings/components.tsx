@@ -80,7 +80,7 @@ export function LeaderboardVisibilityToggle({
         checked={hidden}
         disabled={pending}
         onChange={(event) => toggle(event.target.checked)}
-        className="mt-0.5 size-4 accent-[#9ED0FF]"
+        className="mt-0.5 size-4 accent-nexus-accent"
       />
       <span>
         Masquer mon nom du classement des contributeurs

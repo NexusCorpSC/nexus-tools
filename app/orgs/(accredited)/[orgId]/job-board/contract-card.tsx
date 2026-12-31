@@ -52,23 +52,23 @@ export async function ContractCard({ contract }: { contract: OrgContract }) {
   return (
     <article
       className={cn(
-        "flex min-w-0 flex-col gap-2.5 rounded-xl border bg-[#163F5E] p-3.5",
+        "flex min-w-0 flex-col gap-2.5 rounded-xl border bg-nexus-shade-39 p-3.5",
         contract.supply
           ? "border-[#7FF0D0] shadow-[inset_0_0_0_1px_rgba(127,240,208,0.25)]"
           : contract.myPart?.engaged
             ? "border-[#F5C46B]/60"
-            : "border-[#9ED0FF]/15",
+            : "border-nexus-accent/15",
       )}
     >
       <div className="flex items-start gap-2">
         <KindIcon kind={contract.kind} className="mt-0.5 shrink-0" />
         <div className="min-w-0">
-          <h3 className="text-base leading-tight font-semibold text-[#E3F1FF]">
+          <h3 className="text-base leading-tight font-semibold text-nexus-ink">
             <Link href={href} className="hover:underline focus:outline-hidden focus-visible:underline">
               {contract.title}
             </Link>
           </h3>
-          <span className="text-[11.5px] text-[#7E9FB7]">
+          <span className="text-[11.5px] text-nexus-dim">
             {t(`kinds.${contract.kind}`)} · {t(`modes.${contract.mode}`)}
             {contract.recurrence && ` · ${t("recurring", { days: contract.recurrence.periodDays })}`}
           </span>
@@ -101,7 +101,7 @@ export async function ContractCard({ contract }: { contract: OrgContract }) {
 
       <div className="space-y-1">
         <ContractProgress contract={contract} label={t("progress.label")} />
-        <p className="flex flex-wrap gap-x-3 font-mono text-[11.5px] text-[#A9CDEE]">
+        <p className="flex flex-wrap gap-x-3 font-mono text-[11.5px] text-nexus-soft">
           <span className="text-[#F5C46B]">
             {t("progress.validated", { value: qty(contract.validated), target: qty(contract.target, contract.unit) })}
           </span>

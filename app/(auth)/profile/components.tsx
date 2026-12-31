@@ -31,7 +31,7 @@ export function Initial({
   return (
     <div
       aria-hidden
-      className={`flex shrink-0 items-center justify-center rounded-full bg-[#1F5A86] font-semibold text-[#E3F1FF] ${className}`}
+      className={`flex shrink-0 items-center justify-center rounded-full bg-nexus-shade-43 font-semibold text-nexus-ink ${className}`}
     >
       {name.slice(0, 1).toUpperCase()}
     </div>
@@ -114,7 +114,7 @@ export function AvatarUpdateComponent({
         disabled={pending}
         aria-label={t("changeAvatar")}
         title={t("changeAvatar")}
-        className="absolute -right-1 -bottom-1 flex size-9 items-center justify-center rounded-full border-3 border-[#0B3A5A] bg-[#CCE7FF] text-[#092F49] hover:bg-white disabled:opacity-60"
+        className="absolute -right-1 -bottom-1 flex size-9 items-center justify-center rounded-full border-3 border-nexus-panel bg-nexus-bright text-nexus-bg hover:bg-white disabled:opacity-60"
       >
         <CameraIcon className="size-4" />
       </button>
@@ -159,7 +159,7 @@ export function NameUpdateComponent({ currentName }: { currentName: string }) {
           size="icon-sm"
           aria-label={t("edit")}
           title={t("edit")}
-          className="text-[#A9CDEE] hover:bg-[#9ED0FF]/10 hover:text-[#E3F1FF]"
+          className="text-nexus-soft hover:bg-nexus-accent/10 hover:text-nexus-ink"
         >
           <PencilIcon />
         </Button>
@@ -246,7 +246,7 @@ export function CopyButton({
       onClick={() => void copy()}
       aria-label={label}
       title={copied ? t("copied") : label}
-      className={`text-[#A9CDEE] hover:bg-[#9ED0FF]/10 hover:text-[#E3F1FF] ${className}`}
+      className={`text-nexus-soft hover:bg-nexus-accent/10 hover:text-nexus-ink ${className}`}
     >
       <Icon />
     </Button>

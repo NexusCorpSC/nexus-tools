@@ -215,7 +215,7 @@ export default async function PlacePage({
   ];
 
   return (
-    <div className="m-2 mx-auto max-w-5xl space-y-6 rounded-2xl border border-[#9ED0FF]/15 bg-[#0B3A5A]/60 p-6 shadow-xl shadow-black/20 backdrop-blur-sm">
+    <div className="m-2 mx-auto max-w-5xl space-y-6 rounded-2xl border border-nexus-accent/15 bg-nexus-panel/60 p-6 shadow-xl shadow-black/20 backdrop-blur-sm">
       <PlaceBreadcrumb ancestors={place.ancestors} name={place.name} />
 
       <div className="flex items-start justify-between gap-2">
@@ -254,12 +254,12 @@ export default async function PlacePage({
       <OpenContributionsBanner type="place" slug={place.slug} />
 
       {place.imageUrl && (
-        <div className="relative flex min-h-24 w-full items-center justify-center overflow-hidden rounded-xl border border-[#9ED0FF]/15">
+        <div className="relative flex min-h-24 w-full items-center justify-center overflow-hidden rounded-xl border border-nexus-accent/15">
           <ImageCover imageUrl={place.imageUrl} name={place.name} priority />
         </div>
       )}
 
-      <div className="flex flex-wrap overflow-hidden rounded-xl border border-[#9ED0FF]/15 bg-[#092F49]/35">
+      <div className="flex flex-wrap overflow-hidden rounded-xl border border-nexus-accent/15 bg-nexus-bg/35">
         <KeyFigure label={t("factType")} value={t(`types.${place.type}`)} />
         {place.systemName && (
           <KeyFigure label={t("factSystem")} value={place.systemName} />
@@ -279,7 +279,7 @@ export default async function PlacePage({
         Des liens plutôt qu'un état local : un onglet se partage, revient avec
         le bouton Précédent, et la page reste rendue côté serveur.
       */}
-      <div className="flex flex-wrap gap-1 border-b border-[#9ED0FF]/18">
+      <div className="flex flex-wrap gap-1 border-b border-nexus-accent/18">
         {tabs.map((entry) => (
           <Link
             key={entry.key}
@@ -294,7 +294,7 @@ export default async function PlacePage({
           >
             {entry.label}
             {!!entry.count && (
-              <span className="rounded-full bg-[#9ED0FF]/16 px-1.5 py-px text-[11px] font-semibold">
+              <span className="rounded-full bg-nexus-accent/16 px-1.5 py-px text-[11px] font-semibold">
                 {entry.count}
               </span>
             )}
@@ -367,7 +367,7 @@ export default async function PlacePage({
                   <li key={item.slug}>
                     <Link
                       href={`/items/${item.slug}`}
-                      className="inline-block rounded-full border border-[#9ED0FF]/20 bg-white/5 px-2.5 py-1 text-xs hover:bg-white/10"
+                      className="inline-block rounded-full border border-nexus-accent/20 bg-white/5 px-2.5 py-1 text-xs hover:bg-white/10"
                     >
                       {item.name}
                     </Link>
@@ -509,7 +509,7 @@ export default async function PlacePage({
               </div>
             </div>
           ) : (
-            <div className="flex flex-col items-center gap-3 rounded-xl border border-dashed border-[#9ED0FF]/25 bg-[#092F49]/35 px-6 py-12 text-center">
+            <div className="flex flex-col items-center gap-3 rounded-xl border border-dashed border-nexus-accent/25 bg-nexus-bg/35 px-6 py-12 text-center">
               <MapIcon className="size-8 text-muted-foreground" />
               <p className="text-base font-semibold">
                 {t("noPlan", { name: place.name })}
@@ -552,10 +552,10 @@ export default async function PlacePage({
         </div>
       )}
 
-      <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[#9ED0FF]/15 pt-4">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-t border-nexus-accent/15 pt-4">
         <ListLink
           href="/lieux"
-          className="inline-flex h-9 items-center rounded-md border border-[#9ED0FF]/30 px-4 text-sm font-medium text-nexus hover:bg-white/5"
+          className="inline-flex h-9 items-center rounded-md border border-nexus-accent/30 px-4 text-sm font-medium text-nexus hover:bg-white/5"
         >
           {t("backToPlaces")}
         </ListLink>

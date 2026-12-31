@@ -79,14 +79,14 @@ export default async function RequestsBoardPage({
     <div className={PAGE_PANEL}>
       <RememberListUrl />
       <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
-        <h1 className="text-2xl font-bold text-[#E3F1FF]">{t("title")}</h1>
+        <h1 className="text-2xl font-bold text-nexus-ink">{t("title")}</h1>
         <Link prefetch={false} rel="nofollow" href="/demandes/new" className={cn(REQ_BUTTON, "ml-auto")}>
           {t("publish")}
         </Link>
         <p className={cn("basis-full text-sm", MUTED)}>{t("subtitle")}</p>
       </div>
 
-      <nav className="flex flex-wrap gap-1 border-b border-[#9ED0FF]/15" aria-label={t("tabs.label")}>
+      <nav className="flex flex-wrap gap-1 border-b border-nexus-accent/15" aria-label={t("tabs.label")}>
         {tabs.map((tab) => (
           <Link
             key={tab.id}
@@ -95,8 +95,8 @@ export default async function RequestsBoardPage({
             className={cn(
               "px-3 py-2 text-sm",
               view === tab.id
-                ? "text-[#E3F1FF] shadow-[inset_0_-2px_0_#FFB98A]"
-                : "text-[#A9CDEE] hover:text-[#E3F1FF]",
+                ? "text-nexus-ink shadow-[inset_0_-2px_0_#FFB98A]"
+                : "text-nexus-soft hover:text-nexus-ink",
             )}
           >
             {tab.label}
@@ -129,15 +129,15 @@ export default async function RequestsBoardPage({
               <li key={offer.id}>
                 <Link
                   href={`/demandes/${offer.requestId}#offre-${offer.id}`}
-                  className="flex flex-wrap items-center gap-x-3 gap-y-1 rounded-xl border border-[#9ED0FF]/20 bg-[#092F49]/50 px-4 py-3 transition-colors hover:border-[#9ED0FF]/50"
+                  className="flex flex-wrap items-center gap-x-3 gap-y-1 rounded-xl border border-nexus-accent/20 bg-nexus-bg/50 px-4 py-3 transition-colors hover:border-nexus-accent/50"
                 >
-                  <span className="min-w-0 font-semibold text-[#E3F1FF]">
+                  <span className="min-w-0 font-semibold text-nexus-ink">
                     {offer.request.name}
                   </span>
                   <span className={cn("text-xs", MUTED)}>
                     {t("offers.to", { name: offer.request.userName })}
                   </span>
-                  <span className="font-mono text-xs text-[#E3F1FF]">
+                  <span className="font-mono text-xs text-nexus-ink">
                     {quantityLabel(offer.quantity, offer.request.unit)}
                     {offer.quality !== undefined && ` · Q ${offer.quality}`}
                     {offer.unitPrice !== undefined &&
@@ -190,7 +190,7 @@ async function Board({ userId, search }: { userId: ObjectId; search: Search }) {
           </label>
           <MagnifyingGlassIcon
             aria-hidden="true"
-            className="pointer-events-none absolute top-2 left-2.5 size-5 text-[#9ED0FF]/75"
+            className="pointer-events-none absolute top-2 left-2.5 size-5 text-nexus-accent/75"
           />
           <input
             id="requests-q"
@@ -225,8 +225,8 @@ async function Board({ userId, search }: { userId: ObjectId; search: Search }) {
       </div>
 
       {requests.length === 0 ? (
-        <div className="rounded-xl border border-dashed border-[#9ED0FF]/25 px-4 py-8 text-center">
-          <p className="text-sm text-[#A9CDEE]">{t("emptyBoard")}</p>
+        <div className="rounded-xl border border-dashed border-nexus-accent/25 px-4 py-8 text-center">
+          <p className="text-sm text-nexus-soft">{t("emptyBoard")}</p>
           <Link prefetch={false} rel="nofollow" href="/demandes/new" className="mt-3 inline-block text-sm font-medium text-[#FFB98A] hover:underline">
             {t("emptyBoardCta")}
           </Link>

@@ -11,7 +11,7 @@ export const PlanetMapLoader = dynamic(
   {
     ssr: false,
     loading: () => (
-      <div className="h-[420px] animate-pulse rounded-xl border border-[#9ED0FF]/15 bg-[#030912] md:h-[560px]" />
+      <div className="h-[420px] animate-pulse rounded-xl border border-nexus-accent/15 bg-nexus-shade-2 md:h-[560px]" />
     ),
   },
 );

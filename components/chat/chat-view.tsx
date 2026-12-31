@@ -254,7 +254,7 @@ export function ChatView({
         aria-live="polite"
       >
         {messages.length === 0 && (
-          <div className="mx-auto flex max-w-md flex-col items-center gap-3 py-8 text-center text-sm text-[#8FB1D6]">
+          <div className="mx-auto flex max-w-md flex-col items-center gap-3 py-8 text-center text-sm text-nexus-tint-71">
             <Image
               alt=""
               src="/nexus_logo_square.png"
@@ -262,7 +262,7 @@ export function ChatView({
               height={48}
               className="size-12 drop-shadow-[0_0_18px_rgb(58_160_220/0.45)]"
             />
-            <p className="text-base font-semibold text-[#EAF3FF]">
+            <p className="text-base font-semibold text-nexus-tint-96">
               {t("emptyTitle")}
             </p>
             <p>{t("emptyHint")}</p>
@@ -276,7 +276,7 @@ export function ChatView({
                     <button
                       type="button"
                       onClick={() => send(t(`suggestions.${key}`))}
-                      className="rounded-lg bg-[#1E6AA8] px-3 py-1.5 text-left text-sm text-white transition hover:bg-[#2386C8] focus:outline-hidden focus-visible:ring-2 focus-visible:ring-[#CFE9FF]"
+                      className="rounded-lg bg-nexus-shade-44 px-3 py-1.5 text-left text-sm text-white transition hover:bg-nexus-tint-54 focus:outline-hidden focus-visible:ring-2 focus-visible:ring-nexus-tint-93"
                     >
                       {t(`suggestions.${key}`)}
                     </button>
@@ -297,7 +297,7 @@ export function ChatView({
           />
         ))}
         {chatStatus === "submitted" && (
-          <p className="flex items-center gap-2 text-xs text-[#8FB1D6]">
+          <p className="flex items-center gap-2 text-xs text-nexus-tint-71">
             <Loader2 className="size-3.5 animate-spin" aria-hidden />
             {t("thinking")}
           </p>
@@ -348,11 +348,11 @@ export function ChatView({
           <div className="space-y-2">
             {status.voice && voice.state !== "idle" && (
               <p
-                className="flex items-center gap-2 px-1 text-xs text-[#8FD0FF]"
+                className="flex items-center gap-2 px-1 text-xs text-nexus-tint-81"
                 role="status"
               >
                 {voice.state === "recording" ? (
-                  <span className="size-2 animate-pulse rounded-full bg-[#8FD0FF] shadow-[0_0_8px_#8FD0FF]" />
+                  <span className="size-2 animate-pulse rounded-full bg-nexus-tint-81 shadow-[0_0_8px_#8FD0FF]" />
                 ) : (
                   <Loader2 className="size-3.5 animate-spin" aria-hidden />
                 )}
@@ -406,7 +406,7 @@ export function ChatView({
                   pendingApproval ? t("placeholderApproval") : t("placeholder")
                 }
                 aria-label={t("placeholder")}
-                className="field-sizing-content max-h-40 min-h-10 flex-1 resize-none rounded-2xl border border-[#8FD0FF]/35 bg-transparent px-4 py-2 text-sm text-[#EAF3FF] outline-none placeholder:text-[#6E93BC] focus-visible:border-[#8FD0FF]/70"
+                className="field-sizing-content max-h-40 min-h-10 flex-1 resize-none rounded-2xl border border-nexus-tint-81/35 bg-transparent px-4 py-2 text-sm text-nexus-tint-96 outline-none placeholder:text-nexus-tint-60 focus-visible:border-nexus-tint-81/70"
               />
               {status.voice &&
                 (voice.speaking ? (
@@ -428,7 +428,7 @@ export function ChatView({
                     variant="outline"
                     className={
                       voice.state === "recording"
-                        ? "chat-orb rounded-full border-transparent text-white ring-4 ring-[#3AA0DC]/25 hover:text-white"
+                        ? "chat-orb rounded-full border-transparent text-white ring-4 ring-nexus-tint-63/25 hover:text-white"
                         : "rounded-full"
                     }
                     disabled={!canTalk || voice.state === "transcribing"}

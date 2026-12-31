@@ -40,7 +40,7 @@ export function LayersMenu({ layers }: { layers: MapLayer[] }) {
   );
   return (
     <Popover>
-      <PopoverTrigger className="flex items-center gap-1.5 rounded-md border border-[#9ED0FF]/25 px-2.5 py-1 text-[12.5px] font-medium text-[#c9e4ff] hover:bg-[#9ED0FF]/10 data-[state=open]:bg-[#9ED0FF]/15">
+      <PopoverTrigger className="flex items-center gap-1.5 rounded-md border border-nexus-accent/25 px-2.5 py-1 text-[12.5px] font-medium text-nexus-fg hover:bg-nexus-accent/10 data-[state=open]:bg-nexus-accent/15">
         {t("title")}
         {off > 0 && (
           <span className="font-mono text-[11px] text-[#ffc76a]">
@@ -50,7 +50,7 @@ export function LayersMenu({ layers }: { layers: MapLayer[] }) {
       </PopoverTrigger>
       <PopoverContent
         align="start"
-        className="grid w-64 gap-2.5 border-[#9ED0FF]/25 bg-[#061a2b]/95 p-3 text-[#c9e4ff]"
+        className="grid w-64 gap-2.5 border-nexus-accent/25 bg-nexus-shade-11/95 p-3 text-nexus-fg"
       >
         {layers.map((layer) => (
           <div key={layer.key} className="grid gap-1.5">
@@ -79,7 +79,7 @@ export function LayersMenu({ layers }: { layers: MapLayer[] }) {
                     type="button"
                     aria-pressed={group.shown}
                     onClick={group.onToggle}
-                    className="flex max-w-full items-center gap-1.5 rounded-full border border-[#9ED0FF]/20 px-2 py-0.5 text-[11.5px] aria-[pressed=false]:text-[#7f9db8] aria-[pressed=false]:line-through"
+                    className="flex max-w-full items-center gap-1.5 rounded-full border border-nexus-accent/20 px-2 py-0.5 text-[11.5px] aria-[pressed=false]:text-nexus-tint-64 aria-[pressed=false]:line-through"
                   >
                     {group.color && (
                       <i

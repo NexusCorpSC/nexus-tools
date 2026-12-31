@@ -237,7 +237,7 @@ export function ItemNameCombobox({
           id={listId}
           role="listbox"
           aria-label={ariaLabel}
-          className="absolute z-50 mt-1 max-h-60 w-full min-w-64 overflow-auto rounded-lg border border-[#9ED0FF]/25 bg-popover py-1 text-popover-foreground shadow-xl shadow-black/40"
+          className="absolute z-50 mt-1 max-h-60 w-full min-w-64 overflow-auto rounded-lg border border-nexus-accent/25 bg-popover py-1 text-popover-foreground shadow-xl shadow-black/40"
         >
           {suggestions.map((suggestion, index) => (
             <div
@@ -252,17 +252,17 @@ export function ItemNameCombobox({
               onClick={() => pick(suggestion.name)}
               className={cn(
                 "flex cursor-pointer items-center gap-2 px-3 py-2 text-sm",
-                index === highlighted && "bg-[#9ED0FF]/10",
+                index === highlighted && "bg-nexus-accent/10",
               )}
             >
               <CubeIcon
                 className={cn(
                   "size-4 shrink-0",
-                  suggestion.held ? "text-[#9ED0FF]" : "text-[#7E9FB7]",
+                  suggestion.held ? "text-nexus-accent" : "text-nexus-dim",
                 )}
               />
               <span className="truncate">{suggestion.name}</span>
-              <span className="ml-auto shrink-0 pl-2 text-xs text-[#7E9FB7]">
+              <span className="ml-auto shrink-0 pl-2 text-xs text-nexus-dim">
                 {suggestion.held
                   ? t("itemNameHeld")
                   : suggestion.kind

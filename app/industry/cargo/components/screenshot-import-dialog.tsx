@@ -179,7 +179,7 @@ export default function ScreenshotImportDialog({
                 void readImage(file);
               }
             }}
-            className="rounded-lg border border-dashed border-[#9ED0FF]/30 bg-[#0B3A5A]/40 p-4 text-center"
+            className="rounded-lg border border-dashed border-nexus-accent/30 bg-nexus-panel/40 p-4 text-center"
           >
             <input
               ref={inputRef}
@@ -195,7 +195,7 @@ export default function ScreenshotImportDialog({
               }}
             />
 
-            <p className="text-sm text-[#9ED0FF]/80">{t("screenshotDrop")}</p>
+            <p className="text-sm text-nexus-accent/80">{t("screenshotDrop")}</p>
 
             <Button
               type="button"
@@ -219,7 +219,7 @@ export default function ScreenshotImportDialog({
           )}
 
           {status === "reading" && (
-            <p className="text-sm text-[#9ED0FF]/80">
+            <p className="text-sm text-nexus-accent/80">
               {t("screenshotReading", { progress })}
             </p>
           )}
@@ -256,7 +256,7 @@ export default function ScreenshotImportDialog({
                 </p>
 
                 {objectives.length > 0 && (
-                  <pre className="max-h-32 overflow-auto rounded-md bg-[#0B3A5A]/60 px-3 py-2 font-mono text-xs text-[#C9E4FF]">
+                  <pre className="max-h-32 overflow-auto rounded-md bg-nexus-panel/60 px-3 py-2 font-mono text-xs text-nexus-fg">
                     {quickEntry}
                   </pre>
                 )}

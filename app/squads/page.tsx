@@ -46,7 +46,7 @@ export default async function SquadsPage() {
 
   if (!session?.user?.id) {
     return (
-      <div className="m-2 mx-auto max-w-3xl space-y-4 rounded-2xl border border-[#9ED0FF]/15 bg-[#0B3A5A]/60 p-4 shadow-xl shadow-black/20 backdrop-blur-sm sm:p-6">
+      <div className="m-2 mx-auto max-w-3xl space-y-4 rounded-2xl border border-nexus-accent/15 bg-nexus-panel/60 p-4 shadow-xl shadow-black/20 backdrop-blur-sm sm:p-6">
         <h1 className="mb-4 text-2xl font-bold">{t("title")}</h1>
 
         <p>{t("connectToUse")}</p>
@@ -64,7 +64,7 @@ export default async function SquadsPage() {
   ]);
 
   return (
-    <div className="m-2 mx-auto max-w-3xl space-y-4 rounded-2xl border border-[#9ED0FF]/15 bg-[#0B3A5A]/60 p-4 shadow-xl shadow-black/20 backdrop-blur-sm sm:p-6">
+    <div className="m-2 mx-auto max-w-3xl space-y-4 rounded-2xl border border-nexus-accent/15 bg-nexus-panel/60 p-4 shadow-xl shadow-black/20 backdrop-blur-sm sm:p-6">
       <Breadcrumb>
         <BreadcrumbList>
           <BreadcrumbItem>

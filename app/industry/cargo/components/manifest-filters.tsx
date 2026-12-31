@@ -71,7 +71,7 @@ export default function ManifestFiltersBar({
   ];
 
   return (
-    <div className="space-y-2 rounded-lg border border-[#9ED0FF]/15 bg-[#0B3A5A]/40 p-3">
+    <div className="space-y-2 rounded-lg border border-nexus-accent/15 bg-nexus-panel/40 p-3">
       <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
         <div className="space-y-1">
           <Label htmlFor="cargo-search">{t("search")}</Label>
@@ -118,7 +118,7 @@ export default function ManifestFiltersBar({
         ))}
       </div>
 
-      <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[#9ED0FF]/80">
+      <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-nexus-accent/80">
         <span>
           {isFiltered
             ? t("filteredCount", { matchCount, totalCount })

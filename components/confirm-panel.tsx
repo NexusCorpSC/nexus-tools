@@ -87,7 +87,7 @@ export function ConfirmPanel({
   return (
     <section
       className={cn(
-        "space-y-2.5 rounded-xl border border-[#9ED0FF]/14 bg-[#092F49]/35 p-4",
+        "space-y-2.5 rounded-xl border border-nexus-accent/14 bg-nexus-bg/35 p-4",
         className,
       )}
     >

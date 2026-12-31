@@ -35,7 +35,7 @@ function MissionCard({ mission }: { mission: Mission }) {
   return (
     <Link
       href={`/missions/${mission._id}`}
-      className="group flex flex-col rounded-xl border border-[#9ED0FF]/10 bg-[#071E30]/60 p-4 gap-3 hover:border-[#9ED0FF]/30 hover:bg-[#0B2A42]/80 transition-all"
+      className="group flex flex-col rounded-xl border border-nexus-accent/10 bg-nexus-shade-17/60 p-4 gap-3 hover:border-nexus-accent/30 hover:bg-nexus-shade-27/80 transition-all"
     >
       {/* Header */}
       <div className="flex items-start justify-between gap-2">
@@ -238,7 +238,7 @@ export function MissionsExplorer({
           {Array.from({ length: 9 }).map((_, i) => (
             <div
               key={i}
-              className="rounded-xl border border-[#9ED0FF]/10 bg-[#071E30]/60 p-4 h-36 animate-pulse"
+              className="rounded-xl border border-nexus-accent/10 bg-nexus-shade-17/60 p-4 h-36 animate-pulse"
             />
           ))}
         </div>

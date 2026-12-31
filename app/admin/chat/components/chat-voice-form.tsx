@@ -93,8 +93,8 @@ export function ChatVoiceForm({
     onChange: (rates: RatesDraft) => void,
   ) {
     return (
-      <tr className="border-t border-[#9ED0FF]/8">
-        <td className="px-2 py-1.5 text-[#F2F7FC]">{label}</td>
+      <tr className="border-t border-nexus-accent/8">
+        <td className="px-2 py-1.5 text-nexus-white">{label}</td>
         {(["input", "output"] as const).map((key) => (
           <td key={key} className="px-2 py-1.5">
             <Input
@@ -118,16 +118,16 @@ export function ChatVoiceForm({
         event.preventDefault();
         run(false);
       }}
-      className="space-y-4 rounded-xl border border-[#9ED0FF]/14 bg-[#092840]/75 p-4"
+      className="space-y-4 rounded-xl border border-nexus-accent/14 bg-nexus-shade-25/75 p-4"
     >
       <div>
-        <h2 className="text-sm font-semibold uppercase tracking-wide text-[#F2F7FC]/70">
+        <h2 className="text-sm font-semibold uppercase tracking-wide text-nexus-white/70">
           {t("title")}
         </h2>
-        <p className="mt-1 text-xs text-[#F2F7FC]/55">{t("intro")}</p>
+        <p className="mt-1 text-xs text-nexus-white/55">{t("intro")}</p>
         {!hasKey && <p className="mt-2 text-xs text-[#F7D2AE]">{t("noKey")}</p>}
       </div>
-      <label className="flex items-center gap-2 text-sm text-[#F2F7FC]">
+      <label className="flex items-center gap-2 text-sm text-nexus-white">
         <input
           type="checkbox"
           checked={on}
@@ -137,7 +137,7 @@ export function ChatVoiceForm({
         {t("enabled")}
       </label>
       <div className="flex flex-wrap items-end gap-4">
-        <label className="space-y-1 text-sm text-[#F2F7FC]/80">
+        <label className="space-y-1 text-sm text-nexus-white/80">
           <span className="block">{t("speechModel")}</span>
           <select
             value={model}
@@ -153,7 +153,7 @@ export function ChatVoiceForm({
             ))}
           </select>
         </label>
-        <label className="space-y-1 text-sm text-[#F2F7FC]/80">
+        <label className="space-y-1 text-sm text-nexus-white/80">
           <span className="block">{t("voice")}</span>
           <select
             value={selectedVoice}
@@ -169,9 +169,9 @@ export function ChatVoiceForm({
         </label>
       </div>
       <div className="overflow-x-auto">
-        <p className="mb-1 text-xs text-[#F2F7FC]/55">{t("pricingIntro")}</p>
+        <p className="mb-1 text-xs text-nexus-white/55">{t("pricingIntro")}</p>
         <table className="text-sm">
-          <thead className="text-left text-xs uppercase tracking-wide text-[#F2F7FC]/60">
+          <thead className="text-left text-xs uppercase tracking-wide text-nexus-white/60">
             <tr>
               <th className="px-2 py-1.5 font-semibold">{t("model")}</th>
               <th className="px-2 py-1.5 font-semibold">{t("input")}</th>

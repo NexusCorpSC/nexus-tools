@@ -73,7 +73,7 @@ export function OrderControls({
     quote.trim() !== "" && Number.isInteger(quoteValue) && quoteValue >= 0;
 
   return (
-    <div className="space-y-3 border-t border-[#9ED0FF]/15 pt-4">
+    <div className="space-y-3 border-t border-nexus-accent/15 pt-4">
       <label htmlFor="order-message" className="sr-only">
         {t("messageLabel")}
       </label>
@@ -106,7 +106,7 @@ export function OrderControls({
             onChange={(event) => setQuote(event.target.value)}
             disabled={isPending}
           />
-          <span className="text-sm text-[#9ED0FF]/80">aUEC</span>
+          <span className="text-sm text-nexus-accent/80">aUEC</span>
           <Button
             type="button"
             variant="outline"
@@ -116,7 +116,7 @@ export function OrderControls({
             {t("actions.quote")}
           </Button>
           {kind === "DIRECT" && (
-            <p className="w-full text-xs text-[#9ED0FF]/80">
+            <p className="w-full text-xs text-nexus-accent/80">
               {t("quoteHelpDirect")}
             </p>
           )}

@@ -36,8 +36,8 @@ export function AddPlaceChoice({
           checked
             ? value === "private"
               ? "border-[#c4b2ff] bg-[#c4b2ff]/10 ring-1 ring-[#c4b2ff]"
-              : "border-[#9ED0FF] bg-[#9ED0FF]/10 ring-1 ring-[#9ED0FF]"
-            : "border-[#9ED0FF]/25 hover:bg-white/5"
+              : "border-nexus-accent bg-nexus-accent/10 ring-1 ring-nexus-accent"
+            : "border-nexus-accent/25 hover:bg-white/5"
         }`}
       >
         <input
@@ -45,7 +45,7 @@ export function AddPlaceChoice({
           name="place-visibility"
           checked={checked}
           onChange={() => setChoice(value)}
-          className={`mt-1 size-4 ${value === "private" ? "accent-[#c4b2ff]" : "accent-[#C2E2FF]"}`}
+          className={`mt-1 size-4 ${value === "private" ? "accent-[#c4b2ff]" : "accent-nexus-tint-89"}`}
         />
         <span className="space-y-0.5">
           <span className="flex items-center gap-2 text-sm font-semibold">

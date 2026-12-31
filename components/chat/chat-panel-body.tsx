@@ -69,7 +69,7 @@ export default function ChatPanelBody({ onClose }: { onClose: () => void }) {
 
   return (
     <>
-      <header className="flex items-center gap-1 border-b border-[#8CBEFF]/18 px-3 py-2.5">
+      <header className="flex items-center gap-1 border-b border-nexus-tint-76/18 px-3 py-2.5">
         <ChatBrand online={Boolean(granted)} />
         {granted && (
           <Button
@@ -113,7 +113,7 @@ export default function ChatPanelBody({ onClose }: { onClose: () => void }) {
       {failed ? (
         <p className="p-4 text-sm text-[#F7A8A8]">{t("errors.generic")}</p>
       ) : !status || !active ? (
-        <p className="flex items-center gap-2 p-4 text-sm text-[#F2F7FC]/60">
+        <p className="flex items-center gap-2 p-4 text-sm text-nexus-white/60">
           <Loader2 className="size-4 animate-spin" aria-hidden />
           {t("panel.loading")}
         </p>
@@ -123,7 +123,7 @@ export default function ChatPanelBody({ onClose }: { onClose: () => void }) {
         </div>
       ) : (
         <>
-          <div className="border-b border-[#8CBEFF]/18 px-3 py-2">
+          <div className="border-b border-nexus-tint-76/18 px-3 py-2">
             <ChatBudget status={status} />
           </div>
           <ChatView

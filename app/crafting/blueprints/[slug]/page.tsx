@@ -89,7 +89,7 @@ export default async function BlueprintDetailPage({
   const wikeloTrades = await getWikeloTradesForBlueprint(blueprint.slug);
 
   return (
-    <div className="m-2 mx-auto max-w-4xl space-y-6 rounded-2xl border border-[#9ED0FF]/15 bg-[#0B3A5A]/60 p-6 shadow-xl shadow-black/20 backdrop-blur-sm">
+    <div className="m-2 mx-auto max-w-4xl space-y-6 rounded-2xl border border-nexus-accent/15 bg-nexus-panel/60 p-6 shadow-xl shadow-black/20 backdrop-blur-sm">
       <Breadcrumb>
         <BreadcrumbList>
           <BreadcrumbItem>
@@ -129,7 +129,7 @@ export default async function BlueprintDetailPage({
       </div>
 
       {blueprint.imageUrl && (
-        <div className="relative w-full overflow-hidden rounded-xl border border-[#9ED0FF]/15">
+        <div className="relative w-full overflow-hidden rounded-xl border border-nexus-accent/15">
           <BlueprintImageCover
             imageUrl={blueprint.imageUrl}
             name={blueprint.name}
@@ -199,10 +199,10 @@ export default async function BlueprintDetailPage({
             {Object.entries(blueprint.statistics).map(([name, stat]) => (
               <div
                 key={name}
-                className="rounded-lg border border-[#9ED0FF]/15 bg-white/5 px-3 py-2"
+                className="rounded-lg border border-nexus-accent/15 bg-white/5 px-3 py-2"
               >
-                <p className="text-xs text-[#9ED0FF]/75">{name}</p>
-                <p className="text-sm font-semibold text-[#CCE7FF]">
+                <p className="text-xs text-nexus-accent/75">{name}</p>
+                <p className="text-sm font-semibold text-nexus-bright">
                   {stat.value}
                   {stat.unit ? ` ${stat.unit}` : ""}
                 </p>
@@ -215,12 +215,12 @@ export default async function BlueprintDetailPage({
       {/* Recipe */}
       {blueprint.recipe && blueprint.recipe.components.length > 0 && (
         <div>
-          <h2 className="text-sm font-semibold text-[#9ED0FF]/75 uppercase tracking-wide mb-2">
+          <h2 className="text-sm font-semibold text-nexus-accent/75 uppercase tracking-wide mb-2">
             {t("Blueprints.recipe")}
           </h2>
-          <div className="rounded-lg border border-[#9ED0FF]/15 overflow-hidden">
+          <div className="rounded-lg border border-nexus-accent/15 overflow-hidden">
             <table className="w-full text-sm">
-              <thead className="bg-nexus-bg text-nexus-primary border-b border-[#9ED0FF]/15">
+              <thead className="bg-nexus-bg text-nexus-primary border-b border-nexus-accent/15">
                 <tr>
                   <th className="text-left px-4 py-2 text-xs font-semibold  uppercase tracking-wide">
                     {t("Blueprints.recipeComponent")}
@@ -272,7 +272,7 @@ export default async function BlueprintDetailPage({
 
       <Suspense
         fallback={
-          <div className="rounded-xl border border-[#9ED0FF]/15 p-5 animate-pulse h-16" />
+          <div className="rounded-xl border border-nexus-accent/15 p-5 animate-pulse h-16" />
         }
       >
         <BlueprintCraftSection blueprint={blueprint} />
@@ -280,7 +280,7 @@ export default async function BlueprintDetailPage({
 
       <Suspense
         fallback={
-          <div className="rounded-xl border border-[#9ED0FF]/15 p-5 animate-pulse h-16" />
+          <div className="rounded-xl border border-nexus-accent/15 p-5 animate-pulse h-16" />
         }
       >
         <BlueprintOwnershipCard blueprint={blueprint} />
@@ -289,14 +289,14 @@ export default async function BlueprintDetailPage({
       {!blueprint.isDefault && (
         <Suspense
           fallback={
-            <div className="rounded-xl border border-[#9ED0FF]/15  p-5 animate-pulse h-16" />
+            <div className="rounded-xl border border-nexus-accent/15  p-5 animate-pulse h-16" />
           }
         >
           <BlueprintOrgOwnersSection blueprint={blueprint} />
         </Suspense>
       )}
 
-      <p className="text-xs text-[#9ED0FF]/75">
+      <p className="text-xs text-nexus-accent/75">
         Images retrieved from various incredible tools such as{" "}
         <Link href="https://starcitizen.tools/" target="_blank">
           Star Citizen Tools

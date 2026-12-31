@@ -181,8 +181,8 @@ export function PlacePositionField({
             }}
             className={`rounded-md border px-3 py-1.5 text-sm transition-colors ${
               mode === choice.key
-                ? "border-[#C2E2FF]/60 bg-white/10"
-                : "border-[#9ED0FF]/20 hover:bg-white/5"
+                ? "border-nexus-tint-89/60 bg-white/10"
+                : "border-nexus-accent/20 hover:bg-white/5"
             }`}
           >
             {choice.label}
@@ -191,7 +191,7 @@ export function PlacePositionField({
       </div>
 
       {mode !== "none" && (
-        <div className="space-y-3 rounded-lg border border-[#9ED0FF]/15 p-3">
+        <div className="space-y-3 rounded-lg border border-nexus-accent/15 p-3">
           {mode === "body" && (
             <div className="space-y-1.5">
               <Label htmlFor="place-body">{t("body")}</Label>

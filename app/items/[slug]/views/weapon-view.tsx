@@ -88,8 +88,8 @@ function Readout({
   label: string;
 }) {
   return (
-    <div className="clip-notch border border-[#9ED0FF]/14 bg-white/[0.025] p-3.5">
-      <p className="font-mono text-2xl font-bold text-[#F2F7FC]">
+    <div className="clip-notch border border-nexus-accent/14 bg-white/[0.025] p-3.5">
+      <p className="font-mono text-2xl font-bold text-nexus-white">
         {value}
         {unit && <span className="text-[13px] text-nexus/70">{unit}</span>}
       </p>
@@ -224,7 +224,7 @@ export async function WeaponView({
   const peerMax = Math.max(...item.weaponPeers.map((peer) => peer.value), 1);
 
   return (
-    <div className="m-2 mx-auto max-w-4xl overflow-hidden rounded-2xl border border-[#9ED0FF]/15 bg-[#071E2E] shadow-xl shadow-black/35">
+    <div className="m-2 mx-auto max-w-4xl overflow-hidden rounded-2xl border border-nexus-accent/15 bg-nexus-shade-15 shadow-xl shadow-black/35">
       {/* Header slab */}
       <div
         className="relative px-6 pb-5 pt-5"
@@ -262,7 +262,7 @@ export async function WeaponView({
               .join(" · ")
               .toUpperCase()}
           </p>
-          <h1 className="mt-1.5 text-5xl font-extrabold uppercase leading-none tracking-tight text-[#F2F7FC]">
+          <h1 className="mt-1.5 text-5xl font-extrabold uppercase leading-none tracking-tight text-nexus-white">
             {item.name}
           </h1>
           <div className="mt-3.5 flex flex-wrap gap-2">
@@ -277,7 +277,7 @@ export async function WeaponView({
 
       {/* Silhouette band */}
       <div
-        className="relative h-[250px] border-y border-[#9ED0FF]/12"
+        className="relative h-[250px] border-y border-nexus-accent/12"
         style={{
           background:
             "radial-gradient(90% 140% at 20% 100%, rgba(232,71,43,0.12) 0%, rgba(6,25,39,0) 60%), #061927",
@@ -332,13 +332,13 @@ export async function WeaponView({
                         <span className="text-[13px] font-semibold text-nexus-primary">
                           {stat.label}
                         </span>
-                        <span className="font-mono text-[15px] font-bold text-[#F2F7FC]">
+                        <span className="font-mono text-[15px] font-bold text-nexus-white">
                           {format.number(stat.value)}
                           {stat.unit ? ` ${stat.unit}` : ""}
                         </span>
                       </div>
                       {stat.comparable ? (
-                        <div className="relative h-2.5 bg-[#9ED0FF]/10">
+                        <div className="relative h-2.5 bg-nexus-accent/10">
                           <div
                             className="absolute inset-y-0 left-0"
                             style={{
@@ -348,7 +348,7 @@ export async function WeaponView({
                           />
                           {stat.average !== undefined && (
                             <div
-                              className="absolute -inset-y-0.5 w-0.5 bg-[#EAF5FF]/65"
+                              className="absolute -inset-y-0.5 w-0.5 bg-nexus-tint-97/65"
                               style={{
                                 left: `${Math.min(100, (stat.average / stat.max) * 100)}%`,
                               }}
@@ -357,7 +357,7 @@ export async function WeaponView({
                           )}
                         </div>
                       ) : (
-                        <div className="h-2.5 border-b border-dashed border-[#9ED0FF]/25" />
+                        <div className="h-2.5 border-b border-dashed border-nexus-accent/25" />
                       )}
                     </div>
                   ))}
@@ -440,7 +440,7 @@ export async function WeaponView({
             <div>
               <SectionTitle>{tw("fireModes")}</SectionTitle>
               {weapon.fireModes && weapon.fireModes.length > 0 ? (
-                <div className="clip-notch overflow-hidden border border-[#9ED0FF]/14 bg-white/[0.025]">
+                <div className="clip-notch overflow-hidden border border-nexus-accent/14 bg-white/[0.025]">
                   <div className="grid grid-cols-[1.2fr_1fr_1fr_1fr_1fr] px-3.5 py-2 text-[10px] font-bold uppercase tracking-widest text-nexus/60">
                     <span>{tw("modeLabel")}</span>
                     <span className="text-right">{tw("modeRpm")}</span>
@@ -451,9 +451,9 @@ export async function WeaponView({
                   {weapon.fireModes.map((mode) => (
                     <div
                       key={mode.label}
-                      className="grid grid-cols-[1.2fr_1fr_1fr_1fr_1fr] items-center border-t border-[#9ED0FF]/[0.09] px-3.5 py-2.5 text-[13px]"
+                      className="grid grid-cols-[1.2fr_1fr_1fr_1fr_1fr] items-center border-t border-nexus-accent/[0.09] px-3.5 py-2.5 text-[13px]"
                     >
-                      <span className="font-mono text-xs font-bold tracking-[0.12em] text-[#F2F7FC]">
+                      <span className="font-mono text-xs font-bold tracking-[0.12em] text-nexus-white">
                         {mode.label}
                         {isNumber(mode.burstCount) && mode.burstCount > 1 && (
                           <span className="ml-2 font-normal tracking-normal text-nexus/60">
@@ -461,10 +461,10 @@ export async function WeaponView({
                           </span>
                         )}
                       </span>
-                      <span className="text-right font-mono text-[#EAF5FF]">
+                      <span className="text-right font-mono text-nexus-tint-97">
                         {isNumber(mode.rpm) ? format.number(mode.rpm) : "—"}
                       </span>
-                      <span className="text-right font-mono text-[#EAF5FF]">
+                      <span className="text-right font-mono text-nexus-tint-97">
                         {isNumber(mode.dps) ? format.number(mode.dps) : "—"}
                       </span>
                       <span className="text-right font-mono text-nexus/80">
@@ -493,7 +493,7 @@ export async function WeaponView({
             <div>
               <SectionTitle>{tw("spread")}</SectionTitle>
               {weapon.spread || weapon.adsSpread ? (
-                <div className="clip-notch border border-[#9ED0FF]/14 bg-white/[0.025] p-4">
+                <div className="clip-notch border border-nexus-accent/14 bg-white/[0.025] p-4">
                   <div className="grid grid-cols-[1.4fr_1fr_1fr] gap-y-2 text-[13px]">
                     <span />
                     <span className="text-right text-[10px] font-bold uppercase tracking-widest text-nexus/60">
@@ -512,14 +512,14 @@ export async function WeaponView({
                       ] as const
                     ).map(([labelKey, field, unit]) => (
                       <div key={field} className="contents">
-                        <span className="border-t border-[#9ED0FF]/[0.09] pt-2 text-nexus-primary">
+                        <span className="border-t border-nexus-accent/[0.09] pt-2 text-nexus-primary">
                           {tw(labelKey)}
                         </span>
                         {[weapon.spread, weapon.adsSpread].map(
                           (spread, column) => (
                             <span
                               key={column}
-                              className="border-t border-[#9ED0FF]/[0.09] pt-2 text-right font-mono text-[#EAF5FF]"
+                              className="border-t border-nexus-accent/[0.09] pt-2 text-right font-mono text-nexus-tint-97"
                             >
                               {isNumber(spread?.[field])
                                 ? `${format.number(spread[field], { maximumFractionDigits: 2 })}${unit}`
@@ -591,7 +591,7 @@ export async function WeaponView({
 
                   {isNumber(weapon.ammunition.damagePerShot) &&
                     weapon.ammunition.damagePerShot > 0 && (
-                      <div className="clip-notch border border-[#9ED0FF]/14 bg-white/[0.025] p-4">
+                      <div className="clip-notch border border-nexus-accent/14 bg-white/[0.025] p-4">
                         <p className="mb-2 text-[10px] font-bold uppercase tracking-widest text-nexus/60">
                           {tw("falloffTitle")}
                         </p>
@@ -647,7 +647,7 @@ export async function WeaponView({
             {item.weaponPeers.length > 1 && (
               <div>
                 <SectionTitle>{tw("againstClass")}</SectionTitle>
-                <div className="clip-notch border border-[#9ED0FF]/14 bg-white/[0.025] p-4">
+                <div className="clip-notch border border-nexus-accent/14 bg-white/[0.025] p-4">
                   <div className="flex h-36 items-end gap-5">
                     {item.weaponPeers.map((peer) => (
                       <div
@@ -657,7 +657,7 @@ export async function WeaponView({
                         <span
                           className={
                             peer.isCurrent
-                              ? "font-mono text-xs text-[#F2F7FC]"
+                              ? "font-mono text-xs text-nexus-white"
                               : "font-mono text-xs text-nexus/80"
                           }
                         >

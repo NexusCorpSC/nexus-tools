@@ -96,8 +96,8 @@ export function DrawnPlanWorkspace({
   };
 
   return (
-    <div className="fixed inset-0 z-40 flex flex-col bg-[#0B3A5A] text-foreground">
-      <header className="flex h-[52px] flex-shrink-0 items-center gap-4 border-b border-[#9ED0FF]/15 bg-[#0E4468] px-4">
+    <div className="fixed inset-0 z-40 flex flex-col bg-nexus-panel text-foreground">
+      <header className="flex h-[52px] flex-shrink-0 items-center gap-4 border-b border-nexus-accent/15 bg-nexus-shade-40 px-4">
         <Button variant="ghost" size="sm" asChild>
           <Link href={plansHref}>
             <ArrowLeftIcon className="size-4" />
@@ -105,7 +105,7 @@ export function DrawnPlanWorkspace({
           </Link>
         </Button>
 
-        <div className="h-[22px] w-px bg-[#9ED0FF]/15" />
+        <div className="h-[22px] w-px bg-nexus-accent/15" />
 
         <div className="flex min-w-0 items-center gap-2">
           <span className="hidden truncate text-xs text-muted-foreground sm:inline">

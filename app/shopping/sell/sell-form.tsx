@@ -16,8 +16,8 @@ import { CatalogueFields, PickupField } from "./listing-fields";
 
 const CHOICE =
   "flex cursor-pointer items-start gap-3 rounded-xl border p-3 text-sm transition-colors";
-const CHOICE_ON = "border-[#CCE7FF]/70 bg-[#CCE7FF]/6";
-const CHOICE_OFF = "border-[#9ED0FF]/20 hover:border-[#9ED0FF]/45";
+const CHOICE_ON = "border-nexus-bright/70 bg-nexus-bright/6";
+const CHOICE_OFF = "border-nexus-accent/20 hover:border-nexus-accent/45";
 const LABEL = "block text-sm/6 font-medium";
 
 /** Une étape numérotée du formulaire. */
@@ -32,8 +32,8 @@ function Step({
 }) {
   return (
     <section className={cn(GLASS_CARD, "space-y-4 p-5")}>
-      <h2 className="flex items-center gap-2.5 font-semibold text-[#C9E4FF]">
-        <span className="grid size-7 place-items-center rounded-full border border-[#9ED0FF]/30 font-mono text-xs text-[#9ED0FF]">
+      <h2 className="flex items-center gap-2.5 font-semibold text-nexus-fg">
+        <span className="grid size-7 place-items-center rounded-full border border-nexus-accent/30 font-mono text-xs text-nexus-accent">
           {n}
         </span>
         {title}
@@ -96,7 +96,7 @@ export function SellForm({
               value={shopId}
               onChange={(event) => setShopId(event.target.value)}
               required
-              className="h-9 w-full rounded-md border border-[#9ED0FF]/30 bg-[#092F49]/60 px-2 text-sm text-[#C9E4FF]"
+              className="h-9 w-full rounded-md border border-nexus-accent/30 bg-nexus-bg/60 px-2 text-sm text-nexus-fg"
             >
               {shops.map((entry) => (
                 <option key={entry.id} value={entry.id}>
@@ -126,7 +126,7 @@ export function SellForm({
                     className="mt-1"
                   />
                   <span>
-                    <span className="block font-semibold text-[#C9E4FF]">
+                    <span className="block font-semibold text-nexus-fg">
                       {t(`itemTypes.${value}`)}
                     </span>
                     <span className={cn("text-xs", MUTED)}>
@@ -181,7 +181,7 @@ export function SellForm({
                       className="mt-1"
                     />
                     <span>
-                      <span className="block font-semibold text-[#C9E4FF]">
+                      <span className="block font-semibold text-nexus-fg">
                         {t(`stockSource.${value}`)}
                       </span>
                       <span className={cn("text-xs", MUTED)}>
@@ -211,7 +211,7 @@ export function SellForm({
                   <p className={cn("text-sm", MUTED)}>{t("itemStockHelp")}</p>
                 </div>
               ) : (
-                <div className="space-y-3 rounded-xl bg-[#9ED0FF]/8 p-4 text-sm">
+                <div className="space-y-3 rounded-xl bg-nexus-accent/8 p-4 text-sm">
                   <p>{t("stockLotExplain")}</p>
                   <Button asChild variant="outline" size="sm">
                     <Link href="/inventory">{t("stockLotLink")}</Link>
@@ -247,11 +247,11 @@ export function SellForm({
             <span className={LABEL}>{t("itemImage")}</span>
             <label
               htmlFor="image"
-              className="flex cursor-pointer items-center gap-3 rounded-xl border border-dashed border-[#9ED0FF]/30 px-4 py-4 text-sm hover:border-[#9ED0FF]/60"
+              className="flex cursor-pointer items-center gap-3 rounded-xl border border-dashed border-nexus-accent/30 px-4 py-4 text-sm hover:border-nexus-accent/60"
             >
               <PhotoIcon aria-hidden="true" className="size-8 shrink-0" />
               <span>
-                <span className="block font-semibold text-[#C9E4FF]">
+                <span className="block font-semibold text-nexus-fg">
                   {t("itemImageUpload")}
                 </span>
                 <span className={cn("text-xs", MUTED)}>

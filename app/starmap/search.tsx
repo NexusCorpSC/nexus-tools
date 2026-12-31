@@ -155,10 +155,10 @@ export function StarMapSearch({
             move((active - 1 + results.length) % results.length);
           }
         }}
-        className="h-8 w-full rounded-md border border-[#9ED0FF]/20 bg-[#061a2b]/70 px-2.5 text-[13px] text-[#c9e4ff] placeholder:text-[#7f9db8] focus:border-[#9ED0FF]/60 focus:ring-0 focus:outline-none"
+        className="h-8 w-full rounded-md border border-nexus-accent/20 bg-nexus-shade-11/70 px-2.5 text-[13px] text-nexus-fg placeholder:text-nexus-tint-64 focus:border-nexus-accent/60 focus:ring-0 focus:outline-none"
       />
       {listed && (
-        <div className="absolute inset-x-0 top-full z-20 mt-1 max-h-[50vh] overflow-y-auto overscroll-contain rounded-lg border border-[#9ED0FF]/25 bg-[#061a2b]/95 p-1 shadow-xl">
+        <div className="absolute inset-x-0 top-full z-20 mt-1 max-h-[50vh] overflow-y-auto overscroll-contain rounded-lg border border-nexus-accent/25 bg-nexus-shade-11/95 p-1 shadow-xl">
           <ul id={`${id}-list`} role="listbox" aria-label={t("label")}>
             {results.map((place, position) => (
               <li
@@ -170,12 +170,12 @@ export function StarMapSearch({
                 onPointerDown={(event) => event.preventDefault()}
                 onClick={() => pick(place)}
                 onPointerEnter={() => move(position)}
-                className="flex cursor-pointer items-center gap-2.5 rounded-md px-2 py-1.5 aria-selected:bg-[#9ED0FF]/15"
+                className="flex cursor-pointer items-center gap-2.5 rounded-md px-2 py-1.5 aria-selected:bg-nexus-accent/15"
               >
                 <PlaceMarker place={place} />
                 <span className="grid min-w-0">
                   <span className="truncate text-[13.5px]">{place.name}</span>
-                  <span className="truncate text-[11.5px] text-[#86a9c8]">
+                  <span className="truncate text-[11.5px] text-nexus-muted">
                     {whereIs(place)}
                   </span>
                 </span>
@@ -183,7 +183,7 @@ export function StarMapSearch({
             ))}
           </ul>
           {(results.length === 0 || total > results.length) && (
-            <p className="px-2 py-1.5 text-xs text-[#86a9c8]">
+            <p className="px-2 py-1.5 text-xs text-nexus-muted">
               {results.length === 0
                 ? t("none")
                 : t("more", { count: total - results.length })}

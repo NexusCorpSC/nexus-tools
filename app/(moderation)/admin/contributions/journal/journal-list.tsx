@@ -73,7 +73,7 @@ export function JournalList({ entries }: { entries: PendingContribution[] }) {
 
   if (entries.length === 0) {
     return (
-      <p className="rounded-xl border border-dashed border-[#9ED0FF]/25 px-6 py-12 text-center text-[#9ED0FF]/80">
+      <p className="rounded-xl border border-dashed border-nexus-accent/25 px-6 py-12 text-center text-nexus-accent/80">
         {t("journalEmpty")}
       </p>
     );
@@ -81,7 +81,7 @@ export function JournalList({ entries }: { entries: PendingContribution[] }) {
 
   return (
     <>
-      <ul className="divide-y divide-[#9ED0FF]/8 overflow-hidden rounded-xl border border-[#9ED0FF]/15 bg-[#092F49]/60">
+      <ul className="divide-y divide-nexus-accent/8 overflow-hidden rounded-xl border border-nexus-accent/15 bg-nexus-bg/60">
         {entries.map((entry) => {
           const isOpen = opened.has(entry.id);
           const decidedBy = entry.revert?.byName ?? entry.review?.byName;
@@ -104,16 +104,16 @@ export function JournalList({ entries }: { entries: PendingContribution[] }) {
                     {t("direct")}
                   </span>
                 )}
-                <span className="rounded border border-[#9ED0FF]/25 px-1.5 py-px text-[11px] text-[#9ED0FF]/80">
+                <span className="rounded border border-nexus-accent/25 px-1.5 py-px text-[11px] text-nexus-accent/80">
                   {t(`kinds.${entry.kind}`)}
                 </span>
                 <Link
                   href={targetHref(entry)}
-                  className="font-medium text-[#E3F1FF] hover:underline"
+                  className="font-medium text-nexus-ink hover:underline"
                 >
                   {entry.target.name}
                 </Link>
-                <span className="text-xs text-[#9ED0FF]/75">
+                <span className="text-xs text-nexus-accent/75">
                   {[
                     entry.userName,
                     decidedBy && t("decidedBy", { name: decidedBy }),

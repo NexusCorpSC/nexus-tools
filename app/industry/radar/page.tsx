@@ -34,7 +34,7 @@ export default async function RadarPage({
   const signatures = await getRadarSignatures();
 
   return (
-    <div className="m-2 mx-auto max-w-7xl space-y-4 rounded-2xl border border-[#9ED0FF]/15 bg-[#0B3A5A]/60 p-6 shadow-xl shadow-black/20 backdrop-blur-sm">
+    <div className="m-2 mx-auto max-w-7xl space-y-4 rounded-2xl border border-nexus-accent/15 bg-nexus-panel/60 p-6 shadow-xl shadow-black/20 backdrop-blur-sm">
       <Breadcrumb>
         <BreadcrumbList>
           <BreadcrumbItem>
@@ -54,7 +54,7 @@ export default async function RadarPage({
       <div>
         <h1 className="text-2xl font-bold">{t("title")}</h1>
         <p className="text-nexus mt-1">{t("description")}</p>
-        <p className="mt-1 text-xs text-[#9ED0FF]/75">{t("desktopHint")}</p>
+        <p className="mt-1 text-xs text-nexus-accent/75">{t("desktopHint")}</p>
       </div>
 
       <RadarScanner

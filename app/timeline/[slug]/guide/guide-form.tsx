@@ -117,7 +117,7 @@ export function GuideForm({
                 onClick={() => setPreview(mode)}
                 className={`rounded-md px-2 py-1 ${
                   preview === mode
-                    ? "bg-[#9ED0FF]/15 text-[#E3F1FF]"
+                    ? "bg-nexus-accent/15 text-nexus-ink"
                     : "text-muted-foreground hover:text-nexus"
                 }`}
               >
@@ -127,7 +127,7 @@ export function GuideForm({
           </div>
         </div>
         {preview ? (
-          <div className="min-h-64 rounded-md border border-[#9ED0FF]/20 bg-[#030912]/25 p-4">
+          <div className="min-h-64 rounded-md border border-nexus-accent/20 bg-nexus-shade-2/25 p-4">
             {body.trim() ? (
               <MarkdownContent content={body} />
             ) : (
@@ -157,7 +157,7 @@ export function GuideForm({
 
       {error && <p className="text-sm text-red-400">{error}</p>}
 
-      <div className="flex flex-wrap items-center gap-2 border-t border-[#9ED0FF]/15 pt-4">
+      <div className="flex flex-wrap items-center gap-2 border-t border-nexus-accent/15 pt-4">
         <Button type="submit" disabled={pending || !title.trim()}>
           {tForm("submit")}
         </Button>

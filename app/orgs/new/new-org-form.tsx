@@ -96,7 +96,7 @@ export function NewOrgForm({ remaining }: { remaining: number }) {
 
       {error && <p className="text-sm text-red-400">{error}</p>}
 
-      <div className="flex flex-wrap items-center gap-3 border-t border-[#9ED0FF]/15 pt-4">
+      <div className="flex flex-wrap items-center gap-3 border-t border-nexus-accent/15 pt-4">
         <Button type="submit" disabled={pending}>
           {pending ? t("creating") : t("create")}
         </Button>

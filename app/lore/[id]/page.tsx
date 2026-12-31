@@ -48,7 +48,7 @@ export default async function LoreArticlePage({ params }: Props) {
         <LoreThumbnail
           src={article.thumbnailUrl}
           size={640}
-          className="w-full rounded-xl border border-[#9ED0FF]/15 object-cover md:w-72"
+          className="w-full rounded-xl border border-nexus-accent/15 object-cover md:w-72"
         />
         <div className="min-w-0 flex-1 space-y-3">
           <div>
@@ -92,14 +92,14 @@ export default async function LoreArticlePage({ params }: Props) {
               <li key={entry.code} className="flex gap-1">
                 <Link
                   href={systemPath(entry.systemCode)}
-                  className="rounded-lg border border-[#9ED0FF]/20 bg-[#071E30]/60 px-2.5 py-1 hover:bg-[#0B2A42]"
+                  className="rounded-lg border border-nexus-accent/20 bg-nexus-shade-17/60 px-2.5 py-1 hover:bg-nexus-shade-27"
                 >
                   {entry.name}
                 </Link>
                 {entry.placeSlug && (
                   <Link
                     href={`/lieux/${entry.placeSlug}`}
-                    className="rounded-lg border border-[#9ED0FF]/20 bg-[#071E30]/60 px-2.5 py-1 text-nexus-primary hover:bg-[#0B2A42]"
+                    className="rounded-lg border border-nexus-accent/20 bg-nexus-shade-17/60 px-2.5 py-1 text-nexus-primary hover:bg-nexus-shade-27"
                   >
                     {t("placeLink")}
                   </Link>
@@ -118,7 +118,7 @@ export default async function LoreArticlePage({ params }: Props) {
               <li key={entry.id}>
                 <Link
                   href={lorePath(entry.id)}
-                  className="block rounded-lg border border-[#9ED0FF]/20 bg-[#071E30]/60 px-2.5 py-1 hover:bg-[#0B2A42]"
+                  className="block rounded-lg border border-nexus-accent/20 bg-nexus-shade-17/60 px-2.5 py-1 hover:bg-nexus-shade-27"
                 >
                   {entry.title}
                 </Link>
@@ -134,7 +134,7 @@ export default async function LoreArticlePage({ params }: Props) {
             <Link
               key={tag}
               href={`/lore?q=${encodeURIComponent(tag)}`}
-              className="rounded-full bg-[#9ED0FF]/10 px-2 py-0.5 text-xs text-muted-foreground hover:text-foreground"
+              className="rounded-full bg-nexus-accent/10 px-2 py-0.5 text-xs text-muted-foreground hover:text-foreground"
             >
               #{tag}
             </Link>

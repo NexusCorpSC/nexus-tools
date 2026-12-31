@@ -60,7 +60,7 @@ export default async function LeaderboardPage({
   };
 
   return (
-    <div className="m-2 mx-auto max-w-3xl space-y-6 rounded-2xl border border-[#9ED0FF]/15 bg-[#0B3A5A]/60 p-6 shadow-xl shadow-black/20 backdrop-blur-sm">
+    <div className="m-2 mx-auto max-w-3xl space-y-6 rounded-2xl border border-nexus-accent/15 bg-nexus-panel/60 p-6 shadow-xl shadow-black/20 backdrop-blur-sm">
       <div className="space-y-1">
         <h1 className="text-2xl font-bold">
           {period === "month" && board.since
@@ -133,7 +133,7 @@ function Segmented({
   return (
     <nav
       aria-label={label}
-      className="flex gap-1 rounded-[10px] bg-[#08243A] p-[3px]"
+      className="flex gap-1 rounded-[10px] bg-nexus-shade-22 p-[3px]"
     >
       {options.map((option) => (
         <Link
@@ -144,8 +144,8 @@ function Segmented({
           className={cn(
             "inline-flex h-8 items-center rounded-lg px-3.5 text-[13px] font-medium",
             option.key === current
-              ? "bg-[#123E60] text-[#F2F7FC]"
-              : "text-[#F2F7FC]/70 hover:text-[#F2F7FC]",
+              ? "bg-nexus-shade-37 text-nexus-white"
+              : "text-nexus-white/70 hover:text-nexus-white",
           )}
         >
           {option.label}

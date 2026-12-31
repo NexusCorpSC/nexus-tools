@@ -59,7 +59,7 @@ export function ReportMenu({
         aria-label={t("menu")}
         aria-expanded={menu}
         onClick={() => setMenu((value) => !value)}
-        className="inline-flex size-8 items-center justify-center rounded-md border border-[#9ED0FF]/30 text-nexus transition-colors hover:bg-white/10"
+        className="inline-flex size-8 items-center justify-center rounded-md border border-nexus-accent/30 text-nexus transition-colors hover:bg-white/10"
       >
         <EllipsisHorizontalIcon className="size-5" />
       </button>
@@ -67,7 +67,7 @@ export function ReportMenu({
       {menu && (
         <>
           <div className="fixed inset-0 z-10" onClick={() => setMenu(false)} />
-          <div className="absolute right-0 top-full z-20 mt-1 w-48 rounded-lg border border-[#9ED0FF]/20 bg-nexus-bg py-1 shadow-md">
+          <div className="absolute right-0 top-full z-20 mt-1 w-48 rounded-lg border border-nexus-accent/20 bg-nexus-bg py-1 shadow-md">
             <button
               type="button"
               className="flex w-full items-center gap-2 px-4 py-2 text-left text-sm transition-colors hover:bg-white/10"
@@ -195,8 +195,8 @@ function ReportDialog({
                   className={cn(
                     "flex cursor-pointer items-start gap-3 rounded-lg border px-3 py-2 text-sm transition-colors",
                     reason === entry
-                      ? "border-[#9ED0FF] bg-[#9ED0FF]/8"
-                      : "border-[#9ED0FF]/16 hover:bg-white/5",
+                      ? "border-nexus-accent bg-nexus-accent/8"
+                      : "border-nexus-accent/16 hover:bg-white/5",
                   )}
                 >
                   <input
@@ -205,7 +205,7 @@ function ReportDialog({
                     value={entry}
                     checked={reason === entry}
                     onChange={() => setReason(entry)}
-                    className="mt-0.5 size-4 accent-[#9ED0FF]"
+                    className="mt-0.5 size-4 accent-nexus-accent"
                   />
                   <span>
                     {t(`reasons.${entry}.label`)}

@@ -364,7 +364,7 @@ export default function CargoManifest({ transports }: CargoManifestProps) {
 
         {destinations.length > 0 && (
           <div className="flex flex-wrap items-center gap-2 text-xs">
-            <span className="text-[#9ED0FF]/80">
+            <span className="text-nexus-accent/80">
               {t("removeByDestination")}
             </span>
             {destinations.map((destination) => (
@@ -374,7 +374,7 @@ export default function CargoManifest({ transports }: CargoManifestProps) {
                 onClick={() =>
                   setPendingDelete({ field: "destination", value: destination })
                 }
-                className="inline-flex items-center gap-1 rounded-full border border-[#9ED0FF]/25 bg-[#0B3A5A]/60 px-2.5 py-1 text-[#C9E4FF] transition-colors hover:border-red-400/60 hover:text-red-300"
+                className="inline-flex items-center gap-1 rounded-full border border-nexus-accent/25 bg-nexus-panel/60 px-2.5 py-1 text-nexus-fg transition-colors hover:border-red-400/60 hover:text-red-300"
               >
                 {destination}
                 <XMarkIcon className="h-3 w-3" />
@@ -385,7 +385,7 @@ export default function CargoManifest({ transports }: CargoManifestProps) {
 
         {locations.length > 0 && (
           <div className="flex flex-wrap items-center gap-2 text-xs">
-            <span className="text-[#9ED0FF]/80">{t("removeByLocation")}</span>
+            <span className="text-nexus-accent/80">{t("removeByLocation")}</span>
             {locations.map((location) => (
               <button
                 key={location}
@@ -393,7 +393,7 @@ export default function CargoManifest({ transports }: CargoManifestProps) {
                 onClick={() =>
                   setPendingDelete({ field: "location", value: location })
                 }
-                className="inline-flex items-center gap-1 rounded-full border border-[#9ED0FF]/25 bg-[#0B3A5A]/60 px-2.5 py-1 text-[#C9E4FF] transition-colors hover:border-red-400/60 hover:text-red-300"
+                className="inline-flex items-center gap-1 rounded-full border border-nexus-accent/25 bg-nexus-panel/60 px-2.5 py-1 text-nexus-fg transition-colors hover:border-red-400/60 hover:text-red-300"
               >
                 {location}
                 <XMarkIcon className="h-3 w-3" />
@@ -404,7 +404,7 @@ export default function CargoManifest({ transports }: CargoManifestProps) {
 
         {missions.length > 0 && (
           <div className="flex flex-wrap items-center gap-2 text-xs">
-            <span className="text-[#9ED0FF]/80">{t("removeByMission")}</span>
+            <span className="text-nexus-accent/80">{t("removeByMission")}</span>
             {missions.map((mission) => (
               <button
                 key={mission}
@@ -412,7 +412,7 @@ export default function CargoManifest({ transports }: CargoManifestProps) {
                 onClick={() =>
                   setPendingDelete({ field: "mission", value: mission })
                 }
-                className="inline-flex items-center gap-1 rounded-full border border-[#9ED0FF]/25 bg-[#0B3A5A]/60 px-2.5 py-1 text-[#C9E4FF] transition-colors hover:border-red-400/60 hover:text-red-300"
+                className="inline-flex items-center gap-1 rounded-full border border-nexus-accent/25 bg-nexus-panel/60 px-2.5 py-1 text-nexus-fg transition-colors hover:border-red-400/60 hover:text-red-300"
               >
                 {mission}
                 <XMarkIcon className="h-3 w-3" />
